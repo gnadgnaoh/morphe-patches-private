@@ -10,9 +10,12 @@ on:
         description: Take the GmsCore, Spoof video streams and PoToken patches from upstream first
         type: boolean
         default: false
-  # Every day: take upstream changes of the Morphe patches, build and release when anything changed.
-  schedule:
-    - cron: "17 2 * * *"
+  # Called by check.yml when upstream changed the Morphe patches.
+  workflow_call:
+    inputs:
+      sync:
+        type: boolean
+        default: true
 
 concurrency:
   group: build-patches
@@ -32,7 +35,7 @@ jobs:
 
       - name: Take upstream changes
         id: sync
-        if: ${{ github.event_name == 'schedule' || inputs.sync }}
+        if: ${{ inputs.sync }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,7 +85,7 @@ jobs:
           files=(patches/build/libs/patches-*.mpp)
           [ ${#files[@]} -eq 1 ] || { echo "::error::Expected one patches file"; ls patches/build/libs; exit 1; }
           base=$(basename "${files[0]}" .mpp); base=${base#patches-}
-          version="${base}-x${{ github.run_number }}"
+          version="${base}-x$(date -u +%Y%m%d%H%M)"
           cp "${files[0]}" "patches-${version}.mpp"
           gh release create "v${version}" "patches-${version}.mpp" --title "v${version}" \
             --notes "Built from $(git rev-parse --short HEAD)." --target "$(git rev-parse HEAD)"
