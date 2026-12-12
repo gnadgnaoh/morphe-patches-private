@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord foydalanuvchi profili holatida siz tomosha qilayotgan videoni ko\'rsatadi</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Maxsus seekbar belgisini yoqish</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Seekbar belgisini maxsus rasm yoki animatsion GIF bilan almashtiring</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Belgi rasmi</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Qurilma xotirasidan rasm yoki animatsion GIF tanlang</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Tanlangan fayl qo\'llab-quvvatlanmaydigan rasm</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Maxsus seekbar belgisi rasmi topilmadi</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Belgi hajmi</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbarga moslash</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Asl hajmi</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Asboblar paneli tugmalari tartibi</string>
+  <string name="morphe_toolbar_buttons_order_summary">Asboblar panelidagi tugmalar tartibini o\'zgartirish uchun ularni suring</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Yozuvlar</string>
+  <string name="morphe_captions_advanced_title">Kengaytirilgan</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Snackbar ni yashirish</string>
+  <string name="morphe_hide_snackbar_ai_hint">Pastki qismda paydo bo\'ladigan kichik xabar paneli, masalan, \'Keyinroq tomosha qilish uchun saqlandi\'</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Agar yaqinda hisobingiz kirish ma\'lumotlarini o\'zgartirgan bo\'lsangiz, MicroG ilovasini o\'chirib, qaytadan o\'rnating</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Xabarlarni YouTube snackbarida ko\'rsatish</string>
+  <string name="morphe_native_snackbar_summary">Morphe xabarlari, masalan, pleyer tugmasining tasdiqlanishi, popup o\'rniga YouTube snackbarida ko\'rsatiladi</string>
+  <string name="morphe_restore_old_settings_menus_title">YouTube-ning eski sozlamalar ekranini tiklash</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Sekbar</string>
+  <string name="morphe_seekbar_screen_summary">Video progress-barining ko\'rinishi va ishlashini sozlang</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Sirt bilan boshqarish</string>
+  <string name="morphe_swipe_controls_screen_summary">Yorug\'lik, ovoz va tezlikni o\'zgartirish yoki videoda kerakli joyga o\'tish uchun video pleyerda suring</string>
+  <string name="morphe_gestures_screen_title">Jestlar</string>
+  <string name="morphe_video_speed_category_title">Ijro etish tezligi</string>
+  <string name="morphe_player_fullscreen_category_title">To\'liq ekran</string>
+  <string name="morphe_player_autoplay_category_title">Avtoplay va takrorlash</string>
+  <string name="morphe_player_background_category_title">Fon rejimidagi ijro</string>
+  <string name="morphe_player_end_screen_category_title">Yakunlovchi ekran</string>
+  <string name="morphe_player_components_category_title">Pleer komponentlari</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniyaturalar</string>
+  <string name="morphe_feed_video_menu_category_title">Video menyusi</string>
+  <string name="morphe_feed_posts_category_title">Postlar</string>
+  <string name="morphe_feed_playlists_category_title">Pleylistlar</string>
+  <string name="morphe_shorts_player_screen_title">Qisqa pleyer</string>
+  <string name="morphe_shorts_player_screen_summary">Shorts pleyerida qaysi komponentlar ko\'rinishini tanlang</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Subtitrlarning eski ishlash tartibini tiklash</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Eski pleyer saqlashni tiklash</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Mubham belgilarini o\'chirish</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Video pleer ostida kanal nomini tiklash</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Soxtalashtirish yon ta\'siri</string>
+  <string name="morphe_spoof_video_streams_about_failure">• 1-daqiqada ijro xatosi yuz berishi mumkin</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• \'Audio Track\' menyusi mavjud emas</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• AV1 video kodeki yo\'q</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR immersiv rejimi mavjud emas</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Barqaror ovoz mavjud emas</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Ijro 1 soniya oldin tugashi mumkin</string>
+  <string name="morphe_spoof_video_streams_about_js">• Agar deobfuskatsiya muvaffaqiyatsiz bo\'lsa, ijro etish ishlamasligi mumkin</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView o\"chirilgan yoki o\"rnatilmagan. Uni yoqing va yangilang, aks holda ijro etishda xatolik yuz berishi mumkin</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView eskirgan. Uni yangilang, aks holda ijro etishda xatolik yuz berishi mumkin</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Asl ovozni majburlash mavjud emas</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Android VR-ga kirish talab qilinadi</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Sifat 720p bilan cheklanishi mumkin</string>
+  <string name="morphe_spoof_video_streams_av1_title">\"Android VR\" / \"visionOS\" AV1 ga ruxsat berish</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\"Android VR\" / \"visionOS\" mijozidan foydalanganda dasturiy AV1 dekodlashiga ruxsat beradi</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ushbu sozlamani yoqish dasturiy AV1 dekodlashidan foydalanishga olib kelishi mumkin.
+
+AV1 bilan video ijrosi qotishi yoki kadrlar tushib qolishi mumkin"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Pleyer JavaScript varianti</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'Stats for nerds\' da soxtalashtirishni ko\'rsatish</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">HDR videoni o\'chirish</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR videolar haddan tashqari yorqin, rangsiz yoki ranglar noto\"g\"ri ko\"rinyapti</string>
+  <string name="morphe_force_hdr_video_title">HDR videoni majburlash</string>
+  <string name="morphe_force_hdr_video_summary">Ilovani ushbu qurilmani HDR qobiliyatli deb tan olishga majbur qiladi</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Agar HDR dekodlash ishlasa, lekin YouTube HDR taklif qilmasa, masalan, HLG ni yashiradigan ba'zi HyperOS qurilmalarida, buni ishlating.
+
+Cheklovlar:
+• Agar displey haqiqatan ham HDR ko'rsata olmasa, ranglar noto'g'ri ko'rinishi mumkin
+• Agar dekoder HDR bilan ishlay olmasa, ijro etish muvaffaqiyatsiz bo'lishi mumkin
+• HDR hali ham video oqimlarini soxtalashtiruvchi mijozga bog'liq"</string>
+  <string name="morphe_video_codec_title">Video kodeki</string>
+  <string name="morphe_video_codec_ai_hint">Batareyani tejash va qizishni kamaytirish uchun yengilroq video formatini tanlang</string>
+  <string name="morphe_video_codec_entry_default">Standart</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Batareya quvvatini yaxshilashi va ijro paytidagi qotishlarni tuzatishi mumkin
+• AV1 ga qaraganda ko'proq internet ma'lumotlarini sarflaydi
+
+AVC (H.264)
+• 'Android Studio', 'Android VR' yoki 'visionOS' video oqimini taqlid qilish mijozini talab qiladi
+• Batareya quvvatini yanada yaxshilashi mumkin
+• Eski qurilmalarda yo'qolgan video sifatlarini tiklashi mumkin
+• Maksimal sifat 1080p
+• HDR videolari AVC dan foydalanmasligi mumkin
+• Ba'zi qurilmalarda AVC ni majburan yoqib bo'lmaydi"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">AVCni majburiy qilish uchun \'Video oqimlarini soxtalashtirish\'ni \'Android Studio\', \'Android VR\' yoki \'visionOS\'ga o\'zgartiring</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Seriallar kuzatuvchisi</string>
+  <string name="morphe_series_tracker_screen_summary">Pleylistlarni seriallar sifatida kuzating va to\'xtagan joyingizni saqlang</string>
+  <string name="morphe_series_tracker_title">Seriallar kuzatuvchisini yoqish</string>
+  <string name="morphe_series_tracker_summary">Tarixga \"Seriallar\" sahifasini va pleylistlarga \"Serialni kuzatish\" variantini qo\'shadi</string>
+  <string name="morphe_series_tracker_backup_title">Zaxiralash va tiklash</string>
+  <string name="morphe_series_tracker_backup_summary">Seriallar kutubxonangizni faylga saqlang yoki zaxiradan tiklang</string>
+  <string name="morphe_series_tracker_backup_explanation">Kuzatilgan seriallar, qismlar holati va ko\'rilgan tanlovlarni saqlaydi. Yozish va YouTube progressi ruxsatnomalari kirmaydi</string>
+  <string name="morphe_series_tracker_backup_preview">%1$s ta serial qo\'shiladi. Kutubxonangizdagi %2$s ta serial saqlab qolinadi. Mavjud video progressi saqlanadi</string>
+  <string name="morphe_series_tracker_backup_restore">Zaxirani tiklash</string>
+  <string name="morphe_series_tracker_backup_restored">%s ta serial tiklandi</string>
+  <string name="morphe_series_tracker_backup_save">Zaxirani saqlash</string>
+  <string name="morphe_series_tracker_backup_saved">Seriallar zaxirasi saqlandi</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Qismlarni yuklashga urinib ko\'rish uchun yangilang. Shaxsiy pleylistlar uchun akkauntga kirish kerak; ularning xatboshisi hali ham YouTube-da ochiladi</string>
+  <string name="morphe_series_tracker_clear_progress_title">Barcha mahalliy progressni tozalash?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Bu barcha videolar uchun pozitsiyalar, ko\'rilgan overrides va davom ettirish tanlovlarini tozalaydi. Saqlangan seriallar va ularning kataloglari saqlanib qoladi. Agar yozish yoqilgan bo\'lsa, yangi ijro yozib olinadi</string>
+  <string name="morphe_series_tracker_clear_search">Qidiruvni tozalash</string>
+  <string name="morphe_series_tracker_completion_title">Epizodlarni ko‘rildi deb belgilash</string>
+  <string name="morphe_series_tracker_completion_summary">Kamida %1$s%% ko\'rilgan va ko\'pi bilan 90 soniya qolgan, yoki %2$s soniya qoldi</string>
+  <string name="morphe_series_tracker_completion_explanation">Belgilangan chegaralardan biriga yetganda epizod avtomatik ravishda ko\'rilgan deb belgilanadi. Foiz qoidasi, shuningdek, 90 sekunddan ortiq vaqt qolmaganligini talab qiladi, shuning uchun uzun epizodlarning yakuni tashlab ketilmaydi. Qolgan vaqt qoidasi bir daqiqadan uzun videolarga nisbatan qo\'llaniladi; uni o\'chirish uchun 0 ga sozlang. O\'zgarishlar kelgusidagi progress yangilanishlariga ta\'sir qiladi. Qo\'lda tanlangan ko\'rilgan/ko\'rilmagan holatlari saqlanib qoladi</string>
+  <string name="morphe_series_tracker_completion_percent">Ko\'rilgan foizi (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">%1$s dan %2$s gacha bo\'lgan qiymatni kiriting</string>
+  <string name="morphe_series_tracker_completion_seconds">Qolgan sekundlar (0-300; 0 o\'chiradi)</string>
+  <string name="morphe_series_tracker_continue_series">%s ni davom ettirish</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Pleylist topilmadi</string>
+  <string name="morphe_series_tracker_empty_library">Epizodlarni kuzatish uchun pleylistga obuna bo\'ling</string>
+  <string name="morphe_series_tracker_enable">Mahalliy kuzatuvni yoqish</string>
+  <string name="morphe_series_tracker_enable_short">Yoqish</string>
+  <string name="morphe_series_tracker_episode_order">Epizodlar tartibi</string>
+  <string name="morphe_series_tracker_episode_position">%1$s-qism · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">%3$s tadan %1$s-%2$s qismlar</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Ushbu fayl qo\'llab-quvvatlanadigan seriallar zaxirasi emas yoki juda katta. Kutubxonangizga o\'zgartirish kiritilmadi</string>
+  <string name="morphe_series_tracker_error_backup_write">Zaxira nusxasi saqlanmadi. Boshqa joyni sinab ko\'ring</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Epizodlarni yuklash jarayoni band. Qaytadan urinib ko\'ring</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Qismlarni yuklab bo\'lmadi. Keyinroq qayta urunib ko\'ring</string>
+  <string name="morphe_series_tracker_error_conflict">Ushbu serial allaqachon saqlangan yoki uning pleylisti o\'zgargan. Uni qayta oching</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Ushbu qism mavjud emas. Boshqasini tanlang</string>
+  <string name="morphe_series_tracker_error_name_required">Serial nomini kiriting</string>
+  <string name="morphe_series_tracker_error_operation">O\'zgartirish bajarilmadi. Qayta urunib ko\'ring</string>
+  <string name="morphe_series_tracker_error_pending_full">Saqlanmagan o\'zgarishlar juda ko\'p. Avval saqlashni qaytadan urinib ko\'ring</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Pleylist o\'zgardi. Epizodni qaytadan tanlang</string>
+  <string name="morphe_series_tracker_error_playlist_input">YouTube pleylists havolasi yoki pleylist ID-sini kiriting</string>
+  <string name="morphe_series_tracker_error_resume">Davom ettirish tasdiqlanmadi. Pleyerni tekshiring va qayta urunib ko\'ring</string>
+  <string name="morphe_series_tracker_error_retry_later">Qayta yangilashdan oldin iltimos kuting</string>
+  <string name="morphe_series_tracker_error_series_changed">Ushbu serial o\'zgargan yoki o\'chirilgan. Kutubxonani qayta oching</string>
+  <string name="morphe_series_tracker_error_storage_busy">Saqlash jarayoni band. Qaytadan urinib ko\'ring</string>
+  <string name="morphe_series_tracker_error_storage_save">O\'zgarishlar saqlanmadi. YouTube ilovasini yopishdan oldin saqlashni qaytadan urinib ko\'ring</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Xotira mavjud emas. Saqlangan ma\'lumotlaringiz saqlandi</string>
+  <string name="morphe_series_tracker_finding_playlists">Pleylistlar qidirilmoqda…</string>
+  <string name="morphe_series_tracker_follow">Serialni kuzatish</string>
+  <string name="morphe_series_tracker_follow_consent">"Sizning seriallaringiz va progressingiz ushbu qurilmada qoladi va YouTube akkauntlari o'rtasida baham ko'riladi. YouTube tarixini boshqarish vositalari ularni o'zgartirmaydi. Progressni Seriallar menyusidan tozalang.
+
+Avtomatik yozib olish ixtiyoriy. U inkognito rejimida yoki akkaunt o'zgarganda to'xtaydi"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Epizodlar yuklanmadi. Pleylistni xatbosh sifatida saqlashingiz mumkin</string>
+  <string name="morphe_series_tracker_followed">Kuzatilayotgan seriallar</string>
+  <string name="morphe_series_tracker_hide_watched">Ko‘rilganlarni yashirish</string>
+  <string name="morphe_series_tracker_identity_unavailable">Kuzatuvni inkognito rejimida yoki YouTube joriy akkaunt holatini yuklaguniga qadar yoqib bo\'lmaydi. Bosh sahifaga qayting va qayta urinib ko\'ring. Tizimga kirish talab qilinmaydi</string>
+  <string name="morphe_series_tracker_marked">Ko‘rilgan deb belgilangan epizodlar</string>
+  <string name="morphe_series_tracker_new_episode">1 ta yangi qism</string>
+  <string name="morphe_series_tracker_new_episodes">%s ta yangi qism</string>
+  <string name="morphe_series_tracker_no_available_episodes">Epizodlar mavjud emas</string>
+  <string name="morphe_series_tracker_no_search_results">Seriallar topilmadi</string>
+  <string name="morphe_series_tracker_open_failed">YouTube ushbu qismni ocha olmadi</string>
+  <string name="morphe_series_tracker_order_starts_with">Boshlanishi: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Pleylist havolasini joylang</string>
+  <string name="morphe_series_tracker_plan_caught_up">Oxirgi holatgacha ko\'rildi</string>
+  <string name="morphe_series_tracker_plan_changed">Epizodni tanlang</string>
+  <string name="morphe_series_tracker_plan_none">Ijro etiladigan epizodlar yo\'q</string>
+  <string name="morphe_series_tracker_playback_boundary">Bu yo\'nalishda boshqa qismlar yo\'q</string>
+  <string name="morphe_series_tracker_playback_changed">Ushbu pleylist o\'zgardi. Qayerdan davom etishni tanlash uchun serialni oching</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube ushbu pleylistni ocha olmadi</string>
+  <string name="morphe_series_tracker_playlist_order">Pleylist tartibi</string>
+  <string name="morphe_series_tracker_record_consent">"Faqat saqlangan seriallaringiz va xatboshiga qo'shilgan videolar uchun progressni yozib boring.
+
+Ushbu kutubxona ushbu qurilmada saqlanadi va YouTube akkauntlari o'rtasida baham ko'riladi. YouTube'ning pauza va tarixni tozalash boshqaruvi uni o'zgartirmaydi. Uni o'chirish uchun Seriallar → Yana → Mahalliy progressni tozalash bo'limidan foydalaning.
+
+Avtomatik yozish inkognito rejimida, akkaunt identifikatori mavjud bo'lmaganda yoki boshqa akkauntga o'tganda to'xtaydi. Ushbu akkaunt bilan foydalanish uchun kuzatuvni qayta yoqing"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Kuzatilayotgan seriyalar progressini qayd etish</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Saqlangan seriallar va xatlovlar uchun ushbu telefonda ijro etishni yozib boring</string>
+  <string name="morphe_series_tracker_record_short">Ushbu qurilmada progressni yozib borish</string>
+  <string name="morphe_series_tracker_recovery_choose">Siz quyidagilardan istalgan qismni tanlashingiz ham mumkin. Avvalgi qismlar o\'zgartirilmagan</string>
+  <string name="morphe_series_tracker_recovery_continue">%1$s-qismdan davom etish · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Ushbu qism endi bir necha marta ko\'rinmoqda. Qaysi biridan davom etishni tanlang</string>
+  <string name="morphe_series_tracker_recovery_missing">Siz saqlagan qism endi ushbu pleylistda mavjud emas. Saqlangan holatingiz saqlab qolindi</string>
+  <string name="morphe_series_tracker_removed">Serial olib tashlandi</string>
+  <string name="morphe_series_tracker_resume_at">%s dan davom ettirish</string>
+  <string name="morphe_series_tracker_reverse_order">Pleylist tartibini teskari qilish</string>
+  <string name="morphe_series_tracker_saved_position">Saqlangan video · %s</string>
+  <string name="morphe_series_tracker_search_series">Seriallarni qidirish</string>
+  <string name="morphe_series_tracker_show_button_title">Seriallar kuzatuvchisi tugmasini ko\'rsatish</string>
+  <string name="morphe_series_tracker_show_button_summary">Joriy videoning seriyasini kuzatish yoki ochish uchun pleerga tugma qo\'shadi</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Navigatsiya panelida Seriallarni ko\'rsatish</string>
+  <string name="morphe_series_tracker_start_here">Bu yerdan boshlang</string>
+  <string name="morphe_series_tracker_start_saved">Boshlang\'ich nuqta saqlandi</string>
+  <string name="morphe_series_tracker_sync_checking">YouTube progress tekshirilmoqda…</string>
+  <string name="morphe_series_tracker_sync_consent">Siz kuzatgan seriallarning ko\'rilgan holati va davom ettirish pozitsiyalarini joriy YouTube akkauntidan o\'qing. Faqat mos keluvchi epizodlar ushbu telefonda saqlanadi. Tekshiruvlar seriallar kutubxonasi ochiqligida va \"Davom ettirish\"dan oldin amalga oshiriladi. Boshqa qurilmangizda YouTube tarixi yoqilgan bo\'lishi kerak</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube progressi mavjud emas. Saqlangan progressdan foydalanilmoqda</string>
+  <string name="morphe_series_tracker_sync_partial">Ba\'zi YouTube progresslari mavjud emas. Saqlangan pozitsiyalar saqlab qolindi</string>
+  <string name="morphe_series_tracker_tracking_paused">Progressni yozish o\'chirilgan</string>
+  <string name="morphe_series_tracker_ui_all_series">Barcha seriallar</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Barcha mahalliy progressni tozalash</string>
+  <string name="morphe_series_tracker_ui_clear_history">Tarixni tozalash</string>
+  <string name="morphe_series_tracker_ui_library_options">Kutubxona variantlari</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Epizodlar yuklanmoqda…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Saqlangan seriallar yuklanmoqda…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Mahalliy progress tozalandi</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Ko´rilmagan deb belgilash</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Ko´rilgan deb belgilash</string>
+  <string name="morphe_series_tracker_ui_more_options">Boshqa variantlar</string>
+  <string name="morphe_series_tracker_ui_next_100">Keyingi 100 ta</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Seriallaringizni ko\'rish uchun \"Siz\" bo\'limidan Tarixni oching</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Pleylistni YouTube\'da ochish</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Saqlangan videoni ochish</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">0:00 dan qayta ko\'rish</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Pleylist xatboshimi</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Pleylist havolasi yoki ID\'si</string>
+  <string name="morphe_series_tracker_ui_previous_100">Oldingi 100 ta</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Epizodlarni yangilash</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Epizodlar yangilanmoqda…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Kutubxonadan o´chirish</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">0:00 dan qayta boshlash</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Saqlashga qayta urinish</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Xatlovni saqlash</string>
+  <string name="morphe_series_tracker_ui_series">Seriallar</string>
+  <string name="morphe_series_tracker_ui_series_name">Serial nomi</string>
+  <string name="morphe_series_tracker_ui_series_options">Serial variantlari</string>
+  <string name="morphe_series_tracker_ui_status_saved">Holat saqlandi</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Avtomatik holatdan foydalanish</string>
+  <string name="morphe_series_tracker_ui_watch_history">Tomosha tarixi</string>
+  <string name="morphe_series_tracker_unavailable_episode">Mavjud bo\'lmagan qism</string>
+  <string name="morphe_series_tracker_undo">Bekor qilish</string>
+  <string name="morphe_series_tracker_untitled_episode">Nomsiz qism</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Ushbu video pleylistda mavjud emas</string>
+  <string name="morphe_series_tracker_view_count">%s ta ko\'rish</string>
+  <string name="morphe_series_tracker_view_count_one">%s ta ko\'rish</string>
+  <string name="morphe_series_tracker_view_series">Serialni ko\'rish</string>
+  <string name="morphe_series_tracker_watch_previous">Avvalgi epizodlarni ko‘rildi deb belgilash</string>
+  <string name="morphe_series_tracker_watched">Tomosha qilindi</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s epizod ko\'rildi</string>
+  <string name="morphe_series_tracker_watched_on_advance">Keyingi qismga o\'tganda ko\'rilgan deb belgilash</string>
+  <string name="morphe_series_tracker_watched_to_here">Shu joygacha ko\'rildi</string>
+  <string name="morphe_series_tracker_youtube_progress_title">YouTube progressidan foydalanish</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Boshqa qurilmada ko\'rilgan kuzatilayotgan seriallarni davom ettirish</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Ovozli tarjima</string>
+  <string name="morphe_vot_screen_ai_hint">TTS yordamida tarjima qilingan subtitrlarni ovoz chiqarib o\'qish orqali xorijiy videolarni dublyaj qilish</string>
+  <string name="morphe_vot_screen_summary">O\'ynayotganda matnni ovozga aylantirish orqali video sarlavhalarini o\'qish, o\'ynatish bilan sinxronlashtirilgan</string>
+  <string name="morphe_vot_enabled_summary">Video pleyerdagi ustma-ust tugmani ko\'rsatadi. Tarjimani yoqish/o\'chirish uchun bosing, tezkor sozlamalar uchun esa bosib turing</string>
+  <string name="morphe_vot_tts_voice_type">Ovoz</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

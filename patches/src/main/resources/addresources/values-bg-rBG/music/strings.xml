@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Текстове</string>
+  <string name="morphe_advanced_screen_title">Разширени</string>
+  <string name="morphe_music_hide_repeat_button_title">Скрий бутон \'Повтори\'</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Запомни състоянието на повторение</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Промяна на стила, бутоните и жестовете на миниплейъра</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Показва песента, която слушате, в статуса на вашия потребителски профил в Discord</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Максимално усилване</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Автоматично намаляване на изкривяването</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Ограничава усилването до +2 dB. По-високо усилване без тази опция изисква потвърждение</string>
+  <string name="morphe_music_smart_loudness_song_boost">Усилване на силата на песента</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Увеличава амплитудата на сигнала до два пъти (+6 dB). По-високото усилване може да причини изкривяване, особено при силни песни.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Усилване на всички песни с %s%%? По-високото усилване може да причини изкривяване и дисторсия. Високият звук може да увреди слуха ви, високоговорителите и слушалките.</string>
+</resources>

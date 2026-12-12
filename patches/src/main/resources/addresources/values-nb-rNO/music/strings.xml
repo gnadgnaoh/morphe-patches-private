@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Sangtekster</string>
+  <string name="morphe_advanced_screen_title">Avansert</string>
+  <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Husk gjenta-status</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Endre stil, knapper og gester for minispilleren</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Viser sangen du lytter til på din Discord-brukerprofilstatus</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Maksimal forsterkning</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
+  <string name="morphe_music_smart_loudness_song_boost">Volumforsterkning for sanger</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Øker signalamplituden med opptil det dobbelte (+6 dB). Høyere forsterkning kan føre til klipping, spesielt på høye spor.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Øke alle sanger med %s%%? Høyere forsterkning kan føre til klipping og forvrengning. Høyt volum kan skade hørselen, høyttalerne og hodetelefonene dine.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Στίχοι</string>
+  <string name="morphe_advanced_screen_title">Προθεmişεις</string>
+  <string name="morphe_music_hide_repeat_button_title">Απόκρυψη κουμπιού \"Επανάληψη\"</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Απομνημόνευση κατάστασης επανάληψης</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Αλλαγή του στυλ, των κουμπιών και των κινήσεων του miniplayer</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Εμφανίζει το τραγούδι που ακούτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Μέγιστη ενίσχυση</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Μείωση της παραμόρφωσης αυτόματα</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Περιορίζει την ενίσχυση στα +2 dB. Μια υψηλότερη ενίσχυση χωρίς αυτή τη ρύθμιση απαιτεί επιβεβαίωση</string>
+  <string name="morphe_music_smart_loudness_song_boost">Ενίσχυση έντασης τραγουδιού</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Αυξάνει το πλάτος του σήματος έως και δύο φορές (+6 dB). Η υψηλότερη ενίσχυση μπορεί να προκαλέσει clipping, ειδικά σε δυνατά κομμάτια.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Ενίσχυση όλων των τραγουδιών κατά %s%%; Η υψηλότερη ενίσχυση μπορεί να προκαλέσει clipping και παραμόρφωση. Η υψηλή ένταση μπορεί να βλάψει την ακοή σας, τα ηχεία και τα ακουστικά σας.</string>
+</resources>

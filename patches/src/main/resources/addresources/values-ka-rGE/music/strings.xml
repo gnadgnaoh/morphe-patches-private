@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">ლირიკა</string>
+  <string name="morphe_advanced_screen_title">გაფართოებული</string>
+  <string name="morphe_music_hide_repeat_button_title">გამეორების ღილაკის დამალვა</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">გამეორების მდგომარეობის დამახსოვრება</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">შეცვალეთ მინი-პლეიერის სტილი, ღილაკები და ჟესტები</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">აჩვენებს სულს, რომელსაც უსმენთ თქვენი Discord-ის მომხმარებლის პროფილის სტატუსში</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">მაქსიმალური გაძლიერება</string>
+  <string name="morphe_music_smart_loudness_auto_limit">დისტორსიის ავტომატური შემცირება</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ზღუდავს გაძლიერებას +2 დბ-მდე. ამის გარეშე უფრო მაღალი გაძლიერება საჭიროებს დადასტურებას</string>
+  <string name="morphe_music_smart_loudness_song_boost">სიმღერების ხმის გაძლიერება</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">ზრდის სიგნალის ამპლიტუდას ორჯერამდე (+6 დბ). მაღალმა გაძლიერებამ შესაძლოა გამოიწვიოს კლიპინგი, განსაკუთრებით ხმამაღალ ტრეკებზე.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">გაზარდოთ ყველა სიმღერის ხმა %s%%-ით? მაღალმა გაძლიერებამ შესაძლოა გამოიწვიოს კლიპინგი და დისტორსია. მაღალმა ხმამ შესაძლოა დააზიანოს თქვენი სმენის and დინამიკები და ყურსასმენები.</string>
+</resources>

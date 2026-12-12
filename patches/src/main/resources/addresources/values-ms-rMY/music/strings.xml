@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Lirik</string>
+  <string name="morphe_advanced_screen_title">Lanjutan</string>
+  <string name="morphe_music_hide_repeat_button_title">Sorokkan butang Ulang</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Ingat keadaan ulangan</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Tukar gaya, butang dan gerak isyarat pemain mini</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Menunjukkan lagu yang sedang anda dengar pada status profil pengguna Discord anda</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Peningkatan maksimum</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Kurangkan herotan secara automatik</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Menghadkan peningkatan kepada +2 dB. Peningkatan yang lebih tinggi tanpa ciri ini perlu disahkan</string>
+  <string name="morphe_music_smart_loudness_song_boost">Peningkatan volum lagu</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Meminta sehingga dua kali ganda amplitud isyarat (+6 dB). Gandaan yang lebih tinggi boleh menyebabkan kliping, terutamanya pada trek yang kuat.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Tingkatkan semua lagu sebanyak %s%%? Gandaan yang lebih tinggi boleh menyebabkan kliping dan herotan. Volum yang tinggi boleh merosakkan pendengaran, pembesar suara dan fon kepala anda.</string>
+</resources>

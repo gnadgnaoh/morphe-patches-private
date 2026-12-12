@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Mulai ulang untuk menyelesaikan penyiapan</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Unduhan</string>
+  <string name="morphe_download_mode_title">Mode unduh</string>
+  <string name="morphe_download_mode_entry_default">Bawaan</string>
+  <string name="morphe_download_mode_entry_in_app">Unduh dalam aplikasi</string>
+  <string name="morphe_download_mode_entry_external">Pengunduh eksternal</string>
+  <string name="morphe_download_mode_entry_export">Ekspor ke dokumen</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Palsukan aliran video</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Konfigurasikan pemalsuan klien untuk mencegah masalah pemutaran</string>
+  <string name="morphe_spoof_video_streams_summary">"Memperbaiki masalah pemutaran untuk sebagian besar pengguna dengan meminta aliran video yang kompatibel
+
+Jika Anda pengguna YouTube Premium, setelan ini mungkin tidak diperlukan"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Memperbaiki video yang tidak dapat diputar, terus memuat atau buffering, atau menampilkan kesalahan pemutaran atau \'konten tidak tersedia\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Tidak dapat mengambil aliran klien apa pun</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Klien bawaan tidak berfungsi</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s tidak berfungsi beberapa kali berturut-turut, tetapi %2$s berfungsi.
+
+Jadikan %2$s sebagai klien bawaan?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Ganti</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Mematikan setelan ini dapat menyebabkan masalah pemutaran</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView dinonaktifkan atau tidak terinstal.
+
+Pemutaran video memerlukan Android System WebView. Aktifkan dan perbarui ke versi terbaru.
+
+Ketuk OK untuk membuka Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView sudah usang (versi %s).
+
+Pemutaran video mungkin gagal sampai Android System WebView diperbarui ke versi terbaru.
+
+Ketuk OK untuk membuka Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView tidak terinstal. Instal untuk memperbaiki pemutaran video</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Cobalah mengaktifkan: Palsukan aliran video &gt; Masuk Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Klien bawaan</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Gunakan QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Gunakan QuackJS sebagai pengganti yt-dlp-ejs (WebView) untuk deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet mesin JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kode JavaScript yang dijalankan di mesin JavaScript WebView (V8), sebelum JavaScript pemutar dimuat
+
+Mesin hanya melakukan deobfuskasi pada aliran video klien yang memerlukannya"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlet mesin JavaScript gagal: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriplet halaman situs web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kode JavaScript dijalankan di halaman situs web yang dibuka oleh klien Web dan Mobile Web untuk mendapatkan sesi streaming, saat halaman mulai dimuat
+
+Kesalahan dapat menghentikan aliran video dari klien-klien ini"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Berjalan sekali di setiap halaman, saat halaman mulai dimuat, sebelum pemutar halaman
+// Kesalahan ditampilkan dalam notifikasi. Mulai ulang aplikasi setelah ada perubahan
+
+// Setel nilai sebelum pemutar halaman membacanya
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Bungkus fungsi halaman, seperti permintaan jaringannya
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Ubah data yang dibaca halaman
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Jalankan kode setelah halaman dimuat. console.error ditampilkan di log debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet halaman situs web gagal: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Masuk \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Saat ini sedang masuk ke \'Android VR\'</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikontrol oleh MicroG-RE
+
+Untuk menggunakan alur masuk lama, nonaktifkan 'Masuk ke aplikasi Google'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Masuk ke \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Masuk ke 'Android VR' dapat memperbaiki masalah pemutaran untuk beberapa pengguna
+
+Untuk masuk, tekan lanjutkan di bawah ini"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Keluar</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Petunjuk</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kode aktivasi: %s
+
+1. Ketuk 'Buka situs web' di bawah ini untuk membuka situs web 'Hubungkan perangkat'
+2. Tempel dari papan klip (atau ketik) kode aktivasi yang ditampilkan di atas
+3. Masuk ke Google jika diminta. Jika Anda memiliki beberapa akun, pilih akun YouTube ini
+4. Ketuk 'Izinkan akses YouTube VR'
+5. Kembali ke aplikasi ini setelah muncul pesan 'Perangkat terhubung'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Gagal dalam menghasilkan kode aktivasi</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Gagal dalam menghasilkan token autentikasi</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Berhasil masuk</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentikasi disimpan
+
+• Setelan Morphe Anda tidak akan mengimpor/mengekspor autentikasi Android VR
+• Jika aplikasi ini tidak digunakan selama 6 bulan, Google akan menghapus autentikasi ini
+• Anda perlu masuk kembali jika Anda mengubah kata sandi Google Anda atau menghapus pendaftaran perangkat ini dari setelan Google Anda"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Login Web</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opsional: masuk ke situs web YouTube untuk memutar video dengan akun Anda. Ketuk di sini untuk melanjutkan</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Saat ini sedang login ke situs web YouTube</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Untuk menggunakan fitur ini, ubah \'Klien bawaan\' ke klien Web</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Login ke situs web YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Klien web memutar video tanpa masuk, atau masuk ke situs web YouTube
+
+• Jika masuk, video yang memerlukan akun dapat diputar, seperti video yang dibatasi usia
+• Halaman masuk Google terbuka di aplikasi ini
+• Masuk hanya digunakan untuk mendapatkan video yang Anda putar
+• Informasi masuk hanya disimpan di perangkat ini
+• Setiap klien web memiliki login sendiri, untuk klien default yang dipilih
+
+Untuk masuk, tekan lanjutkan di bawah"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Login tersimpan
+
+• Pengaturan Morphe Anda tidak akan mengimpor/mengekspor login situs web YouTube
+• Jika Google mengakhiri login, video akan diputar tanpa login sampai Anda login kembali
+• Keluar juga akan mengeluarkan perangkat ini dari situs web YouTube"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Login web telah kedaluwarsa, coba login kembali</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Keluar dari situs web YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' tidak tersedia. Instal atau aktifkan untuk masuk</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 sementara tidak tersedia (API kehabisan waktu)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">Masuk ke \'Android VR\' telah kadaluwarsa, coba masuk ke VR lagi</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 untuk sementara tidak tersedia (status %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 sementara tidak tersedia</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Tidak dapat masuk ke VR, autentikasi situs web tidak disetujui</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Tidak dapat masuk ke VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">Keluar dari \'Android VR\'</string>
+  <string name="morphe_oauth2_toast_invalid">Token masuk VR tidak sah, coba masuk ke VR lagi</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">Penyedia PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">Konfigurasikan penyedia PoToken untuk mencegah masalah pemutaran</string>
+  <string name="morphe_external_potoken_provider_title">Penyedia PoToken Eksternal</string>
+  <string name="morphe_external_potoken_provider_summary">"Memperbaiki masalah pemutaran saat menggunakan PoToken minter eksternal (Eksperimental)
+
+Jika Anda adalah pengguna YouTube Premium, setelan ini mungkin tidak diperlukan"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Memperbaiki masalah pemutaran menggunakan pencetak PoToken eksternal (Eksperimental)
+
+Untuk menggunakan fitur ini, matikan 'Palsukan aliran video'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Jika tidak berhasil, coba hentikan paksa MicroG</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Buka setelan PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Fitur ini saat ini masih dalam tahap pengembangan dan mungkin tidak berfungsi
+
+Ketuk di sini untuk mengunduh PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper tidak lagi berfungsi</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Token bawaan dalam versi PotHelper ini tidak lagi berfungsi
+
+Aktifkan 'Palsukan aliran video' untuk memperbaiki pemutaran"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktifkan</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Palsukan versi aplikasi</string>
+  <string name="morphe_spoof_app_version_ai_hint">Kembalikan tampilan dan tata letak aplikasi yang lebih lama</string>
+  <string name="morphe_spoof_app_version_summary">Mengelabui server agar mengira Anda menggunakan versi aplikasi yang lebih lama untuk mengembalikan fitur UI lama</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Versi aplikasi akan dipalsukan ke versi yang lebih lama.
+
+Ini akan mengubah tampilan dan fitur aplikasi, tetapi efek samping yang tidak diketahui dapat terjadi.
+
+Jika kemudian dimatikan, disarankan untuk menghapus data aplikasi untuk mencegah kerusakan UI"</string>
+  <string name="morphe_spoof_app_version_target_title">Target versi aplikasi yang dipalsukan</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Penyegaran layar aplikasi</string>
+  <string name="morphe_app_refresh_rate_default">Bawaan</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Timpa penyegaran layar</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Selalu</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Pemutaran potret</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Pemutaran layar penuh</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Pemutaran potret dan layar penuh</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Jenis huruf</string>
+  <string name="morphe_custom_font_type_entry_default">Bawaan</string>
+  <string name="morphe_custom_font_type_entry_system">Font sistem perangkat</string>
+  <string name="morphe_custom_font_file_title">File font kustom</string>
+  <string name="morphe_custom_font_file_summary">Pilih file font TTF atau OTF</string>
+  <string name="morphe_custom_font_file_invalid">File yang dipilih bukan font TTF atau OTF</string>
+  <string name="morphe_custom_font_failed_to_load">Font kustom tidak dapat dimuat dan dinonaktifkan</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Bilah alat</string>
+  <string name="morphe_toolbar_screen_summary">Pilih komponen mana yang akan ditampilkan di toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Konten</string>
+  <string name="morphe_settings_group_playback_title">Pemutaran</string>
+  <string name="morphe_settings_group_integrations_title">Integrasi</string>
+  <string name="morphe_settings_group_app_title">Aplikasi</string>
+  <string name="morphe_comments_screen_title">Komentar</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Pemutar</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Umum</string>
+  <string name="morphe_navigation_screen_title">Navigasi</string>
+  <string name="morphe_privacy_screen_title">Privasi &amp; tautan</string>
+  <string name="morphe_morphe_settings_screen_title">Setelan &amp; cadangan</string>
+  <string name="morphe_video_quality_category_title">Kualitas</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Gambar</string>
+  <string name="morphe_miniplayer_screen_title">Pemutar mini</string>
+  <string name="morphe_appearance_title">Tampilan</string>
+  <string name="morphe_comments_screen_summary">Pilih komponen mana yang akan ditampilkan di bagian komentar</string>
+  <string name="morphe_do_not_show_again">Jangan tampilkan lagi</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

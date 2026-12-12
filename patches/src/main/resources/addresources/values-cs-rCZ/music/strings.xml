@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Text písně</string>
+  <string name="morphe_advanced_screen_title">Pokročilé</string>
+  <string name="morphe_music_hide_repeat_button_title">Skrýt tlačítko opakování</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Zapamatovat si stav opakování</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Změňte styl, tlačítka a gesta miniplayeru</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Zobrazí sklad, který posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Maximální zesílení</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automaticky redukovat zkreslení</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Omezí zesílení na +2 dB. Vyšší zesílení bez této funkce vyžaduje potvrzení</string>
+  <string name="morphe_music_smart_loudness_song_boost">Zvýšení hlasitosti skladeb</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Zvyšuje amplitudu signálu až na dvojnásobek (+6 dB). Vyšší zisk může způsobit zkreslení, zejména u hlasitých stop.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Zvýšit hlasitost všech skladeb o %s%%? Vyšší zisk může způsobit zkreslení a distorzi. Vysoká hlasitost může poškodit váš sluch, reproduktory i sluchátka.</string>
+</resources>

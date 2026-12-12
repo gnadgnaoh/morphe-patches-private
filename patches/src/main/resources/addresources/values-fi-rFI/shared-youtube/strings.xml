@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Käynnistä uudelleen asennuksen viimeistelemiseksi</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Lataukset</string>
+  <string name="morphe_download_mode_title">Lataustila</string>
+  <string name="morphe_download_mode_entry_default">Oletus</string>
+  <string name="morphe_download_mode_entry_in_app">Sovelluksen sisäinen lataus</string>
+  <string name="morphe_download_mode_entry_external">Ulkoisin lataussovellus</string>
+  <string name="morphe_download_mode_entry_export">Vie asiakirjoihin</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Naamioi videovirrat</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Asiakasohjelman videovirtojen naamiointi toisto-ongelmien estämiseksi</string>
+  <string name="morphe_spoof_video_streams_summary">"Korjaa toistoon liittyviä ongelmia useimmille käyttäjille pyytämällä yhteensopivaa videovirtaa.
+
+Jos olet YouTube Premium -käyttäjä, tämä asetus ei välttämättä ole tarpeen."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Korjaa videot, jotka eivät toimi, latautuvat jatkuvasti tai näyttävät toistovirheen tai ilmoituksen \"sisältö ei ole saatavilla\"</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Asiakasvirtoja ei voitu hakea</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Oletusasiakas ei toimi</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s ei toiminut useita kertoja peräkkäin, mutta %2$s toimi.
+
+Asetetaanko %2$s oletusasiakkaaksi?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Vaihda</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Tämän asetuksen poistaminen käytöstä voi aiheuttaa toisto-ongelmia</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView on poistettu käytöstä tai sitä ei ole asennettu.
+
+Videon toistaminen vaatii Android System WebView -sovelluksen. Ota se käyttöön ja päivitä se uusimpaan versioon.
+
+Napauta OK avataksesi Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView on vanhentunut (versio %s).
+
+Videon toisto ei välttämättä onnistu, ennen kuin Android System WebView on päivitetty uusimpaan versioon.
+
+Napauta OK avataksesi Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ei ole asennettu. Asenna se korjataksesi videon toiston</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Kokeile ottaa käyttöön: Naamioi videovirrat &gt; Android VR -kirjautuminen</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Oletusasiakasohjelma</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Käytä QuackJS:ää</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Käytä deobfuskointiin QuackJS:ää yt-dlp-ejs:n (WebView) sijaan</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-moottorin scriptletit</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"WebViewn (V8) JavaScript-moottorissa suoritettava JavaScript-koodi ennen soittimen JavaScriptin lataamista
+
+Moottori purkaa hämärryksen vain niiden asiakkaiden videovirroista, jotka sitä vaativat"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-moottorin scriptletit epäonnistuivat: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Verkkosivujen sivuskriptit</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-koodi, jota suoritetaan verkkosivulla, jonka Web- ja Mobile Web -asiakasohjelmat avaavat suoratoistoistunnon saamiseksi, kun sivun lataus alkaa
+
+Virhe voi pysäyttää näiden asiakasohjelmien videovirrat"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Suoritetaan kerran jokaisella sivulla, kun sivu alkaa latautua, ennen sivun soitinta
+// Virhe näytetään ilmoituksessa. Käynnistä sovellus uudelleen muutoksen jälkeen
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Verkkosivun skriptileikkeiden suoritus epäonnistui: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' -kirjautuminen</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vaatii erillisen kirjautumisen. Napauta tästä jatkaaksesi</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kirjautuneena \'Android VR\' -tilaan</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Käyttääksesi tätä ominaisuutta, muuta \"Oletusasiakasohjelma\" muotoon \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE:n hallitsema
+
+Käyttääksesi vanhaa kirjautumisprosessia, poista \"Kirjaudu Google-sovelluksiin\" käytöstä"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Kirjaudu Android VR -tilaan</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Kirjautuminen Android VR -tilaan voi korjata toisto-ongelmia joillakin käyttäjillä
+
+Kirjaudu sisään painamalla alta Jatka-painiketta"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Kirjaudu ulos</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Ohjeet</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivointikoodi: %s
+
+1. Napauta alta ”Avaa verkkosivusto” avataksesi ”Yhdistä laite” -sivun
+2. Liitä leikepöydältä (tai kirjoita) yllä näkyvä aktivointikoodi
+3. Kirjaudu sisään Google-tilillesi, jos sitä pyydetään. Jos sinulla on useita tilejä, valitse tämä YouTube-tili
+4. Napauta ”Salli YouTube VR -pääsy”
+5. Palaa tähän sovellukseen, kun olet päässyt ”Laite yhdistetty” -ilmoitukseen"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Aktivointikoodin luominen epäonnistui</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Tunnistautumistunnuksen luominen epäonnistui</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Kirjautuminen onnistui</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Tunnistautuminen tallennettu
+
+• Morphe-asetuksesi tuonti/vienti ei sisällä Android VR -tunnistautumista
+• Jos tätä sovellusta ei käytetä 6 kuukauteen, Google poistaa tämän tunnistautumisen
+• Sinun on kirjauduttava uudelleen sisään, jos vaihdat Google-salasanasi tai poistat tämän laitteen rekisteröinnin Google-asetuksistasi"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Kirjaudu sisään verkossa</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Valinnainen: kirjaudu YouTube-verkkosivustolle toistaaksesi videoita tililläsi. Napauta tästä jatkaaksesi</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Kirjautuneena YouTube-verkkosivustolle</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Käyttääksesi tätä ominaisuutta, muuta \"Oletusasiakasohjelma\" verkkoasiakasohjelmaksi</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Kirjaudu sisään YouTube-verkkosivustolle</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web-asiakkaat toistavat videoita kirjautumatta tai kirjautuneena YouTube-sivustolle
+
+• Kirjautuneena voit toistaa videoita, jotka vaativat tilin, kuten ikärajoitettuja videoita
+• Googlen kirjautumissivu avautuu tässä sovelluksessa
+• Kirjautumista käytetään vain toistamiesi videoiden hakemiseen
+• Kirjautuminen tallennetaan vain tälle laitteelle
+• Jokaisella web-asiakkaalla on oma kirjautumisensa valitulle oletusasiakkaalle
+
+Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Kirjautuminen tallennettu
+
+• Morphe-asetuksesi eivät tuo/vie YouTube-verkkosivuston kirjautumisia
+• Jos Google lopettaa istunnon, videot toistetaan kirjautumatta, kunnes kirjaudut uudelleen
+• Uloskirjautuminen kirjauttaa tämän laitteen myös ulos YouTube-verkkosivustolta"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-kirjautuminen vanhentui, yritä kirjautua uudelleen</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Kirjautuminen YouTube-verkkosivustolta on päättynyt</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' ei ole käytettävissä. Asenna tai ota se käyttöön kirjautuaksesi</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 ei ole tilapäisesti käytettävissä (API-aikakatkaisu)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' -kirjautuminen vanhentui, yritä kirjautua uudelleen VR-tilaan</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 ei ole tilapäisesti käytettävissä (tila: %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 ei ole tilapäisesti käytettävissä</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Kirjautuminen VR-tilaan epäonnistui, verkkosivuston tunnistautumista ei hyväksytty</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Kirjautuminen VR-tilaan epäonnistui: %s</string>
+  <string name="morphe_oauth2_toast_reset">Kirjauduttu ulos \'Android VR\' -tilasta</string>
+  <string name="morphe_oauth2_toast_invalid">Virheellinen VR-kirjautumistunniste, yritä kirjautua uudelleen VR-tilaan</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken-palveluntarjoaja</string>
+  <string name="morphe_potoken_provider_screen_summary">Määritä PoToken-palveluntarjoaja estääksesi toisto-ongelmat</string>
+  <string name="morphe_external_potoken_provider_title">Ulkoinen PoToken-palveluntarjoaja</string>
+  <string name="morphe_external_potoken_provider_summary">"Korjaa toistoon liittyviä ongelmia käyttämällä ulkoista PoToken-louhijaa (Kokeellinen)
+
+Jos olet YouTube Premium -käyttäjä, tämä asetus ei välttämättä ole tarpeen"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Korjaa toistoon liittyviä ongelmia käyttämällä ulkoista PoToken-louhijaa (kokeellinen)
+
+Jos haluat käyttää tätä ominaisuutta, ota pois käytöstä 'Spoof video streams' -asetus"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Jos se ei toimi, yritä pakottaa MicroG sulkeutumaan</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Avaa PotHelper-asetukset</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Tämä ominaisuus on tällä hetkellä kehitteillä eikä se välttämättä toimi
+
+Napauta tästä ladataksesi PotHelperin"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ei enää toimi</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tähän PotHelper-versioon sisäänrakennettu tunnus ei enää toimi
+
+Ota 'Naamioi videovirrat' käyttöön korjataksesi toiston"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ota käyttöön</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Sovellusversio naamioidaan</string>
+  <string name="morphe_spoof_app_version_ai_hint">Palauta sovelluksen vanhempi ulkoasu ja asettelu</string>
+  <string name="morphe_spoof_app_version_summary">Huijaa palvelinta luulemaan, että käytät vanhempaa sovellusversiota palauttaaksesi vanhat käyttöliittymäelementit.</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Sovelluksen versio huijataan vanhemmaksi versioksi.
+
+Tämä muuttaa sovelluksen ulkoasua ja ominaisuuksia, mutta tuntemattomia sivuvaikutuksia voi ilmetä.
+
+Jos myöhemmin poistetaan käytöstä, on suositeltavaa tyhjentää sovelluksen tiedot käyttöliittymävian välttämiseksi"</string>
+  <string name="morphe_spoof_app_version_target_title">Naamioitava kohdeversio</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Sovelluksen virkistystaajuus</string>
+  <string name="morphe_app_refresh_rate_default">Oletus</string>
+  <string name="morphe_app_refresh_rate_fps">%s fps</string>
+  <string name="morphe_app_refresh_rate_type_title">Ohita virkistystaajuus</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Aina</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Toisto pystyasennossa</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Toisto koko näytössä</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Toisto pystyasennossa ja koko näytössä</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Fontti</string>
+  <string name="morphe_custom_font_type_entry_default">Oletus</string>
+  <string name="morphe_custom_font_type_entry_system">Laitteen järjestelmäfontti</string>
+  <string name="morphe_custom_font_file_title">Mukautettu fonttitiedosto</string>
+  <string name="morphe_custom_font_file_summary">Valitse TTF- tai OTF-fonttitiedosto</string>
+  <string name="morphe_custom_font_file_invalid">Valittu tiedosto ei ole TTF- eikä OTF-fontti</string>
+  <string name="morphe_custom_font_failed_to_load">Mukautettua fonttia ei voitu ladata, ja se on poistettu käytöstä</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Työkalupalkki</string>
+  <string name="morphe_toolbar_screen_summary">Valitse, mitkä komponentit näkyvät työkalupalkissa</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Sisältö</string>
+  <string name="morphe_settings_group_playback_title">Toisto</string>
+  <string name="morphe_settings_group_integrations_title">Integraatiot</string>
+  <string name="morphe_settings_group_app_title">Sovellus</string>
+  <string name="morphe_comments_screen_title">Kommentit</string>
+  <string name="morphe_feed_screen_title">Syöte</string>
+  <string name="morphe_player_screen_title">Soitin</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Yleiset</string>
+  <string name="morphe_navigation_screen_title">Navigointi</string>
+  <string name="morphe_privacy_screen_title">Tietosuoja &amp; linkit</string>
+  <string name="morphe_morphe_settings_screen_title">Asetukset &amp; varmuuskopiointi</string>
+  <string name="morphe_video_quality_category_title">Laatu</string>
+  <string name="morphe_video_audio_category_title">Ääni</string>
+  <string name="morphe_video_picture_category_title">Kuva</string>
+  <string name="morphe_miniplayer_screen_title">Minisoitin</string>
+  <string name="morphe_appearance_title">Ulkoasu</string>
+  <string name="morphe_comments_screen_summary">Valitse, mitkä komponentit näkyvät kommenttiosiossa</string>
+  <string name="morphe_do_not_show_again">Älä näytä uudelleen</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

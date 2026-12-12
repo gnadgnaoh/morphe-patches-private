@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Atosaigh chun an socrú a chríochnú</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Íoslódálacha</string>
+  <string name="morphe_download_mode_title">Mód íosluchtaithe</string>
+  <string name="morphe_download_mode_entry_default">Réamhshocrú</string>
+  <string name="morphe_download_mode_entry_in_app">Íoslódáil san aip</string>
+  <string name="morphe_download_mode_entry_external">Íoslódálaí seachtrach</string>
+  <string name="morphe_download_mode_entry_export">Easpórtáil chuig doiciméid</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Sruthanna físe bréige</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Cumraigh spoofáil cliant chun fadhbanna athsheinm a chosc</string>
+  <string name="morphe_spoof_video_streams_summary">"Deisíonn sé fadhbanna athsheinm do fhormhór na n-úsáideoirí trí shruth físe comhoiriúnach a iarraidh
+
+Mura n-úsáideoir YouTube Premium thú, b'fhéidir nach mbeidh an socrú seo ag teastáil"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Réitíonn sé fadhbanna le físeáin nach n-imríonn, a bhíonn i gcónaí ag luchtú nó ag maolánú, nó a thaispeánann earráid athsheinm nó an teachtaireacht \'níl an t-ábhar ar fáil\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Níorbh fhéidir aon sruthanna cliant a fháil</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Ní oibríonn an cliant réamhshocraithe</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"Níor oibrigh %1$s roinnt uaireanta i ndiaidh a chéile, ach d'oibrigh %2$s.
+
+An ndéanfaidh tú cliant réamhshocraithe de %2$s?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Athraigh</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">D’fhéadfadh fadhbanna athsheinm a bheith mar thoradh ar an socrú seo a mhúchadh.</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Tá Android System WebView múchta nó gan a bheith suiteáilte.
+
+Tá gá le Android System WebView chun físeáin a sheinm. Cuir ar siúl é agus déan é a nuashonrú go dtí an leagan is déanaí.
+
+Beartaigh OK chun Android System WebView a oscailt."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Tá Android System WebView as dáta (leagan %s).
+
+D’fhéadfadh fadhbanna a bheith ann maidir le físeáin a sheinm go dtí go ndéantar Android System WebView a nuashonrú go dtí an leagan is déanaí.
+
+Beartaigh OK chun Android System WebView a oscailt."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Níl Android System WebView suiteáilte. Suiteáil é chun fadhbanna le hathsheinm físe a réiteach.</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Bain triail as na nithe seo a leanas a chumasú: Sruthanna físe bréige &gt; Sínigh isteach Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Cliant réamhshocraithe</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Úsáid QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Úsáid QuackJS in ionad yt-dlp-ejs (WebView) chun dí-ofuscú a dhéanamh</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets innill JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Ritheann cód JavaScript in inneall JavaScript WebView (V8), sula luchtú an cód JavaScript don seinnteoir.
+
+Ní dhéanann an t-inneall na sruthanna físe a dhíchriptiú shoiléiriú ach amháin do na cliaint a dteastaíonn sé uathu."</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Theip ar scriptlets an innill JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scripteanna beaga do leathanaigh ghréasáin</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Ritheann cód JavaScript ar leathanach an tsuímh ghréasáin a osclaíonn na cliaint Ghréasáin agus Ghréasáin Shoghluaiste chun an seisiún sruthú a fháil, nuair a thosaíonn an leathanach ag luchtú
+
+Is féidir le hearráid sruthú físe na gcliant seo a stopadh"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Ritheann uair amháin in each leathanach, nuair a thosaíonn an leathanach ag luchtú, roimh phríomhphléirear na leathanaigh
+// Taispeántar earráid i nfógra gearr. Atosaigh an app tar éis athruithe
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Theip ar scriptlets leathanach suímh ghréasáin: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Logáil isteach ar \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Teastaíonn logáil isteach ar leith le haghaidh \'Android VR\'. Tapáil anseo chun leanúint ar aghaidh</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Sínithe isteach i \'Android VR\' faoi láthair</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Chun an ghné seo a úsáid, athraigh \'Cliant réamhshocraithe\' go \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Rialaithe ag MicroG-RE
+
+Chun an sruth sionnaiú legacy a úsáid, dírios \"Sionnaigh isteach i na happs Google\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Sínigh isteach chuig \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Is féidir le síniú isteach in 'Android VR' fadhbanna athsheinm a réiteach do roinnt úsáideoirí
+
+Chun síniú isteach, brúigh lean ar aghaidh thíos"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Sínigh amach</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Treoracha</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Cód gníomhachtaithe: %s
+
+1. Tapáil 'Oscail suíomh Gréasáin' thíos chun an suíomh Gréasáin 'Ceangail gléas' a oscailt
+2. Greamaigh ón ngearrthaisce (nó clóscríobh amach) an cód gníomhachtaithe a thaispeántar thuas
+3. Sínigh isteach i Google má iarrtar ort é. Má tá cuntais iolracha agat, roghnaigh an cuntas YouTube seo
+4. Tapáil 'Ceadaigh rochtain YouTube VR'
+5. Fill ar an aip seo tar éis duit an teachtaireacht 'Gléas ceangailte' a bhaint amach"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Theip ar chód gníomhachtaithe a eisiúint</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Theip ar chomhartha fíordheimhnithe a eisiúint</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Sínithe isteach go rathúil</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Fíordheimhniú sábháilte
+
+• Ní dhéanfaidh do shocruithe Morphe fíordheimhniú Android VR a allmhairiú/a onnmhairiú
+• Mura n-úsáidtear an aip seo ar feadh 6 mhí, bainfidh Google an fíordheimhniú seo
+• Beidh ort síniú isteach arís má athraíonn tú do phasfhocal Google nó má dhíchláraíonn tú an gléas seo ó do shocruithe Google"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Logáil isteach gréasáin</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Roghnach: logáil isteach ar shuíomh gréasáin YouTube chun físeáin a sheinm trí úsáid a bhaint as do chuntas. Beartaigh anseo chun leanúint ar aghaidh</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Logáilte isteach i suíomh gréasáin YouTube faoi láthair</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Chun an ghné seo a úsáid, athraigh \'Cliant réamhshocraithe\' go cliant gréasáin</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Logáil isteach ar shuíomh gréasáin YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Is féidir le cliantanna gréasáin físeáin a sheinm cibé acu an bhfuil tú sínithe isteach ar shuíomh gréasáin YouTube nó nach bhfuil
+
+• Má tá tú sínithe isteach, is féidir físeáin a dteastaíonn cuntas uathu a sheinm, mar shampla físeáin a bhfuil srianta aoise ag baint leo
+• Osclaítear leathanach logáil isteach Google san aip seo
+• Ní úsáidtear an logáil isteach ach chun na físeáin a sheinneann tú a fháil
+• Ní shábháiltear an logáil isteach ach ar an ngléas seo amháin
+• Tá a logáil isteach féin ag gach cliant gréasáin, don chliant réamhshocraithe atá roghnaithe
+
+Chun logáil isteach, brúigh 'lean ar aghaidh' thíos"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sábháladh an logáil isteach
+
+• Ní dhéanfaidh socruithe Morphe logáil isteach shuíomh gréasáin YouTube a allmhairiú ná a onnmhairiú
+• Má chuireann Google deireadh leis an logáil isteach, seinnfear físeáin agus tú logáilte amach, go dtí go logálfaidh tú isteach arís
+• Má logálann tú amach, logálfar an gléas seo amach ó shuíomh gréasáin YouTube freisin"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Tá an logáil isteach gréasáin imithe in éag; déan iarracht logáil isteach arís</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Logáilte amach as suíomh gréasáin YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">Níl \'Android System WebView\' ar fáil. Suiteáil nó cumasaigh é chun logáil isteach</string>
+  <string name="morphe_oauth2_connection_failure_timeout">Níl OAuth2 ar fáil go sealadach (tá an t-am caite ag an API)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Tá an síniú isteach i Android VR imithe in éag, déan iarracht síniú isteach i VR arís</string>
+  <string name="morphe_oauth2_connection_failure_status">Níl OAuth2 ar fáil go sealadach (stádas %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">Níl OAuth2 ar fáil go sealadach</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Ní féidir síniú isteach i VR, níor ceadaíodh fíordheimhniú an tsuímh ghréasáin</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Ní féidir síniú isteach i VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">Logáilte amach as \'Android VR\'</string>
+  <string name="morphe_oauth2_toast_invalid">Comhartha síniú isteach VR neamhbhailí, déan iarracht síniú isteach i VR arís</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">Soláthraí PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">Cumraigh soláthraí PoToken chun fadhbanna athsheinm a chosc</string>
+  <string name="morphe_external_potoken_provider_title">Soláthraí seachtrach PoToken</string>
+  <string name="morphe_external_potoken_provider_summary">"Deisíonn sé fadhbanna athsheinm ag baint úsáide as minteoir seachtrach PoToken (Turgnamhach)
+
+Mura bhfuil tú i d’úsáideoir YouTube Premium, b’fhéidir nach mbeidh an socrú seo ag teastáil"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Deisíonn sé fadhbanna athsheinm ag baint úsáide as minteoir seachtrach PoToken (Turgnamhach)
+
+Chun an ghné seo a úsáid, múch 'Sruthanna físe bréige'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Mura n-oibríonn sé, déan iarracht MicroG a dhúnadh le fórsa</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Oscail socruithe PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Tá an ghné seo á forbairt faoi láthair agus b'fhéidir nach n-oibreoidh sí
+
+Tapáil anseo chun PotHelper a íoslódáil"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">Ní oibríonn PotHelper a thuilleadh</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Ní oibríonn an comhartha ionsuite sa leagan seo de PotHelper a thuilleadh
+
+Cuir 'Sruthanna físe bréige' ar siúl chun athsheinm a dheisiú"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Cuir ar siúl</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Leagan aip bréige</string>
+  <string name="morphe_spoof_app_version_ai_hint">Tabhair ar ais stíl agus leagan amach níos sine den aip</string>
+  <string name="morphe_spoof_app_version_summary">Meallann sé an freastalaí le go gceapfá go bhfuil tú ag úsáid seanleagan den aip chun gnéithe oidhreachta den chomhéadan úsáideora a athbhunú.</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Déanfar leagan an aip a bhréagshocrú chun leagan níos sine a thaispeáint.
+
+Athróidh sé seo cuma agus gnéithe an aip, ach d’fhéadfadh fo-iarmhairtí anaithnide teacht chun cinn.
+
+Má dhéantar é a mhúchadh níos déanaí, moltar sonraí an aip a ghlanadh chun fadhbanna leis an gcomhéadan úsáideora a sheachaint."</string>
+  <string name="morphe_spoof_app_version_target_title">Sprioc leagan aip bréige</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Ráta athnuachana aipeanna</string>
+  <string name="morphe_app_refresh_rate_default">Réamhshocrú</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Sáraigh an ráta athnuachana</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">I gcónaí</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Portráid athsheinm</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Athsheinm lánscáileáin</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Athsheinm portráide agus lánscáileáin</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Cló</string>
+  <string name="morphe_custom_font_type_entry_default">Réamhshocrú</string>
+  <string name="morphe_custom_font_type_entry_system">Cló córais an ghléis</string>
+  <string name="morphe_custom_font_file_title">Comhad cló saincheaptha</string>
+  <string name="morphe_custom_font_file_summary">Roghnaigh comhad cló TTF nó OTF</string>
+  <string name="morphe_custom_font_file_invalid">Ní cló TTF ná OTF é an comhad roghnaithe</string>
+  <string name="morphe_custom_font_failed_to_load">Níorbh fhéidir an cló saincheaptha a lódáil agus tá sé múchta</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Barra uirlisí</string>
+  <string name="morphe_toolbar_screen_summary">Roghnaigh na comhpháirteanna a thaispeánfar sa bharra uirlisí</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Ábhar</string>
+  <string name="morphe_settings_group_playback_title">Athsheinm</string>
+  <string name="morphe_settings_group_integrations_title">Comhtháthúithe</string>
+  <string name="morphe_settings_group_app_title">Aip</string>
+  <string name="morphe_comments_screen_title">Tráchtanna</string>
+  <string name="morphe_feed_screen_title">Fotha</string>
+  <string name="morphe_player_screen_title">Seinnteoir</string>
+  <string name="morphe_video_screen_title">Físeán</string>
+  <string name="morphe_general_title">Ginearálta</string>
+  <string name="morphe_navigation_screen_title">Nascleanúint</string>
+  <string name="morphe_privacy_screen_title">Príobháideachas &amp; naisc</string>
+  <string name="morphe_morphe_settings_screen_title">Socruithe &amp; cúltacaí</string>
+  <string name="morphe_video_quality_category_title">Cáilíocht</string>
+  <string name="morphe_video_audio_category_title">Fuaim</string>
+  <string name="morphe_video_picture_category_title">Pictiúr</string>
+  <string name="morphe_miniplayer_screen_title">Mionimreoir</string>
+  <string name="morphe_appearance_title">Dealramh</string>
+  <string name="morphe_comments_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeánfar sa chuid tuairimí</string>
+  <string name="morphe_do_not_show_again">Ná taispeáin arís</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Láithreacht Shaibhir Discord</string>
+</resources>

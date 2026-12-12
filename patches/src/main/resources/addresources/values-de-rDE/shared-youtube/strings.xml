@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Starte die App neu, um die Einrichtung abzuschließen</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Downloads</string>
+  <string name="morphe_download_mode_title">Download-Modus</string>
+  <string name="morphe_download_mode_entry_default">Standard</string>
+  <string name="morphe_download_mode_entry_in_app">In-App-Download</string>
+  <string name="morphe_download_mode_entry_external">Externer Downloader</string>
+  <string name="morphe_download_mode_entry_export">In Dokumente exportieren</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Video-Streams spoofen</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Client-Streams spoofen, um Wiedergabeprobleme zu vermeiden</string>
+  <string name="morphe_spoof_video_streams_summary">"Behebt Wiedergabeprobleme für die meisten Nutzer, indem ein kompatibler Videostream angefordert wird.
+
+Als Nutzer von YouTube Premium ist diese Einstellung möglicherweise nicht erforderlich."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Behebt Probleme mit Videos, die nicht abgespielt werden, ständig laden oder puffern, oder einen Wiedergabefehler bzw. \"Inhalt nicht verfügbar\" anzeigen</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Es konnten keine Client-Streams abgerufen werden</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standard-Client funktioniert nicht</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s hat mehrmals hintereinander nicht funktioniert, aber %2$s schon.
+
+Soll %2$s als Standard-Client festgelegt werden?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Wechseln</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Das Deaktivieren dieser Einstellung kann Wiedergabeprobleme verursachen</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ist deaktiviert oder nicht installiert.
+
+Für die Videowiedergabe wird Android System WebView benötigt. Bitte aktivieren Sie es und aktualisieren Sie es auf die neueste Version.
+
+Tippen Sie auf OK, um Android System WebView zu öffnen."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ist veraltet (Version %s).
+
+Die Videowiedergabe kann fehlschlagen, bis Android System WebView auf die neueste Version aktualisiert wurde.
+
+Tippen Sie auf OK, um Android System WebView zu öffnen."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ist nicht installiert. Installieren Sie es, um die Videowiedergabe zu beheben</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Versuch, dies zu aktivieren: „Video-Streams spoofen“ &gt; Android VR Anmeldung</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Standard-Client</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS verwenden</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">QuackJS anstelle von yt-dlp-ejs (WebView) zur Deobfuskation verwenden</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-Engine-Scriptlets</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript-Code, der in der JavaScript-Engine von WebView (V8) ausgeführt wird, bevor das JavaScript des Players geladen wird
+
+Die Engine deobfusziert nur die Videostreams der Clients, die dies erfordern"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-Engine-Scriptlets fehlgeschlagen: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Website-Seitenskriptlets</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-Code, der auf der Webseite ausgeführt wird, die die Web- und Mobile-Web-Clients öffnen, um die Streaming-Sitzung zu erhalten, wenn die Seite geladen wird
+
+Ein Fehler kann die Videostreams dieser Clients stoppen"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Wird einmal auf jeder Seite ausgeführt, wenn die Seite geladen wird, vor dem Player der Seite
+// Ein Fehler wird in einer Benachrichtigung angezeigt. Starten Sie die App nach einer Änderung neu
+
+// Setzen Sie einen Wert, bevor der Player der Seite ihn liest
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Eine Funktion der Seite umschließen, wie z. B. deren Netzwerkanfragen
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Die Daten ändern, die die Seite liest
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Code ausführen, sobald die Seite geladen ist. console.error wird im Debug-Log angezeigt
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webseiten-Scriptlets fehlgeschlagen: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"-Anmeldung</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' erfordert eine separate Anmeldung. Tippen Sie hier, um fortzufahren</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Derzeit bei \'Android VR\' angemeldet</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Wird von MicroG-RE gesteuert
+
+Um den alten Anmeldefluss zu nutzen, deaktivieren Sie \"In Google-Apps anmelden\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Bei \'Android VR\' anmelden</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Die Anmeldung bei \"Android VR\" kann Wiedergabeprobleme für einige Benutzer beheben
+
+Um sich anzumelden, drücken Sie unten auf \"Weiter\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Abmelden</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Anleitung</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktivierungscode: %s
+
+1. Drücken Sie unten auf \"Website öffnen\", um die \"Ein Gerät verbinden\"-Website zu öffnen
+2. Fügen Sie den oben angezeigten Aktivierungscode aus der Zwischenablage ein (oder tippen Sie ihn ein)
+3. Bei Aufforderung bei Google anmelden. Wenn Sie mehrere Konten haben, wählen Sie dieses YouTube-Konto aus
+4. Tippen Sie auf \"YouTube VR erlauben\" Zugriff
+5. Nach der \"Gerät verbunden\"-Nachricht, kehren Sie in diese App zurück"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Ausgabe eines Aktivierungscodes fehlgeschlagen</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Ausgabe eines Authentifizierungstokens fehlgeschlagen</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Erfolgreich angemeldet</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Authentifizierung gespeichert
+
+• Ihre Morphe-Einstellungen importieren/-exportieren keine Android VR-Authentifizierung
+• Wenn diese App 6 Monate lang nicht genutzt wird, entfernt Google diese Authentifizierung
+• Wenn Sie Ihr Google-Kennwort ändern oder dieses Gerät von Ihren Google-Einstellungen deregistrieren, müssen Sie sich erneut anmelden"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web-Anmeldung</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Optional: Melden Sie sich auf der YouTube-Website an, um Videos mit Ihrem Konto abzuspielen. Tippen Sie hier, um fortzufahren</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Derzeit bei der YouTube-Website angemeldet</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu einem Web-Client</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Bei der YouTube-Website anmelden</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Webclients spielen Videos ab, entweder ohne Anmeldung oder angemeldet auf der YouTube-Website
+
+• Wenn Sie angemeldet sind, können Videos abgespielt werden, die ein Konto erfordern, wie z. B. altersbeschränkte Videos
+• Die Google-Anmeldeseite öffnet sich in dieser App
+• Die Anmeldung wird nur verwendet, um die von Ihnen abgespielten Videos abzurufen
+• Die Anmeldung wird nur auf diesem Gerät gespeichert
+• Jeder Webclient hat seine eigene Anmeldung für den ausgewählten Standardclient
+
+Um sich anzumelden, drücken Sie unten auf Weiter"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Anmeldung gespeichert
+
+• Ihre Morphe-Einstellungen importieren/exportieren nicht die Anmeldung auf der YouTube-Website
+• Wenn Google die Anmeldung beendet, werden Videos nicht angemeldet abgespielt, bis Sie sich erneut anmelden
+• Das Abmelden meldet dieses Gerät auch von der YouTube-Website ab"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web-Anmeldung abgelaufen, versuchen Sie erneut sich anzumelden</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Von der YouTube-Website abgemeldet</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' ist nicht verfügbar. Installieren oder aktivieren Sie es, um sich anzumelden</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 ist vorübergehend nicht verfügbar (API Timeout)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\'-Anmeldung abgelaufen, versuchen Sie erneut sich bei VR anzumelden</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 ist vorübergehend nicht verfügbar (Status %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 ist vorübergehend nicht verfügbar</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Eine Anmeldung bei VR ist nicht möglich, da die Website-Authentifizierung nicht genehmigt wurde</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Eine Anmeldung bei VR ist nicht möglich: %s</string>
+  <string name="morphe_oauth2_toast_reset">Von \'Android VR\' abgemeldet</string>
+  <string name="morphe_oauth2_toast_invalid">Ungültiger VR-Anmelde-Token, melden Sie sich erneut in VR an</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken-Anbieter</string>
+  <string name="morphe_potoken_provider_screen_summary">PoToken-Anbieter konfigurieren, um Wiedergabeprobleme zu verhindern</string>
+  <string name="morphe_external_potoken_provider_title">Externer PoToken-Anbieter</string>
+  <string name="morphe_external_potoken_provider_summary">"Behebt Wiedergabeprobleme mit einem externen PoToken-Minter (Experimentell)
+
+Wenn du ein YouTube-Premium-Nutzer bist, ist diese Einstellung möglicherweise nicht erforderlich."</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Behebt Wiedergabeprobleme mit einem externen PoToken-Minter (Experimentell)
+
+Um diese Funktion zu nutzen, deaktiviere 'Video-Streams vortäuschen'."</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Wenn es nicht funktioniert, versuche, MicroG zwangsweise zu beenden.</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Öffne die PotHelper-Einstellungen.</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Diese Funktion befindet sich derzeit in der Entwicklung und funktioniert möglicherweise nicht
+
+Tippe hier, um PotHelper herunterzuladen."</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper funktioniert nicht mehr</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Das in dieser Version von PotHelper enthaltene Token funktioniert nicht mehr
+
+Aktiviere \"Video-Streams vortäuschen\", um die Wiedergabe zu reparieren"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktivieren</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">App-Version spoofen</string>
+  <string name="morphe_spoof_app_version_ai_hint">Stellt ein älteres Aussehen und Layout der App wieder her</string>
+  <string name="morphe_spoof_app_version_summary">Täuscht dem Server eine ältere App-Version vor, um ältere UI-Funktionen wiederherzustellen</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Die App-Version wird als ältere Version vorgetäuscht.
+
+Dadurch ändern sich das Erscheinungsbild und die Funktionen der App, es können jedoch unbekannte Nebeneffekte auftreten.
+
+Sollte die Funktion später deaktiviert werden, wird empfohlen, die App-Daten zu löschen, um Fehler in der Benutzeroberfläche zu vermeiden"</string>
+  <string name="morphe_spoof_app_version_target_title">Angestrebte App-Version</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Bildwiederholrate der App</string>
+  <string name="morphe_app_refresh_rate_default">Standard</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Bildwiederholrate überschreiben</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Immer</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Wiedergabe im Hochformat</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Wiedergabe im Vollbild</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Wiedergabe im Hochformat und Vollbild</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Schriftart</string>
+  <string name="morphe_custom_font_type_entry_default">Standard</string>
+  <string name="morphe_custom_font_type_entry_system">Systemschriftart des Geräts</string>
+  <string name="morphe_custom_font_file_title">Benutzerdefinierte Schriftartdatei</string>
+  <string name="morphe_custom_font_file_summary">Wähle eine TTF- oder OTF-Schriftdatei aus</string>
+  <string name="morphe_custom_font_file_invalid">Die ausgewählte Datei ist keine TTF- oder OTF-Schriftdatei</string>
+  <string name="morphe_custom_font_failed_to_load">Die benutzerdefinierte Schriftartdatei konnte nicht geladen werden und ist deaktiviert</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Symbolleiste</string>
+  <string name="morphe_toolbar_screen_summary">Wähle aus, welche Schaltflächen in der Toolbar erscheinen sollen</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Inhalt</string>
+  <string name="morphe_settings_group_playback_title">Wiedergabe</string>
+  <string name="morphe_settings_group_integrations_title">Integrationen</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Kommentare</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Player</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Allgemein</string>
+  <string name="morphe_navigation_screen_title">Navigation</string>
+  <string name="morphe_privacy_screen_title">Datenschutz &amp; Links</string>
+  <string name="morphe_morphe_settings_screen_title">Einstellungen &amp; Backup</string>
+  <string name="morphe_video_quality_category_title">Qualität</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Bild</string>
+  <string name="morphe_miniplayer_screen_title">Miniplayer</string>
+  <string name="morphe_appearance_title">Darstellung</string>
+  <string name="morphe_comments_screen_summary">Wähle aus, welche Komponenten im Kommentarbereich angezeigt werden</string>
+  <string name="morphe_do_not_show_again">Nicht erneut anzeigen</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

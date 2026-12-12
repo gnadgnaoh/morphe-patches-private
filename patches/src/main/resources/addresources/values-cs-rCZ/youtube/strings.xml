@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Zobrazuje video, které sledujete, ve stavu vašeho uživatelského profilu na Discordu</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Povolit vlastní jezdec posuvníku</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Nahraďte jezdec posuvníku vlastním obrázkem nebo animovaným GIFem</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Obrázek jezdce</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Vyberte obrázek nebo animovaný GIF z úložiště zařízení</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Vybraný soubor není podporovaný obrázek</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Obrazek pro posuvník nebyl nalezen</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Velikost ukazatele</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Přizpůsobit posuvníku</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Původní velikost</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Pořadí tlačítek v nástrojovém panelu</string>
+  <string name="morphe_toolbar_buttons_order_summary">Tlačítka přetáhněte, abyste změnili jejich pořadí v nástrojovém panelu</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Titulky</string>
+  <string name="morphe_captions_advanced_title">Pokročilé</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Skrýt snackbar</string>
+  <string name="morphe_hide_snackbar_ai_hint">Malý lištový vzkaz, který vyskakuje dole, například „Uloženo do Sledovat později“</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Pokud jste nedávno změnili přihlašovací údaje svého účtu, odinstalujte a znovu nainstalujte MicroG</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Zobrazit zprávy v YouTube snackbaru</string>
+  <string name="morphe_native_snackbar_summary">Zprávy Morphe, jako potvrzení tlačítka přehrávače, se zobrazují v YouTube snackbaru místo vyskakovacího okna</string>
+  <string name="morphe_restore_old_settings_menus_title">Obnovit starý vzhled nastavení YouTube</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Posuvník videa</string>
+  <string name="morphe_seekbar_screen_summary">Přizpůsobte si vzhled a chování lišty průběhu videa</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Ovládání gesty</string>
+  <string name="morphe_swipe_controls_screen_summary">Přejetím po videopřehrávači změníte jas, hlasitost a rychlost, nebo přeskakujete v videu</string>
+  <string name="morphe_gestures_screen_title">Gesta</string>
+  <string name="morphe_video_speed_category_title">Rychlost přehrávání</string>
+  <string name="morphe_player_fullscreen_category_title">Celá obrazovka</string>
+  <string name="morphe_player_autoplay_category_title">Automatické přehrávání a opakování</string>
+  <string name="morphe_player_background_category_title">Přehrávání na pozadí</string>
+  <string name="morphe_player_end_screen_category_title">Závěrečná obrazovka</string>
+  <string name="morphe_player_components_category_title">Komponenty přehrávače</string>
+  <string name="morphe_feed_thumbnails_category_title">Náhledy</string>
+  <string name="morphe_feed_video_menu_category_title">Nabídka videa</string>
+  <string name="morphe_feed_posts_category_title">Příspěvky</string>
+  <string name="morphe_feed_playlists_category_title">Playlisty</string>
+  <string name="morphe_shorts_player_screen_title">Přehrávač Shorts</string>
+  <string name="morphe_shorts_player_screen_summary">Výběr prvků zobrazených v přehrávači Shorts</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Obnovit staré chování titulků</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Obnovit staré uložení do playlistu</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Vypnout tučné ikony</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 – Obnovit název kanálu pod přehrávačem videa</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Vedlejší účinky spoofingu</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Přehrávání může selhat po 1 minutě</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Chybí nabídka \'Zvuková stopa\'</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Žádný video kodek AV1</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Režim 360° VR prohlížení není k dispozici</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabilní hlasitost není k dispozici</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Přehrávání může skončit o 1 sekundu dříve</string>
+  <string name="morphe_spoof_video_streams_about_js">• Pokud deobfuskace selže, může selhat i přehrávání</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView je vypnut nebo není nainstalován. Zapněte jej a aktualizujte, jinak může dojít k chybě při přehrávání</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView je zastaralý. Aktualizujte jej, jinak může dojít k chybě při přehrávání</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Vynutit původní zvuk není k dispozici</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Je vyžadováno přihlášení k Android VR</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Kvalita může být omezena na 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Povolit AV1 pro „Android VR“ / „visionOS“</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Povolí softwarové AV1 dekódování při použití klienta „Android VR“ / „visionOS“</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Povolení tohoto nastavení může využívat softwarové dekódování AV1.
+
+Přehrávání videa s AV1 se může sekat nebo můžou vypadávat snímky"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Varianta JavaScript pro přehrávač</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Zobrazit spoofing v \'Statistiky pro nadšence\'</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Vypnout HDR video</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR videa vypadají příliš jasně, vybledle nebo mají špatné barvy</string>
+  <string name="morphe_force_hdr_video_title">Vynutit HDR video</string>
+  <string name="morphe_force_hdr_video_summary">Vynutí aplikaci rozpoznat toto zařízení jako HDR‑schopné</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Použijte to, pokud dekódování HDR funguje, ale YouTube nenabízí HDR, například u některých zařízení HyperOS, která skrývají HLG.
+
+Omezení:
+• Barvy se mohou zdát nesprávné, pokud displej ve skutečnosti nemůže zobrazit HDR
+• Přehrávání se může selhat, pokud dekodér nemůže zpracovat HDR
+• HDR stále závisí na klientovi pro Spoof video streams"</string>
+  <string name="morphe_video_codec_title">Video kodek</string>
+  <string name="morphe_video_codec_ai_hint">Vyberte lehčí videoformát pro šetření baterie a snížení přehřátí</string>
+  <string name="morphe_video_codec_entry_default">Výchozí</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Může zlepšit výdrž baterie a opravit zadrhávání přehrávání
+• Spotřebovává více internetových dat než AV1
+
+AVC (H.264)
+• Vyžaduje klienta Spoof video streams „Android Studio“, „Android VR“ nebo „visionOS“
+• Může zlepšit výdrž baterie ještě více
+• Může obnovit chybějící rozlišení videa na starších zařízeních
+• Maximální rozlišení je 1080p
+• HDR videa nemusí používat AVC
+• Některá zařízení nemohou vynutit AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Chcete-li vynutit AVC, změňte „Spoof video streams“ na „Android Studio“, „Android VR“ nebo „visionOS“</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Sledování seriálů</string>
+  <string name="morphe_series_tracker_screen_summary">Sledujte playlisty jako seriály a zachovejte si své místo</string>
+  <string name="morphe_series_tracker_title">Povolit sledování seriálů</string>
+  <string name="morphe_series_tracker_summary">Přidá stránku Seriały do Historie a možnost Sledovat seriály do playlistů</string>
+  <string name="morphe_series_tracker_backup_title">Zálohování a obnova</string>
+  <string name="morphe_series_tracker_backup_summary">Uložit svou knihovnu sérií do souboru nebo obnovit ze zálohy</string>
+  <string name="morphe_series_tracker_backup_explanation">Ukládá sledované série, pozice epizod a volby sledování. Nahrávání a oprávnění postupu YouTube nejsou zahrnuty</string>
+  <string name="morphe_series_tracker_backup_preview">Přidat %1$s série. %2$s série již ve vaší knihovně jsou zachovány. Existující postup videa je zachován</string>
+  <string name="morphe_series_tracker_backup_restore">Obnovit zálohu</string>
+  <string name="morphe_series_tracker_backup_restored">Obnoveno %s sérií</string>
+  <string name="morphe_series_tracker_backup_save">Uložit zálohu</string>
+  <string name="morphe_series_tracker_backup_saved">Záloha sérií uložena</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Obnovte pro pokus o načtení epizod. Soukromé playlisty potřebují přístup k účtu; jejich záložka stále otevírá na YouTube</string>
+  <string name="morphe_series_tracker_clear_progress_title">Vymazat veškerý místní postup?</string>
+  <string name="morphe_series_tracker_clear_progress_message">To smaže pozice, přepsání sledování a výběry pokračování pro každé video. Uložené série a jejich katalogy zůstávají. Nové přehrávání bude zaznamenáno, pokud je nahrávání povoleno</string>
+  <string name="morphe_series_tracker_clear_search">Vymazat hledání</string>
+  <string name="morphe_series_tracker_completion_title">Označit díly jako zhlédnuté</string>
+  <string name="morphe_series_tracker_completion_summary">Aspoň %1$s%% sledováno s nejvýše 90 sekundami zbývajícími, nebo %2$s sekund zbývá</string>
+  <string name="morphe_series_tracker_completion_explanation">Automaticky označit epizodu za sledovanou po dosažení kteréhokoli prahu. Pravidlo procent také vyžaduje nejvýše 90 sekund zbývající, takže konec dlouhých epizod není přeskočen. Pravidlo zbývajícího času platí pro videa delší než jedna minuta; nastavte jej na 0 pro jeho vypnutí. Změny se aplikují na budoucí aktualizace postupu. Ruční volby sledováno/nesledováno jsou uchovány</string>
+  <string name="morphe_series_tracker_completion_percent">Procento sledováno (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Zadejte hodnotu od %1$s do %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Zbývající sekundy (0-300; 0 vypíná)</string>
+  <string name="morphe_series_tracker_continue_series">Pokračovat v %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Nebyl nalezen žádný playlist</string>
+  <string name="morphe_series_tracker_empty_library">Sledujte playlist ke sledování jeho epizod</string>
+  <string name="morphe_series_tracker_enable">Povolit místní sledování</string>
+  <string name="morphe_series_tracker_enable_short">Povolit</string>
+  <string name="morphe_series_tracker_episode_order">Pořadí dílů</string>
+  <string name="morphe_series_tracker_episode_position">Epizoda %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Epizody %1$s-%2$s z %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Tento soubor není podporovaná záloha série nebo je příliš velký. Vaše knihovna nebyla změněna</string>
+  <string name="morphe_series_tracker_error_backup_write">Nešlo uložit zálohu. Zkuste jiné umístění</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Načítání epizod je zaneprázdněné. Zkuste to znovu</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Epizody se nepodařilo načíst. Zkuste to znovu později</string>
+  <string name="morphe_series_tracker_error_conflict">Tato série již je uložena nebo její playlist změněn. Otevřete ji znovu</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Tato epizoda není dostupná. Vyberte jinou</string>
+  <string name="morphe_series_tracker_error_name_required">Zadejte název série</string>
+  <string name="morphe_series_tracker_error_operation">Změnu se nepodařilo dokončit. Zkuste to znovu</string>
+  <string name="morphe_series_tracker_error_pending_full">Příliš mnoho neuložených změn. Nejprve zkuste uložit znovu</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Playlist se změnil. Zvolte epizodu znovu</string>
+  <string name="morphe_series_tracker_error_playlist_input">Zadejte odkaz YouTube playlistu nebo ID playlistu</string>
+  <string name="morphe_series_tracker_error_resume">Pokračování se nepodařilo potvrdit. Zkontrolujte přehrávač a zkuste to znovu</string>
+  <string name="morphe_series_tracker_error_retry_later">Počkejte prosím před dalším obnovením</string>
+  <string name="morphe_series_tracker_error_series_changed">Tato série se změnila nebo byla odstraněna. Otevřete knihovnu</string>
+  <string name="morphe_series_tracker_error_storage_busy">Ukládání je zaneprázdněné. Zkuste to znovu</string>
+  <string name="morphe_series_tracker_error_storage_save">Změny se nepodařilo uložit. Před zavřením YouTube zkuste uložení znovu</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Úložiště není dostupné. Vaše uložená data byla zachována</string>
+  <string name="morphe_series_tracker_finding_playlists">Hledání playlistů…</string>
+  <string name="morphe_series_tracker_follow">Sledovat sérii</string>
+  <string name="morphe_series_tracker_follow_consent">"Vaše série a postup zůstávají na tomto zařízení, sdíleny napříč účty YouTube. Ovládací prvky historie YouTube je nemění. Postup smazat z nabídky Série.
+
+Automatické nahrávání je volitelné. Zastavuje se v anonymním režimu nebo při změně účtu"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Epizody se nepodařilo načíst. Playlist lze uložit jako záložku</string>
+  <string name="morphe_series_tracker_followed">Sledované série</string>
+  <string name="morphe_series_tracker_hide_watched">Skrýt zhlédnuté</string>
+  <string name="morphe_series_tracker_identity_unavailable">Sledování nelze povolit v anonymním režimu nebo před načtením aktuálního stavu účtu YouTube. Vraťte se na Domů a zkuste to znovu. Nejsou potřeba žádná přihlášení</string>
+  <string name="morphe_series_tracker_marked">Označení dílů jako zhlédnuté</string>
+  <string name="morphe_series_tracker_new_episode">1 nový díl</string>
+  <string name="morphe_series_tracker_new_episodes">%s nových epizod</string>
+  <string name="morphe_series_tracker_no_available_episodes">Žádné dostupné díly</string>
+  <string name="morphe_series_tracker_no_search_results">Nebyly nalezeny žádné série</string>
+  <string name="morphe_series_tracker_open_failed">YouTube tuto epizodu nemohlo otevřít</string>
+  <string name="morphe_series_tracker_order_starts_with">Začíná na: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Vložit odkaz na playlist</string>
+  <string name="morphe_series_tracker_plan_caught_up">V pořádku</string>
+  <string name="morphe_series_tracker_plan_changed">Zvolte díl</string>
+  <string name="morphe_series_tracker_plan_none">Žádné hratelné díly</string>
+  <string name="morphe_series_tracker_playback_boundary">V tomto směru už žádné díly nejsou</string>
+  <string name="morphe_series_tracker_playback_changed">Tento playlist se změnil. Otevřete sérii pro výběr, kde pokračovat</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube tento playlist nemohlo otevřít</string>
+  <string name="morphe_series_tracker_playlist_order">Pořadí playlistu</string>
+  <string name="morphe_series_tracker_record_consent">"Nahrávat postup pouze pro vaše uložené série a videa v záložkách.
+
+Tato knihovna je uložena na tomto zařízení a sdílena napříč účty YouTube. Ovládací prvky pozastavení a smazání historie YouTube ji nemění. Použijte Sérii → Více → Smazat místní postup pro její vymazání.
+
+Automatické nahrávání se zastaví v anonymním režimu, když není dostupná identita účtu, nebo když přepnete na jiný účet. Povolte sledování znovu pro použití s tímto účtem"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Zaznamenávat postup sledovaných sérií</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Zaznamenávat přehrávání na tomto telefonu pro uložené série a záložky</string>
+  <string name="morphe_series_tracker_record_short">Zaznamenávat postup na tomto zařízení</string>
+  <string name="morphe_series_tracker_recovery_choose">Můžete také vybrat jakoukoliv epizodu níže. Dřívější epizody nejsou změněny</string>
+  <string name="morphe_series_tracker_recovery_continue">Pokračovat s epizodou %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Tato epizoda se nyní objevuje více než jednou. Zvolte, ze které pokračovat</string>
+  <string name="morphe_series_tracker_recovery_missing">Vaše uložená epizoda již není v tomto playlistu. Vaše uložená pozice je zachována</string>
+  <string name="morphe_series_tracker_removed">Série odebrány</string>
+  <string name="morphe_series_tracker_resume_at">Obnovit na %s</string>
+  <string name="morphe_series_tracker_reverse_order">Obrátit pořadí playlistu</string>
+  <string name="morphe_series_tracker_saved_position">Uložené video · %s</string>
+  <string name="morphe_series_tracker_search_series">Hledat série</string>
+  <string name="morphe_series_tracker_show_button_title">Zobrazit tlačítko Sledování seriálů</string>
+  <string name="morphe_series_tracker_show_button_summary">Přidá tlačítko přehrávače pro sledování nebo otevření série aktuálního videa</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Zobrazit série v navigačním panelu</string>
+  <string name="morphe_series_tracker_start_here">Začněte zde</string>
+  <string name="morphe_series_tracker_start_saved">Startovní bod uložen</string>
+  <string name="morphe_series_tracker_sync_checking">Kontrola postupu v YouTube…</string>
+  <string name="morphe_series_tracker_sync_consent">Číst stav sledování a pozice pokračování pro vaše sledované série z aktuálního účtu YouTube. Pouze shodující epizody jsou ukládány na tomto telefonu. Kontroly běží, zatímco je knihovna sérií otevřena a před Pokračovat. Historie YouTube musí být povolena na vašem jiném zařízení</string>
+  <string name="morphe_series_tracker_sync_failed">Postup YouTube není dostupný. Používá se uložený postup</string>
+  <string name="morphe_series_tracker_sync_partial">Některé postupy YouTube nejsou dostupné. Uložené pozice jsou zachovány</string>
+  <string name="morphe_series_tracker_tracking_paused">Zaznamenávání postupu je vypnuto</string>
+  <string name="morphe_series_tracker_ui_all_series">Všechny série</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Vymazat veškerý místní postup</string>
+  <string name="morphe_series_tracker_ui_clear_history">Vymazat historii</string>
+  <string name="morphe_series_tracker_ui_library_options">Možnosti knihovny</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Načítání dílů…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Načítání uložených sérií…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Místní postup smazán</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Označit jako nezhlédnuté</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Označit jako zhlédnuté</string>
+  <string name="morphe_series_tracker_ui_more_options">Více možností</string>
+  <string name="morphe_series_tracker_ui_next_100">Dalších 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Otevřít Historii z menu Vy pro zobrazení svých sérií</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Otevřít playlist v YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Otevřít uložené video</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Přehrát znovu od 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Záložka playlistu</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Odkaz nebo ID playlistu</string>
+  <string name="morphe_series_tracker_ui_previous_100">Předchozích 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Aktualizovat díly</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Aktualizování dílů…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Odebrat z knihovny</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Restart od 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Zkusit znovu uložení</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Uložit záložku</string>
+  <string name="morphe_series_tracker_ui_series">Série</string>
+  <string name="morphe_series_tracker_ui_series_name">Název série</string>
+  <string name="morphe_series_tracker_ui_series_options">Možnosti série</string>
+  <string name="morphe_series_tracker_ui_status_saved">Stav uložen</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Použít automatický stav</string>
+  <string name="morphe_series_tracker_ui_watch_history">Historie sledování</string>
+  <string name="morphe_series_tracker_unavailable_episode">Nedostupný díl</string>
+  <string name="morphe_series_tracker_undo">Vrátit zpět</string>
+  <string name="morphe_series_tracker_untitled_episode">Díl bez názvu</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Toto video není v tomto playlistu</string>
+  <string name="morphe_series_tracker_view_count">%s zhlédnutí</string>
+  <string name="morphe_series_tracker_view_count_one">%s zhlédnutí</string>
+  <string name="morphe_series_tracker_view_series">Zobrazit sérii</string>
+  <string name="morphe_series_tracker_watch_previous">Označit předchozí díly jako zhlédnuté</string>
+  <string name="morphe_series_tracker_watched">Zhlédnuté</string>
+  <string name="morphe_series_tracker_watched_count">Epizody %1$s / %2$s shlédnuté</string>
+  <string name="morphe_series_tracker_watched_on_advance">Označit jako zhlédnuto při přechodu na další díl</string>
+  <string name="morphe_series_tracker_watched_to_here">Zhlédnuto sem</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Použít postup z YouTube</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Navázat sledování sérií po zhlednutí na jiném zařízení</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Hlasový překlad</string>
+  <string name="morphe_vot_screen_ai_hint">Dabujte cizojazyčná videa pomocí TTS přečtením přeložených titulků nahlas</string>
+  <string name="morphe_vot_screen_summary">Přečte titulky videa nahlas pomocí text-to-speech v zařízení, synchronizovaně s přehráváním</string>
+  <string name="morphe_vot_enabled_summary">Zobrazuje překryvné tlačítko v přehrávači videa. Klepnutím přepnete překlad, klepnutím a podržením otevřete rychlá nastavení.</string>
+  <string name="morphe_vot_tts_voice_type">Hlas</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

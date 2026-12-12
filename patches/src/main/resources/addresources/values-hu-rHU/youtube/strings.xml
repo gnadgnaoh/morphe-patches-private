@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Megmutatja a nézett videót a Discord felhasználói profilod állapotában</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Egyéni keresősáv jelző engedélyezése</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Cserélje le a keresősáv jelzőjét egy egyéni képre vagy animált GIF-re</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Jelző kép</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Válasszon egy képet vagy egy animált GIF-et a készülék tárolójából</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">A kiválasztott fájl nem egy támogatott kép</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Egyéni keresősáv jelző kép nem található</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Jelző mérete</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Keresősávhoz igazítva</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Eredeti méret</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Eszköztár gombjainak sorrendje</string>
+  <string name="morphe_toolbar_buttons_order_summary">Húzd a gombokat az eszköztárban a sorrendjük módosításához</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Feliratok</string>
+  <string name="morphe_captions_advanced_title">Haladó</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Snackbar elrejtése</string>
+  <string name="morphe_hide_snackbar_ai_hint">A lent megjelenő kis üzenetsor, például a \"Mentve a Később megnézésekre\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Ha nemrég módosította a fiókja bejelentkezési adatait, távolítsa el, majd telepítse újra a MicroG-t</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Üzenetek megjelenítése YouTube snackbarban</string>
+  <string name="morphe_native_snackbar_summary">Morphe üzenetek, például a lejátszó gomb megerősítése, a YouTube snackbarban jelennek meg felugró ablak helyett</string>
+  <string name="morphe_restore_old_settings_menus_title">Régi YouTube beállításképernyő visszaállítása</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Keresősáv</string>
+  <string name="morphe_seekbar_screen_summary">Szabályozza a videó haladási sáv megjelenítését és működését</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Csúsztatási vezérlők</string>
+  <string name="morphe_swipe_controls_screen_summary">Húzzon a videójátszón a fényerőség, a hangerő és a sebesség módosításához, vagy a gyorsított áttekintéshez</string>
+  <string name="morphe_gestures_screen_title">Geszztusok</string>
+  <string name="morphe_video_speed_category_title">Lejátszási sebesség</string>
+  <string name="morphe_player_fullscreen_category_title">Teljes képernyő</string>
+  <string name="morphe_player_autoplay_category_title">Autólejátszás és ismétlés</string>
+  <string name="morphe_player_background_category_title">Háttérben történő lejátszás</string>
+  <string name="morphe_player_end_screen_category_title">Zárókép</string>
+  <string name="morphe_player_components_category_title">Lejátszó összetevői</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatűrökn</string>
+  <string name="morphe_feed_video_menu_category_title">Videómenü</string>
+  <string name="morphe_feed_posts_category_title">Bejegyzések</string>
+  <string name="morphe_feed_playlists_category_title">Lejátszási listák</string>
+  <string name="morphe_shorts_player_screen_title">Shorts lejátszó</string>
+  <string name="morphe_shorts_player_screen_summary">Válassza ki, mely elemek jelenjenek meg a Shorts lejátszón</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - A régi felirat-viselkedés visszaállítása</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Régi mentés visszaállítása a lejátszási listába</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Félkövér ikonok letiltása</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Csatornanév visszaállítása a videólejátszó alá</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Hamisítás mellékhatásai</string>
+  <string name="morphe_spoof_video_streams_about_failure">• A lejátszás 1 percnél megszakadhat</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Hiányzik a „Hangsáv” menü.</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Nincs AV1 videokodek</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR merőleges mód nem elérhető</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabil hangerő nem elérhető</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• A lejátszás 1 másodperccel korábban érhet véget</string>
+  <string name="morphe_spoof_video_streams_about_js">• Ha a deobfuszkálás sikertelen, a lejátszás is megbomolhat</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Az Android System WebView ki van kapcsolva vagy nincs telepítve. Kapcsolja be és frissítse, különben a lejátszás sikertelen lehet</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Az Android System WebView verziója elavult. Frissítse, különben a lejátszás sikertelen lehet</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Eredeti hang kényszerítése nem érhető el</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Az Android VR-be való bejelentkezés szükséges.</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• A minőség legfeljebb 720p lehet</string>
+  <string name="morphe_spoof_video_streams_av1_title">Engedélyezze az \"Android VR\" / \"visionOS\" AV1-et</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Lehetővé teszi a szoftveres AV1 dekódolást az \"Android VR\" / \"visionOS\" kliens használatakor</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ennek a beállításnak az engedélyezése szoftveres AV1 dekódolást használhat.
+
+Az AV1-es videólejátszás akadozhat vagy képkockákat ejthet"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Lejátszó JavaScript változata</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Hamisítás megjelenítése a „Stats for nerds” részben</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">HDR videó letiltása</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Az HDR videók túl fényesek, fakók, vagy a színek nem megfelelők</string>
+  <string name="morphe_force_hdr_video_title">HDR videó kényszerítése</string>
+  <string name="morphe_force_hdr_video_summary">Arra kényszeríti az alkalmazást, hogy HDR-képes eszközként ismerje fel ezt az eszközt</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Használd ezt, ha a HDR dekódolás működik, de a YouTube nem kínál HDR-t, például egyes HyperOS eszközökön, amelyek elrejtik a HLG-t.
+
+Korlátozások:
+• A színek hibásnak tűnhetnek, ha a kijelző nem tudja valóban megjeleníteni a HDR-t
+• A lejátszás meghiúsulhat, ha a dekódoló nem tudja kezelni a HDR-t
+• A HDR továbbra is a videostreamek meghamisítására szolgáló klienstől függ"</string>
+  <string name="morphe_video_codec_title">Videó kodek</string>
+  <string name="morphe_video_codec_ai_hint">Válasszon egy könnyebb videoformátumot az akkumulátor kímélése és a túlmelegedés csökkentése érdekében</string>
+  <string name="morphe_video_codec_entry_default">Alapértelmezett</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Javíthatja az akkumulátor-üzemidőt, és megszüntetheti a lejátszás akadozását
+• Több internetes adatot használ fel, mint az AV1
+
+AVC (H.264)
+• A 'Videóstreamek megszemélyesítése' beállításnál 'Android Studio', 'Android VR' vagy 'visionOS' érték szükséges
+• Az akkumulátor-üzemidőt még jobban javíthatja
+• Régebbi eszközökön visszaállíthatja a hiányzó videófelbontásokat
+• A maximális felbontás 1080p
+• Előfordulhat, hogy a HDR-videók nem használnak AVC-t
+• Egyes eszközökön nem kényszeríthető ki az AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Az AVC kényszerítéséhez módosítsd a \'Videóstreamek megszemélyesítése\' beállítás értékét a következők egyikére: \'Android Studio\', \'Android VR\' vagy \'visionOS\'</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Sorozatok követése</string>
+  <string name="morphe_series_tracker_screen_summary">Kövesd a lejátszási listákat sorozatként és tartsd a helyedet</string>
+  <string name="morphe_series_tracker_title">Sorozatok követésének engedélyezése</string>
+  <string name="morphe_series_tracker_summary">Sorozat oldalt ad az Előzményekhez, a lejátszási listákhoz pedig Követés opciót</string>
+  <string name="morphe_series_tracker_backup_title">Biztonsági mentés és helyreállítás</string>
+  <string name="morphe_series_tracker_backup_summary">Sorozatkönyvtár mentése fájlba vagy biztonsági másolat helyreállítása</string>
+  <string name="morphe_series_tracker_backup_explanation">Menti a követett sorozatokat, az epizódpozíciókat és a megtekintési választásokat. A rögzítés és a YouTube-haladás engedélyei nem tartoznak ide</string>
+  <string name="morphe_series_tracker_backup_preview">%1$s sorozat hozzáadása. A könyvtárában már meglévő %2$s sorozat megmarad. A meglévő videóhaladás is megmarad.</string>
+  <string name="morphe_series_tracker_backup_restore">Biztonsági másolat helyreállítása</string>
+  <string name="morphe_series_tracker_backup_restored">%s sorozat visszaállítva</string>
+  <string name="morphe_series_tracker_backup_save">Biztonsági mentés mentése</string>
+  <string name="morphe_series_tracker_backup_saved">Sorozatbiztonsági mentés mentve</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Frissíts az epizódok betöltéséhez. A privát lejátszási listákhoz fiókhozzáférés szükséges; a könyvjelző továbbra is megnyílik a YouTube-on</string>
+  <string name="morphe_series_tracker_clear_progress_title">Összes helyi előrehaladás törlése?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Ez törli minden videó pozícióját, a megnézett jelölések felülírásait és a folytatási választásokat. A mentett sorozatok és katalógusuk megmarad. Az új lejátszás rögzítésre kerül, ha a rögzítés engedélyezett</string>
+  <string name="morphe_series_tracker_clear_search">Keresés törlése</string>
+  <string name="morphe_series_tracker_completion_title">Epizódok megjelölése megtekintettként</string>
+  <string name="morphe_series_tracker_completion_summary">Legalább %1$s%% nézve, legfeljebb 90 másodperc hátralevővel, vagy %2$s másodperc hátralevővel</string>
+  <string name="morphe_series_tracker_completion_explanation">Automatikusan jelölje meg nézettnek egy epizódot a megadott küszöb érték alapján. A százalékos szabálynak csak ennyire van szüksége, így a hosszú epizódok vége nem kerül kihagyásra. A hátralevő idő szabály a legalább egyperces videókra vonatkozik; állítsa 0-ra letiltásához. A változtatások a jövőbeli progresszusfrissítések érvényesülnek. A manuális nézett/nem nézett választások megmaradnak.</string>
+  <string name="morphe_series_tracker_completion_percent">Százalék nézve (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Érték megadása %1$s és %2$s között</string>
+  <string name="morphe_series_tracker_completion_seconds">Hátralevő másodpercek (0-300; 0 tiltja)</string>
+  <string name="morphe_series_tracker_continue_series">Folytatás: %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Nem található lejátszási lista</string>
+  <string name="morphe_series_tracker_empty_library">Kövessen lejátszási listát epizódjai nyomon követéséhez</string>
+  <string name="morphe_series_tracker_enable">Helyi követés engedélyezése</string>
+  <string name="morphe_series_tracker_enable_short">Engedélyezés</string>
+  <string name="morphe_series_tracker_episode_order">Epizódok sorrendje</string>
+  <string name="morphe_series_tracker_episode_position">%1$s. epizód · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">%1$s–%2$s epizódok a(z) %3$s-ból</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Ez a fájl nem támogatott sorozatbiztonsági mentés, vagy túl nagy. A könyvtárad nem változott</string>
+  <string name="morphe_series_tracker_error_backup_write">A biztonsági mentés nem menthető. Próbálj meg egy másik helyszínt</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Az epizódok betöltése folyamatban van. Próbáld újra</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Az epizódok nem tölthetők be. Próbáld újra később</string>
+  <string name="morphe_series_tracker_error_conflict">Ez a sorozat már mentve van, vagy a lejátszási listája megváltozott. Nyisd meg újra</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Ez az epizód nem érhető el. Válassz másikat</string>
+  <string name="morphe_series_tracker_error_name_required">Adj meg egy sorozatnevet</string>
+  <string name="morphe_series_tracker_error_operation">A módosítást nem lehetett végrehajtani. Próbáld újra</string>
+  <string name="morphe_series_tracker_error_pending_full">Túl sok nem mentett módosítás. Először próbáld meg menteni</string>
+  <string name="morphe_series_tracker_error_playlist_changed">A lejátszási lista megváltozott. Válasszd ki újra az epizódot</string>
+  <string name="morphe_series_tracker_error_playlist_input">Adj meg egy YouTube-lejátszási lista linkjét vagy lejátszási lista azonosítóját</string>
+  <string name="morphe_series_tracker_error_resume">A folytatást nem sikerült megerősíteni. Ellenőrizd a lejátszót, és próbáld újra</string>
+  <string name="morphe_series_tracker_error_retry_later">Kérlek várj, mielőtt újra frissítenél</string>
+  <string name="morphe_series_tracker_error_series_changed">Ez a sorozat megváltozott vagy eltávolították. Nyisd meg újra a könyvtárat</string>
+  <string name="morphe_series_tracker_error_storage_busy">A mentés folyamatban van. Próbáld újra</string>
+  <string name="morphe_series_tracker_error_storage_save">A módosításokat nem lehet menteni. Próbáld meg menteni a YouTube bezárása előtt</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">A tárhely nem elérhető. A mentett adataid megmaradtak</string>
+  <string name="morphe_series_tracker_finding_playlists">Lejátszási lista keresése…</string>
+  <string name="morphe_series_tracker_follow">Sorozat követése</string>
+  <string name="morphe_series_tracker_follow_consent">"A sorozataid és a haladásod ezen a készüléken marad, megosztva a YouTube-fiókok között. A YouTube előzményvezérlőinek beállításai nem módosítják ezeket. Az előrehaladást a Sorozatok menüben törölheted.
+
+Az automatikus rögzítés opcionális. Inkognitó módban vagy a fiókváltás során leáll."</string>
+  <string name="morphe_series_tracker_follow_unavailable">Az epizódok nem tölthetők be. A lejátszási listát mentheted könyvjelzőként</string>
+  <string name="morphe_series_tracker_followed">Követett sorozatok</string>
+  <string name="morphe_series_tracker_hide_watched">Megnézettek elrejtése</string>
+  <string name="morphe_series_tracker_identity_unavailable">A nyomon követés nem engedélyezhető incognito módban, mielőtt a YouTube betöltötte a jelenlegi fiók állapotát. Térjen vissza a Kezdőlapra, és próbálja újra. Bejelentkezés nem szükséges</string>
+  <string name="morphe_series_tracker_marked">Megnézettként megjelölt epizódok</string>
+  <string name="morphe_series_tracker_new_episode">1 új epizód</string>
+  <string name="morphe_series_tracker_new_episodes">%s új epizód</string>
+  <string name="morphe_series_tracker_no_available_episodes">Nincs elérhető epizód</string>
+  <string name="morphe_series_tracker_no_search_results">Nincs találat</string>
+  <string name="morphe_series_tracker_open_failed">A YouTube nem tudta megnyitni ezt az epizódot</string>
+  <string name="morphe_series_tracker_order_starts_with">Kezdés: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Lejátszási lista linkjének beillesztése</string>
+  <string name="morphe_series_tracker_plan_caught_up">Naprakész</string>
+  <string name="morphe_series_tracker_plan_changed">Válasszon egy epizódot</string>
+  <string name="morphe_series_tracker_plan_none">Nincsenek lejátszható epizódok</string>
+  <string name="morphe_series_tracker_playback_boundary">Nincs több epizód ebben az irányban</string>
+  <string name="morphe_series_tracker_playback_changed">A lejátszási lista megváltozott. Nyisd meg a sorozatot, hogy válaszd ki, hol folytatod</string>
+  <string name="morphe_series_tracker_playlist_failed">A YouTube nem tudta megnyitni ezt a lejátszási listát</string>
+  <string name="morphe_series_tracker_playlist_order">Lejátszási lista sorrendje</string>
+  <string name="morphe_series_tracker_record_consent">"Csak a mentett sorozataihoz és könyvjelzővel ellátott videókhoz rögzítse a haladást.
+
+Ez a könyvtár ezen az eszközön tárolódik és megosztva van a YouTube-fiókok között. A YouTube szüneteltetési és törlési előzményvezérlői nem változtatnak ezen. Használja a Sorozat → További → Helyi haladás törlése lehetőséget a törléséhez.
+
+Az automatikus rögzítés abbamarad incognito módban, amikor a fiókazonosság nem érhető el, vagy amikor más fiókra vált. Engedélyezze újra a nyomon követést, hogy használható legyen ezzel a fiókkal"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Követett sorozatok előrehaladásának rögzítése</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Jelenlegi telefonon történő lejátszás rögzítése a mentett sorozatok és könyvjelzők esetén</string>
+  <string name="morphe_series_tracker_record_short">Előrehaladás rögzítése ezen a készüléken</string>
+  <string name="morphe_series_tracker_recovery_choose">Választhat bármely alábbi epizódot is. Az előző epizódok nem változnak</string>
+  <string name="morphe_series_tracker_recovery_continue">Folytatás a(z) %1$s. epizóddal · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Ez az epizód most többször jelenik meg. Válaszd ki, melyikkel folytass</string>
+  <string name="morphe_series_tracker_recovery_missing">A mentett epizód már nincs ebben a lejátszási listában. A mentett pozíciód megmarad</string>
+  <string name="morphe_series_tracker_removed">Sorozat eltávolítva</string>
+  <string name="morphe_series_tracker_resume_at">Folytatás: %s</string>
+  <string name="morphe_series_tracker_reverse_order">Lejátszási lista sorrendjének megfordítása</string>
+  <string name="morphe_series_tracker_saved_position">Mentett videó · %s</string>
+  <string name="morphe_series_tracker_search_series">Sorozatok keresése</string>
+  <string name="morphe_series_tracker_show_button_title">Sorozatok követése gomb megjelenítése</string>
+  <string name="morphe_series_tracker_show_button_summary">Lejátszó gomb hozzáadása a jelenlegi videó sorozatának követéséhez vagy megnyitásához</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Sorozat megjelenítése a navigációs sávban</string>
+  <string name="morphe_series_tracker_start_here">Kezdés itt</string>
+  <string name="morphe_series_tracker_start_saved">Indulópont mentve</string>
+  <string name="morphe_series_tracker_sync_checking">YouTube előrehaladás ellenőrzése…</string>
+  <string name="morphe_series_tracker_sync_consent">Olvasd be a követett sorozatok megtekintési állapotát és folytatási pozícióit a jelenlegi YouTube-fiókból. Csak a megfelelő epizódok kerülnek mentésre ezen a telefonon. Az ellenőrzések akkor futnak, amikor a sorozatkönyvtár nyitva van, és a Folytatás gomb előtt. A YouTube-előzményeknek engedélyezve kell lenniük a másik eszközödön</string>
+  <string name="morphe_series_tracker_sync_failed">A YouTube-haladás nem elérhető. A mentett haladás használata</string>
+  <string name="morphe_series_tracker_sync_partial">Néhány YouTube-haladás nem elérhető. A mentett pozíciók megmaradnak</string>
+  <string name="morphe_series_tracker_tracking_paused">Az előrehaladás-rögzítés ki van kapcsolva</string>
+  <string name="morphe_series_tracker_ui_all_series">Összes sorozat</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Összes helyi előrehaladás törlése</string>
+  <string name="morphe_series_tracker_ui_clear_history">Előzmények törlése</string>
+  <string name="morphe_series_tracker_ui_library_options">Könyvtár beállításai</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Epizódok betöltése…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Mentett sorozatok betöltése…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Helyi előrehaladás törölve</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Nézetlenként megjelölés</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Megnézettként megjelölés</string>
+  <string name="morphe_series_tracker_ui_more_options">További lehetőségek</string>
+  <string name="morphe_series_tracker_ui_next_100">Következő 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Sorozatok megtekintéséhez nyissa meg az Előzményeket a Te menüből</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Lejátszási lista megnyitása YouTube-on</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Mentett videó megnyitása</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Lejátszás újrakezdése 0:00-ról</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Lejátszási lista könyvjelző</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Lejátszási lista linkje vagy azonosítója</string>
+  <string name="morphe_series_tracker_ui_previous_100">Előző 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Epizódok frissítése</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Epizódok frissítése…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Eltávolítás a könyvtárból</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Újraindítás 0:00-ról</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Újrapróbálkozás mentés közben</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Könyvjelző mentése</string>
+  <string name="morphe_series_tracker_ui_series">Sorozatok</string>
+  <string name="morphe_series_tracker_ui_series_name">Sorozat neve</string>
+  <string name="morphe_series_tracker_ui_series_options">Sorozat beállításai</string>
+  <string name="morphe_series_tracker_ui_status_saved">Az állapot mentve</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Automatikus állapot használata</string>
+  <string name="morphe_series_tracker_ui_watch_history">Megtekintési előzmények</string>
+  <string name="morphe_series_tracker_unavailable_episode">Nem elérhető epizód</string>
+  <string name="morphe_series_tracker_undo">Visszavonás</string>
+  <string name="morphe_series_tracker_untitled_episode">Cím nélküli epizód</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Ez a videó nincs ebben a lejátszási listában</string>
+  <string name="morphe_series_tracker_view_count">%s megtekintés</string>
+  <string name="morphe_series_tracker_view_count_one">%s megtekintés</string>
+  <string name="morphe_series_tracker_view_series">Sorozat megtekintése</string>
+  <string name="morphe_series_tracker_watch_previous">Korábbi epizódok megjelölése megtekintettként</string>
+  <string name="morphe_series_tracker_watched">Megnézett</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s epizód nézve</string>
+  <string name="morphe_series_tracker_watched_on_advance">Megnézettként jelölés a következő epizódra lépéskor</string>
+  <string name="morphe_series_tracker_watched_to_here">Megnézett eddig</string>
+  <string name="morphe_series_tracker_youtube_progress_title">YouTube előrehaladás használata</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Követett sorozatok folytatása másik eszközön való megtekintés után</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Hangfelirat hangos felolvasása</string>
+  <string name="morphe_vot_screen_ai_hint">Szinkronizálja a külföldi videókat a fordított feliratok TTS-es felolvasásával</string>
+  <string name="morphe_vot_screen_summary">Olvassa fel a videó feliratait hangosan a készüléken található szöveg-beszéddé alakító segítségével, szinkronban a lejátszással.</string>
+  <string name="morphe_vot_enabled_summary">Fedőgombot jelenít meg a videolejátszóban. Koppintson a fordítás váltásához, tartsa lenyomva a gyorsbeállításokhoz.</string>
+  <string name="morphe_vot_tts_voice_type">Hang</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

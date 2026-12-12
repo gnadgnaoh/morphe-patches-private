@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Matnlar</string>
+  <string name="morphe_advanced_screen_title">Kengaytirilgan</string>
+  <string name="morphe_music_hide_repeat_button_title">Takrorlash tugmasini yashirish</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Takrorlash rejimini eslab qolish</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Miniplayer uslubini, tugmalarini va ishoralarini o\'zgartiring</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord foydalanuvchi profilining holatida siz tinglayotgan qo\'shiqni ko\'rsatadi</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Maksimal kuchaytirish</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Buzilishni avtomatik kamaytirish</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Kuchaytirishni +2 dB bilan cheklaydi. Busiz yuqori kuchaytirishni tasdiqlash kerak</string>
+  <string name="morphe_music_smart_loudness_song_boost">Qo\"shiq ovozini kuchaytirish</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Signal amplitudasi ikki baravargacha oshiriladi (+6 dB). Yuqori kuchaytirish, ayniqsa baland treklarida, clippingga olib kelishi mumkin.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Barcha qo\'shiqlarni %s%% ga kuchaytirish? Yuqori kuchaytirish clipping va distorsiyaga olib kelishi mumkin. Baland tovush eshitish qobiliyatingizga, karnaylar va quloqchinlarga zarar yetkazishi mumkin.</string>
+</resources>

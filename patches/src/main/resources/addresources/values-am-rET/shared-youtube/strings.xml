@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">ቅንብሩን ለማጠናቀቅ እንደገና ያስነሱ</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">የሚወርዱ ፋይሎች</string>
+  <string name="morphe_download_mode_title">የማውረጃ ዘዴ</string>
+  <string name="morphe_download_mode_entry_default">መደበኛ</string>
+  <string name="morphe_download_mode_entry_in_app">በመተግበሪያው ውስጥ አውርድ</string>
+  <string name="morphe_download_mode_entry_external">የውጭ ማውረጃ</string>
+  <string name="morphe_download_mode_entry_export">ወደ ሰነዶች ላክ</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">የቪዲዮ ስትሪሞችን አስመስል</string>
+  <string name="morphe_spoof_video_streams_screen_summary">የማጫወት ችግሮችን ለመከላከል የደንበኛ ማስመሰል ያዋቅሩ</string>
+  <string name="morphe_spoof_video_streams_summary">"ተስማሚ የቪዲዮ ስትሪም በመጠየቅ ለአብዛኛዎቹ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ይፈታል።
+
+የ YouTube Premium ተጠቃሚ ከሆኑ ይህ ቅንብር ላይፈለግ ይችላል"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">የማይሰሩን፣ ሁልጊዜ የሚጫኑን ወይም የድግግሞሽ ስህተት ወይም \'ይዘቱ አይገኝም\' የሚሉትን ቪዲዮዎች ያስተካክላል</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">ምንም ዓይነት የደንበኛ ስትሪሞች ማግኘት አልተቻለም</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">መደበኛው ክሊየንት አይሰራም</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s ተከታታይነት ባለው መልኩ በተደጋጋሚ አልሰራም፣ ነገር ግን %2$s ሰርቷል።
+
+%2$s መደበኛ ክሊየንት እንዲሆን ይደረግ?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">ቀይር</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">ይህንን ቅንብር ማጥፋት የቪዲዮ ማጫወቻ ችግሮችን ሊያስከትል ይችላል</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ጠፍቷል ወይም አልተጫነም።
+
+የቪዲዮ ተጫዋች Android System WebView ያስፈልገዋል። እባክዎ ያበሩት እና ወደ አዲሱ ስሪት ያዘምኑት።
+
+Android System WebView ለመክፈት OKን ይንኩ።"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ጊዜው አልፎበታል (ስሪት %s)።
+
+Android System WebView ወደ አዲሱ ስሪት እስኪዘመን ድረስ የቪዲዮ ተጫዋቹ ላይ ስህተት ሊያጋጥም ይችላል።
+
+Android System WebView ለመክፈት OKን ይንኩ።"</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView አልተጫነም። የቪዲዮ ተጫዋቹን ለማስተካከል ይጫኑት</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">ይህንን ለማብራት ይሞክሩ፦ የቪዲዮ ስትሪሞችን አስመስል &gt; Android VR ይግቡ</string>
+  <string name="morphe_spoof_video_streams_client_type_title">መደበኛ ደንበኛ</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS ይጠቀሙ</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">ለደኦብፉስኬሽን ከ yt-dlp-ejs (WebView) ይልቅ QuackJS ይጠቀሙ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">የJavaScript engine ስክሪፕትሌቶች</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"የተጫወቻው JavaScript ከመጫኑ በፊት በWebView (V8) JavaScript engine ውስጥ የሚሠራ የJavaScript ኮድ
+
+ኢንጂኑ የሚሠራው የሚፈልጉትን የደንበኞች የቪዲዮ ስትሪሞች ዲ-ኦብፍስኬሽን ለማድረግ ብቻ ነው"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">የJavaScript engine ስክሪፕትሌቶች አልተሳካም፦ %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">የድረ-ገጽ ገጽ ስክሪፕትሌቶች</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"የዌብ እና የሞባይል ዌብ ደንበኞች የዥረት ስብሰባውን ለማግኘት የሚከፍቱት የዌብሳይት ገጽ መጫን ሲጀምር በገጹ ላይ የሚሰራ የJavaScript ኮድ
+
+ስህተት ቢፈጠር የእነዚህን ደንበኞች የቪዲዮ ስትሪሚንግ ሊያቋርጠው ይችላል"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ገጹ መጫን ሲጀምር፣ ከገጹ ፕሌየር በፊት በእያንዳንዱ ገጽ ላይ አንድ ጊዜ ይሰራል
+// ስህተት በማሳወቂያ ይታያል። ለውጥ ካደረጉ በኋላ መተግበሪያውን እንደገና ያስጀምሩ
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">የዌብሳይት ገጽ ስክሪፕትሌቶች አልሰሩም፡ %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' መግቢያ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' የተለየ መግቢያ ይፈልጋል። ለመቀጠል እዚህ ይጫኑ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">በአሁኑ ጊዜ ወደ \'Android VR\' ተገብቷል</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ MicroG-RE ቁጥጥር ስር ነው
+
+የድሮውን የምዝገባ ሂደት ለመጠቀም 'Sign in to Google apps'ን ያጥፉ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ወደ \'Android VR\' ይግቡ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ወደ 'Android VR' መግባት ለአንዳንድ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ሊያስተካክል ይችላል
+
+ለመግባት፣ ከታች ያለውን ይቀጥሉ የሚለውን ይጫኑ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ውጣ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">መመሪያዎች</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"የማግበሪያ ኮድ፦ %s
+
+1. 'ድረ-ገጹን ክፈት' የሚለውን ከታች በመጫን 'መሣሪያን አገናኝ' የሚለውን ድረ-ገጽ ይክፈቱ
+2. ከላይ የሚታየውን የማግበሪያ ኮድ ከክሊፕቦርድ ለጥፈው (ወይም በእጅ ይጻፉት)
+3. ከተጠየቁ ወደ Google ይግቡ። ብዙ አካውንቶች ካሉዎት ይህንን የYouTube አካውንት ይምረጡ
+4. 'YouTube VR መዳረሻን ፍቀድ' የሚለውን ይጫኑ
+5. 'መሣሪያው ተገናኝቷል' የሚለው መልዕክት ሲመጣ ወደዚህ መተግበሪያ ይመለሱ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">የማግበሪያ ኮድ ለመስጠት አልተቻለም</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">የማረጋገጫ ቶከን ለመስጠት አልተቻለም</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">በተሳካ ሁኔታ ገብተዋል</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ማረጋገጫ ተቀምጧል
+
+• የMorphe ቅንብሮች የAndroid VR ማረጋገጫን ወደ ውስጥ አያስገቡም/ወደ ውጭ አይልኩም
+• ይህ መተግበሪያ ለ6 ወራት ጥቅም ላይ ካልዋለ Google ይህን ማረጋገጫ ያስወግደዋል
+• የGoogle የይለፍ ቃልዎን ከቀየሩ ወይም ይህን መሣሪያ ከGoogle ቅንብሮችዎ ካስወገዱ እንደገና መግባት ይኖርብዎታል"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">የዌብ መግቢያ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">አማራጭ፦ በ አካውንትዎ ቪዲዮዎችን ለማጫወት በ YouTube ድረ-ገጽ ላይ ይግቡ። ለመቀጠል እዚህ ይጫኑ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">በአሁኑ ጊዜ ወደ YouTube ድረ-ገጽ ተገብቷል</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">ይህን ባህሪ ለመጠቀም፣ \'የመነሻ ደንበኛ\'ን ወደ ዌብ ደንበኛ ይቀይሩ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">ወደ YouTube ድረ-ገጽ ይግቡ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"የዌብ ደንበኞች ቪዲዮዎችን ያለ መግቢያ ወይም ወደ YouTube ድረ-ገጽ በመግባት ያጫውታሉ
+
+• በመግባት፣ እንደ ዕድሜ ገደብ ያለባቸው ቪዲዮዎች ያሉ አካውንት የሚፈልጉ ቪዲዮዎችን ማጫወት ይቻላል
+• የGoogle መግቢያ ገጽ በዚህ መተግበሪያ ውስጥ ይከፈታል
+• መግቢያው የሚያጫውቱትን ቪዲዮዎች ለማግኘት ብቻ ጥቅም ላይ ይውላል
+• መግቢያው በዚህ መሳሪያ ላይ ብቻ ይቀመጣል
+• ለእያንዳንዱ የተመረጠ የመነሻ ደንበኛ የዌብ ደንበኛ የራሱ መግቢያ አለው
+
+ለመግባት፣ ከታች ያለውን ቀጥል የሚለውን ይጫኑ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"የመግቢያ መረጃ ተቀምጧል
+
+• የ Morphe ቅንብሮች የ YouTube ድረ-ገጽ መግቢያን አያስገቡም/አያወጡም
+• Google መግቢያውን ካስቆመው፣ እንደገና እስኪገቡ ድረስ ቪዲዮዎች ያለ መግቢያ ይጫወታሉ
+• መውጣት ይህንን መሳሪያ ከ YouTube ድረ-ገጽ ላይም ያስወጣዋል"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">የድረ-ገጽ መግቢያው ጊዜ አብቅቷል፣ እንደገና ለመግባት ይሞክሩ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">ከ YouTube ድረ-ገጽ ተወጥተዋል</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' ዝግጁ አይደለም። ለመግባት ይጫኑት ወይም ያብሩት</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 ለጊዜው ዝግጁ አይደለም (የAPI ጊዜው አልፏል)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">የ\'Android VR\' መግቢያ ጊዜው አልፎታል፣ እንደገና ወደ VR ለመግባት ይሞክሩ</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 ለጊዜው አይገኝም (ሁኔታ %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 ለጊዜው ዝግጁ አይደለም</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">ወደ VR መግባት አይቻልም፣ የድረ-ገጽ ማረጋገጫ አልተፈቀደም</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">ወደ VR መግባት አይቻልም፡ %s</string>
+  <string name="morphe_oauth2_toast_reset">ከ\'Android VR\' ተወጥተዋል</string>
+  <string name="morphe_oauth2_toast_invalid">የ VR መግቢያ ማረጋገጫ ትክክል አይደለም፣ እባክዎ በድጋሚ ወደ VR ለመግባት ይሞክሩ</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken አቅራቢ</string>
+  <string name="morphe_potoken_provider_screen_summary">የማጫወት ችግሮችን ለመከላከል PoToken አቅራቢን ያዋቅሩ</string>
+  <string name="morphe_external_potoken_provider_title">የውጭ PoToken አቅራቢ</string>
+  <string name="morphe_external_potoken_provider_summary">"የውጭ PoToken minter በመጠቀም የቪዲዮ ማጫወቻ ችግሮችን ያስተካክላል (ሙከራ)
+
+የYouTube Premium ተጠቃሚ ከሆኑ ይህ ቅንብር ላያስፈልግ ይችላል"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"የውጫዊ PoToken minter በመጠቀም የቪዲዮ ማጫወቻ ችግሮችን ያስተካክላል (ሙከራ)
+
+ይህንን ባህሪ ለመጠቀም 'የቪዲዮ ስትሪሞችን አስመስል' የሚለውን ያጥፉ"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">ካልሰራ MicroG በግዳጅ ለመዝጋት ይሞክሩ</string>
+  <string name="morphe_external_potoken_provider_settings_summary">የPotHelper ቅንብሮችን ክፈት</string>
+  <string name="morphe_external_potoken_provider_about_summary">"ይህ ባህሪ በአሁኑ ጊዜ በልማት ላይ ነው እና ላይሰራ ይችላል
+
+PotHelperን ለማውረድ እዚህ ይንኩ"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ከአሁን በኋላ አይሰራም</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"በዚህ የPotHelper ስሪት ውስጥ የተካተተው ቶከን ከአሁን በኋላ አይሰራም
+
+የማጫወት ችግሩን ለማስተካከል 'የቪዲዮ ስትሪሞችን አስመስል' የሚለውን ያብሩ"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">አብራ</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">የመተግበሪያውን ስሪት አስመስል</string>
+  <string name="morphe_spoof_app_version_ai_hint">የቀድሞውን የመተግበሪያ ገጽታ እና አቀማመጥ ይመልሱ</string>
+  <string name="morphe_spoof_app_version_summary">የቆዩ የUI ባህሪያትን ለመመለስ የድሮ የመተግበሪያ ስሪት እየተጠቀሙ እንደሆነ ሰርቨሩ እንዲያስብ ያታልለዋል</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"የመተግበሪያው ስሪት ወደ አሮጌ ስሪት እንዲመስል ይደረጋል።
+
+ይህ የመተግበሪያውን ገጽታ እና ባህሪያት ይቀይረዋል፣ ነገር ግን ያልተጠበቁ የጎንዮሽ ጉዳቶች ሊከሰቱ ይችላሉ።
+
+በኋላ ቢጠፋ፣ የ UI ስህተቶችን ለመከላከል የመተግበሪያውን ዳታ ማጽዳት ይመከራል"</string>
+  <string name="morphe_spoof_app_version_target_title">የመተግበሪያ ስሪት ማስመሰያ ግብ</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">የመተግበሪያ ማደሻ ፍጥነት</string>
+  <string name="morphe_app_refresh_rate_default">መደበኛ</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">የማደሻ ፍጥነትን ይሽሩ</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">ሁልጊዜ</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">በቁመታዊ ማጫወቻ ጊዜ</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">የሙሉ ስክሪን ማጫወቻ</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">የቁመት እና የሙሉ ስክሪን ማጫወቻ</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">ፎንት</string>
+  <string name="morphe_custom_font_type_entry_default">መደበኛ</string>
+  <string name="morphe_custom_font_type_entry_system">የመሳሪያው ሲስተም ፎንት</string>
+  <string name="morphe_custom_font_file_title">ብጁ የፎንት ፋይል</string>
+  <string name="morphe_custom_font_file_summary">የTTF ወይም OTF ፎንት ፋይል ይምረጡ</string>
+  <string name="morphe_custom_font_file_invalid">የተመረጠው ፋይል TTF ወይም OTF የፎንት ዓይነት አይደለም</string>
+  <string name="morphe_custom_font_failed_to_load">ብጁ ፎንቱን መጫን አልተቻለም እና ተዘግቷል</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">የመሳሪያ አሞሌ</string>
+  <string name="morphe_toolbar_screen_summary">በመሳሪያ ባሩ ላይ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ይዘት</string>
+  <string name="morphe_settings_group_playback_title">ማጫወት</string>
+  <string name="morphe_settings_group_integrations_title">ቅንጅቶች</string>
+  <string name="morphe_settings_group_app_title">መተግበሪያ</string>
+  <string name="morphe_comments_screen_title">አስተያየቶች</string>
+  <string name="morphe_feed_screen_title">ፊድ</string>
+  <string name="morphe_player_screen_title">ማጫወቻ</string>
+  <string name="morphe_video_screen_title">ቪዲዮ</string>
+  <string name="morphe_general_title">ጠቅላላ</string>
+  <string name="morphe_navigation_screen_title">ግመና</string>
+  <string name="morphe_privacy_screen_title">ግላዊነት እና ሊንኮች</string>
+  <string name="morphe_morphe_settings_screen_title">ቅንብሮች እና ጥባቂ</string>
+  <string name="morphe_video_quality_category_title">ጥራት</string>
+  <string name="morphe_video_audio_category_title">ድምፅ</string>
+  <string name="morphe_video_picture_category_title">ምስል</string>
+  <string name="morphe_miniplayer_screen_title">ትንሽ ማጫወቻ</string>
+  <string name="morphe_appearance_title">ገጽታ</string>
+  <string name="morphe_comments_screen_summary">በ bình comments ክፍል ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
+  <string name="morphe_do_not_show_again">እንደገና አታሳይ</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

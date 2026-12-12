@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Berrabiarazi konfigurazioa amaitzeko</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Deskargak</string>
+  <string name="morphe_download_mode_title">Deskarga modu</string>
+  <string name="morphe_download_mode_entry_default">Lehenetsia</string>
+  <string name="morphe_download_mode_entry_in_app">Deskargatu aplikazioan</string>
+  <string name="morphe_download_mode_entry_external">Kanpoko deskargatzailea</string>
+  <string name="morphe_download_mode_entry_export">Dokumentuetara esportatu</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Bideo-fluxuak imitatu</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Konfiguratu bezeroen imitazioa erreprodukzio arazoak saihesteko</string>
+  <string name="morphe_spoof_video_streams_summary">"Erabiltzaile gehienentzat erreprodukzio arazoak konpontzen ditu, bideo-fluxu bateragarria eskatuz
+
+YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau behar"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Bideoak ez duten erreproduzitzen, kargatzen jarraitzen duten edo buffering-ean dauden, edo erreprodukzio errorea edo \"edukia ez dago eskuragarri\" mezua erakutsi duten kasuetan konpondu</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Ezin izan da bezeroen streamik lortu</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Lehenetsitako bezeroak ez dabil</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s behin eta berriz ez da funtzionatu, baina %2$s-k bai.
+
+%2$s bezero lehenetsia egin nahi duzu?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Aldatu</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Ezarpen hau desaktibatzeak erreprodukzio arazoak eragin ditzake</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView txalrarik dago edo ez dago instalatuta.
+
+Bideoak erreproduziteko Android System WebView behar da. Aktibatu eta eguneratu azken bertsiora.
+
+Sakatu AD to Android System WebView irekitzeko."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView bertsio zaharra da (%s bertsioa).
+
+Bideoak erreproduzitea huts egin dezake Android System WebView azken bertsiora eguneratu arte.
+
+Sakatu AD to Android System WebView irekitzeko."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ez dago instalatuta. Instalatu bideoak erreproduziteko arazoa konpontzeko</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Saiatu aktibatzen: Bideo-fluxuak imitatu &gt; Android VR saioa hasi</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Bezero lehenetsia</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Erabili QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Erabili QuackJS yt-dlp-ejs-en (WebView) ordez deobfuskazioa egiteko</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript motorraren scriptlet-ak</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodea WebView-ren JavaScript motorrean (V8)ra executezatuko da, sehailariaren JavaScripta kargatu aurretik
+
+Motorrak behar duten bezeroen bideo-fluxuak soilik deobfuskatu egingo ditu"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript motorraren scriptlet-ak huts egin dute: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Webgunearen orrialdeko scriptlet-ak</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web eta Mobile Web bezeroek streaming saioa lortzeko irekitzen duten webgune orrian exekutatzen den JavaScript kodea, orria kargatzen hasten denean
+
+Erro batzuek bezero hauen bideo streamak stopatu ditzake"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Behin exekutatzen da orrian, orria kargatzen hasten denean, orriaren playeraren aurretik
+// Erro bat jakinarazten da toast baten bidez. Berraktzak aplikazioa berrifiziatu
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Webgune orriaren scriptletak huts egin dute: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' sarrera</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-k saio bakarra eta berezia eskatzen du. Sakatu hemen jarraitzeko</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Une honetan \'Android VR\'-en saioa hasita dago</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ezaugarri hau erabiltzeko, aldatu \'Bezero lehenetsia\' \'Android VR\'-era</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE-k kontrolatzen du
+
+Sartze-fluxu zaharra erabiltzeko, desaktibu 'Google aplikazioetan saioa hasi'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-n saioa hasi bizi izan da</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-n saioa hastea konpondu ditzake erreprodukzio arazoak erabiltzaile batzuentzat
+
+Saioa hasteko, sakatu behean jarraitu"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Saioa amaitu</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Argibideak</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Aktibazio-kodea: %s
+
+1. Sakatu beheko \"Webgunea ireki\" botoia \"Gailu bat konektatu\" webgunea irekitzeko
+2. Itsatsi arbeletik (edo idatzi) goian agertzen den aktibazio-kodea
+3. Sartu Google-n eskatzen bazaizu. Kontu bat baino gehiago badituzu, aukeratu YouTube kontu hau
+4. Sakatu \"YouTube VR-i baimendu\" sarbidea
+5. \"Gailua konektatuta\" mezua agertu ondoren, itzuli aplikazio honetara"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Ezin izan da aktibazio-kodea sortu</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Ezin izan da autentifikazio-tokena sortu</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Saioa ongi hasi da</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentifikazioa gorde da
+
+• Morphe konfigurazioek ez dute Android VR autentifikazioa inportatu/esportatuko
+• Aplikazio hau 6 hilabetez erabili gabe badago, Googlek autentifikazio hau kenduko du
+• Google pasahitza aldatzen baduzu edo gailu hau Google ezarpenetatik kentzen baduzu, berriro saioa hasi beharko duzu"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Web bidean saioa hasi insurgents</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Aukeratua: saioa hasi YouTube webgunetan zure kontuarekin bideoaka izateko. Egun hemen jarraitzeko</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Unean YouTube webgunean saioa hasita dagozu</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Ezaugarri hau erabiltzeko, aldatu \'Bezero lehenetsia\' Web bezero batera</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">YouTube webgunean saioa hasi</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web bezeroek bideoak erreparatuta gabe edo YouTube webgunean saioa hasituta joku ditzakete
+
+• Saioa hasituta, kontu bat behar duten bideoak joku daitezke, adina mugatutako bideoak adibidez
+• Google-ren saioa hasten duten orria aplikazio honetan irekiko da
+• Saioa hasten dena joku ditzukezunen bideoak lortzeko soilik erabiltzen da
+• Saioa hasten dena gailu honetan soilik gordetzen da
+• Web bezero bakoitzak bere saioa du, hautatutako bezero lehenetsugarriarentzat
+
+Saioa hasteko, sakatu beheko jarraipena"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sarrera gorde da
+
+• Zure Morphe konfigurazioek ez dute YouTube webguneko sarrera inportatuko/esportatuko
+• Googlek sarrera amaituta, bideoak saioa hasi gabe joko dira berriro saioa hasi arte
+• Saioa itxilota, gailu honek ere YouTube webguneko saioa itxildu egingo du"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Web sarrera iraungi da, saiatu berriro saioa hasten</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube webguneko saioa itxita</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' eskuragarri ez da. Instalatu edo aktibatu saioa hasteko</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 une batez ez dago erabilgarri (APIak denbora gehiegi behar izan du)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' saioa iraungi da, saiatu berriro VR-n saioa hasten</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 une batez ez dago erabilgarri (egoera %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 une batez ez dago erabilgarri</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Ezin da VR-n saioa hasi, webguneko autentifikazioa ez da onartu</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Ezin da VR-n saioa hasi: %s</string>
+  <string name="morphe_oauth2_toast_reset">\'Android VR\'-en saioa amaitu da</string>
+  <string name="morphe_oauth2_toast_invalid">VR saio-tokena ez da baliozkoa, saiatu berriro VR-n saioa hasten</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken hornitzailea</string>
+  <string name="morphe_potoken_provider_screen_summary">Konfigura PoToken hornitzailea erreprodukzio arazoak saihesteko</string>
+  <string name="morphe_external_potoken_provider_title">Kanpoko PoToken hornitzailea</string>
+  <string name="morphe_external_potoken_provider_summary">"Kanpoko PoToken minter bat erabiliz erreprodukzio arazoak konpontzen ditu (Esperimentala)
+
+YouTube Premium erabiltzailea bazara, agian ez da ezarpen hau beharrezkoa"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Kanpoko PoToken minter bat erabiliz erreprodukzio arazoak konpontzen ditu (Esperimentala)
+
+Ezaugarri hau erabiltzeko, desaktibatu 'Bideo-fluxuak imitatu'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Ez badabil, saiatu MicroG behartuz geldiaraztea</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Ireki PotHelper konfigurazioa</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Ezaugarri hau garapenean dago une honetan eta agian ez dabil
+
+Sakatu hemen PotHelper deskargatzeko"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper-ek ez du gehiago funtzionatzen</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper bertsio honetan txertatutako tokena ez dabil gehiago
+
+Aktibatu 'Bideo-fluxuak imitatu' erreprodukzioa konpontzeko"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktibatu</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Aplikazio bertsioa imitatzea</string>
+  <string name="morphe_spoof_app_version_ai_hint">Apparen itxura eta diseinu zahagoa berreskuratu</string>
+  <string name="morphe_spoof_app_version_summary">Zerbitzariari bertsio zahar bat erabiltzen ari zarela pentsarazten dio, interfaze zaharren ezaugarriak berreskuratzeko</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Aplikazioaren bertsioa bertsio zaharrago batean imitatuko da.
+
+Honek aplikazioaren itxura eta ezaugarriak aldatuko ditu, baina ustekabeko ondorioak gerta daitezke.
+
+Gero desaktibatuz gero, UI akatsak saihesteko aplikazioaren datuak garbitzea gomendatzen da"</string>
+  <string name="morphe_spoof_app_version_target_title">Imitatzeko aplikazio bertsio helburua</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Aplikazioaren freskatze-tasa</string>
+  <string name="morphe_app_refresh_rate_default">Lehenetsia</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Gainidatzi freskatze-tasa</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Beti</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Erreprodukzioa zutik</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Erregengatzea pantaila osoan</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Erreprodukzioa zutik eta pantaila osoan</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Letra-tipoa</string>
+  <string name="morphe_custom_font_type_entry_default">Lehenetsia</string>
+  <string name="morphe_custom_font_type_entry_system">Gailuaren sistemako letra-tipoa</string>
+  <string name="morphe_custom_font_file_title">Letra-tipo fitxategi pertsonalizatua</string>
+  <string name="morphe_custom_font_file_summary">Hautatu TTF edo OTF letra-tipo fitxategi bat</string>
+  <string name="morphe_custom_font_file_invalid">Hautatutako fitxategia ez da TTF edo OTF letra-tipo bat</string>
+  <string name="morphe_custom_font_failed_to_load">Letra pertsonalizatua ezin izan da kargatu eta desaktibatu da</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Tresna-barra</string>
+  <string name="morphe_toolbar_screen_summary">Aukeratu zein osagai agertzen diren tresna-barran</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Edukia</string>
+  <string name="morphe_settings_group_playback_title">Erregengatzea</string>
+  <string name="morphe_settings_group_integrations_title">Integrazioak</string>
+  <string name="morphe_settings_group_app_title">Aplikazioa</string>
+  <string name="morphe_comments_screen_title">Komentarioak</string>
+  <string name="morphe_feed_screen_title">Feed-a</string>
+  <string name="morphe_player_screen_title">Erreprodukzioa</string>
+  <string name="morphe_video_screen_title">Bideoa</string>
+  <string name="morphe_general_title">Orokorra</string>
+  <string name="morphe_navigation_screen_title">Nabigazioa</string>
+  <string name="morphe_privacy_screen_title">Pribatutasuna &amp; estekak</string>
+  <string name="morphe_morphe_settings_screen_title">Konfigurazioa &amp; kopia</string>
+  <string name="morphe_video_quality_category_title">Kalitatea</string>
+  <string name="morphe_video_audio_category_title">Audikoa</string>
+  <string name="morphe_video_picture_category_title">Irudia</string>
+  <string name="morphe_miniplayer_screen_title">Miniplayer-a</string>
+  <string name="morphe_appearance_title">Itxura</string>
+  <string name="morphe_comments_screen_summary">Aukeratu zein osagai agertu behar diren iruzkinen atalean</string>
+  <string name="morphe_do_not_show_again">Ez erakutsi berriz</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

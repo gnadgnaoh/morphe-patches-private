@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xsb_settings_open">Settings</string>
+    <string name="xsb_title">SponsorBlock</string>
+    <string name="xsb_section_layout">Appearance</string>
+    <string name="xsb_section_segments">Change segment behavior</string>
+    <string name="xsb_section_general">General</string>
+    <string name="xsb_compact_title">Use compact Skip button</string>
+    <string name="xsb_compact_summary">Reduces the width of the Skip button to save space</string>
+    <string name="xsb_auto_hide_title">Automatically hide Skip button</string>
+    <string name="xsb_auto_hide_summary">Hides the Skip button after a few seconds instead of keeping it visible for the entire segment</string>
+    <string name="xsb_button_seconds_title">Skip button duration</string>
+    <string name="xsb_undo_toast_title">Show skip notification</string>
+    <string name="xsb_undo_toast_summary">Shows a notification when a segment is automatically skipped</string>
+    <string name="xsb_toast_seconds_title">Skip notification duration</string>
+    <string name="xsb_square_title">Use square layout</string>
+    <string name="xsb_square_summary">Uses square corners for SponsorBlock buttons and controls</string>
+    <string name="xsb_error_toast_title">Show connection error alerts</string>
+    <string name="xsb_error_toast_summary">Shows a notification when the SponsorBlock server is unavailable</string>
+    <string name="xsb_min_seconds_title">Minimum segment duration</string>
+    <string name="xsb_min_seconds_summary">Segments shorter than this value (in seconds) will not be shown or skipped</string>
+    <string name="xsb_api_url_title">Change API URL</string>
+    <string name="xsb_api_url_summary">The address SponsorBlock uses to make calls to the server</string>
+    <string name="xsb_seconds">%s seconds</string>
+    <string name="xsb_reset">Reset</string>
+    <string name="xsb_cancel">Cancel</string>
+    <string name="xsb_ok">OK</string>
+    <string name="xsb_behaviour_skip">Skip automatically</string>
+    <string name="xsb_behaviour_skip_once">Skip automatically once</string>
+    <string name="xsb_behaviour_manual">Show a Skip button</string>
+    <string name="xsb_behaviour_seekbar">Show in seekbar</string>
+    <string name="xsb_behaviour_ignore">Disable</string>
+    <string name="xsb_cat_sponsor">Sponsor</string>
+    <string name="xsb_cat_sponsor_desc">Paid promotion, paid referrals and direct advertisements. Not for self-promotion or free shout-outs to causes / creators / websites / products they like</string>
+    <string name="xsb_cat_selfpromo">Unpaid / Self Promotion</string>
+    <string name="xsb_cat_selfpromo_desc">Similar to Sponsor except for unpaid / self promotion. Includes sections about merchandise, donations, or information about who they collaborated with</string>
+    <string name="xsb_cat_interaction">Interaction Reminder (Subscribe)</string>
+    <string name="xsb_cat_interaction_desc">A short reminder to like, subscribe or follow them in the middle of content. If it is long or about something specific, it should instead be under self promotion</string>
+    <string name="xsb_cat_highlight">Highlight</string>
+    <string name="xsb_cat_highlight_desc">The part of the video that most people are looking for</string>
+    <string name="xsb_cat_intro">Intermission / Intro Animation</string>
+    <string name="xsb_cat_intro_desc">An interval without actual content. Could be a pause, static frame, or repeating animation. Does not include transitions containing information</string>
+    <string name="xsb_cat_outro">Endcards / Credits</string>
+    <string name="xsb_cat_outro_desc">Credits or when the YouTube endcards appear. Not for conclusions with information</string>
+    <string name="xsb_cat_preview">Preview / Recap</string>
+    <string name="xsb_cat_preview_desc">Collection of clips that show what is coming up or what happened in the video or in other videos of a series, where all information is repeated elsewhere</string>
+    <string name="xsb_cat_hook">Hook / Greetings</string>
+    <string name="xsb_cat_hook_desc">Narrated trailers for the upcoming video, greetings and goodbyes. Does not include sections that add additional content</string>
+    <string name="xsb_cat_filler">Tangent / Jokes</string>
+    <string name="xsb_cat_filler_desc">Tangential scenes or jokes that are not required to understand the main content of the video. Does not include sections providing context or background details</string>
+    <string name="xsb_cat_music_offtopic">Music: Non-Music Section</string>
+    <string name="xsb_cat_music_offtopic_desc">Only for use in music videos. Sections of music videos without music that are not already covered by another category</string>
+    <string name="xsb_connection_error">SponsorBlock is temporarily not available</string>
+    <string name="xsb_skip_button_compact">Skip</string>
+    <string name="xsb_skip_button_compact_highlight">Highlight</string>
+    <string name="xsb_skip_button_sponsor">Skip sponsor</string>
+    <string name="xsb_skip_button_selfpromo">Skip promo</string>
+    <string name="xsb_skip_button_interaction">Skip interact</string>
+    <string name="xsb_skip_button_highlight">Skip to highlight</string>
+    <string name="xsb_skip_button_intro_beginning">Skip intro</string>
+    <string name="xsb_skip_button_intro_middle">Skip intermission</string>
+    <string name="xsb_skip_button_intro_end">Skip intermission</string>
+    <string name="xsb_skip_button_outro">Skip outro</string>
+    <string name="xsb_skip_button_hook">Skip hook</string>
+    <string name="xsb_skip_button_preview_beginning">Skip preview</string>
+    <string name="xsb_skip_button_preview_middle">Skip preview</string>
+    <string name="xsb_skip_button_preview_end">Skip recap</string>
+    <string name="xsb_skip_button_filler">Skip tangent</string>
+    <string name="xsb_skip_button_nomusic">Skip non-music</string>
+    <string name="xsb_skipped_sponsor">Skipped sponsor</string>
+    <string name="xsb_skipped_selfpromo">Skipped self promotion</string>
+    <string name="xsb_skipped_interaction">Skipped annoying reminder</string>
+    <string name="xsb_skipped_highlight">Skipped to highlight</string>
+    <string name="xsb_skipped_intro_beginning">Skipped intro</string>
+    <string name="xsb_skipped_intro_middle">Skipped intermission</string>
+    <string name="xsb_skipped_intro_end">Skipped intermission</string>
+    <string name="xsb_skipped_outro">Skipped outro</string>
+    <string name="xsb_skipped_hook">Skipped hook</string>
+    <string name="xsb_skipped_preview_beginning">Skipped preview</string>
+    <string name="xsb_skipped_preview_middle">Skipped preview</string>
+    <string name="xsb_skipped_preview_end">Skipped recap</string>
+    <string name="xsb_skipped_filler">Skipped tangent</string>
+    <string name="xsb_skipped_nomusic">Skipped a non-music section</string>
+    <string name="xsb_skipped_multiple_segments">Skipped multiple segments</string>
+    <string name="xsb_reset_color">Reset color</string>
+    <string name="xsb_color_invalid">Invalid color</string>
+    <string name="xsb_color_dot_label">Color:</string>
+    <string name="xsb_about">About</string>
+    <string name="xsb_about_link">sponsor.ajay.app</string>
+    <string name="xsb_about_summary">"SponsorBlock is a crowdsourced database of video segments such as sponsors, intros, outros and reminders to subscribe. Segments are submitted and voted on by the community, and the database is open and free to download
+
+Only the first 4 characters of the SHA-256 hash of the ID of the video you watch are sent to the SponsorBlock API to get its segments"</string>
+    <string name="xsb_length_without_segments_title">Show video length without segments</string>
+    <string name="xsb_length_without_segments_summary">Subtracts all segments in total video duration shown on the seekbar</string>
+    <string name="xsb_section_create">Creating new segments</string>
+    <string name="xsb_create_segment_title">Show \'Create new segment\' button</string>
+    <string name="xsb_create_segment_summary">Adds a button to the video player allowing you to submit new SponsorBlock segments</string>
+    <string name="xsb_whitelist_title">Channel whitelist</string>
+    <string name="xsb_whitelist_current">Current channel:</string>
+    <string name="xsb_whitelist_add">Add to whitelist</string>
+    <string name="xsb_whitelist_remove">Remove</string>
+    <string name="xsb_whitelist_header">Whitelisted channels</string>
+    <string name="xsb_whitelist_empty">No channels whitelisted</string>
+    <string name="xsb_whitelist_added">Channel added to whitelist</string>
+    <string name="xsb_whitelist_removed">Channel removed from whitelist</string>
+    <string name="xsb_enabled_title">Enable SponsorBlock</string>
+    <string name="xsb_enabled_summary">SponsorBlock is a crowdsourced system for skipping annoying parts of YouTube videos</string>
+    <string name="xsb_track_title">Enable skip count tracking</string>
+    <string name="xsb_track_summary">Sends skip counts to the SponsorBlock leaderboard to track how much time is saved</string>
+    <string name="xsb_user_id_title">Your private user ID</string>
+    <string name="xsb_user_id_summary">This should be kept private. This is like a password and should not be shared with anyone. If someone has this, they can impersonate you</string>
+    <string name="xsb_user_id_invalid">Private user ID must be at least 30 characters long</string>
+    <string name="xsb_whitelist_toast_title">Notify on whitelisted channel</string>
+    <string name="xsb_whitelist_toast_summary">Shows a notification when SponsorBlock is disabled for a whitelisted channel</string>
+    <string name="xsb_whitelisted_toast">SponsorBlock disabled for this channel</string>
+    <string name="xsb_ie_title">Import / Export settings</string>
+    <string name="xsb_ie_summary">Your SponsorBlock JSON configuration that can be imported / exported to Morphe and other SponsorBlock platforms</string>
+    <string name="xsb_import_ok">Settings imported successfully</string>
+    <string name="xsb_import_failed">Failed to import: %s</string>
+    <string name="xsb_export_warning">"Your settings contain a private SponsorBlock user ID.
+
+Your user ID is like a password, and it should never be shared"</string>
+    <string name="xsb_stats_title">Stats</string>
+    <string name="xsb_stats_failure">Stats are temporarily not available (API is down)</string>
+    <string name="xsb_stats_loading">Loading…</string>
+    <string name="xsb_stats_disabled">SponsorBlock is disabled</string>
+    <string name="xsb_stats_username">Your username: &lt;b>%s&lt;/b></string>
+    <string name="xsb_stats_username_change">Tap here to change your username</string>
+    <string name="xsb_stats_username_changed">Username successfully changed</string>
+    <string name="xsb_stats_reputation">Your reputation is &lt;b>%.2f&lt;/b></string>
+    <string name="xsb_stats_submissions">You\'ve created &lt;b>%s&lt;/b> segments</string>
+    <string name="xsb_stats_submissions_summary">Tap here to view your segments</string>
+    <string name="xsb_stats_saved_zero">SponsorBlock leaderboard</string>
+    <string name="xsb_stats_saved">You\'ve saved people from &lt;b>%s&lt;/b> segments</string>
+    <string name="xsb_stats_saved_summary_zero">Tap here to see the global stats and top contributors</string>
+    <string name="xsb_stats_saved_summary">That\'s &lt;b>%s&lt;/b> of their lives.&lt;br>Tap here to see the leaderboard</string>
+    <string name="xsb_stats_hour">%1$s hours %2$s minutes</string>
+    <string name="xsb_stats_minute">%1$s minutes %2$s seconds</string>
+    <string name="xsb_stats_second">%s seconds</string>
+    <string name="xsb_ie_import">Import</string>
+    <string name="xsb_ie_copy">Copy</string>
+    <string name="xsb_ie_copied">Copied</string>
+    <string name="xsb_ie_note">The channel whitelist and the skipped segments counter are kept inside YouTube and are not part of this export</string>
+    <string name="xsb_user_id_save_failed">Could not save the private user ID. Try again.</string>
+    <string name="xsb_create_new_segment_step_title">Time adjustment step</string>
+    <string name="xsb_create_new_segment_step_summary">Seek amount of the time adjustment buttons (in milliseconds)</string>
+    <string name="xsb_create_new_segment_step_invalid">Value must be a positive number</string>
+    <string name="xsb_guidelines_title">Submission guidelines</string>
+    <string name="xsb_guidelines_summary">Guidelines contain rules and tips for creating new segments</string>
+    <string name="xsb_guidelines_popup_title">Follow the guidelines</string>
+    <string name="xsb_guidelines_popup_content">Read the SponsorBlock guidelines before creating new segments</string>
+    <string name="xsb_guidelines_popup_already_read">Already read</string>
+    <string name="xsb_guidelines_popup_open">Show me</string>
+    <string name="xsb_skip_button_unsubmitted">Skip segment</string>
+    <string name="xsb_skipped_unsubmitted">Skipped unsubmitted segment</string>
+    <string name="xsb_submit_failed_invalid">Unable to submit segment: %s</string>
+    <string name="xsb_submit_failed_timeout">SponsorBlock is temporarily down</string>
+    <string name="xsb_submit_failed_unknown_error">Unable to submit segment (status: %1$s %2$s)</string>
+    <string name="xsb_submit_failed_rate_limit">Unable to submit segment. Rate Limited (too many from the same user or IP)</string>
+    <string name="xsb_submit_failed_forbidden">Cannot submit the segment: %s</string>
+    <string name="xsb_submit_failed_duplicate">"Cannot submit the segment.
+Already exists"</string>
+    <string name="xsb_submit_succeeded">Segment submitted successfully</string>
+    <string name="xsb_new_segment_choose_category">Choose the segment category</string>
+    <string name="xsb_new_segment_disabled_category">Category is disabled in settings. Enable category to submit</string>
+    <string name="xsb_new_segment_title">New SponsorBlock segment</string>
+    <string name="xsb_new_segment_mark_time_as_question">Set %s as the start or end of a new segment?</string>
+    <string name="xsb_new_segment_mark_start">Start</string>
+    <string name="xsb_new_segment_mark_end">End</string>
+    <string name="xsb_new_segment_now">Now</string>
+    <string name="xsb_new_segment_time_start">Time the segment begins at</string>
+    <string name="xsb_new_segment_time_end">Time the segment ends at</string>
+    <string name="xsb_new_segment_confirm_title">Are the times correct?</string>
+    <string name="xsb_new_segment_confirm_content">"The segment is from
+
+%1$s
+to
+%2$s
+
+(%3$s)
+
+Ready to submit?"</string>
+    <string name="xsb_new_segment_confirm_submit">Submit</string>
+    <string name="xsb_new_segment_start_is_before_end">Start must be before the end</string>
+    <string name="xsb_new_segment_mark_locations_first">First mark a location on the time bar</string>
+    <string name="xsb_new_segment_preview_segment_first">Preview the segment, and ensure it skips smoothly</string>
+    <string name="xsb_new_segment_edit_by_hand_title">Edit timing of segment manually</string>
+    <string name="xsb_new_segment_edit_by_hand_content">Do you want to edit the timing for the start or end of the segment?</string>
+    <string name="xsb_new_segment_edit_by_hand_parse_error">Invalid time given</string>
+    <string name="xsb_new_segment_highlight_title">Submit highlight</string>
+    <string name="xsb_new_segment_highlight_content">"Is the highlight time correct?
+
+%s
+
+If you\'re not submitting a highlight, tap Cancel and mark the second location"</string>
+    <string name="xsb_new_segment_highlight_submit">Submit highlight</string>
+    <string name="xsb_submit_missing_user_id">No private user ID. Open XES SEX → SponsorBlock and turn on Create new segments or the voting button once.</string>
+    <string name="xsb_submit_not_ready">Cannot submit yet: the video length or ID is not known. Play the video for a moment and try again.</string>
+    <string name="xsb_stats_self_saved">You\'ve skipped &lt;b>%s&lt;/b> segments</string>
+    <string name="xsb_stats_self_saved_summary">That\'s &lt;b>%s&lt;/b></string>
+    <string name="xsb_stats_self_saved_reset_title">Reset skipped segments counter?</string>
+    <string name="xsb_channel_whitelist_title">Channel whitelist</string>
+    <string name="xsb_channel_whitelist_summary">SponsorBlock is disabled for whitelisted channels</string>
+    <string name="xsb_whitelist_save_failed">Could not save the channel list. Open XES SEX once, then try again.</string>
+    <string name="xsb_save_failed">Could not save. Try again.</string>
+    <string name="xsb_voting_button_title">Show voting button</string>
+    <string name="xsb_voting_button_summary">Adds a button to upvote or downvote segments</string>
+    <string name="xsb_offline_segments_title">Save segments of downloaded videos</string>
+    <string name="xsb_offline_segments_summary">Allows skipping segments of downloaded videos while offline</string>
+    <string name="xsb_vote_failed_timeout">Unable to vote for segment (API timed out)</string>
+    <string name="xsb_vote_failed_unknown_error">Unable to vote for segment (status: %1$s %2$s)</string>
+    <string name="xsb_vote_failed_forbidden">Unable to vote for segment: %s</string>
+    <string name="xsb_vote_upvote">Upvote</string>
+    <string name="xsb_vote_downvote">Downvote</string>
+    <string name="xsb_vote_category">Change category</string>
+    <string name="xsb_vote_no_segments">There are no segments to vote for</string>
+    <string name="xsb_vote_segment_time_to_from">%1$s to %2$s</string>
+    <string name="xsb_button_seconds_summary">Set how long the Skip buttons remains visible</string>
+    <string name="xsb_toast_seconds_summary">Set how long the undo notification remains visible</string>
+    <string name="xsb_min_seconds_invalid">Invalid time duration</string>
+    <string name="xsb_api_url_invalid">API URL is invalid</string>
+    <string name="xsb_api_url_changed">API URL changed</string>
+    <string name="xsb_api_url_reset">API URL reset</string>
+    <string name="xsb_ie_summary_warning">"Your SponsorBlock JSON configuration that can be imported / exported to Morphe and other SponsorBlock platforms
+
+This includes your private user ID. Be sure to share this wisely"</string>
+    <string name="xsb_export_warning_dismiss">Do not show again</string>
+    <string name="xsb_connection_error_timeout">SponsorBlock is temporarily not available (API timed out)</string>
+    <string name="xsb_connection_error_status">SponsorBlock is temporarily not available (status %s)</string>
+    <string name="xsb_music_toast_title">Show skip notification</string>
+</resources>

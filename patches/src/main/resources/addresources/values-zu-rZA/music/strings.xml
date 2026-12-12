@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Amazwi engoma</string>
+  <string name="morphe_advanced_screen_title">Okuthuthukile</string>
+  <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Khumbula isimo sokuphinda</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Shintsha isitayela, izinkinobho nemigesto ze-miniplayer</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Ikhombisa iculo olulalelayo esimo sephrofayili yakho yomsebenzisi we-Discord</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Ukuphakama okukhulu</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Nciphisa umsindo ongahlelekile ngokuzenzakalelayo</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Kunqanda ukuphakama ku +2 dB. Ukuphakama okukhulu kunalokhu ngaphandle kwalokhu kudinga ukuqinisekiswa</string>
+  <string name="morphe_music_smart_loudness_song_boost">Ukukhulisa ivolume yengoma</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Icelela ukuvuselelwa kokuphakama kwesignali ukuya kwizikhathi ezimbili (+6 dB). Ukukhulisa kakhulu kungabangela ukucutshungiswa kwemisindo (clipping), ikakhulukazi emculweni omiselele.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Khulisa zonke izingoma ngo %s%%? Ukukhulisa kakhulu kungabangela ukucutshungiswa kwemisindo nokuguquka kwayo. Umzvala omkhulu ungalimaza ukuzwa kwakho, izikhulumi kanye neheadphones.</string>
+</resources>

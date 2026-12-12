@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Тохиргоог дуусгахын тулд дахин ачаална уу</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Татаж авах</string>
+  <string name="morphe_download_mode_title">Татах горим</string>
+  <string name="morphe_download_mode_entry_default">Үндсэн</string>
+  <string name="morphe_download_mode_entry_in_app">Апп дотор татах</string>
+  <string name="morphe_download_mode_entry_external">Гадаад татах программ</string>
+  <string name="morphe_download_mode_entry_export">Баримт бичиг руу экспортлох</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Видео урсгалыг дуурайх</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Тоглуулах үеийн алдаанаас сэргийлэхийн тулд клиентийн хуурамч дүрслэлийг тохируулах</string>
+  <string name="morphe_spoof_video_streams_summary">"Тохиромжтой видео урсгалыг хүсэж, ихэнх хэрэглэгчдийн тоглуулах асуудлыг засна
+
+Хэрэв та YouTube Premium хэрэглэгч бол энэ тохиргоо шаардлагагүй байж болно"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Тоглогдохгүй, тасралдсаар эсвэл ачаалж байгаа, эсвэл тоглуулах алдаа болон \'агуулга олдохгүй\' гэсэн алдаа зааж буй видеонуудыг засна</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Клиент стриймүүдийг татаж авж чадсангүй</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Үндсэн клиент ажиллахгүй байна</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s дарааллан хэд хэдэн удаа ажиллаж чадсангүй, харин %2$s ажилласан байна.
+
+%2$s-ийг үндсэн клиент болгох уу?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Сэлгэх</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Энэ тохиргоог унтраах нь тоглуулалтын алдаа үүсгэж болзошгүй</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView унтраагдсан эсвэл суuriгдсангүй.
+
+Видеог тоглуулахын тулд Android System WebView шаардлагатай. Үүнийг асааж, хамгийн сүүлийн хувилбар руу шинэчлээрэй.
+
+Android System WebView-ийг нээхийн тулд OK дээр дарна уу."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ийн хувилбар хуучирсан байна (%s).
+
+Android System WebView-ийг хамгийн сүүлийн хувилбар руу шинэчлэх хүртэл видео тоглуулалт амжилтгүй болж магадгүй.
+
+Android System WebView-ийг нээхийн тулд OK дээр дарна уу."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView суулгаагүй байна. Видеог тоглуулахын тулд суулгаарай</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Дараах тохиргоог идэвхжүүлж үзнэ үү: Видео стрийм дуурайх &gt; Android VR-т нэвтрэх</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Үндсэн клиент</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS ашиглах</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Деобфускаци хийхэд yt-dlp-ejs (WebView)-ийн оронд QuackJS ашиглах</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript engine-ий скриптлетүүд</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"WebView-ийн JavaScript engine (V8)-д тоглуулагчийн JavaScript ачаалагдахаас өмнө ажиллах JavaScript код
+
+Engine нь зөвхөн шаардлагатай клиентүүдийн видео урсгалыг деобфускаци хийнэ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript engine-ий скриптлетүүд амжилтгүй боллоо: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Вэб хуудасны скриптлэтүүд</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Веб болон Мобайл Веб клиентууд стриминг сесс авахын тулд нээдэг веб хуудсыг ачаалах явцад ажиллах JavaScript код
+
+Алдаа гарвал эдгээр клиентийн видео стрим зогсох可能性があります"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Хуудас ачаалах эхлэлд, тоглуулагчаас өмнө хуудас бүр дээр нэг удаа ажиллана
+// Алдааг мэдэгдлээр харуулна. Өөрчлөлтийн дараа апп-ыг дахин ачаална
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб хуудасны скриптлетүүд амжилтгүй боллоо: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\'-ээр нэвтрэх</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-т тусад нь нэвтрэх шаардлагатай. Үргэлжлүүлэхийн тулд энд дарна уу</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Одоогоор \'Android VR\'-т нэвтэрсэн байна</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Энэ функцийг ашиглахын тулд \'Default client\'-ийг \'Android VR\' болгож өөрчилнө үү</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE-ээр удирдагдана
+
+Хуучин нэвтрэх процессыг ашиглахын тулд 'Sign in to Google apps'-ийг идэвхгүй болгоно уу"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-т нэвтрэх</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-т нэвтрэх нь зарим хэрэглэгчдийн тоглуулалтын асуудлыг шийдвэрлэх боломжтой
+
+Нэвтрэхийн тулд доорх үргэлжлүүлэх товчийг дарна уу"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Гарах</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Зааварчилгаа</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Идэвхжүүлэлтийн код: %s
+
+1. \"Төхөөрөмж холбох\" вэбсайтыг нээхийн тулд доорх 'Вэбсайт нээх' дээр дарна уу
+2. Дээрх идэвхжүүлэлтийн кодыг хуулж тавина уу (эсвэл гараар бичнэ үү)
+3. Шаардлагатай бол Google-д нэвтэрнэ үү. Хэрэв танд олон бүртгэл байгаа бол энэхүү YouTube бүртгэлийг сонгоно уу
+4. 'YouTube VR'-д зөвшөөрөл олгох дээр дарна уу
+5. 'Төхөөрөмж холбогдлоо' гэсэн мэдээлэл гарсны дараа энэ аппликейшн руу буцна уу"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Идэвхжүүлэлтийн код олгоход алдаа гарлаа</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Баталгаажуулалтын токен олгоход алдаа гарлаа</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Амжилттай нэвтэрлээ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Баталгаажуулалт хадгалагдлаа
+
+• Таны Morphe тохиргоо Android VR баталгаажуулалтыг импортлах/экспортлохгүй
+• Хэрэв энэ аппликейшнийг 6 сарын турш ашиглаагүй бол Google энэ баталгаажуулалтыг устгах болно
+• Хэрэв та Google нууц үгээ сольсон эсвэл Google тохиргооноосоо энэ төхөөрөмжийг хассан бол дахин нэвтрэх шаардлагатай болно"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Вебээр нэвтрэх</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Сонголттой: Өөрийн бүртгэлээр видео үзэхийн тулд YouTube вэбсайтад нэвтрэнэ үү. Үргэлжлүүлэхийн тулд энд дарна уу</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Одоогоор YouTube вебсайтад нэвтэрсэн байна</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Энэ функцийг ашиглахын тулд \'Үндсэн клиент\'-ийг Веб клиент болгон өөрчилнө үү</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">YouTube вебсайтад нэвтрэх</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Веб клиентүүд видеог нэвтрээгүйгээр эсвэл YouTube вебсайтад нэвтэрсэн төлөвт тоглуулах боломжтой
+
+• Нэвтэрсэн тохиолдолд насны хязгаарлалттай видео зэрэг бүртгэл шаардсан видеог тоглуулж болно
+• Google-ийн нэвтрэх хуудас энэ апп дотор нээгдэнэ
+• Нэвтрэх үйлдлийг зөвхөн таны тоглуулах видеог авахын тулд ашиглана
+• Нэвтрэх мэдээллийг зөвхөн энэ төхөөрөмж дээр хадгална
+• Сонгосон үндсэн клиент бүрт өөрийн гэсэн нэвтрэлт байна
+
+Нэвтрэхийн тулд доорх үргэлжлүүлэх товчийг дарна уу"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Нэвтрэлт хадгалагдлаа
+
+• Таны Morphe тохиргоо нь YouTube вэб сайтын нэвтрэлтийг импортлох/экспортлохгүй
+• Хэрэв Google нэвтрэлтийг дуусгавал, та дахин нэвтрэх хүртэл видеонууд нэвтрээгүй төлөвт тоглогдоно
+• Гарцах нь энэ төхөөрөмжийг YouTube вэб сайтаас мөн гаргадаг"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Вэб нэвтрэлт дууссан тул дахин нэвтрэхийг оролдоно уу</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube вэб сайтаас гарсан</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' олдохгүй байна. Нэвтрэхийн тулд үүнийг суулгах эсвэл идэвхжүүлнэ үү</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 түр хугацаагаар боломжгүй байна (API-ийн хугацаа дууссан)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' нэвтрэлтийн хугацаа дууслаа, VR-т дахин нэвтрэхийг оролдоно уу</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 түр хугацаагаар боломжгүй байна (төлөв %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 түр хугацаагаар боломжгүй байна</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">VR-т нэвтэрч чадсангүй, вебсайтын баталгаажуулалт зөвшөөрөгдөөгүй байна</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">VR-т нэвтэрч чадсангүй: %s</string>
+  <string name="morphe_oauth2_toast_reset">\'Android VR\'-ээс гарлаа</string>
+  <string name="morphe_oauth2_toast_invalid">VR нэвтрэх токен хүчингүй байна, VR-т дахин нэвтрэхийг оролдоно уу</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken нийлүүлэгч</string>
+  <string name="morphe_potoken_provider_screen_summary">Тоглуулах үеийн алдаанаас сэргийлэхийн тулд PoToken нийлүүлэгчийг тохируулна уу</string>
+  <string name="morphe_external_potoken_provider_title">Гадаад PoToken нийлүүлэгч</string>
+  <string name="morphe_external_potoken_provider_summary">"Гадаад PoToken minter ашиглан тоглолтын алдааг засна (Туршилттай)
+
+Хэрэв та YouTube Premium хэрэглэгч бол энэ тохиргоо шаардлагагүй байж магадгүй"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Гадаад PoToken minter ашиглан тоглуулах алдааг засах (Туршилтын)
+
+Энэхүү функцийг ашиглахын тулд 'Видео урсгалыг хуурах' тохиргоог унтраана уу"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Хэрэв ажиллахгүй бол MicroG-ийг албадан хааж үзнэ үү</string>
+  <string name="morphe_external_potoken_provider_settings_summary">PotHelper тохиргоог нээх</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Энэхүү функц нь одоогоор хөгжүүлэлтийн шатандаа байгаа тул ажиллахгүй байж магадгүй
+
+PotHelper татахын тулд энд дарна уу"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper-ийн хугацаа дууссан</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper-ийн энэ хувилбарт суурилуулсан токен ажиллахаа больсон
+
+Тоглуулалтыг засахын тулд 'Видео урсгалыг хуурах' тохиргоог асаана уу"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Асаах</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Аппликейшны хувилбарыг хууран мэхлэх</string>
+  <string name="morphe_spoof_app_version_ai_hint">Аппликейшны хуучин төрх болон бүтцийг сэргээх</string>
+  <string name="morphe_spoof_app_version_summary">Хуучин UI функцуудыг сэргээхийн тулд таныг аппликейшны хуучин хувилбар ашиглаж байна гэж серверт итгүүлнэ</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Аппликейшны хувилбарыг хуучин хувилбар болгон хууран мэхлэнэ.
+
+Энэ нь аппликейшны харагдац болон функцийг өөрчлөх боловч тодорхойгүй гаж нөлөө гарч болзошгүй.
+
+Хэрэв дараа нь унтраавал UI алдаанаас урьдчилан сэргийлэхийн тулд аппликейшны өгөгдлийг устгахыг зөвлөж байна"</string>
+  <string name="morphe_spoof_app_version_target_title">Аппликейшны хувилбарыг хуурах</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Аппликейшны шинэчлэлтийн хурд</string>
+  <string name="morphe_app_refresh_rate_default">Үндсэн</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Шинэчлэлтийн хурдыг өөрчлөх</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Үргэлж</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Босоо тоглуулах үед</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Тоглуулалтыг бүтэн дэлгэцээр</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Тоглуулалтыг босоо болон бүтэн дэлгэцээр</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Фонт</string>
+  <string name="morphe_custom_font_type_entry_default">Үндсэн</string>
+  <string name="morphe_custom_font_type_entry_system">Төхөөрөмжийн системийн фонт</string>
+  <string name="morphe_custom_font_file_title">Өөрийн фонт файл</string>
+  <string name="morphe_custom_font_file_summary">TTF эсвэл OTF фонт файл сонгоно уу</string>
+  <string name="morphe_custom_font_file_invalid">Сонгосон файл нь TTF эсвэл OTF фонт биш байна</string>
+  <string name="morphe_custom_font_failed_to_load">Загвар фонтыг ачаалж чадсангүй тул унтраалаа</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Баруулбаар</string>
+  <string name="morphe_toolbar_screen_summary">Баруулбаар дээр аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Агуулга</string>
+  <string name="morphe_settings_group_playback_title">Тоглуулах</string>
+  <string name="morphe_settings_group_integrations_title">Интеграци</string>
+  <string name="morphe_settings_group_app_title">Аппликейшн</string>
+  <string name="morphe_comments_screen_title">Сэтгэгдэл</string>
+  <string name="morphe_feed_screen_title">Мэдээ</string>
+  <string name="morphe_player_screen_title">Тоглуулагч</string>
+  <string name="morphe_video_screen_title">Видео</string>
+  <string name="morphe_general_title">Ерөнхий</string>
+  <string name="morphe_navigation_screen_title">Навигаци</string>
+  <string name="morphe_privacy_screen_title">Нууцлал &amp; холбоосууд</string>
+  <string name="morphe_morphe_settings_screen_title">Тохиргоо &amp; нөөцлөлт</string>
+  <string name="morphe_video_quality_category_title">Чанар</string>
+  <string name="morphe_video_audio_category_title">Аудио</string>
+  <string name="morphe_video_picture_category_title">Дүрс</string>
+  <string name="morphe_miniplayer_screen_title">Мини тоглуулагч</string>
+  <string name="morphe_appearance_title">Гадаад төрх</string>
+  <string name="morphe_comments_screen_summary">Сэтгэгдлийн хэсэгт аль бүрэлдэхүүн хэсгүүдийг харуулахыг сонгоно уу</string>
+  <string name="morphe_do_not_show_again">Дахин бүү харуулаарай</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

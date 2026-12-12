@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Dest pê bike ku sazkirinê temam bike</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Daxizandin</string>
+  <string name="morphe_download_mode_title">Moda daxizandinê</string>
+  <string name="morphe_download_mode_entry_default">Bixweber</string>
+  <string name="morphe_download_mode_entry_in_app">Di hundurê appê de download bike</string>
+  <string name="morphe_download_mode_entry_external">Downloaderê derve</string>
+  <string name="morphe_download_mode_entry_export">Bidere belgeyan</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Sextekirina streamên vîdyoyê</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Sextekirina klyentê mîheng bike da ku pirsgirêkên lîstinê nebin</string>
+  <string name="morphe_spoof_video_streams_summary">"Pirsgirêkên lîstinê ji bo piraniya bikarhêneran bi daxwazkirina streamek vîdyoyê ya lihevhatî çareser dike
+
+Heke hûn bikarhênerê YouTube Premium bin, dibe ku ev mîheng ne hewce be"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Vîdyoyên ku nayên lîstkirin, berdewam dikin barkirin an buffering, yan jî şaşiyên lîstkirinê an \'naverok bernivîst nîn e\' nîşan didin çareser dike</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Ji klyenta streamên vîdyoyê tu stream nehat wergirtin</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Klîyentê default naçale</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s çend caran bi rêz nabû, lê %2$s bû.
+
+%2$s bike klîyentê default?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Guherîne</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Girtina vê mîhengê dibe ku bibe sedema pirsgirêkan di lîstina vîdyoyan de</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView hati veşartin an nehati sazkirin.
+
+Ji bo lîstkirina vîdyoyê Android System WebView pêwîst e. Wê veke û nû bikeye vêersiyona herî dawî.
+
+Ji bo vekirina Android System WebView li OK bitikîne."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView kevn e (versiyona %s).
+
+Heta Android System WebView neyê nûkirin, dibe ku lîstkirina vîdyoyê bi ser nekeve.
+
+Ji bo vekirina Android System WebView li OK bitikîne."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView nehati sazkirin. Ji bo çareserkirina lîstkirina vîdyoyê wê sazkirin</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Biceribîne: Sextekirina streamên vîdyoyê > Têketina Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Klyenta xwerû</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS bikar bîne</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Ji bo deobfuscation-ê, li şûma yt-dlp-ejs (WebView) QuackJS bikar bîne</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skrîptletên motora JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Koda JavaScript di motora JavaScript a WebView (V8) de tên xebitandin, berî ku JavaScript a playerî were barkirin
+
+Motor tenê streamên vîdyoyê yên wan klîyentan deobfuscate dike ku hewcedariya wan bi vê yekê heye"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skrîptletên motora JavaScript bi ser neketin: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptletên rûpela malperê</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Koda JavaScript di rûpela websaytê de ku klîyentên Web û Mobile Web vedikin ji bo girtina şansê streaming, gava rûpel dest bi barkirinê dike, tê xebitandin
+
+Xeletek dikare streamingên vîdyoyê yên van klîyentan rawestîne"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Di her rûpelê de carekê, gava rûpel dest bi barkirinê dike, berî playerê rûpelî tê xebitandin
+// Xeletek di notificationekê de tê nîşandan. Piştî guhertinekê appê dubare veke
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptletên rûpela websaytê bi ser neketin: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Têketina \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' têketineke cuda dixwaze. Ji bo berdewamkirinê li vir bitikîne</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Niha li \'Android VR\' têketî ye</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ji bo bikaranîna vê taybetmendiyê, \'Klyenta xwerû\' bike \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ji hêla MicroG-RE ve tê kontrolkirin
+
+Ji bo bikaranîna şêwaza têketina kevneşopî, 'Di aplikasyonên Google de têkeve' bêkar bike"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Li \'Android VR\' têkeve</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Têketina 'Android VR' dikare ji bo hin bikarhêneran pirsgirêkên lîstinê çareser bike
+
+Ji bo têketinê, li jêr bitikîne 'Berdewam bike'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Derkeve</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Rêberî</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Koda aktivasyonê: %s
+
+1. Li jêr 'Malperê veke' bitikîne da ku malpera 'Cihaz girêde' veke
+2. Koda aktivasyonê ya li jor tê nîşandan ji clipboardê pêve bike (an bi destan binivîse)
+3. Heke hat xwestin, têkeve Google. Heke çend hesabên te hebin, vê hesaba YouTube hilbijêre
+4. Li 'Destûrê bide YouTube VR' bitikîne
+5. Piştî gihîştina peyama 'Cihaz girêdayî ye', vegere vê serlêdanê"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Derxistina koda aktivasyonê neserket</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Derxistina tokena rastandinê neserket</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Bi serkeftî hat têketin</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Rastandin hat tomarkirin
+
+• Mîhengên Morphe rastandina Android VR import/export nakin
+• Heke ev serlêdan 6 mehan neyê bikaranîn, Google dê vê rastandinê rake
+• Heke şîfreya Google-a xwe biguherînî an vê alavê ji mîhengên Google-ê rakî, wê demê divê tu dîsa têkevî"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Têketina webê</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Hêvîdar: ji bo ku hûn vîdyoyan bi hesabê xwe lêbidin, di malpera YouTube de têketin bikin. Ji bo berdewamkirinê li vir bitikînin</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Niha di malperê YouTube de têketin kiriye</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Ji bo bikaranîna vê taybetmendiyê, \'Klyenta xwerû\' bike klyenteke Web</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Di malperê YouTube de têkeve</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Klîyentên web vîdyoyan bêyî têketinê, an jî bi têketina malpera YouTube dilîzin
+
+• Bi têketinê, vîdyoyên ku hesab pêwîst in dikarin bê lîzkirin, wekî vîdyoyên bi sînorên temen
+• Rûpela têketina Google di vê aplikasyonê de vedibe
+• Têketin tenê ji bo girtina vîdyoyên ku hûn dilîzin tê bikaranîn
+• Têketin tenê li ser vê amûrê têne pak kirin
+• Her klîyentek web têketina xwe ya taybet heye, ji bo klîyentê pêşîn ê hatî hilbijartin
+
+Ji bo têketinê, li jêr li ser berdewam bikin"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Têketin hatlekirin
+
+• Mîhengên Morphe yên we nayên veguhastin/derxistin ji malpera YouTube
+• Ger Google têketinê bi dawî bike, vîdyo bêyî têketinê tên lîstkirin heta ku hûn dîsa têkevin
+• Derketina ji têketinê her wiha vê amûrê ji malpera YouTube derdixe"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Têketina web qediya, hewl bidin dîsa têkevin</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Ji malpera YouTube derketin</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' bernivîs nîne. Ji bo têketinê wê install bikin yan jî çalak bikin</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 niha bi demkî ne amade ye (dema API qediya)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">Têketina \'Android VR\' qediya, dîsa hewl bidin ku li VR-ê têkevin</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 bi demî neyê gihîştin (statû %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 niha bi demkî ne amade ye</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Nikare li VR-ê bikeve: rastandina malperê nehat pejirandin</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Nikare li VR-ê bikeve: %s</string>
+  <string name="morphe_oauth2_toast_reset">Ji \'Android VR\' derketî</string>
+  <string name="morphe_oauth2_toast_invalid">Tokena rastandina VR nederbasdar e, dîsa li VR-ê têkevin</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">Pêşkêşkerê PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">Pêşkêşkerê PoToken saz bikin ji bo pêşîlêgirtina pirsgirêkên lîstinê</string>
+  <string name="morphe_external_potoken_provider_title">Pêşkêşkerê PoToken ê derveyî</string>
+  <string name="morphe_external_potoken_provider_summary">"Pirsgirêkên lîstinê bi karanîna minterek PoToken a derve çareser dike (Ezmûnî)
+
+Heke hûn bikarhênerek YouTube Premium in, dibe ku ev mîheng ne pêwîst be."</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Pirsgirêkên lîstinê bi karanîna çêkerek PoToken a derveyî çareser dike (Ezmûnî)
+
+Ji bo bikaranîna vê taybetmendiyê, neçalak bike 'sextekirina streamên vîdyoyê'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Heke ew nexebite, hewl bidin ku MicroG bi zorê bigirin.</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Mîhengên PotHelper vekin.</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Ev taybetmendî niha di bin pêşveçûnê de ye û dibe ku nexebite
+
+Ji bo dakêşana PotHelper li vir bikirtînin."</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper êdî naxebite</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Tokenê ku di vê versiyona PotHelper de hatî avakirin êdî naxebite
+
+Ji bo rastkirina lîstkirinê 'Spoof video streams' veke"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Veke</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Sextekirina guhertoya serlêdanê</string>
+  <string name="morphe_spoof_app_version_ai_hint">Sînemayek û layoutekî kevin ê appê bîneve</string>
+  <string name="morphe_spoof_app_version_summary">Serverê dixapîne ku hûn guhertoyek kevntir a serlêdanê bikar tînin da ku taybetmendiyên kevn vegerînin</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Versiyona appê dê wekî versiyoneke kevin bê nîşanandin.
+
+Ev yek dê görünî û taybetmendiyên appê biguherîne, lê dibe ku bandorên nediyar çêbibin.
+
+Heke piştre were guhertin, ji bo rêkxistina UI pêşniyar tê kirin ku daneyên appê werin paqijkirin"</string>
+  <string name="morphe_spoof_app_version_target_title">Armanca sextekirina guhertoya serlêdanê</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Rêjeya nûkirina serlêdanê</string>
+  <string name="morphe_app_refresh_rate_default">Bixweber</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Rêjeya nûkirinê bi zor bike</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Hemişê</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Lîstana portreyê</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Lîstana ekrana tam</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Lîstana portre û tam-ekran</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Font</string>
+  <string name="morphe_custom_font_type_entry_default">Bixweber</string>
+  <string name="morphe_custom_font_type_entry_system">Fontê sîstema amûrê</string>
+  <string name="morphe_custom_font_file_title">Dosyaya fonta taybet</string>
+  <string name="morphe_custom_font_file_summary">Dosyaye fonteke TTF an OTF hilbijêre</string>
+  <string name="morphe_custom_font_file_invalid">Dosyaya hatî hilbijartin fonteke TTF an OTF nîne</string>
+  <string name="morphe_custom_font_failed_to_load">Fonta taybet nehat barkirin û hat guhertinye girtî</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Toolbar</string>
+  <string name="morphe_toolbar_screen_summary">Hilbijêre kîjan pêkhate di toolbarê de xuya bibin</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Naverok</string>
+  <string name="morphe_settings_group_playback_title">Dudan</string>
+  <string name="morphe_settings_group_integrations_title">Entegraksyon</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Şîrove</string>
+  <string name="morphe_feed_screen_title">Fîd</string>
+  <string name="morphe_player_screen_title">Yarîker</string>
+  <string name="morphe_video_screen_title">Vîdyo</string>
+  <string name="morphe_general_title">Giştî</string>
+  <string name="morphe_navigation_screen_title">Navîgasyon</string>
+  <string name="morphe_privacy_screen_title">Parastin &amp; girêdan</string>
+  <string name="morphe_morphe_settings_screen_title">Sazkirin &amp; backup</string>
+  <string name="morphe_video_quality_category_title">Kalîte</string>
+  <string name="morphe_video_audio_category_title">Deng</string>
+  <string name="morphe_video_picture_category_title">Wêne</string>
+  <string name="morphe_miniplayer_screen_title">Minilîstik</string>
+  <string name="morphe_appearance_title">Xuyanî</string>
+  <string name="morphe_comments_screen_summary">Hilbijêre kîjan pêkhate di beşa şîroveyan de xuya bibin</string>
+  <string name="morphe_do_not_show_again">Dîsa nîşan nede</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

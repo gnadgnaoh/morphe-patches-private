@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Отображает видео, которое вы смотрите, в статусе вашего профиля Discord</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Включить свой ползунок полосы прогресса</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Замените ползунок полосы прогресса на своё изображение или анимированный GIF</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Изображение ползунка</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Выберите изображение или анимированный GIF из памяти устройства</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Выбранный файл не является поддерживаемым изображением</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Изображение своего ползунка полосы прогресса не найдено</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Размер ползунка</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">По размеру полосы прогресса</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинальный размер</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Порядок кнопок панели инструментов</string>
+  <string name="morphe_toolbar_buttons_order_summary">Перетаскивайте кнопки, чтобы изменить их порядок на панели инструментов</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Субтитры</string>
+  <string name="morphe_captions_advanced_title">Дополнительно</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Скрыть всплывающие сообщения</string>
+  <string name="morphe_hide_snackbar_ai_hint">Небольшая панель сообщений, которая появляется внизу, например, \"Сохранено в \"Смотреть позже\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Если вы недавно изменили данные для входа в свою учетную запись, удалите и переустановите MicroG</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Показывать сообщения во всплывающей панели YouTube</string>
+  <string name="morphe_native_snackbar_summary">Сообщения Morphe, например подтверждение нажатия кнопки воспроизведения, отображаются во всплывающей панели YouTube вместо всплывающего окна</string>
+  <string name="morphe_restore_old_settings_menus_title">Восстановить старое меню настроек YouTube</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Полоса прогресса</string>
+  <string name="morphe_seekbar_screen_summary">Настройте внешний вид и поведение полосы прогресса</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Управление жестами</string>
+  <string name="morphe_swipe_controls_screen_summary">Проводите по видеопроигрывателю, чтобы менять яркость, громкость и скорость или перематывать</string>
+  <string name="morphe_gestures_screen_title">Жесты</string>
+  <string name="morphe_video_speed_category_title">Скорость воспроизведения</string>
+  <string name="morphe_player_fullscreen_category_title">Полноэкранный режим</string>
+  <string name="morphe_player_autoplay_category_title">Автовоспроизведение и повтор</string>
+  <string name="morphe_player_background_category_title">Фоновое воспроизведение</string>
+  <string name="morphe_player_end_screen_category_title">Конечные заставки</string>
+  <string name="morphe_player_components_category_title">Компоненты проигрывателя</string>
+  <string name="morphe_feed_thumbnails_category_title">Миниатюры</string>
+  <string name="morphe_feed_video_menu_category_title">Видеоменю</string>
+  <string name="morphe_feed_posts_category_title">Публикации</string>
+  <string name="morphe_feed_playlists_category_title">Плейлисты</string>
+  <string name="morphe_shorts_player_screen_title">Компоненты проигрывателя Shorts</string>
+  <string name="morphe_shorts_player_screen_summary">Настройте, какие компоненты отображаются в проигрывателе Shorts</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Восстановить прежнее поведение субтитров</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Восстановить старое сохранение в плейлист</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Отключить жирные значки</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Восстановить название канала под видеопроигрывателем</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Побочные эффекты подмены</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Воспроизведение может прерваться через 1 минуту</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Меню \"Аудиодорожка\" отсутствует</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Отсутствует видеокодек AV1</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Режим погружения 360° VR недоступен</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Постоянный уровень громкости недоступен </string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Воспроизведение может закончиться на 1 секунду раньше</string>
+  <string name="morphe_spoof_video_streams_about_js">• Если деобфускация не удастся, воспроизведение может не работать</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView выключен или не установлен. Включите и обновите его, иначе воспроизведение может не сработать</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView устарел. Обновите его, иначе воспроизведение может не сработать</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Принудительная оригинальная звуковая дорожка недоступна</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Требуется вход в Android VR</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Качество может быть ограничено 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Разрешить \"Android VR\" / \"visionOS\" AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Разрешает программное декодирование AV1 при использовании клиента \"Android VR\" / \"visionOS\"</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Включение этой опции может использовать программное декодирование AV1.
+
+Воспроизведение видео с AV1 может прерываться или пропускать кадры"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Вариант JavaScript проигрывателя</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Показывать подмену в \"Статистике для сисадминов\"</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Отключить HDR видео</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR-видео выглядит слишком ярким, выцветающим или цвета отображаются некорректно</string>
+  <string name="morphe_force_hdr_video_title">Принудительное HDR видео</string>
+  <string name="morphe_force_hdr_video_summary">Заставляет приложение распознавать это устройство как HDR-совместимое</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Используйте, если декодирование HDR работает, но YouTube не предлагает HDR, например на некоторых устройствах HyperOS, скрывающих HLG.
+
+Ограничения:
+• Цвета могут отображаться неправильно, если экран на самом деле не поддерживает HDR
+• Воспроизведение может не работать, если декодер не справляется с HDR
+• HDR по-прежнему зависит от клиента подмены видеопотоков"</string>
+  <string name="morphe_video_codec_title">Видеокодек</string>
+  <string name="morphe_video_codec_ai_hint">Выберите более легкий видеоформат, чтобы сэкономить заряд батареи и уменьшить нагрев</string>
+  <string name="morphe_video_codec_entry_default">По умолчанию</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Может увеличить время работы от батареи и устранить подтормаживания
+• Расходует больше трафика, чем AV1
+
+AVC (H.264)
+• Требует клиента подмены видеопотоков \"Android Studio\", \"Android VR\" или \"visionOS\"
+• Может ещё больше увеличить время работы от батареи
+• Может вернуть недостающие разрешения на старых устройствах
+• Максимальное разрешение 1080p
+• HDR-видео могут не использовать AVC
+• Некоторые устройства не позволяют принудительно включить AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Чтобы принудительно включить AVC, в разделе \"Подмена видеопотоков\" выберите \"Android Studio\", \"Android VR\" или \"visionOS\"</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Трекер сериалов</string>
+  <string name="morphe_series_tracker_screen_summary">Подписывайтесь на плейлисты как на сериалы и сохраняйте прогресс просмотра</string>
+  <string name="morphe_series_tracker_title">Включить отслеживание сериалов</string>
+  <string name="morphe_series_tracker_summary">Добавляет страницу \"Сериалы\" в историю и опцию \"Подписаться\" для плейлистов</string>
+  <string name="morphe_series_tracker_backup_title">Резервное копирование и восстановление</string>
+  <string name="morphe_series_tracker_backup_summary">Сохраните библиотеку сериалов в файл или восстановите резервную копию</string>
+  <string name="morphe_series_tracker_backup_explanation">Сохраняет отслеживаемые сериалы, позиции эпизодов и отметки о просмотре. Запись и разрешения прогресса YouTube не включены</string>
+  <string name="morphe_series_tracker_backup_preview">Будет добавлено сериалов: %1$s. Уже имеющиеся в библиотеке сериалы (%2$s) останутся. Прогресс просмотра видео сохранится</string>
+  <string name="morphe_series_tracker_backup_restore">Восстановить резервную копию</string>
+  <string name="morphe_series_tracker_backup_restored">Восстановлено сериалов: %s</string>
+  <string name="morphe_series_tracker_backup_save">Сохранить резервную копию</string>
+  <string name="morphe_series_tracker_backup_saved">Резервная копия сериалов сохранена</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Обновите, чтобы попробовать загрузить эпизоды. Для личных плейлистов нужен доступ к аккаунту; их закладка по-прежнему открывается в YouTube</string>
+  <string name="morphe_series_tracker_clear_progress_title">Очистить весь локальный прогресс?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Это удалит позиции, переопределения отметок о просмотре и выбранные места возобновления для всех видео. Сохраненные сериалы и их каталоги останутся. Новое воспроизведение будет записываться, если запись включена</string>
+  <string name="morphe_series_tracker_clear_search">Очистить поиск</string>
+  <string name="morphe_series_tracker_completion_title">Отметить эпизоды как просмотренные</string>
+  <string name="morphe_series_tracker_completion_summary">Просмотрено по крайней мере %1$s%% с оставшимся временем не более 90 секунд или осталось %2$s секунд</string>
+  <string name="morphe_series_tracker_completion_explanation">Автоматически отмечать эпизод просмотренным после достижения любого из порогов. Правило процента также требует, чтобы оставалось не более 90 секунд, поэтому конец длинных эпизодов не пропускается. Правило оставшегося времени применяется к видео длительностью более одной минуты; установите значение 0, чтобы отключить его. Изменения применяются к будущим обновлениям прогресса. Ручной выбор просмотренного/непросмотренного сохраняется</string>
+  <string name="morphe_series_tracker_completion_percent">Процент просмотра (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Введите значение от %1$s до %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Оставшиеся секунды (0-300; 0 - отключено)</string>
+  <string name="morphe_series_tracker_continue_series">Продолжить %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Не удалось найти плейлист</string>
+  <string name="morphe_series_tracker_empty_library">Подпишитесь на плейлист, чтобы отслеживать его эпизоды</string>
+  <string name="morphe_series_tracker_enable">Включить локальное отслеживание</string>
+  <string name="morphe_series_tracker_enable_short">Включить</string>
+  <string name="morphe_series_tracker_episode_order">Порядок эпизодов</string>
+  <string name="morphe_series_tracker_episode_position">Эпизод %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Эпизоды %1$s-%2$s из %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Этот файл не является поддерживаемой резервной копией сериала или слишком велик. Ваша библиотека не изменена</string>
+  <string name="morphe_series_tracker_error_backup_write">Не удалось сохранить резервную копию. Попробуйте другое расположение</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Эпизоды уже загружаются. Повторите попытку</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Не удалось загрузить эпизоды. Попробуйте позже</string>
+  <string name="morphe_series_tracker_error_conflict">Этот сериал уже сохранен или изменился его плейлист. Откройте его снова</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Этот эпизод недоступен. Выберите другой</string>
+  <string name="morphe_series_tracker_error_name_required">Введите название сериала</string>
+  <string name="morphe_series_tracker_error_operation">Изменение не может быть выполнено. Попробуйте еще раз</string>
+  <string name="morphe_series_tracker_error_pending_full">Слишком много несохраненных изменений. Сначала попробуйте сохранить данные заново</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Плейлист изменился. Выберите эпизод заново</string>
+  <string name="morphe_series_tracker_error_playlist_input">Введите ссылку на плейлист YouTube или идентификатор плейлиста</string>
+  <string name="morphe_series_tracker_error_resume">Не удалось подтвердить возобновление. Проверьте проигрыватель и попробуйте еще раз</string>
+  <string name="morphe_series_tracker_error_retry_later">Подождите перед повторным обновлением</string>
+  <string name="morphe_series_tracker_error_series_changed">Этот сериал изменился или был удален. Откройте библиотеку снова</string>
+  <string name="morphe_series_tracker_error_storage_busy">Сохранение уже выполняется. Попробуйте еще раз</string>
+  <string name="morphe_series_tracker_error_storage_save">Не удалось сохранить изменения. Повторите попытку сохранения перед закрытием YouTube</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Хранилище недоступно. Сохраненные данные не пострадали</string>
+  <string name="morphe_series_tracker_finding_playlists">Поиск плейлистов…</string>
+  <string name="morphe_series_tracker_follow">Отслеживать сериал</string>
+  <string name="morphe_series_tracker_follow_consent">"Ваши сериалы и прогресс хранятся на этом устройстве и общие для всех учетных записей YouTube. Настройки истории YouTube на них не влияют. Очистить прогресс можно в меню \"Сериалы\".
+
+Автоматическая запись необязательна. Она останавливается в режиме инкогнито или при смене учетной записи"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Не удалось загрузить эпизоды. Вы можете сохранить плейлист в качестве закладки</string>
+  <string name="morphe_series_tracker_followed">Отслеживаемые сериалы</string>
+  <string name="morphe_series_tracker_hide_watched">Скрыть просмотренные</string>
+  <string name="morphe_series_tracker_identity_unavailable">Отслеживание невозможно включить в режиме инкогнито или до тех пор, пока YouTube не загрузил текущее состояние учетной записи. Вернитесь на главную страницу и попробуйте снова. Вход в систему не требуется</string>
+  <string name="morphe_series_tracker_marked">Эпизоды отмечены как просмотренные</string>
+  <string name="morphe_series_tracker_new_episode">1 новый эпизод</string>
+  <string name="morphe_series_tracker_new_episodes">Новых эпизодов: %s</string>
+  <string name="morphe_series_tracker_no_available_episodes">Нет доступных эпизодов</string>
+  <string name="morphe_series_tracker_no_search_results">Сериалы не найдены</string>
+  <string name="morphe_series_tracker_open_failed">YouTube не смог открыть этот эпизод</string>
+  <string name="morphe_series_tracker_order_starts_with">Начинается с: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Вставить ссылку на плейлист</string>
+  <string name="morphe_series_tracker_plan_caught_up">В актуальном состоянии</string>
+  <string name="morphe_series_tracker_plan_changed">Выберите эпизод</string>
+  <string name="morphe_series_tracker_plan_none">Нет доступных эпизодов для воспроизведения</string>
+  <string name="morphe_series_tracker_playback_boundary">Больше нет эпизодов в этом направлении</string>
+  <string name="morphe_series_tracker_playback_changed">Плейлист изменился. Откройте сериал, чтобы выбрать, где продолжить</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube не удалось открыть этот плейлист</string>
+  <string name="morphe_series_tracker_playlist_order">Порядок плейлиста</string>
+  <string name="morphe_series_tracker_record_consent">"Записывайте прогресс только для сохраненных сериалов и добавленных в закладки видео.
+
+Эта библиотека хранится на данном устройстве и общая для учетных записей YouTube. Функции паузы и очистки истории YouTube не меняют её. Используйте \"Сериалы\" → \"Ещё\" → \"Очистить локальный прогресс\", чтобы стереть её.
+
+Автоматическая запись останавливается в режиме инкогнито, когда личность учетной записи недоступна, или когда вы переключаетесь на другую учетную запись. Включите отслеживание заново, чтобы использовать его с этой учетной записью"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Записывать прогресс отслеживаемых сериалов</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Записывать воспроизведение на этом телефоне для сохраненных сериалов и закладок</string>
+  <string name="morphe_series_tracker_record_short">Записывать прогресс на этом устройстве</string>
+  <string name="morphe_series_tracker_recovery_choose">Вы также можете выбрать любой эпизод ниже. Более ранние эпизоды не изменяются</string>
+  <string name="morphe_series_tracker_recovery_continue">Продолжить с эпизода %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Этот эпизод теперь появляется более одного раза. Выберите, с какого продолжить</string>
+  <string name="morphe_series_tracker_recovery_missing">Ваш сохраненный эпизод больше не находится в этом плейлисте. Ваша сохраненная позиция сохраняется</string>
+  <string name="morphe_series_tracker_removed">Сериал удалён</string>
+  <string name="morphe_series_tracker_resume_at">Продолжить с %s</string>
+  <string name="morphe_series_tracker_reverse_order">Обратный порядок плейлиста</string>
+  <string name="morphe_series_tracker_saved_position">Сохраненное видео · %s</string>
+  <string name="morphe_series_tracker_search_series">Поиск сериалов</string>
+  <string name="morphe_series_tracker_show_button_title">Показать кнопку \"Трекер сериалов\"</string>
+  <string name="morphe_series_tracker_show_button_summary">Добавляет кнопку проигрывателя для отслеживания или открытия сериала текущего видео</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Показывать сериалы в навигационной панели</string>
+  <string name="morphe_series_tracker_start_here">Начать отсюда</string>
+  <string name="morphe_series_tracker_start_saved">Начальная точка сохранена</string>
+  <string name="morphe_series_tracker_sync_checking">Проверка прогресса YouTube…</string>
+  <string name="morphe_series_tracker_sync_consent">Считывайте статус просмотра и позиции возобновления для отслеживаемых сериалов из текущей учетной записи YouTube. На этом телефоне сохраняются только соответствующие эпизоды. Проверки выполняются, пока открыта библиотека сериалов и перед нажатием \"Продолжить\". История YouTube должна быть включена на вашем другом устройстве</string>
+  <string name="morphe_series_tracker_sync_failed">Прогресс YouTube недоступен. Используется сохраненный прогресс</string>
+  <string name="morphe_series_tracker_sync_partial">Часть прогресса YouTube недоступна. Сохраненные позиции сохраняются</string>
+  <string name="morphe_series_tracker_tracking_paused">Запись прогресса отключена</string>
+  <string name="morphe_series_tracker_ui_all_series">Все сериалы</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Очистить весь локальный прогресс</string>
+  <string name="morphe_series_tracker_ui_clear_history">Очистить историю</string>
+  <string name="morphe_series_tracker_ui_library_options">Параметры библиотеки</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Загрузка эпизодов…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Загрузка сохраненных сериалов…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Локальный прогресс очищен</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Отметить как непросмотренное</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Отметить как просмотренное</string>
+  <string name="morphe_series_tracker_ui_more_options">Дополнительные параметры</string>
+  <string name="morphe_series_tracker_ui_next_100">Следующие 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Откройте \"Историю\" в разделе \"Вы\", чтобы просмотреть свои сериалы</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Открыть плейлист в YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Открыть сохраненное видео</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Смотреть заново с 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Закладка плейлиста</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Ссылка или ID плейлиста</string>
+  <string name="morphe_series_tracker_ui_previous_100">Предыдущие 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Обновить эпизоды</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Обновление эпизодов…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Удалить из библиотеки</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Начать с 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Повторить попытку сохранения</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Сохранить закладку</string>
+  <string name="morphe_series_tracker_ui_series">Сериалы</string>
+  <string name="morphe_series_tracker_ui_series_name">Название сериала</string>
+  <string name="morphe_series_tracker_ui_series_options">Параметры сериала</string>
+  <string name="morphe_series_tracker_ui_status_saved">Статус сохранен</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Использовать автоматический статус</string>
+  <string name="morphe_series_tracker_ui_watch_history">История просмотров</string>
+  <string name="morphe_series_tracker_unavailable_episode">Недоступный эпизод</string>
+  <string name="morphe_series_tracker_undo">Отменить</string>
+  <string name="morphe_series_tracker_untitled_episode">Эпизод без названия</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Это видео отсутствует в плейлисте</string>
+  <string name="morphe_series_tracker_view_count">%s просмотров</string>
+  <string name="morphe_series_tracker_view_count_one">%s просмотр</string>
+  <string name="morphe_series_tracker_view_series">Просмотреть сериал</string>
+  <string name="morphe_series_tracker_watch_previous">Отметить предыдущие эпизоды как просмотренные</string>
+  <string name="morphe_series_tracker_watched">Просмотренные</string>
+  <string name="morphe_series_tracker_watched_count">Просмотрено эпизодов: %1$s / %2$s</string>
+  <string name="morphe_series_tracker_watched_on_advance">Отмечать эпизод просмотренным при переходе к следующему</string>
+  <string name="morphe_series_tracker_watched_to_here">Просмотрено до этого места</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Использовать прогресс YouTube</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Продолжать отслеживаемые сериалы после просмотра на другом устройстве</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Закадровый перевод</string>
+  <string name="morphe_vot_screen_ai_hint">Озвучивать иностранные видео, зачитывая переведенные субтитры с помощью TTS</string>
+  <string name="morphe_vot_screen_summary">Озвучивает субтитры видео с помощью синтеза речи на устройстве синхронно с воспроизведением</string>
+  <string name="morphe_vot_enabled_summary">Отображает кнопку поверх видеопроигрывателя. Нажмите, чтобы включить или выключить перевод; нажмите и удерживайте для быстрых настроек.</string>
+  <string name="morphe_vot_tts_voice_type">Голос</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

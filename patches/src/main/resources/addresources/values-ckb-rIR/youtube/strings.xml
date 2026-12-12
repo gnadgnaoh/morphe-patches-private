@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">ئەو ڤیدیۆیەی سەیر دەکەیت لە ستاتوسی پرۆفایلی بەکارهێنەری Discord نیشان دەدات</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">چالاندانی پەنجەی تایبەتی شریتی پێشکەوتن</string>
+  <string name="morphe_custom_seekbar_thumb_summary">گۆڕینی پەنجەی شریتی پێشکەوتن بە وێنەیەکی تایبەت یان GIFـێکی جوڵاو</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">وێنەی پەنجە</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">وێنەیەک یان GIFـێکی جوڵاو هەڵبژێرە لە کۆگای ئامێرەکەوە</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">پەڕگەی دیاریکراو وێنەیەکی پشتگیریکراو نییە</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">وێنەی پەنجەی تایبەتی شریتی پێشکەوتن نەدۆزرایەوە</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">قەبارەی پەنجە</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">گونجاندنی لەگەڵ شریتی پێشکەوتن</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">قەبارەی ڕەسەن</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">ڕیزبەندی دووگمەکانی تولبار</string>
+  <string name="morphe_toolbar_buttons_order_summary">دوگمەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندییان لە تولبار</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">ژێرنووسەکان</string>
+  <string name="morphe_captions_advanced_title">پێشکەوتوو</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">شاردنەوەی سنەکبار</string>
+  <string name="morphe_hide_snackbar_ai_hint">شریتی نامەی بچووک کە لە خوارەوە دەردەکەوێت، وەک \"پاشکەوت کرا بۆ دواتر بینین\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">ئەگەر لەم دواییانەدا زانیارییەکانی چوونەژوورەوەی هەژمارت گۆڕیوە، ئەوا MicroG بسڕەوە و دووبارە دایبمەزرێنەوە</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">نیشاندانی نامەکان لە snackbarی YouTube</string>
+  <string name="morphe_native_snackbar_summary">نامەکانی Morphe، وەک پشتڕاستکردنەوەی دوگمەی یاریزان، لە snackbarی YouTube نیشان دەدرێن لە جیاتی popup</string>
+  <string name="morphe_restore_old_settings_menus_title">گەڕاندنەوەی شاشەی ڕێکخستنە کۆنەکانی YouTube</string>
+  <string name="morphe_settings_screen_07_seekbar_title">شریتی کات</string>
+  <string name="morphe_seekbar_screen_summary">شێوە و ڕەفتاری شریتی پێشکەوتنی ڤیدیۆکە ڕێکبخە</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">کۆنتڕۆڵەکانی لێڕاندن</string>
+  <string name="morphe_swipe_controls_screen_summary">سڕانەوە لەسەر دیسپڵەی ڤیدیۆکە بۆ گۆڕینی ڕووناکی، دەنگ و خێرایی، یان بۆ گەڕان لەناو ڤیدیۆکە</string>
+  <string name="morphe_gestures_screen_title">ئاماژەکانی دەست</string>
+  <string name="morphe_video_speed_category_title">خێرایی لێدانەوە</string>
+  <string name="morphe_player_fullscreen_category_title">شاشەی تەواو</string>
+  <string name="morphe_player_autoplay_category_title">لێدانی خۆکار و دووبارەکردنەوە</string>
+  <string name="morphe_player_background_category_title">لێدانەوە لە پاشبنەما</string>
+  <string name="morphe_player_end_screen_category_title">شاشەی کۆتایی</string>
+  <string name="morphe_player_components_category_title">پێکهاتەکانی لێدەر</string>
+  <string name="morphe_feed_thumbnails_category_title">وێنەی پێشاکی</string>
+  <string name="morphe_feed_video_menu_category_title">میNúی ڤیدیۆ</string>
+  <string name="morphe_feed_posts_category_title">پۆستەکان</string>
+  <string name="morphe_feed_playlists_category_title">لیستەکانی پەخشکردن</string>
+  <string name="morphe_shorts_player_screen_title">لێدەری Shorts</string>
+  <string name="morphe_shorts_player_screen_summary">دیاری بکە کام پێکهاتەکان لە پلەیەری Shorts دەردەکەون</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - گەڕاندنەوەی ڕەفتاری کۆنی ژێرنووسەکان</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - گەڕاندنەوەی پاشکەوتکردن بۆ لیست بە شێوازی کۆن</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - ناچالاککردنی ئایکۆنە ئەستوورەکان</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - گەڕاندنەوەی ناوی کەناڵەکە لە خوارەوەی پلەیەری ڤیدیۆ</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">کاریگەرییە لاوەکییەکانی درۆکردن</string>
+  <string name="morphe_spoof_video_streams_about_failure">• ڕەنگە لێدانی ڤیدیۆ لە خولەکێکی دوای دەستپێکردندا تووشی کێشە بێت</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• مێنیۆی \'Audio Track\' نەماوە</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• کۆدێکی ڤیدیۆی AV1 نییە</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• شێوازی immersive VR 360° بەردەست نییە</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• دەنگی جێگیر بەردەست نییە</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• ڕەنگە پەخشکردن ١ چرکە پێش کاتی تەواوبوون کۆتایی بێت</string>
+  <string name="morphe_spoof_video_streams_about_js">• ئەگەر deobfuscation سەرکەوتوو نەبوو، لێدان ڕەنگە شکست بهێنێت</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView کوژاوەتەوە یان دامەنەراوە. چالاکی بکە و نوێی بکەرەوە، ئەگەر نا ڕەنگە لایەنی نمایشکردن تووشی کێشە ببێت</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView کۆن بووە. نوێی بکەرەوە، ئەگەر نا ڕەنگە لایەنی نمایشکردن تووشی کێشە ببێت</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• دەنگی ڕەسەنی بەزۆر بەردەست نییە</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• چوونەژوورەوە بۆ Android VR پێویستە</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• ڕەنگە کوالێتییەکە بە 720p سنووردار بکرێت</string>
+  <string name="morphe_spoof_video_streams_av1_title">ڕێگە بدە بە AV1 بۆ \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_summary">ڕێگە بە دیکۆدکردنی نەرمەکاڵی AV1 دەدات کاتێک کلایانتی \'Android VR\' / \'visionOS\' بەکاردەهێنرێت</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"چالاککردنی ئەم ڕێکخستنە ڕەنگە دیکۆدکردنی نەرمەکاڵای AV1 بەکاربهێنێت.
+
+لێدانی ڤیدیۆ بە AV1 ڕەنگە لەرزین یان لەدەستدانی فریم ڕووبدات"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">وەشانی JavaScript ی لێدەر</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">پیشاندانی فێڵکردن لە \'Stats for nerds\'</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">بێکارکردنی ڤیدیۆی HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">ڤیدیۆکانی HDR زۆر ڕوونن، ڕەنگەکانیان لاداوە یان ڕەنگەکانیان هەڵەیە</string>
+  <string name="morphe_force_hdr_video_title">سەپاندنی ڤیدیۆی HDR</string>
+  <string name="morphe_force_hdr_video_summary">وا دەکات ئەپەکە ئەم ئامێرە وەک ئامێرێکی توانای HDR بناسێت</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"ئەمە بەکاربهێنە ئەگەر دیکۆدکردنی HDR کاردەکات بەڵام YouTube HDR پێشکەش ناکات، وەک هەندێک ئامێری HyperOS کە HLG دەشارێنەوە.
+
+سنووردارییەکان:
+• ڕەنگەکان ڕەنگە هەڵە بن ئەگەر شاشەکە نەتوانێت بە ڕاستی HDR پیشان بدات
+• ڕەنگە پەخشکردنەکە سەرکەوتوو نەبێت ئەگەر دیکۆدەرەکە نەتوانێت HDR مامەڵەی پێوە بکات
+• HDR هێشتا بەستراوەتەوە بە کلایانتی سترێمی ڤیدیۆی spoof"</string>
+  <string name="morphe_video_codec_title">کۆدێکی ڤیدیۆ</string>
+  <string name="morphe_video_codec_ai_hint">فۆرماتێکی ڤیدیۆیی سوکتر هەڵبژێرە بۆ پاشەکەوتکردنی باتری و کەمکردنەوەی گەرمبوونی ئامێرەکە</string>
+  <string name="morphe_video_codec_entry_default">بنەڕەت</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• دەتوانێت تەمەنی باتری باشتر بکات و کێشەی لرزین لە کاتی لێدانی ڤیدیۆ چارەسەر بکات
+• داتای ئینتەرنێتی زیاتر بەکاردێنێت وەک لە AV1
+
+AVC (H.264)
+• پێویستی بە کلاینتی چەواککردنی ڕەوتی ڤیدیۆی 'Android Studio'، 'Android VR' یان 'visionOS' هەیە
+• دەتوانێت تەمەنی باتری زیاتر باشتر بکات
+• دەتوانێت ڕەزۆلۆشنەکانی ونبووی ڤیدیۆ لە ئامێرە کۆنەکاندا گەڕێنێتەوە
+• بەرزترین ڕەزۆلۆشن ١٠٨٠p
+• ڤیدیۆکانی HDR ڕەنگە AVC بەکارنەهێنن
+• هەندێک ئامێر ناتوانن AVC زۆر بکەن"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">بۆ زۆردانی AVC، \'چەواککردنی ڕەوتی ڤیدیۆ\' بگۆڕە بۆ \'Android Studio\'، \'Android VR\' یان \'visionOS\'</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">شوێنکەوتووی زنجیرەکان</string>
+  <string name="morphe_series_tracker_screen_summary">پلی لیستەکان وەک زنجیرە شوێن بکە و شوێنی خۆت بپارێزە</string>
+  <string name="morphe_series_tracker_title">چالاککردنی بەدواداچوونی زنجیرەکان</string>
+  <string name="morphe_series_tracker_summary">لاپەڕەی زنجیرەکان زیاد دەکات بۆ مێژوو، و بژاردەی شوێنکەوتنی زنجیرە بۆ لیستەکانی پەخشکردن زیاد دەکات</string>
+  <string name="morphe_series_tracker_backup_title">پشتگیری و گەڕاندنەوە</string>
+  <string name="morphe_series_tracker_backup_summary">کتێبخانەی زنجیرەکانی خۆت لە فایلێکدا پاشکەوت بکە، یان کۆپییەکی پشتگیری بگەڕێنەوە</string>
+  <string name="morphe_series_tracker_backup_explanation">زنجیرە شوێنکەوتراوەکان، شوێنی ئەڵقاکان و هەڵبژاردنی بینراوەکان پاشکەوت دەکات. مۆڵەتی تۆمارکردن و پێشکەوتنی YouTube لە ناوەدا نین</string>
+  <string name="morphe_series_tracker_backup_preview">زیادکردنی %1$s زنجیرە. %2$s زنجیرە کە پێشتر لە کتێبخانەکەتدا بوون دەمێننەوە. پێشکەوتنی ڤیدیۆکانی ئێستا دەمێننەوە</string>
+  <string name="morphe_series_tracker_backup_restore">گەڕانەوەی پشتپشتی</string>
+  <string name="morphe_series_tracker_backup_restored">%s زنجیرە گەڕێنرایەوە</string>
+  <string name="morphe_series_tracker_backup_save">پاشکەوتکردنی کۆپی</string>
+  <string name="morphe_series_tracker_backup_saved">کۆپی پشتگیری زنجیرەکە پاشکەوت کرا</string>
+  <string name="morphe_series_tracker_catalog_unavailable">نوێکردنەوە بکە بۆ تاقیکردنەوەی بارکردنی ئەپیزۆدەکان. لیستی تایبەت پێویستیان بە دەستڕەسی هەژمارە؛ نیشانەکەیان هێشتا لە YouTube دەکرێتەوە</string>
+  <string name="morphe_series_tracker_clear_progress_title">هەموو پێشکەوتنە ناوخۆییەکان بسڕێیتەوە؟</string>
+  <string name="morphe_series_tracker_clear_progress_message">ئەمە شوێنەکان، گۆڕانکارییەکانی بینراو و هەڵبژاردنەکانی بەردەوامبوون بۆ هەموو ڤیدیۆیەکی پاک دەکاتەوە. زنجیرە هەڵگیراوەکان و کاتالۆگەکانیان دەمێننەوە. لێدانی نوێ تۆمار دەکرێت ئەگەر تۆمارکردن چالاک بێت</string>
+  <string name="morphe_series_tracker_clear_search">پاککردنەوەی گەڕان</string>
+  <string name="morphe_series_tracker_completion_title">نیشانەدانی ئەڵقە بینراوەکان</string>
+  <string name="morphe_series_tracker_completion_summary">لانی کەم %1$s%% بینراوە و بە زۆرترین ٩٠ چرکە ماوە، یان %2$s چرکەی ماوە</string>
+  <string name="morphe_series_tracker_completion_explanation">بە شێوەیەکی ئۆتۆماتیکی ئەڵقەیەک وەک بینراو نیشانە بدە دوای گەیشتن بە هەر یەکێک لە هەردوو ڕێژەکە. یاسای ڕێژەی سەدی هەروەها داوا دەکات کە لە ٩٠ چرکە زیاتر نەمێنێت، بۆ ئەوەی کۆتایی ئەڵقە درێژەکان لێیان نەپەڕێت. یاسای کاتی ماوەوە بۆ ئەو ڤیدیۆیانەیە کە زیاتر لە یەک خولەک بن؛ بۆ ناچالاککردنی دایبنێ بە ٠. گۆڕانکارییەکان بۆ نوێکردنەوەی پێشکەوتنەکانی داهاتوو جێبەجێ دەبن. هەڵبژاردنە دەستییەکانی بینراو/نەبینراو دەمێننەوە</string>
+  <string name="morphe_series_tracker_completion_percent">ڕێژەی بینراو (١-١٠٠)</string>
+  <string name="morphe_series_tracker_completion_range">بهایەک بنوسە لە %1$s تا %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">چەند چرکەیەک ماوە (٠-٣٠٠؛ ٠ بێکار دەکات)</string>
+  <string name="morphe_series_tracker_continue_series">بەردەوامبە لە %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">نەتوانرا لیستی پەخشکردنێک بدۆزرێتەوە</string>
+  <string name="morphe_series_tracker_empty_library">لیستی پەخشکردن شوێن بکەوە بۆ بەدواداچوونی ئەڵقەکانی</string>
+  <string name="morphe_series_tracker_enable">چالاککردنی بەدواداچوونی ناوخۆیی</string>
+  <string name="morphe_series_tracker_enable_short">چالاککردن</string>
+  <string name="morphe_series_tracker_episode_order">ڕیزبەندی ئەڵقەکان</string>
+  <string name="morphe_series_tracker_episode_position">ئەڵقەی %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">ئەڵقەکانی %1$s-%2$s لە %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">ئەم فایلە کۆپی پشتگیریی زنجیرەیەکی پشتگیریکراو نییە، یان زۆر گەورەیە. کتێبخانەکەت گۆڕانکاری تێدا نەکرا</string>
+  <string name="morphe_series_tracker_error_backup_write">نەتوانرا کۆپی پشتگیرییەکە پاشکەوت بکرێت. شوێنێکی تر تاقیبکەرەوە</string>
+  <string name="morphe_series_tracker_error_catalog_busy">بارکردنی ئەڵقەکە سەرقاڵە. دووبارە هەوڵ بدەرەوە</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">ئەپیزۆدەکان نەتوانرا بار بکرێن. دواتر هەوڵ بدەرەوە</string>
+  <string name="morphe_series_tracker_error_conflict">ئەم زنجیرەیە پێشتر پاشکەوت کراوە، یان لیستەکەی گۆڕاوە. دووبارە بیکەرەوە</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">ئەم ئەڵقەیە بەردەست نییە. دانەیەکی تر هەڵبژێرە</string>
+  <string name="morphe_series_tracker_error_name_required">ناوی زنجیرەیەک بنوسە</string>
+  <string name="morphe_series_tracker_error_operation">گۆڕانکارییەکە نەتوانرا تەواو بکرێت. دیسان هەوڵ بدەرەوە</string>
+  <string name="morphe_series_tracker_error_pending_full">گۆڕانکاریی زۆر هەن کە پاشکەوت نەکراون. سەرەتا هەوڵ بدە دیسان پاشکەوتی بکەیت</string>
+  <string name="morphe_series_tracker_error_playlist_changed">لیستی ڤیدیۆکان گۆڕاوە. دووبارە ئەڵقەکە هەڵبژێرەوە</string>
+  <string name="morphe_series_tracker_error_playlist_input">لینکی لیستی پاشکەوتەکەی YouTube یان ناسنامەی لیستی پاشکەوتەکە بنوسە</string>
+  <string name="morphe_series_tracker_error_resume">نەتوانرا دۆخی بەردەوامبوون پشتڕاست بکرێتەوە. پلەیەرەکە پشکنین بکە و دیسان هەوڵ بدەرەوە</string>
+  <string name="morphe_series_tracker_error_retry_later">تکایە پێش ئەوەی دیسان نوێ بکەیتەوە چاوەڕوان بە</string>
+  <string name="morphe_series_tracker_error_series_changed">ئەم زنجیرەیە گۆڕاوە یان لابراوە. دووبارە کتێبخانەکە بکەرەوە</string>
+  <string name="morphe_series_tracker_error_storage_busy">پاشکەوتکردن سەرقاڵە. دووبارە هەوڵ بدەرەوە</string>
+  <string name="morphe_series_tracker_error_storage_save">گۆڕانکارییەکان نەتوانرا پاشکەوت بکرێن. پێش داخستنی YouTube دووبارە هەوڵ بدەرەوە بۆ پاشکەوتکردن</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">کۆگاکە بەردەست نییە. داتاکانی پاشکەوتکراوت پارێزراون</string>
+  <string name="morphe_series_tracker_finding_playlists">دۆزینەوەی لیستی پەخشکردن…</string>
+  <string name="morphe_series_tracker_follow">بەدواداچوونی زنجیرەکە</string>
+  <string name="morphe_series_tracker_follow_consent">"زنجیرەکان و پێشکەوتنەکەت لەسەر ئەم ئامێرە دەمێننەوە، و لە نێوان هەژمارەکانی YouTube دابەش دەبن. کۆنترۆڵەکانی مێژووی YouTube گۆڕانکارییان تێدا ناکەن. پێشکەوتنەکان لە مینیووی زنجیرەکان پاککەرەوە
+
+تۆمارکردنی ئۆتۆماتیکی ئارەزووە. لە شێوەی نادیار یان کاتێک هەژمارەکە دەگۆڕدرێت دەوەستێت"</string>
+  <string name="morphe_series_tracker_follow_unavailable">ئەپیزۆدەکان نەتوانرا بار بکرێن. دەتوانیت ئەم لیستەیە وەک نیشانەی پەڕە پاشکەوت بکەیت</string>
+  <string name="morphe_series_tracker_followed">زنجیرە شوێنکەوتراوەکان</string>
+  <string name="morphe_series_tracker_hide_watched">شاردنەوەی بینراوەکان</string>
+  <string name="morphe_series_tracker_identity_unavailable">ناتوانرێت بەدواداچوون لە شێوەی incognito یان پێش ئەوەی YouTube دۆخی هەژماری ئێستا باربکات چالاک بکرێت. بگەڕێوە بۆ سەرەتا و دووبارە هەوڵ بدەرەوە. پێویست بە چوونەژوور نییە</string>
+  <string name="morphe_series_tracker_marked">ئەڵقە بینراوەکانی نیشانە کراوە</string>
+  <string name="morphe_series_tracker_new_episode">1 ئەپیزۆدی نوێ</string>
+  <string name="morphe_series_tracker_new_episodes">%s ئەڵقەی نوێ</string>
+  <string name="morphe_series_tracker_no_available_episodes">هیچ ئەڵقەیەک بەردەست نییە</string>
+  <string name="morphe_series_tracker_no_search_results">هیچ زنجیرەیەک نەدۆزرایەوە</string>
+  <string name="morphe_series_tracker_open_failed">YouTube نەیتوانی ئەم ئەپیزۆدەی بکاتەوە</string>
+  <string name="morphe_series_tracker_order_starts_with">دەست پێ دەکات بە: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">لینکی لیستی پەخشکردن لێرە دابنێ</string>
+  <string name="morphe_series_tracker_plan_caught_up">نوێکراوەتەوە</string>
+  <string name="morphe_series_tracker_plan_changed">ئەپیزۆدێک هەڵبژێرە</string>
+  <string name="morphe_series_tracker_plan_none">هیچ ئەپیزۆدێکی بەردەست نییە بۆ لێدان</string>
+  <string name="morphe_series_tracker_playback_boundary">هیچ ئەڵقەیەکی تر لەم ئاراستەیەدا نییە</string>
+  <string name="morphe_series_tracker_playback_changed">ئەم لیستەیە گۆڕاوە. زنجیرەکە بکەرەوە بۆ ئەوەی هەڵبژێریت لە کوێوە بەردەوام بیت</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube نەیتوانی ئەم لیستی پەخشکردنە بکاتەوە</string>
+  <string name="morphe_series_tracker_playlist_order">ڕیزبەندی لیستی پەخشکردن</string>
+  <string name="morphe_series_tracker_record_consent">"تەنها پێشکەوتنەکانی ئەو زنجیرانە و ڤیدیۆیانە تۆمار بکە کە پاشکەوتت کردووە
+
+ئەم کتێبخانەیە لەسەر ئەم ئامێرە پاشکەوت دەبێت و لەنێوان هەژمارەکانی YouTubeدا بەش دەکات. کۆنترۆڵەکانی ڕاگرتن و پاککردنەوەی مێژووی YouTube کاریگەری لەسەر نابێت. بۆ سڕینەوەی، بەکارھێنانی Series ← More ← Clear local progress بکە
+
+تۆمارکردنی ئۆتۆماتیکی لە شێوەی incognito دەوەستێت، یان کاتێک ناسنامەی هەژمارەکە بەردەست نەبێت، یان کاتێک بگۆڕیت بۆ هەژمارێکی تر. دووبارە بەکارهێنانی بەدواداچوون چالاک بکەرەوە بۆ ئەوەی لەگەڵ ئەو هەژمارە بەکاریبهێنیت"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">تۆمارکردنی پێشکەوتنی زنجیرە شوێنکەوتراوەکان</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">تۆمارکردنی پێشکەوتنی لێدان لەسەر ئەم مۆبایلە بۆ زنجیرە پاشکەوتکراوەکان و نیشانەکان</string>
+  <string name="morphe_series_tracker_record_short">تۆمارکردنی پێشکەوتن لەسەر ئەم ئامێرە</string>
+  <string name="morphe_series_tracker_recovery_choose">دەتوانی هەر ئەپیزۆدێک لە خوارەوە هەڵبژێریت. ئەپیزۆدەکانی پێشوو دەستکاری نەکراون</string>
+  <string name="morphe_series_tracker_recovery_continue">بەردەوامبە لەگەڵ ئەپیزۆدی %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">ئەم ئەڵقەیە ئێستا زیاتر لە جارێک دەرکەوت. هەڵبژێرە لە کامەیانەوە بەردەوام بیت</string>
+  <string name="morphe_series_tracker_recovery_missing">ئەپیزۆدەکەی تۆی پاشەکەوت کردبوو ئێستا لەم لیستەیەدا نییە. شوێنی پاشەکەوتکراوی تۆ پارێزراوە</string>
+  <string name="morphe_series_tracker_removed">زنجیرەکە لابرا</string>
+  <string name="morphe_series_tracker_resume_at">بەردەوامبە لە %s</string>
+  <string name="morphe_series_tracker_reverse_order">پێچەوانەکردنی ڕیزبەندی لیستی پەخشکردن</string>
+  <string name="morphe_series_tracker_saved_position">ڤیدیۆی پاشکەوتکراو · %s</string>
+  <string name="morphe_series_tracker_search_series">گەڕان بۆ زنجیرەکان</string>
+  <string name="morphe_series_tracker_show_button_title">پیشاندانی دوگمەی بەدواداچوونی زنجیرەکان</string>
+  <string name="morphe_series_tracker_show_button_summary">دوگمەیەکی پلەیەر زیاد دەکات بۆ شوێنکەوتنی یان کردنەوەی زنجیرەی ڤیدیۆکەی ئێستا</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">پیشاندانی زنجیرەکان لە شریتی گەشتکردن</string>
+  <string name="morphe_series_tracker_start_here">لێرەوە دەست پێبکە</string>
+  <string name="morphe_series_tracker_start_saved">خاڵی دەستپێک پاشکەوت کرا</string>
+  <string name="morphe_series_tracker_sync_checking">پشکنینی پێشکەوتنی YouTube...</string>
+  <string name="morphe_series_tracker_sync_consent">بارودۆخی بینراو و شوێنی بەردەوامبوون بۆ ئەو زنجیرانەی شوێنکەوتوونیان کردووی لە هەژماری ئێستای YouTube بخوێنرێتەوە. تەنها ئەو ئەڵقایانەی گونجاوە لەسەر ئەم مۆبایلە پاشکەوت دەکرێن. پشکنینەکان کاتێک دەکرێن کە کتێبخانەی زنجیرەکان کراوە و پێش بەردەوامبوون. مێژووی YouTube دەبێت لە ئامێرەکەی تری تۆدا چالاک بێت</string>
+  <string name="morphe_series_tracker_sync_failed">پێشکەوتنی YouTube بەردەست نییە. بەکارهێنانی پێشکەوتنی پاشکەوتکراو</string>
+  <string name="morphe_series_tracker_sync_partial">هەندێک لە پێشکەوتنی YouTube بەردەست نییە. شوێنە پاشکەوتکراوەکان دەمێننەوە</string>
+  <string name="morphe_series_tracker_tracking_paused">تۆمارکردنی پێشکەوتن کوژاوەتەوە</string>
+  <string name="morphe_series_tracker_ui_all_series">هەموو زنجیرەکان</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">سڕینەوەی هەموو پێشکەوتنە ناوخۆییەکان</string>
+  <string name="morphe_series_tracker_ui_clear_history">سڕینەوەی مێژوو</string>
+  <string name="morphe_series_tracker_ui_library_options">بژاردەکانی کتێبخانە</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">بارکردنی ئەڵقەکان…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">بارکردنی زنجیرە پاشەکەوتکراوەکان…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">پێشکەوتی ناوخۆیی پاککراوە</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">نیشانەی نەبینراو دابنێ</string>
+  <string name="morphe_series_tracker_ui_mark_watched">نیشانەی بینراو دابنێ</string>
+  <string name="morphe_series_tracker_ui_more_options">زیاتر لە هەڵبژاردەکان</string>
+  <string name="morphe_series_tracker_ui_next_100">١٠٠ داهاتوو</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">مێژووی بینین بکەرەوە لە بەشی \"تۆ\" بۆ بینینی زنجیرەکانت</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">کردنەوەی لیستی پەخشکردن لە YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">کردنەوەی ڤیدیۆی پاشەکەوتکراو</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">دووبارە لێدانەوە لە 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">نیشانەی لیستی پەخشکردن</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">لینکی لیستی پەخشکردن یان ناسنامە</string>
+  <string name="morphe_series_tracker_ui_previous_100">١٠٠ پێشوو</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">نوێکردنەوەی ئەپیزۆدانەکان</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">نوێکردنەوەی ئەڵقەکان…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">سڕینەوە لە کتێبخانە</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">دووبارە دەستپێکردنەوە لە 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">دووبارە هەوڵ بدەرەوە بۆ پاشەکەوتکردن</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">پاشکەوتکردنی نیشانە</string>
+  <string name="morphe_series_tracker_ui_series">زنجیرەکان</string>
+  <string name="morphe_series_tracker_ui_series_name">ناوی زنجیرە</string>
+  <string name="morphe_series_tracker_ui_series_options">بژاردەکانی زنجیرە</string>
+  <string name="morphe_series_tracker_ui_status_saved">بارودۆخەکە پاشەکەوت کرا</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">بەکارهێنانی ستاتوسی ئۆتۆماتیکی</string>
+  <string name="morphe_series_tracker_ui_watch_history">مێژووی بینین</string>
+  <string name="morphe_series_tracker_unavailable_episode">ئەپیزۆدێکی نەبەردەست</string>
+  <string name="morphe_series_tracker_undo">گەڕانەوە</string>
+  <string name="morphe_series_tracker_untitled_episode">ئەپیزۆدێکی بێ ناوی</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">ئەم ڤیدیۆیە لەم لیستە ڤیدیۆییەدا نییە</string>
+  <string name="morphe_series_tracker_view_count">%s بینین</string>
+  <string name="morphe_series_tracker_view_count_one">%s بینین</string>
+  <string name="morphe_series_tracker_view_series">بینینی زنجیرە</string>
+  <string name="morphe_series_tracker_watch_previous">نیشانەکردنی ئەڵقەکانی پێشوو وەک بینراو</string>
+  <string name="morphe_series_tracker_watched">بینراوە</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s ئەڵقە بینراوە</string>
+  <string name="morphe_series_tracker_watched_on_advance">وەک بینراو نیشان بدە لە کاتی گواستنەوە بۆ ئەڵقەی داهاتوو</string>
+  <string name="morphe_series_tracker_watched_to_here">تا لێرە بینراوە</string>
+  <string name="morphe_series_tracker_youtube_progress_title">بەکارهێنانی پێشکەوتنی YouTube</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">بەردەوامبە لە زنجیرە شوێنکەوتراوەکان دوای بینین لە ئامێرێکی تر</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">وەرگێڕانی دەنگی</string>
+  <string name="morphe_vot_screen_ai_hint">دوبلاکردنی ڤیدیۆی بیانی بە خوێندنەوەی ژێرنووسە وەەرگێڕدراوەکان بە دەنگی TTS</string>
+  <string name="morphe_vot_screen_summary">ژێرنووسەکانی ڤیدیۆ بە دەنگ دەخوێنێتەوە بە بەکارهێنانی دەق-بۆ-دەنگی ئامێرەکە، هاوکات لەگەڵ لێدانەکە</string>
+  <string name="morphe_vot_enabled_summary">دوگمەیەکی سەرپۆش لە پلەیەری ڤیدیۆدا نیشان دەدات. کلیک بکە بۆ گۆڕینی وەرگێڕان، کلیکی درێژ بکە بۆ ڕێکخستنە خێراکان</string>
+  <string name="morphe_vot_tts_voice_type">دەنگ</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

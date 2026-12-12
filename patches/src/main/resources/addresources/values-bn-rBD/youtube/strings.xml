@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">আপনার ডিসকর্ড ইউজার প্রোফাইল স্ট্যাটাসে আপনি যে ভিডিওটি দেখছেন তা প্রদর্শন করে</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">কাস্টম সিকবার থাম্ব সক্রিয় করুন</string>
+  <string name="morphe_custom_seekbar_thumb_summary">সিকবার থাম্বটি একটি কাস্টম ইমেজ বা অ্যানিমেটেড GIF দিয়ে প্রতিস্থাপন করুন</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">থাম্ব ইমেজ</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">ডিভাইস স্টোরেজ থেকে একটি ইমেজ বা অ্যানিমেটেড GIF নির্বাচন করুন</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">নির্বাচিত ফাইলটি সমর্থিত ইমেজ নয়</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">কাস্টম সিকবার থাম্ব ইমেজ পাওয়া যায়নি</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">থাম্ব আকার</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">সিকবারের সাথে ফিট করুন</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">মূল আকার</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">টুলবার বোতামের ক্রম</string>
+  <string name="morphe_toolbar_buttons_order_summary">টুলবারে বোতামগুলোর ক্রম পরিবর্তন করতে সেগুলো ড্র্যাগ করুন</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">ক্যাপশন</string>
+  <string name="morphe_captions_advanced_title">উন্নত</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">স্ন্যাকবার লুকান</string>
+  <string name="morphe_hide_snackbar_ai_hint">নিচে পপ আপ হওয়া ছোট মেসেজ বার, যেমন \'Saved to Watch later\'</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">যদি আপনি সাম্প্রতি আপনার অ্যাকাউন্ট লগইন বিশদ পরিবর্তন করে থাকেন, তবে MicroG আনইনস্টল করুন এবং পুনরায় ইনস্টল করুন</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">YouTube স্ন্যাকবারে বার্তা দেখান</string>
+  <string name="morphe_native_snackbar_summary">প্লেয়ার বাটনের নিশ্চিতকরণের মতো Morphe বার্তা পপআপের পরিবর্তে YouTube স্ন্যাকবারে দেখানো হয়</string>
+  <string name="morphe_restore_old_settings_menus_title">পুরানো YouTube সেটিংস স্ক্রিন পুনরুদ্ধার করুন</string>
+  <string name="morphe_settings_screen_07_seekbar_title">সিকবার</string>
+  <string name="morphe_seekbar_screen_summary">ভিডিও প্রগ্রেস বারের চেহারা এবং আচরণ কাস্টমাইজ করুন</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">সোয়াইপ কন্ট্রোল</string>
+  <string name="morphe_swipe_controls_screen_summary">উজ্জ্বলতা, ভলিউম এবং গতি পরিবর্তন করতে অথবা সীক করতে ভিডিও প্লেয়ারের উপর সোয়াইপ করুন</string>
+  <string name="morphe_gestures_screen_title">জেসচার</string>
+  <string name="morphe_video_speed_category_title">প্লেব্যাকের স্পিড</string>
+  <string name="morphe_player_fullscreen_category_title">ফুলস্ক্রিন</string>
+  <string name="morphe_player_autoplay_category_title">অটোপ্লে এবং লুপ</string>
+  <string name="morphe_player_background_category_title">ব্যাকগ্রাউন্ড প্লেব্যাক</string>
+  <string name="morphe_player_end_screen_category_title">এন্ড স্ক্রিন</string>
+  <string name="morphe_player_components_category_title">প্লেয়ার উপাদান</string>
+  <string name="morphe_feed_thumbnails_category_title">থাম্বনেইল</string>
+  <string name="morphe_feed_video_menu_category_title">ভিডিও মেনু</string>
+  <string name="morphe_feed_posts_category_title">পোস্ট</string>
+  <string name="morphe_feed_playlists_category_title">প্লেলিস্ট</string>
+  <string name="morphe_shorts_player_screen_title">Shorts প্লেয়ার</string>
+  <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়ারের কোন উপাদানগুলো প্রদর্শিত হবে তা নির্বাচন করুন</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - পুরনো ক্যাপশন আচরণ পুনরুদ্ধার করুন</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - প্লেলিস্টে পুরোনো সেভ করার অপশন ফিরিয়ে আনুন</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">২০.২৮.৪১ - বোল্ড আইকন নিষ্ক্রিয় করুন</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - ভিডিও প্লেয়ারের নিচে চ্যানেলের নাম পুনরুদ্ধার করুন</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">স্পুফিংয়ের পার্শ্বপ্রতিক্রিয়া</string>
+  <string name="morphe_spoof_video_streams_about_failure">• 1 মিনিটে প্লেব্যাক ব্যর্থ হতে পারে</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• \'অডিও ট্র্যাক\' মেনু অনুপস্থিত</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• কোনো AV1 ভিডিও কোডেক নেই</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• ৩৬০° ভিআর ইমার্সিভ মোড উপলব্ধ নয়</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• স্থিতিশীল ভলিউম উপলব্ধ নেই</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• প্লেব্যাক ১ সেকেন্ড আগে শেষ হতে পারে</string>
+  <string name="morphe_spoof_video_streams_about_js">• ডিঅবফাসকেশন ব্যর্থ হলে প্লেব্যাকও ব্যর্থ হতে পারে</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView বন্ধ করা হয়েছে অথবা ইনস্টল করা নেই। এটি চালু করুন এবং আপডেট করুন, অন্যথায় প্লেব্যাক ব্যর্থ হতে পারে</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView পুরনো হয়ে গেছে। এটি আপডেট করুন, অন্যথায় প্লেব্যাক ব্যর্থ হতে পারে</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• মূল অডিও জোরপূর্বক উপলব্ধ নেই</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Android VR-এ সাইন ইন প্রয়োজন</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• গুণমান 720p পর্যন্ত সীমিত হতে পারে</string>
+  <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 অনুমতি দিন</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' ক্লায়েন্ট ব্যবহার করার সময় সফটওয়্যার AV1 ডিকোডিং করার অনুমতি দেয়</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"এই সেটিংটি চালু করলে সফটওয়্যার AV1 ডিকোডিং ব্যবহার হতে পারে।
+
+AV1 দিয়ে ভিডিও প্লেব্যাকে ঝাঁকুনি বা ফ্রেম বাদ দেওয়া হতে পারে"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">প্লেয়ার জাভাস্ক্রিপ্ট ভেরিয়েন্ট</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'Stats for nerds\' এ স্পুফিং দেখান</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">HDR ভিডিও নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR ভিডিওগুলো অতিরিক্ত উজ্জ্বল, ফ্যাকাশে মনে হচ্ছে অথবা রং ভুল মনে হচ্ছে</string>
+  <string name="morphe_force_hdr_video_title">HDR ভিডিও জোর করুন</string>
+  <string name="morphe_force_hdr_video_summary">অ্যাপকে এই ডিভাইসটিকে HDR-সক্ষম হিসাবে চিনতে বাধ্য করে</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"যদি HDR ডিকোডিং কাজ করে কিন্তু YouTube HDR অফার করে না, যেমন কিছু HyperOS ডিভাইস যা HLG লুকিয়ে রাখে, তাহলে এটি ব্যবহার করুন।
+
+সীমাবদ্ধতা:
+• রঙ ভুল দেখাতে পারে যদি ডিসপ্লে আসলে HDR দেখাতে না পারে
+• ডিকোডার HDR পরিচালনা করতে না পারলে প্লেব্যাক ব্যর্থ হতে পারে
+• HDR এখনও ভিডিও স্ট্রিম স্পুফ ক্লায়েন্টের উপর নির্ভর করে"</string>
+  <string name="morphe_video_codec_title">ভিডিও কোডেক</string>
+  <string name="morphe_video_codec_ai_hint">ব্যাটারি বাঁচাতে এবং তাপ কমাতে একটি হালকা ভিডিও ফরম্যাট বেছে নিন</string>
+  <string name="morphe_video_codec_entry_default">ডিফল্ট</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• ব্যাটারির আয়ু উন্নত করতে পারে এবং প্লেব্যাকের ঝাঁকুনি ঠিক করতে পারে
+• AV1-এর চেয়ে বেশি ইন্টারনেট ডেটা ব্যবহার করে
+
+AVC (H.264)
+• 'Android Studio', 'Android VR' বা 'visionOS' ভিডিও স্ট্রিম স্পুফ ক্লায়েন্ট হিসেবে প্রয়োজন
+• ব্যাটারির আয়ু আরও উন্নত করতে পারে
+• পুরোনো ডিভাইসে অনুপস্থিত ভিডিও রেজোলিউশন পুনরুদ্ধার করতে পারে
+• সর্বোচ্চ রেজোলিউশন 1080p
+• HDR ভিডিও AVC ব্যবহার নাও করতে পারে
+• কিছু ডিভাইস AVC ফোর্স করতে পারে না"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">AVC ফোর্স করতে, \'ভিডিও স্ট্রিম স্পুফ\' বিকল্পটি \'Android Studio\', \'Android VR\' বা \'visionOS\'-এ পরিবর্তন করুন</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">সিরিজ ট্র্যাকার</string>
+  <string name="morphe_series_tracker_screen_summary">প্লেলিস্টগুলোকে সিরিজ হিসেবে অনুসরণ করুন এবং আপনার অবস্থান বজায় রাখুন</string>
+  <string name="morphe_series_tracker_title">সিরিজ ট্র্যাকিং সক্রিয় করুন</string>
+  <string name="morphe_series_tracker_summary">ইতিহাসে একটি সিরিজ পৃষ্ঠা যোগ করে এবং প্লেলিস্টগুলোর জন্য সিরিজ অনুসরণের বিকল্প প্রদান করে</string>
+  <string name="morphe_series_tracker_backup_title">ব্যাকআপ এবং পুনরুদ্ধার</string>
+  <string name="morphe_series_tracker_backup_summary">একটি ফাইলে আপনার সিরিজ লাইব্রেরি সংরক্ষণ করুন বা ব্যাকআপ পুনরুদ্ধার করুন</string>
+  <string name="morphe_series_tracker_backup_explanation">অনুসরণ করা সিরিজ, এপিসোড অবস্থান এবং দেখা হয়েছে পছন্দ সংরক্ষণ করে। রেকর্ডিং এবং YouTube অগ্রগতি অনুমতির অন্তর্ভুক্ত নয়</string>
+  <string name="morphe_series_tracker_backup_preview">%1$s সিরিজ যোগ করুন। আপনার লাইব্রেরিতে আগে থেকেই থাকা %2$s সিরিজ ধরে রাখা হবে। বিদ্যমান ভিডিও অগ্রগতি ধরে রাখা হবে</string>
+  <string name="morphe_series_tracker_backup_restore">ব্যাকআপ পুনরুদ্ধার করুন</string>
+  <string name="morphe_series_tracker_backup_restored">%s টি সিরিজ পুনরুদ্ধার করা হয়েছে</string>
+  <string name="morphe_series_tracker_backup_save">ব্যাকআপ সংরক্ষণ করুন</string>
+  <string name="morphe_series_tracker_backup_saved">সিরিজ ব্যাকআপ সংরক্ষিত হয়েছে</string>
+  <string name="morphe_series_tracker_catalog_unavailable">এপিসোডগুলি লোড করতে আপডেট করুন। ব্যক্তিগত প্লেলিস্টগুলির জন্য অ্যাকাউন্ট অ্যাক্সেস প্রয়োজন; তাদের বুকমার্ক এখনও YouTube-এ খুলবে</string>
+  <string name="morphe_series_tracker_clear_progress_title">সকল স্থানীয় অগ্রগতি মুছে ফেলবেন?</string>
+  <string name="morphe_series_tracker_clear_progress_message">এটি প্রতিটি ভিডিওর জন্য অবস্থান, দেখা হয়েছে-র ওভাররাইড এবং পুনরায় শুরুর নির্বাচন মুছে ফেলে। সংরক্ষিত সিরিজ এবং তাদের ক্যাটালগ থেকে যাবে। রেকর্ডিং সক্রিয় থাকলে নতুন প্লেব্যাক রেকর্ড করা হবে</string>
+  <string name="morphe_series_tracker_clear_search">অনুসন্ধান পরিষ্কার করুন</string>
+  <string name="morphe_series_tracker_completion_title">এপিসোডগুলো দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_series_tracker_completion_summary">সর্বোচ্চ ৯০ সেকেন্ড অবশিষ্ট থাকলে অন্তত %1$s%% দেখা হয়েছে, অথবা %2$s সেকেন্ড অবশিষ্ট</string>
+  <string name="morphe_series_tracker_completion_explanation">থ্রেশহোল্ডের যেকোনোর পরে স্বয়ংক্রিয়ভাবে এপিসোডটি দেখা হয়েছে হিসাবে চিহ্নিত করুন। শতাংশের নিয়মের জন্য ৯০ সেকেন্ডের বেশি অবশিষ্ট থাকা চলবে না, তাই দীর্ঘ এপিসোডের শেষ অংশ বাদ দেওয়া হয় না। অবশিষ্ট-সময়ের নিয়ম এক মিনিটের বেশি সময়ের ভিডিওগুলির জন্য প্রযোজ্য; এটি নিষ্ক্রিয় করতে এটি 0 তে সেট করুন। পরিবর্তনগুলি ভবিষ্যতের অগ্রগতি আপডেটগুলিতে প্রযোজ্য। ম্যানুয়ালি দেখা বা না দেখা পছন্দ ধরে রাখা হবে</string>
+  <string name="morphe_series_tracker_completion_percent">শতাংশ দেখা হয়েছে (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">%1$s থেকে %2$s পর্যন্ত একটি মান লিখুন</string>
+  <string name="morphe_series_tracker_completion_seconds">অবশিষ্ট সেকেন্ড (0-300; 0 নিষ্ক্রিয় করে)</string>
+  <string name="morphe_series_tracker_continue_series">%s এগিয়ে যান</string>
+  <string name="morphe_series_tracker_discovery_unavailable">কোনো প্লেলিস্ট পাওয়া যায়নি</string>
+  <string name="morphe_series_tracker_empty_library">এপিসোডগুলি ট্র্যাক করতে একটি প্লেলিস্ট অনুসরণ করুন</string>
+  <string name="morphe_series_tracker_enable">স্থানীয় ট্র্যাকিং সক্রিয় করুন</string>
+  <string name="morphe_series_tracker_enable_short">সক্রিয় করুন</string>
+  <string name="morphe_series_tracker_episode_order">এপিসোডের ক্রম</string>
+  <string name="morphe_series_tracker_episode_position">এপিসোড %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">%3$s এর মধ্যে এপিসোড %1$s-%2$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">এই ফাইলটি একটি সমর্থিত সিরিজ ব্যাকআপ নয়, অথবা এটি খুব বড়। আপনার লাইব্রেরি পরিবর্তন করা হয়নি</string>
+  <string name="morphe_series_tracker_error_backup_write">ব্যাকআপ সংরক্ষণ করা যায়নি। অন্য একটি স্থান চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_catalog_busy">এপিসোড লোডিং ব্যস্ত। আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">এপিসোডগুলি লোড করা যায়নি। পরে আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_conflict">এই সিরিজটি আগেই সংরক্ষিত আছে, অথবা এর প্লেলিস্ট পরিবর্তন হয়েছে। এটি আবার খুলুন</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">এই এপিসোডটি উপলব্ধ নয়। অন্যটি বেছে নিন</string>
+  <string name="morphe_series_tracker_error_name_required">একটি সিরিজ নাম লিখুন</string>
+  <string name="morphe_series_tracker_error_operation">পরিবর্তন সম্পন্ন করা যায়নি। আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_pending_full">অনেকগুলো সংরক্ষণযোগ্য পরিবর্তন রয়েছে। সংরক্ষণ করার আগে আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_playlist_changed">প্লেলিস্ট পরিবর্তন হয়েছে। আবার এপিসোড নির্বাচন করুন</string>
+  <string name="morphe_series_tracker_error_playlist_input">একটি YouTube প্লেলিস্ট লিংক বা প্লেলিস্ট আইডি লিখুন</string>
+  <string name="morphe_series_tracker_error_resume">পুনরায় শুরু করা নিশ্চিত করা যায়নি। প্লেয়ারটি পরীক্ষা করুন এবং আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_retry_later">আবার আপডেট করার আগে অপেক্ষা করুন</string>
+  <string name="morphe_series_tracker_error_series_changed">এই সিরিজটি পরিবর্তন হয়েছে বা সরানো হয়েছে। লাইব্রেরি আবার খুলুন</string>
+  <string name="morphe_series_tracker_error_storage_busy">সংরক্ষণ করা ব্যস্ত। আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_storage_save">পরিবর্তনগুলি সংরক্ষণ করা যায়নি। YouTube বন্ধ করার আগে সংরক্ষণ করার জন্য আবার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">স্টোরেজ উপলব্ধ নয়। আপনার সংরক্ষিত ডেটা ধরে রাখা হয়েছে</string>
+  <string name="morphe_series_tracker_finding_playlists">প্লেলিস্ট খোঁজা হচ্ছে…</string>
+  <string name="morphe_series_tracker_follow">সিরিজ অনুসরণ করুন</string>
+  <string name="morphe_series_tracker_follow_consent">"আপনার সিরিজ এবং অগ্রগতি এই ডিভাইসেই থাকে, YouTube অ্যাকাউন্ট জুড়ে শেয়ার করা হয়। YouTube ইতিহাসের নিয়ন্ত্রণ এদের পরিবর্তন করে না। সিরিজ মেনু থেকে অগ্রগতি মুছে ফেলুন।
+
+স্বয়ংক্রিয় রেকর্ডিং ঐচ্ছিক। এটি Incognito মোডে বা অ্যাকাউন্ট পরিবর্তনের সময় বন্ধ হয়ে যায়"</string>
+  <string name="morphe_series_tracker_follow_unavailable">এপিসোডগুলি লোড করা যায়নি। আপনি প্লেলিস্টকে বুকমার্ক হিসাবে সংরক্ষণ করতে পারেন</string>
+  <string name="morphe_series_tracker_followed">সিরিজ অনুসরণ হচ্ছে</string>
+  <string name="morphe_series_tracker_hide_watched">দেখা এপিসোড লুকান</string>
+  <string name="morphe_series_tracker_identity_unavailable">Incognito মোডে বা YouTube বর্তমান অ্যাকাউন্ট অবস্থা লোড করার আগে ট্র্যাকিং সক্রিয় করা যাবে না। হোমে ফিরে যান এবং আবার চেষ্টা করুন। সাইন-ইনের কোনো প্রয়োজন নেই</string>
+  <string name="morphe_series_tracker_marked">দেখা হয়েছে হিসেবে চিহ্নিত এপিসোড</string>
+  <string name="morphe_series_tracker_new_episode">১টি নতুন এপিসোড</string>
+  <string name="morphe_series_tracker_new_episodes">%s টি নতুন এপিসোড</string>
+  <string name="morphe_series_tracker_no_available_episodes">কোনো এপিসোড উপলব্ধ নেই</string>
+  <string name="morphe_series_tracker_no_search_results">কোনো সিরিজ পাওয়া যায়নি</string>
+  <string name="morphe_series_tracker_open_failed">এই এপিসোডটি YouTube খুলতে পারেনি</string>
+  <string name="morphe_series_tracker_order_starts_with">শুরু হয়: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">প্লেলিস্ট লিংক পেস্ট করুন</string>
+  <string name="morphe_series_tracker_plan_caught_up">আপ-টু-ডেট</string>
+  <string name="morphe_series_tracker_plan_changed">একটি এপিসোড নির্বাচন করুন</string>
+  <string name="morphe_series_tracker_plan_none">কোনো প্লে করার মতো এপিসোড নেই</string>
+  <string name="morphe_series_tracker_playback_boundary">এই দিকে আর কোনো এপিসোড নেই</string>
+  <string name="morphe_series_tracker_playback_changed">এই প্লেলিস্টটি পরিবর্তন হয়েছে। কোথা থেকে চালিয়ে যেতে হবে তা বেছে নিতে সিরিজটি খুলুন</string>
+  <string name="morphe_series_tracker_playlist_failed">এই প্লেলিস্টটি YouTube খুলতে পারেনি</string>
+  <string name="morphe_series_tracker_playlist_order">প্লেলিস্টের ক্রম</string>
+  <string name="morphe_series_tracker_record_consent">"শুধুমাত্র আপনার সংরক্ষিত সিরিজ এবং বুকমার্ক করা ভিডিওগুলির জন্য অগ্রগতি রেকর্ড করুন।
+
+এই লাইব্রেরি এই ডিভাইসে সংরক্ষিত হয় এবং YouTube অ্যাকাউন্ট জুড়ে শেয়ার করা হয়। YouTube-এর বিরতি এবং ইতিহাস মুছে ফেলার নিয়ন্ত্রণ এটি পরিবর্তন করে না। এটি মুছে ফেলতে সিরিজ → আরো → স্থানীয় অগ্রগতি মুছুন ব্যবহার করুন।
+
+Incognito মোডে, অ্যাকাউন্ট পরিচয় উপলব্ধ না থাকলে বা আপনি ভিন্ন অ্যাকাউন্টে চলে গেলে স্বয়ংক্রিয় রেকর্ডিং বন্ধ হয়ে যায়। সেই অ্যাকাউন্টে এটি ব্যবহার করতে ট্র্যাকিং আবার সক্রিয় করুন"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">অনুসৃত সিরিজের অগ্রগতি রেকর্ড করুন</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">সংরক্ষিত সিরিজ এবং বুকমার্কগুলোর জন্য এই ফোনে প্লেব্যাক রেকর্ড করুন</string>
+  <string name="morphe_series_tracker_record_short">এই ডিভাইসে অগ্রগতি রেকর্ড করুন</string>
+  <string name="morphe_series_tracker_recovery_choose">আপনি নীচের যেকোনো এপিসোডটিও বেছে নিতে পারেন। আগের এপিসোডগুলি পরিবর্তন করা হবে না</string>
+  <string name="morphe_series_tracker_recovery_continue">এপিসোড %1$s · %2$s দিয়ে চালিয়ে যান</string>
+  <string name="morphe_series_tracker_recovery_duplicate">এই এপিসোডটি এখন একাধিকবার দেখাচ্ছে। কোনটি থেকে চালিয়ে যেতে হবে তা নির্বাচন করুন</string>
+  <string name="morphe_series_tracker_recovery_missing">আপনার সংরক্ষিত এপিসোডটি এখন আর এই প্লেলিস্টে নেই। আপনার সংরক্ষিত অবস্থান ধরে রাখা হয়েছে</string>
+  <string name="morphe_series_tracker_removed">সিরিজ সরানো হয়েছে</string>
+  <string name="morphe_series_tracker_resume_at">%s এ পুনরায় শুরু করুন</string>
+  <string name="morphe_series_tracker_reverse_order">প্লেলিস্টের ক্রম উল্টো করুন</string>
+  <string name="morphe_series_tracker_saved_position">সংরক্ষিত ভিডিও · %s</string>
+  <string name="morphe_series_tracker_search_series">সিরিজ অনুসন্ধান করুন</string>
+  <string name="morphe_series_tracker_show_button_title">সিরিজ ট্র্যাকার বাটন দেখান</string>
+  <string name="morphe_series_tracker_show_button_summary">বর্তমান ভিডিওর সিরিজ অনুসরণ করতে বা খুলতে একটি প্লেয়ার বাটন যোগ করে</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">নেভিগেশন বারে সিরিজ দেখান</string>
+  <string name="morphe_series_tracker_start_here">এখানে শুরু করুন</string>
+  <string name="morphe_series_tracker_start_saved">শুরু করার বিন্দু সংরক্ষিত হয়েছে</string>
+  <string name="morphe_series_tracker_sync_checking">YouTube অগ্রগতি পরীক্ষা হচ্ছে…</string>
+  <string name="morphe_series_tracker_sync_consent">বর্তমান YouTube অ্যাকাউন্ট থেকে আপনার অনুসরণ করা সিরিজগুলির জন্য দেখা হয়েছে অবস্থা এবং রিজুম অবস্থান পড়ুন। শুধুমাত্র মিলিত এপিসোডগুলি এই ফোনে সংরক্ষিত হয়। চেকগুলি সিরিজ লাইব্রেরি খোলা এবং এগিয়ে যান এর আগে চালানো হয়। আপনার অন্যান্য ডিভাইসে YouTube ইতিহাস সক্রিয় করা প্রয়োজন</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube অগ্রগতি উপলব্ধ নয়। সংরক্ষিত অগ্রগতি ব্যবহার করা হচ্ছে</string>
+  <string name="morphe_series_tracker_sync_partial">কিছু YouTube অগ্রগতি উপলব্ধ নয়। সংরক্ষিত অবস্থান ধরে রাখা হয়েছে</string>
+  <string name="morphe_series_tracker_tracking_paused">অগ্রগতি রেকর্ডিং বন্ধ আছে</string>
+  <string name="morphe_series_tracker_ui_all_series">সকল সিরিজ</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">স্থানীয় অগ্রগতি মুছুন</string>
+  <string name="morphe_series_tracker_ui_clear_history">ইতিহাস মুছুন</string>
+  <string name="morphe_series_tracker_ui_library_options">লাইব্রেরি অপশন</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">এপিসোডগুলো লোড হচ্ছে…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">সংরক্ষিত সিরিজ লোড হচ্ছে…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">স্থানীয় অগ্রগতি পরিষ্কার করা হয়েছে</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">না-দেখা হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_series_tracker_ui_mark_watched">দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_series_tracker_ui_more_options">আরো বিকল্প</string>
+  <string name="morphe_series_tracker_ui_next_100">পরবর্তী ১০০</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">আপনার সিরিজ দেখতে \'আপনি\' থেকে ইতিহাস খুলুন</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">YouTube-এ প্লেলিস্ট খুলুন</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">সংরক্ষিত ভিডিও খুলুন</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">০:০০ থেকে আবার চালান</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">প্লেলিস্ট বুকমার্ক</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">প্লেলিস্ট লিংক বা আইডি</string>
+  <string name="morphe_series_tracker_ui_previous_100">পূর্ববর্তী ১০০</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">এপিসোডগুলো রিফ্রেশ করুন</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">এপিসোডগুলো রিফ্রেশ হচ্ছে…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">লাইব্রেরি থেকে সরান</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">০:০০ থেকে শুরু করুন</string>
+  <string name="morphe_series_tracker_ui_retry_saving">আবার সংরক্ষণ করার চেষ্টা করুন</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">বুকমার্ক সংরক্ষণ করুন</string>
+  <string name="morphe_series_tracker_ui_series">সিরিজ</string>
+  <string name="morphe_series_tracker_ui_series_name">সিরিজের নাম</string>
+  <string name="morphe_series_tracker_ui_series_options">সিরিজের বিকল্পসমূহ</string>
+  <string name="morphe_series_tracker_ui_status_saved">স্ট্যাটাস সংরক্ষিত হয়েছে</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">স্বয়ংক্রিয় স্ট্যাটাস ব্যবহার করুন</string>
+  <string name="morphe_series_tracker_ui_watch_history">দেখার ইতিহাস</string>
+  <string name="morphe_series_tracker_unavailable_episode">অনুপলব্ধ এপিসোড</string>
+  <string name="morphe_series_tracker_undo">পূর্বাবস্থায় ফেরান</string>
+  <string name="morphe_series_tracker_untitled_episode">শিরোনামহীন এপিসোড</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">এই ভিডিওটি এই প্লেলিস্টে নেই</string>
+  <string name="morphe_series_tracker_view_count">%s বার দেখা হয়েছে</string>
+  <string name="morphe_series_tracker_view_count_one">%s বার দেখা হয়েছে</string>
+  <string name="morphe_series_tracker_view_series">সিরিজ দেখুন</string>
+  <string name="morphe_series_tracker_watch_previous">পূর্ববর্তী এপিসোডগুলো দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_series_tracker_watched">দেখা হয়েছে</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s এপিসোড দেখা হয়েছে</string>
+  <string name="morphe_series_tracker_watched_on_advance">পরবর্তী এপিসোডে যাওয়ার সময় দেখা হয়েছে হিসেবে চিহ্নিত করুন</string>
+  <string name="morphe_series_tracker_watched_to_here">এখানে পর্যন্ত দেখা হয়েছে</string>
+  <string name="morphe_series_tracker_youtube_progress_title">YouTube অগ্রগতি ব্যবহার করুন</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">অন্য ডিভাইসে দেখার পর অনুসরণ করা সিরিজ আবার ধরুন</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">ভয়েস ওভার অনুবাদ</string>
+  <string name="morphe_vot_screen_ai_hint">TTS-এর মাধ্যমে অনুবাদ করা সাবটাইটেলগুলো জোরে পড়ে বিদেশী ভিডিওগুলো ডাব করুন</string>
+  <string name="morphe_vot_screen_summary">ডিভাইসের টেক্সট-টু-স্পিচ ব্যবহার করে প্লেব্যাকের সাথে মিলিয়ে ভিডিও ক্যাপশন পড়ে শোনান</string>
+  <string name="morphe_vot_enabled_summary">ভিডিও প্লেয়ারে একটি ওভারলে বাটন দেখায়। অনুবাদ টগল করতে ট্যাপ করুন, দ্রুত সেটিংসের জন্য ট্যাপ করে ধরে রাখুন</string>
+  <string name="morphe_vot_tts_voice_type">ভয়েস</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Inaonyesha video unayotazama kwenye hali ya wasifu wako wa mtumiaji wa Discord</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Washa kishale cha seekbar cha kistaili</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Badilisha kishale cha seekbar kwa picha ya kistaili au GIF inayocheza</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Picha ya kishale</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Chagua picha au GIF inayocheza kutoka kwenye hifadhi ya kifaa</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Faili iliyochaguliwa si picha inayokubalika</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Picha ya kishale cha seekbar cha kistaili hajakutana</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Ukubwa wa kishale</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Vikaa kwenye seekbar</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Ukubwa wa asili</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Mpangilio wa vitufe vya baa ya zana</string>
+  <string name="morphe_toolbar_buttons_order_summary">Buruta vitufe ili kubadilisha mpangilio wake kwenye baa ya zana</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Maelezo</string>
+  <string name="morphe_captions_advanced_title">Ya kina</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Ficha snackbar</string>
+  <string name="morphe_hide_snackbar_ai_hint">Upau mdogo wa ujumbe unaotokea chini, kama vile \'Imehifadhiwa ili itazamwe baadaye\'</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Ikiwa hivi karibuni umebadilisha maelezo ya kuingia kwenye akaunti yako, basi ondoa na usakinishe tena MicroG</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Onyesha ujumbe katika snackbar ya YouTube</string>
+  <string name="morphe_native_snackbar_summary">Ujumbe wa Morphe, kama vile uthibitisho wa kitufe cha mchezaji, huonyeshwa kwenye snackbar ya YouTube badala ya popup</string>
+  <string name="morphe_restore_old_settings_menus_title">Rejesha skrini ya zamani ya mipangilio ya YouTube</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Seekbar</string>
+  <string name="morphe_seekbar_screen_summary">Badilisha mwonekano na utendaji wa chapa ya maendeleo ya video</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Vidhibiti vya kutelezesha</string>
+  <string name="morphe_swipe_controls_screen_summary">Telezesha kwenye kicheza video ili kubadilisha mwangaza, sauti na kasi, au kutafuta</string>
+  <string name="morphe_gestures_screen_title">Ishara</string>
+  <string name="morphe_video_speed_category_title">Kasi ya uchezaji</string>
+  <string name="morphe_player_fullscreen_category_title">Kioo chote</string>
+  <string name="morphe_player_autoplay_category_title">Cheza kiotomatiki na rudia</string>
+  <string name="morphe_player_background_category_title">Uchezaji wa nyuma</string>
+  <string name="morphe_player_end_screen_category_title">Kioo cha mwisho</string>
+  <string name="morphe_player_components_category_title">Vipengele vya kivinjari</string>
+  <string name="morphe_feed_thumbnails_category_title">Vipicha</string>
+  <string name="morphe_feed_video_menu_category_title">Menyu ya video</string>
+  <string name="morphe_feed_posts_category_title">Posti</string>
+  <string name="morphe_feed_playlists_category_title">Orodha za nyimbo</string>
+  <string name="morphe_shorts_player_screen_title">Kicheza Shorts</string>
+  <string name="morphe_shorts_player_screen_summary">Chagua vipengele vinavyoonekana kwenye kichezaji cha Shorts</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Rudisha tabia ya zamani ya maelezo ya video</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Rudisha hifadhi ya zamani kwenye orodha ya nyimbo</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Zima aikoni nzito</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Rudisha jina la chaneli chini ya kicheza video</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Athari za kulingana na uigizaji</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Uchezaji unaweza kushindwa baada ya dakika 1</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Menyu ya \'Audio Track\' haipo</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Hakuna codec ya video ya AV1</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Hali ya VR ya 360° immersive haipatikani</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Sauti thabiti haipatikani</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Uchezaji unaweza kuishia sekunde 1 mapema</string>
+  <string name="morphe_spoof_video_streams_about_js">• Ikiwa deobfuscation itashindwa, uchezaji unaweza kushindwa</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView imezimwa au haijasakinishwa. Iwashe na uisasishe, la sivyo uchezaji unaweza kushindwa</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView imepitwa na wakati. Isasishe, la sivyo uchezaji unaweza kushindwa</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Kulazimisha sauti halisi haipatikani</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Kuingia kwenye Android VR kunahitajika</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Ubora unaweza kuwa na kikomo cha 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Ruhusu AV1 ya \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Inaruhusu udekodishaji wa programu ya AV1 wakati unapotumia mteja wa \'Android VR\' / \'visionOS\'</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Kuwezesha mpangilio huu kunaweza kutumia udekodi wa programu ya AV1.
+
+Uchezaji wa video kwa AV1 unaweza kukwama au kupoteza fremu"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Tofauti ya JavaScript ya kicheza</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Onyesha uigizaji katika \'Stats for nerds\'</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Zima video ya HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Video za HDR zinaonekana kuwa na mwanga mwingi, zimefifia au rangi zinaonekana kuwa si sahihi</string>
+  <string name="morphe_force_hdr_video_title">Lazimisha video ya HDR</string>
+  <string name="morphe_force_hdr_video_summary">Hulazimisha programu kutambua kifaa hiki kuwa kina uwezo wa HDR</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Tumia hii ikiwa udekodi wa HDR unafanya kazi lakini YouTube haitoi HDR, kama vile baadhi ya vifaa vya HyperOS vinavyoficha HLG.
+
+Vikomo:
+• Rangi zinaweza kuonekana vibaya ikiwa skrini haiwezi kuonyesha HDR
+• Uchezaji unaweza kushindwa ikiwa kidekoda hakiwezi kushughulikia HDR
+• HDR bado inategemea mteja wa kuiga mitiririko ya video ya HDR"</string>
+  <string name="morphe_video_codec_title">Kodi ya video</string>
+  <string name="morphe_video_codec_ai_hint">Chagua muundo wa video mwepesi zaidi ili kuokoa betri na kupunguza joto</string>
+  <string name="morphe_video_codec_entry_default">Ya kawaida</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Inaweza kuboresha maisha ya betri na kurekebisha kukwama kwa uchezaji
+• Inatumia data nyingi zaidi ya mtandao kuliko AV1
+
+AVC (H.264)
+• Inahitaji mteja wa Iga video stream wa 'Android Studio', 'Android VR', au 'visionOS'
+• Inaweza kuboresha maisha ya betri zaidi
+• Inaweza kurudisha azimio la video lililokosekana kwenye vifaa vya zamani
+• Azimio la juu zaidi ni 1080p
+• Video za HDR zinaweza zisitumie AVC
+• Baadhi ya vifaa haviwezi kulazimisha AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Ili kulazimisha AVC, badilisha \'Iga video streams\' kuwa \'Android Studio\', \'Android VR\' au \'visionOS\'</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Kifuatilia Mfululizo</string>
+  <string name="morphe_series_tracker_screen_summary">Fuata orodha za nyimbo kama mfululizo na uhifadhi ulipo</string>
+  <string name="morphe_series_tracker_title">Washa ufuatiliaji wa mfululizo</string>
+  <string name="morphe_series_tracker_summary">Huongeza ukurasa wa Mfululizo kwenye Historia na chaguo la Kufuatilia mfululizo kwenye orodha za nyimbo</string>
+  <string name="morphe_series_tracker_backup_title">Nakili na urejeshe</string>
+  <string name="morphe_series_tracker_backup_summary">Hifadhi maktaba yako ya mfululizo kwenye faili au urejeshe nakala ya awali</string>
+  <string name="morphe_series_tracker_backup_explanation">Huhifadhi mfululizo wa vipindi vinavyofuatwa, nafasi za vipindi na chaguzi za kutazamwa. Ruhusa za kurekodi na maendeleo ya YouTube hazijajumuishwa</string>
+  <string name="morphe_series_tracker_backup_preview">Ongeza mfululizo %1$s. Mfululizo %2$s uliokuwepo tayari kwenye maktaba yako umehifadhiwa. Maendeleo ya video yaliyopo yamehifadhiwa</string>
+  <string name="morphe_series_tracker_backup_restore">Rejesha nakala</string>
+  <string name="morphe_series_tracker_backup_restored">Imerejesha mfululizo %s</string>
+  <string name="morphe_series_tracker_backup_save">Hifadhi nakala</string>
+  <string name="morphe_series_tracker_backup_saved">Nakala ya mfululizo imehifadhiwa</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Onyesha upya ili ujaribu kupakia vipindi. Orodha za nyimbo za siri zinahitaji ufikiaji wa akaunti; alama zao bado zinafunguliwa katika YouTube</string>
+  <string name="morphe_series_tracker_clear_progress_title">Futa maendeleo yote ya ndani?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Hii inafuta nafasi, mabadiliko ya kutazamwa na uteuzi wa kuendelea kwa kila video. Mfululizo uliohifadhiwa na katalogi zao zinabaki. Uchezaji mpya utarekodiwa ikiwa rekodi imewezeshwa</string>
+  <string name="morphe_series_tracker_clear_search">Futa utafutaji</string>
+  <string name="morphe_series_tracker_completion_title">Weka alama ya vipindi vilivyotazamwa</string>
+  <string name="morphe_series_tracker_completion_summary">Angalau %1$s%% imetazamwa kukiwa na sekunde zisizozidi 90 zilizobaki, au sekunde %2$s zimebaki</string>
+  <string name="morphe_series_tracker_completion_explanation">Weka alama ya kipindi kama kilichotazamwa kiotomatiki baada ya kufikia kiwango chochote. Sheria ya asilimia pia inahitaji kusiwe na zaidi ya sekunde 90 zilizobaki, ili mwisho wa vipindi virefu usirukwe. Sheria ya muda uliobaki inatumika kwa video ndefu kuliko dakika moja; iweke 0 ili kuizima. Mabadiliko yanatumika kwa sasisho za maendeleo za baadaye. Chaguzi za mwongozo za kutazamwa/kutotazamwa zinahifadhiwa</string>
+  <string name="morphe_series_tracker_completion_percent">Asilimia iliyotazamwa (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Ingiza thamani kuanzia %1$s hadi %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Sekunde zilizobaki (0-300; 0 huzima)</string>
+  <string name="morphe_series_tracker_continue_series">Endelea %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Imeshindwa kupata orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_empty_library">Fuata orodha ya nyimbo ili kufuatilia vipindi vyake</string>
+  <string name="morphe_series_tracker_enable">Washa ufuatiliaji wa ndani</string>
+  <string name="morphe_series_tracker_enable_short">Washa</string>
+  <string name="morphe_series_tracker_episode_order">Mpangilio wa vipindi</string>
+  <string name="morphe_series_tracker_episode_position">Kipindi %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Vipindi %1$s-%2$s kati ya %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Faili hili si nakala ya usalama ya mfululizo inayokubalika, au ni kubwa mno. Maktaba yako haikubadilishwa</string>
+  <string name="morphe_series_tracker_error_backup_write">Hakuwezekana kuhifadhi nakala ya usalama. Jaribu eneo lingine</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Upakiaji wa vipindi unaendelea. Jaribu tena</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Vipindi havikuweza kupakiwa. Jaribu tena baadaye</string>
+  <string name="morphe_series_tracker_error_conflict">Mfululizo huu tayari umehifadhiwa, au orodha yake ya kucheza imebadilika. Ifungue tena</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Sehemu hii haipatikani. Chagua nyingine</string>
+  <string name="morphe_series_tracker_error_name_required">Ingiza jina la mfululizo</string>
+  <string name="morphe_series_tracker_error_operation">Mabadiliko hayakuweza kukamilika. Jaribu tena</string>
+  <string name="morphe_series_tracker_error_pending_full">Mabadiliko mengi ambayo hayajahifadhiwa. Jaribu kuhifadhi kwanza</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Orodha ya kucheza imebadilika. Chagua sehemu tena</string>
+  <string name="morphe_series_tracker_error_playlist_input">Ingiza kiungo cha orodha ya kucheza ya YouTube au ID ya orodha ya kucheza</string>
+  <string name="morphe_series_tracker_error_resume">Kuendelea hakukuweza kuthibitishwa. Angalia kicheza na ujaribu tena</string>
+  <string name="morphe_series_tracker_error_retry_later">Tafadhali subiri kabla ya kuonyesha upya tena</string>
+  <string name="morphe_series_tracker_error_series_changed">Mfululizo huu umebadilika au umeondolewa. Fungua tena maktaba</string>
+  <string name="morphe_series_tracker_error_storage_busy">Uhifadhi unaendelea. Jaribu tena</string>
+  <string name="morphe_series_tracker_error_storage_save">Mabadiliko hayakuweza kuhifadhiwa. Jaribu kuhifadhi tena kabla ya kufunga YouTube</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Hifadhi haipatikani. Data yako iliyohifadhiwa imetunzwa</string>
+  <string name="morphe_series_tracker_finding_playlists">Inatafuta orodha za nyimbo…</string>
+  <string name="morphe_series_tracker_follow">Fuata mfululizo</string>
+  <string name="morphe_series_tracker_follow_consent">"Mfululizo na maendeleo yako yanabaki kwenye kifaa hiki, yakishirikishwa katika akaunti za YouTube. Vidhibiti vya historia ya YouTube havibadilishi mambo haya. Futa maendeleo kutoka kwenye menyu ya Mfululizo.
+
+Kurekodi kiotomatiki ni hiari. Inasimama katika hali ya siri au wakati akaunti inapobadilishwa"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Vipindi havikuweza kupakia. Unaweza kuhifadhi orodha ya nyimbo kama alama ya ukurasa</string>
+  <string name="morphe_series_tracker_followed">Mfululizo unaofuatwa</string>
+  <string name="morphe_series_tracker_hide_watched">Ficha vilivyoonekana</string>
+  <string name="morphe_series_tracker_identity_unavailable">Ufuatiliaji hauwezi kuwashwa katika hali ya siri au kabla ya YouTube kupakia hali ya sasa ya akaunti. Rudi Nyumbani na ujaribu tena. Hakuna hitaji la kuingia</string>
+  <string name="morphe_series_tracker_marked">Sehemu zimeashiriwa kuwa zimetazamwa</string>
+  <string name="morphe_series_tracker_new_episode">kipindi 1 kipya</string>
+  <string name="morphe_series_tracker_new_episodes">vipindi vipya %s</string>
+  <string name="morphe_series_tracker_no_available_episodes">Hakuna vipindi vinavyopatikana</string>
+  <string name="morphe_series_tracker_no_search_results">Hakuna mfululizo uliopatikana</string>
+  <string name="morphe_series_tracker_open_failed">YouTube haikuweza kufungua sehemu hii</string>
+  <string name="morphe_series_tracker_order_starts_with">Inaanza na: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Bandika kiungo cha orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_plan_caught_up">Imekamilika</string>
+  <string name="morphe_series_tracker_plan_changed">Chagua kipindi</string>
+  <string name="morphe_series_tracker_plan_none">Hakuna sehemu zinazoweza kuchezwa</string>
+  <string name="morphe_series_tracker_playback_boundary">Hakuna vipindi zaidi katika upande huu</string>
+  <string name="morphe_series_tracker_playback_changed">Orodha hii ya nyimbo imebadilika. Fungua mfululizo ili kuchagua mahali pa kuendelea</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube haikuweza kufungua orodha hii ya nyimbo</string>
+  <string name="morphe_series_tracker_playlist_order">Mpangilio wa orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_record_consent">"Rekodi maendeleo kwa mfululizo wako uliohifadhiwa na video ulizoweka alama tu.
+
+Maktaba hii huhifadhiwa kwenye kifaa hiki na kushirikiwa katika akaunti za YouTube. Vidhibiti vya YouTube vya kusitisha na kufuta historia havibadilishi jambo hili. Tumia Mfululizo → Zaidi → Futa maendeleo ya ndani ili kuifuta.
+
+Kurekodi kiotomatiki kunasimama katika hali ya incognito, wakati utambulisho wa akaunti haupatikani, au unapohamia akaunti tofauti. Wezesha ufuatiliaji tena ili kuutumia na akaunti hiyo"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Rekodi maendeleo ya mfululizo unaofuatiliwa</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Rekodi uchezaji kwenye simu hii kwa mfululizo uliohifadhiwa na alama za vitabu</string>
+  <string name="morphe_series_tracker_record_short">Rekodi maendeleo kwenye kifaa hiki</string>
+  <string name="morphe_series_tracker_recovery_choose">Pia unaweza kuchagua kipindi chochote hapa chini. Vipindi vya awali havibadilishwi</string>
+  <string name="morphe_series_tracker_recovery_continue">Endelea na kipindi %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Kipindi hiki sasa kinaonekana zaidi ya mara moja. Chagua kipi cha kuendelea nacho</string>
+  <string name="morphe_series_tracker_recovery_missing">Kipindi chako kilichohifadhiwa hakimo tena kwenye orodha hii ya nyimbo. Nafasi yako iliyohifadhiwa imebaki</string>
+  <string name="morphe_series_tracker_removed">Mfululizo umeondolewa</string>
+  <string name="morphe_series_tracker_resume_at">Endelea katika %s</string>
+  <string name="morphe_series_tracker_reverse_order">Geuza mpangilio wa orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_saved_position">Video iliyohifadhiwa · %s</string>
+  <string name="morphe_series_tracker_search_series">Tafuta mfululizo</string>
+  <string name="morphe_series_tracker_show_button_title">Onyesha kitufe cha Kifuatilia Mfululizo</string>
+  <string name="morphe_series_tracker_show_button_summary">Huongeza kitufe cha mchezaji ili kufuatilia au kufungua mfululizo wa video ya sasa</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Onyesha Mfululizo kwenye bar ya urambazaji</string>
+  <string name="morphe_series_tracker_start_here">Anza hapa</string>
+  <string name="morphe_series_tracker_start_saved">Pointi ya kuanzia imehifadhiwa</string>
+  <string name="morphe_series_tracker_sync_checking">Inakagua maendeleo ya YouTube…</string>
+  <string name="morphe_series_tracker_sync_consent">Soma hali ya kutazamwa na nafasi za kuendelea kwa mfululizo wa vipindi unavyofuata kutoka kwenye akaunti ya sasa ya YouTube. Ni vipindi vinavyolingana tu ndivyo huhifadhiwa kwenye simu hii. Ukaguzi hufanyika wakati maktaba ya mfululizo ikiwa wazi na kabla ya Kuendelea. Historia ya YouTube lazima iwe imewashwa kwenye kifaa chako kingine</string>
+  <string name="morphe_series_tracker_sync_failed">Maendeleo ya YouTube hayapatikani. Tunatumia maendeleo yaliyohifadhiwa</string>
+  <string name="morphe_series_tracker_sync_partial">Baadhi ya maendeleo ya YouTube hayapatikani. Nafasi zilizohifadhiwa zimebaki</string>
+  <string name="morphe_series_tracker_tracking_paused">Kurekodi maendeleo kumezimwa</string>
+  <string name="morphe_series_tracker_ui_all_series">Mfululizo wote</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Futa maendeleo yote ya ndani</string>
+  <string name="morphe_series_tracker_ui_clear_history">Futa historia</string>
+  <string name="morphe_series_tracker_ui_library_options">Chaguzi za maktaba</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Inapakia vipindi…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Inapakia mfululizo ulihifadhiwa…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Maendeleo ya ndani yamefutwa</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Ondoa alama ya imetazamwa</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Weka alama ya imetazamwa</string>
+  <string name="morphe_series_tracker_ui_more_options">Chaguzi zaidi</string>
+  <string name="morphe_series_tracker_ui_next_100">Zinazofuata 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Fungua Historia kutoka kwako ili kuona mfululizo wako</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Fungua orodha ya nyimbo kwenye YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Fungua video iliyohifadhiwa</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Cheza tena kuanzia 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Alama ya orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Kiungo au ID ya orodha ya nyimbo</string>
+  <string name="morphe_series_tracker_ui_previous_100">Zilizopita 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Onyesha upya vipindi</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Inaonyesha upya vipindi…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Ondoa kwenye maktaba</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Anza upya kutoka 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Jaribu kuhifadhi tena</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Hifadhi alama ya kitabu</string>
+  <string name="morphe_series_tracker_ui_series">Mfululizo</string>
+  <string name="morphe_series_tracker_ui_series_name">Jina la mfululizo</string>
+  <string name="morphe_series_tracker_ui_series_options">Chaguzi za mfululizo</string>
+  <string name="morphe_series_tracker_ui_status_saved">Hali imehifadhiwa</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Tumia hali ya kiotomatiki</string>
+  <string name="morphe_series_tracker_ui_watch_history">Historia ya utazamaji</string>
+  <string name="morphe_series_tracker_unavailable_episode">Kipindi kisichopatikana</string>
+  <string name="morphe_series_tracker_undo">Ondoa</string>
+  <string name="morphe_series_tracker_untitled_episode">Kipindi kisicho na kichwa</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Video hii haimo katika orodha hii ya nyimbo</string>
+  <string name="morphe_series_tracker_view_count">mitazamo %s</string>
+  <string name="morphe_series_tracker_view_count_one">mtazamo %s</string>
+  <string name="morphe_series_tracker_view_series">Tazama mfululizo</string>
+  <string name="morphe_series_tracker_watch_previous">Weka alama vipindi vya awali vimetazamwa</string>
+  <string name="morphe_series_tracker_watched">Imetazamwa</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s vipindi vimetazamwa</string>
+  <string name="morphe_series_tracker_watched_on_advance">Weka alama ya imetazamwa unapohamia kipindi kinachofuata</string>
+  <string name="morphe_series_tracker_watched_to_here">Umetazama hadi hapa</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Tumia maendeleo ya YouTube</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Endelea na mfululizo uliofuata baada ya kutazama kwenye kifaa kingine</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Tafsiri ya sauti</string>
+  <string name="morphe_vot_screen_ai_hint">Dub video za kigeni kwa kusoma subtitles zilizotafsiriwa kwa sauti kwa kutumia TTS</string>
+  <string name="morphe_vot_screen_summary">Soma maelezo ya video kwa sauti kwa kutumia ubadilishaji wa maandishi kuwa sauti kwenye kifaa, ikiwa imesawazishwa na uchezaji</string>
+  <string name="morphe_vot_enabled_summary">Inaonyesha kitufe cha jalada kwenye kichezaji cha video. Gusa ili kubadilisha tafsiri, gusa na ushikilie kwa mipangilio ya haraka</string>
+  <string name="morphe_vot_tts_voice_type">Sauti</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

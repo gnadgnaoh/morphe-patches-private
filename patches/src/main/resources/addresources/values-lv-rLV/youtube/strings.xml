@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Rāda video, kuru skatāt, jūsu Discord lietotāja profila statusā</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Kārtot pielaikotu sairvestības rādītāja pogas elementu</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Aiznomāt sairvestības rādītāja pogas elementu ar pielaikotu attēlu vai animētu GIF failu</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Pogas elementa attēls</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Atlasiet attēlu vai animētu GIF failu no ierīces atmiņas</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Atlasītais fails nav atbalstīts attēls</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Pielaikotais sairvestības rādītāja pogas elementa attēls neatrodīts</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Pogas elementa izmērs</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Saskaņot ar sairvestības rādītāju</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Oriģinālais izmērs</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Rīkjoslas pogu secība</string>
+  <string name="morphe_toolbar_buttons_order_summary">Velciet pogas, lai mainītu to secību rīkjoslā</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Subtitri</string>
+  <string name="morphe_captions_advanced_title">Papildu iestatījumi</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Slēpt paziņojuma joslu</string>
+  <string name="morphe_hide_snackbar_ai_hint">Mazā ziņojumu josla, kas uznirst apakšā, piemēram, \"Saglabāts skatīšanai vēlāk\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Ja nesen esat mainījuši sava konta pieteikšanās datus, tad atinstalējiet un instalējiet MicroG no jauna</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Rādīt ziņojumus YouTube snackbarā</string>
+  <string name="morphe_native_snackbar_summary">Morphe ziņojumi, piemēram, atskaņotāja pogas apstiprinājums, tiek rādīti YouTube snackbarā vietā uznirstošā loga</string>
+  <string name="morphe_restore_old_settings_menus_title">Atgriezt vecos YouTube iestatījuma ekrānu</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Atskaņošanas josla</string>
+  <string name="morphe_seekbar_screen_summary">Pielāgo video progresa joslas izskatu un darbību</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Vilkšanu kontroles</string>
+  <string name="morphe_swipe_controls_screen_summary">Slaucies pa video atskaņotāju, lai mainītu spidrumu, skaļumu un ātrumu vai pārvirzītos</string>
+  <string name="morphe_gestures_screen_title">Žesturi</string>
+  <string name="morphe_video_speed_category_title">Atskaņošanas ātrums</string>
+  <string name="morphe_player_fullscreen_category_title">Piln ekrāna režīms</string>
+  <string name="morphe_player_autoplay_category_title">Autopatskaņošana un atkārtošana</string>
+  <string name="morphe_player_background_category_title">Atskaņošana fonā</string>
+  <string name="morphe_player_end_screen_category_title">Nobeigumu ekrāns</string>
+  <string name="morphe_player_components_category_title">Atskaņotāja komponentes</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatūras</string>
+  <string name="morphe_feed_video_menu_category_title">Video izvēlne</string>
+  <string name="morphe_feed_posts_category_title">Ieraksti</string>
+  <string name="morphe_feed_playlists_category_title">Atskaņošanas saraksti</string>
+  <string name="morphe_shorts_player_screen_title">Shorts atskaņotājs</string>
+  <string name="morphe_shorts_player_screen_summary">Izvēlieties, kuras komponentes parādās Shorts plejerā</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Atjaunot veco titru darbību</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Atjaunot veco saglabājumu sarakstā</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">Atslēgt treknās ikonas</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Atjaunot kanāla nosaukumu zem video plejera</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Imitēšanas blakusefekti</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Atskaņošana var neizdoties pēc 1 minūtes</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Trūkst izvēlnes \'Audio izvele\'</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Nav AV1 video kodeka</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR imersīvais režīms nav pieejams</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabilais skaļums nav pieejams</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Atskaņošana var beigties 1 sekundi agrāk</string>
+  <string name="morphe_spoof_video_streams_about_js">• Ja deobfuskācija neizdodas, atskaņošana var neveikties</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView ir izslēgts vai nav instalēts. Ieslēdziet un atjaunojiet to, pretējā atskaņošana var neveiksmīgi beigties</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView versija ir novecotēja. Atjaunojiet to, pretējā atskaņošana var neveiksmīgi beigties</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Piespiedtais oriģinālais audio nav pieejams</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Nepieciešams pieslēgties Android VR</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Kvalitāte var būt ierobežota līdz 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Atļaut \"Android VR\" / \"visionOS\" AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Atļauj programmatiskā AV1 dekodēšanu, izmantojot \"Android VR\" / \"visionOS\" klientu</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Šī iestatījuma iespējošana var izmantot programmatūras AV1 dekodēšanu.
+
+Video atskaņošana ar AV1 var kļūt neregulāra vai var izkrist kadri"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Atskaņotāja JavaScript variants</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Rādīt imitāciju sadaļā \'Statistika nerdiem\'</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Aizliegt HDR video</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR video izskatās pārāk gaiši, izblēruoti vai krāsas izskatās nepareizi</string>
+  <string name="morphe_force_hdr_video_title">Piespiedu HDR video</string>
+  <string name="morphe_force_hdr_video_summary">Piespiež lietotni atpazīt šo ierīci kā HDR saderīgu</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Izmantojiet šo, ja HDR dekodēšana darbojas, bet YouTube nepiedāvā HDR, piemēram, dažām HyperOS ierīcēm, kas slēpj HLG.
+
+Ierobežojumi:
+• Krāsas var izskatīties nepareizi, ja displejs faktiski nevar rādīt HDR
+• Atskaņošana var neveiksmīgi beigties, ja dekoderis nevar apstrādāt HDR
+• HDR joprojām ir atkarīgs no imitētajām video plūsmām klientā"</string>
+  <string name="morphe_video_codec_title">Video kodeks</string>
+  <string name="morphe_video_codec_ai_hint">Izvēlieties vieglāku video formātu, lai ietaupītu akumulatoru un samazinātu pārkaršanu</string>
+  <string name="morphe_video_codec_entry_default">Noklusējums</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Var uzlabot akumulatora darbības laiku un novērst atskaņošanas raustīšanos
+• Patērē vairāk interneta datu nekā AV1
+
+AVC (H.264)
+• Nepieciešams 'Android Studio', 'Android VR' vai 'visionOS' viltot video plūsmas klients
+• Var vēl vairāk uzlabot akumulatora darbības laiku
+• Var atjaunot trūkstošas video izšķirtspējas vecākās ierīcēs
+• Maksimālā izšķirtspēja ir 1080p
+• HDR video var neizmantot AVC
+• Dažas ierīces nevar piespiest AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Lai piespiestu AVC, mainiet \'Viltot video plūsmas\' uz \'Android Studio\', \'Android VR\' vai \'visionOS\'</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Sērijas izsekotojs</string>
+  <string name="morphe_series_tracker_screen_summary">Seko atskaņošanas sarakstiem kā sērijām un atceries savu vietu</string>
+  <string name="morphe_series_tracker_title">Iespējot sēriju izsekošanu</string>
+  <string name="morphe_series_tracker_summary">Pievieno sērijas lapu Vēsturei un iespēju sekot sērijai atskaņošanas sarakstiem</string>
+  <string name="morphe_series_tracker_backup_title">Rezervkopija un atjaudināšana</string>
+  <string name="morphe_series_tracker_backup_summary">Saglabājiet savu seriālu bibliotēku failā vai atjaudiniet rezervkopiju</string>
+  <string name="morphe_series_tracker_backup_explanation">Saglabā sekotajiem seriāliem, epizodes pozīcijām un izvēlēm par noskatīto. Ierakstu un YouTube progresa atļaujas nav iekļautas</string>
+  <string name="morphe_series_tracker_backup_preview">Pievienot %1$s seriālu. %2$s seriāli, kas jau ir jūsu bibliotēkā, tiek saglabāti. Esošais video progresss tiek saglabāts</string>
+  <string name="morphe_series_tracker_backup_restore">Atjaudināt rezervkopiju</string>
+  <string name="morphe_series_tracker_backup_restored">Atjaunotas %s sērijas</string>
+  <string name="morphe_series_tracker_backup_save">Saglabāt rezervkopiju</string>
+  <string name="morphe_series_tracker_backup_saved">Seriālu rezervkopija saglabāta</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Atjauniniet, lai mēģinātu ielādēt epizodes. Privātajām sarakstiem ir nepieciešama piekļuve kontam; to grāmatzīmes joprojām atveras YouTube</string>
+  <string name="morphe_series_tracker_clear_progress_title">Dzēst visu vietējo progresu?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Tas dzēs pozīcijas, skatīto satura pārrakstījumus un atskaņošanas izvēles katram video. Saglabātie seriāli un to katalogi paliek. Jauna atskaņošana tiks reģistrēta, ja reģistrācija ir iespējota</string>
+  <string name="morphe_series_tracker_clear_search">Notīrīt meklēšanu</string>
+  <string name="morphe_series_tracker_completion_title">Atzīmēt epizodes kā noskatītas</string>
+  <string name="morphe_series_tracker_completion_summary">Noskatīts vismaz %1$s%% ar ne vairāk kā 90 sekundēm līdz beigām vai atlikušas %2$s sekundes</string>
+  <string name="morphe_series_tracker_completion_explanation">Automātiski atzīmēt epizodi kā noskatītu pēc jebkuras no šīm robežām. Procentu likums prasa arī, lai atlikušas ne vairāk kā 90 sekundes, tādēļ garu epizodu beigas netiek izlaistas. Atlikušā laika likums attiecas uz video, kas ir garāki par vienu minūti; iestatiet to uz 0, lai to deaktivētu. Izmaiņas stājas spēkā nākamajiem progresa atjauninājumiem. Manuālie izvēles varianti \"noskatīts/nenoskatīts\" tiek saglabāti</string>
+  <string name="morphe_series_tracker_completion_percent">Noskatīto procents (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Ievadiet vērtību no %1$s līdz %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Atlikušās sekundes (0-300; 0 deaktivē)</string>
+  <string name="morphe_series_tracker_continue_series">Turpināt %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Neizdevās atrast atskaņošanas sarakstu</string>
+  <string name="morphe_series_tracker_empty_library">Sekojiet atskaņošanas sarakstam, lai sekotu tā epizodēm</string>
+  <string name="morphe_series_tracker_enable">Iespējot vietējo izsekošanu</string>
+  <string name="morphe_series_tracker_enable_short">Iespējot</string>
+  <string name="morphe_series_tracker_episode_order">Epizodes secība</string>
+  <string name="morphe_series_tracker_episode_position">Epizode %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Epizodes %1$s-%2$s no %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Šis fails nav atbalstīta seriālu rezervējuma kopija vai ir pārāk liels. Jūsu bibliotēka netika mainīta</string>
+  <string name="morphe_series_tracker_error_backup_write">Neizdevās saglabāt rezervējuma kopiju. Mēģiniet citu atrašanās vietu</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Epizodes ielāde ir aizņemta. Mēģiniet vēlreiz</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Epizodes neizdevās ielādēt. Mēģiniet vēlreiz vēlāk</string>
+  <string name="morphe_series_tracker_error_conflict">Šī sērija jau ir saglabāta vai tās atskaņošanas saraksts ir mainījies. Atveriet to no jauna</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Šī epizode nav pieejama. Izvēlieties citu</string>
+  <string name="morphe_series_tracker_error_name_required">Ievadiet sērijas nosaukumu</string>
+  <string name="morphe_series_tracker_error_operation">Izmaiņas neizdevās veikt. Mēģiniet vēlreiz</string>
+  <string name="morphe_series_tracker_error_pending_full">Pārāk daudz nesaglabātu izmaiņu. Vispirms mēģiniet saglabāt vēlreiz</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Atskaņošanas saraksts ir mainīts. Izvēlieties epizodi vēlreiz</string>
+  <string name="morphe_series_tracker_error_playlist_input">Ievadiet YouTube atskauslēšanas saraksta saiti vai ID</string>
+  <string name="morphe_series_tracker_error_resume">Atsākšanu neizdevās apstiprināt. Pārbaudiet atskaņotāju un mēģiniet vēlreiz</string>
+  <string name="morphe_series_tracker_error_retry_later">Lūdzu, uzgaidiet pirms atkārtotas atjaunināšanas</string>
+  <string name="morphe_series_tracker_error_series_changed">Šis sērijas saturs ir mainīts vai dzēsts. Atveriet bibliotēku vēlreiz</string>
+  <string name="morphe_series_tracker_error_storage_busy">Saglabāšana ir aizņemta. Mēģiniet vēlreiz</string>
+  <string name="morphe_series_tracker_error_storage_save">Izmaiņas neizdevās saglabāt. Mēģiniet saglabāt vēlreiz pirms YouTube aizvēršanas</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Atmiņa nav pieejama. Jūsu saglabātie dati tika saglabāti</string>
+  <string name="morphe_series_tracker_finding_playlists">Meklē sarakstus…</string>
+  <string name="morphe_series_tracker_follow">Sekot sērijai</string>
+  <string name="morphe_series_tracker_follow_consent">"Jūsu sērijas un progress paliek šajā ierīcē un tiek kopīgots starp YouTube kontiem. YouTube vēstures kontroles tos nemaina. Dzēsiet progresu sērijas izvēlnē.
+
+Automātiskā ierakstīšana ir neobligāta. Tā tiek apturēta inkognito režīmā vai konta maiņas laikā"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Saglabājiet atskaņošanas sarakstu kā grāmatzīmi</string>
+  <string name="morphe_series_tracker_followed">Seko sērijām</string>
+  <string name="morphe_series_tracker_hide_watched">Slēpt noskatītās</string>
+  <string name="morphe_series_tracker_identity_unavailable">Izsekošanu nevar iespējot inkognito režīm vai pirms YouTube ir ielādējis pašreizējo konta stāvokli. Atgriezieties uz sākuma lapu un mēģiniet vēlreiz. Pieslēgšanās nav nepieciešama</string>
+  <string name="morphe_series_tracker_marked">Epizodes atzīmētas kā noskatītas</string>
+  <string name="morphe_series_tracker_new_episode">1 jauna sērija</string>
+  <string name="morphe_series_tracker_new_episodes">%s jaunas sērijas</string>
+  <string name="morphe_series_tracker_no_available_episodes">Nav pieejamu epizodēm</string>
+  <string name="morphe_series_tracker_no_search_results">Sērijas netika atrastas</string>
+  <string name="morphe_series_tracker_open_failed">YouTube nevarēja atvērt šo epizodi</string>
+  <string name="morphe_series_tracker_order_starts_with">Sākumi ar: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Ielīmēt saraksta saiti</string>
+  <string name="morphe_series_tracker_plan_caught_up">Aktuāli</string>
+  <string name="morphe_series_tracker_plan_changed">Izvēlieties epizodi</string>
+  <string name="morphe_series_tracker_plan_none">Nav atskaņojamu epizožu</string>
+  <string name="morphe_series_tracker_playback_boundary">Šajā virzienā vairs nav epizodes</string>
+  <string name="morphe_series_tracker_playback_changed">Šis atskaņošanas saraksts ir mainījies. Atvēriet seriālu, lai izvēlētos, kur turpināt</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube nevarēja atvērt šo atskaņošanas sarakstu</string>
+  <string name="morphe_series_tracker_playlist_order">Atskaņošanas saraksta secība</string>
+  <string name="morphe_series_tracker_record_consent">"Reģistrēt progresu tikai jūsu saglabātajiem seriāliem un grāmatzīmēs pievienotajiem video.
+
+Šī bibliotēka tiek glabāta šajā ierīcē un kopīgotā starp YouTube kontiem. YouTube pauzes un vēstures dzēšanas vadības elementi to nemaina. Lai to dzēsitu, izmantojiet Seriāli → Vairāk → Dzēst vietējo progresu.
+
+Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitāte nav pieejama vai, ja pārslēdzaties uz citu kontu. Lai izmantotu to ar šo kontu, iespējojiet izsekošanu no jauna"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Ierakstīt sekoto sērijas progresu</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Ierakstīt atskaņošanu šajā tālrunī saglabātajām sērijām un grāmatzīmēm</string>
+  <string name="morphe_series_tracker_record_short">Reģistrēt progresu šajā ierīcē</string>
+  <string name="morphe_series_tracker_recovery_choose">Jūs varat izvēlēties jebkuru epizodi zemāk. Iepriekšējās epizodes netiek mainītas</string>
+  <string name="morphe_series_tracker_recovery_continue">Turpināt ar epizodi %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Šī epizode tagad parādās vairākas reizes. Izvēlieties, kuru turpināt</string>
+  <string name="morphe_series_tracker_recovery_missing">Jūsu saglabātais epizodes ieraksts vairs neatrodas šajā sarakstā. Jūsu saglabātā pozīcija ir saglabāta</string>
+  <string name="morphe_series_tracker_removed">Seriāls dzēsts</string>
+  <string name="morphe_series_tracker_resume_at">Turpināt no %s</string>
+  <string name="morphe_series_tracker_reverse_order">Apgriezt atskaņošanas saraksta secību</string>
+  <string name="morphe_series_tracker_saved_position">Saglabāts video · %s</string>
+  <string name="morphe_series_tracker_search_series">Meklēt seriālus</string>
+  <string name="morphe_series_tracker_show_button_title">Rādīt sērijas izsekotāja pogu</string>
+  <string name="morphe_series_tracker_show_button_summary">Pievieno atskaņotāja pogu, lai sekotu pašreizējā video sērijai vai atvērtu to</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Rādīt sērijas navigācijas joslā</string>
+  <string name="morphe_series_tracker_start_here">Sākt šeit</string>
+  <string name="morphe_series_tracker_start_saved">Sākuma punkts saglabāts</string>
+  <string name="morphe_series_tracker_sync_checking">Pārbauda YouTube progresu…</string>
+  <string name="morphe_series_tracker_sync_consent">Nolasīt noskatīto statusu un turpināšanas pozīcijas jūsu sekotajiem seriāliem no pašreizējā YouTube konta. Šajā tālrunī tiek saglabātas tikai atbilstošas epizodes. Pārbaudes tiek veiktas, kamēr ir atvērta seriāļu bibliotēka un pirms turpināšanas. YouTube vēsture jūsu citā ierīcē jābūt iespējotai</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube progressi nav pieejams. Tiek izmantots saglabātais progresss</string>
+  <string name="morphe_series_tracker_sync_partial">Daļa no YouTube progresa nav pieejama. Saglabātās pozīcijas tiek saglabātas</string>
+  <string name="morphe_series_tracker_tracking_paused">Progresa ierakstīšana ir izslēgta</string>
+  <string name="morphe_series_tracker_ui_all_series">Visi seriāli</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Notīrīt visu vietējo progresu</string>
+  <string name="morphe_series_tracker_ui_clear_history">Notīrīt vēsturi</string>
+  <string name="morphe_series_tracker_ui_library_options">Bibliotēkas iespējas</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Epizodes tiek ielādētas…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Ielādē saglabātos seriālus…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Vietējais progress dzēsts</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Atzīmēt kā nenoskatītu</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Atzīmēt kā noskatītu</string>
+  <string name="morphe_series_tracker_ui_more_options">Vairāk iespēju</string>
+  <string name="morphe_series_tracker_ui_next_100">Nākamie 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Atvēriet sadaļu \"Vēsture\" no sadaļas \"Jūs\", lai aplūkotu savus seriālus</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Atvērt atskaņošanas sarakstu YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Atvērt saglabāto video</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Atskaņot vēlreiz no 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Atzīme sarakstam</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Atskaņošanas saraksta saite vai ID</string>
+  <string name="morphe_series_tracker_ui_previous_100">Iepriekšējie 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Atjaunināt epizodes</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Atjaunina epizodes…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Noņemt no bibliotēkas</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Sākt no jauna no 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Mēģināt saglabāt vēlreiz</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Saglabāt grāmatzīmīkli</string>
+  <string name="morphe_series_tracker_ui_series">Seriāli</string>
+  <string name="morphe_series_tracker_ui_series_name">Sērijas nosaukums</string>
+  <string name="morphe_series_tracker_ui_series_options">Sērijas iespējas</string>
+  <string name="morphe_series_tracker_ui_status_saved">Statuss saglabāts</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Izmantot automātisko statusu</string>
+  <string name="morphe_series_tracker_ui_watch_history">Skatīšanās vēsture</string>
+  <string name="morphe_series_tracker_unavailable_episode">Nepieejama epizode</string>
+  <string name="morphe_series_tracker_undo">Atsaukt</string>
+  <string name="morphe_series_tracker_untitled_episode">Epizode bez nosaukuma</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Šis video nav šajā atskaņošanas sarakstā</string>
+  <string name="morphe_series_tracker_view_count">%s skatījums</string>
+  <string name="morphe_series_tracker_view_count_one">%s skatījums</string>
+  <string name="morphe_series_tracker_view_series">Skatīt sēriju</string>
+  <string name="morphe_series_tracker_watch_previous">Atzīmēt iepriekšējās epizodes kā noskatītas</string>
+  <string name="morphe_series_tracker_watched">Noskatīts</string>
+  <string name="morphe_series_tracker_watched_count">Noskatītas %1$s / %2$s epizodes</string>
+  <string name="morphe_series_tracker_watched_on_advance">Atzīmēt kā noskatītu, pārejot uz nākamo epizodi</string>
+  <string name="morphe_series_tracker_watched_to_here">Noskatīts līdz šeit</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Izmantot YouTube progresu</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Turpināt sekotos seriālus pēc skatīšanas citā ierīcē</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Balss tulkojums</string>
+  <string name="morphe_vot_screen_ai_hint">Dublēt ārzemju video, skaļi izrunājot tulkotos subtitrus ar TTS</string>
+  <string name="morphe_vot_screen_summary">Lasīt video titrus skaļā, izmantojot ierīces teksta sintēzi, sinhronizēti ar atskaņošanu</string>
+  <string name="morphe_vot_enabled_summary">Rāda pārklājuma pogu video spēlētājā. Pieskarieties, lai pārslēgtu tulkojumu, vai nospiediet un aizturiet, lai piekļūtu ātrajām iestatījumiem</string>
+  <string name="morphe_vot_tts_voice_type">Balss</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

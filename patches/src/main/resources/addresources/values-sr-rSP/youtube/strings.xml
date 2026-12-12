@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Приказује видео који гледате на вашем Discord статусном профилу</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Омогући прилагођену ознаку траке за премотавање</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Замените ознаку траке за премотавање прилагођеном сликом или анимираним GIF-ом</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Слика ознаке</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Одаберите слику или анимирани GIF из складишта уређаја</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Одабрани фајл није подржана слика</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Прилагођена слика ознаке траке за премотавање није пронађена</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Величина ознаке</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Прилагоди траци за премотавање</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинална величина</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Редослед дугмади алатне траке</string>
+  <string name="morphe_toolbar_buttons_order_summary">Превуците дугмад да промените њихов редослед у оквиру алатне траке</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Титлови</string>
+  <string name="morphe_captions_advanced_title">Напредно</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Сакриј снакбар</string>
+  <string name="morphe_hide_snackbar_ai_hint">Мала трака са порукама која се појављује на дну, као што је \"Сачувано за касније\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Ако сте недавно променили податке за пријаву на налог, деинсталирајте и поново инсталирајте MicroG</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Прикажи поруке у YouTube SnackBar-у</string>
+  <string name="morphe_native_snackbar_summary">Morphe поруке, као што је потврда дугмета за репродукцију, приказују се у YouTube SnackBar-у уместо у искачућем прозору</string>
+  <string name="morphe_restore_old_settings_menus_title">Врати старе меније подешавања</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Трака за премотавање</string>
+  <string name="morphe_seekbar_screen_summary">Прилагодите изглед и понашање траке напретка видео записа</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Контроле превлачења</string>
+  <string name="morphe_swipe_controls_screen_summary">Повуците преко видео плеера да промените јачину осветљења, јачину звука и брзину, или да претражите видео</string>
+  <string name="morphe_gestures_screen_title">Гестови</string>
+  <string name="morphe_video_speed_category_title">Брзина репродукције</string>
+  <string name="morphe_player_fullscreen_category_title">Цео екран</string>
+  <string name="morphe_player_autoplay_category_title">Аутоматско пуштање и понављање</string>
+  <string name="morphe_player_background_category_title">Репродукција у позадини</string>
+  <string name="morphe_player_end_screen_category_title">Заврсни екран</string>
+  <string name="morphe_player_components_category_title">Компоненте плејера</string>
+  <string name="morphe_feed_thumbnails_category_title">Слике прегледа</string>
+  <string name="morphe_feed_video_menu_category_title">Видео мени</string>
+  <string name="morphe_feed_posts_category_title">Објаве</string>
+  <string name="morphe_feed_playlists_category_title">Плејлисте</string>
+  <string name="morphe_shorts_player_screen_title">Shorts плејер</string>
+  <string name="morphe_shorts_player_screen_summary">Изаберите компоненте које се појављују у Shorts плејеру</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Врати старо понашање титлова</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Враћа стари изглед дугмета за чување у плејлисту</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Искључи жирне иконе</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Враћа име канала испод плејера видео снимка</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Нежељени ефекти лажирања</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Репродукција може да откаже након 1 минута</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Мени „Аудио снимак” недостаје</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Нема видео кодека AV1</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR имерзивни режим није доступан</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Опција „Уједначена јачина звука” није доступна</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Репродукција може да се заврши 1 секунду раније</string>
+  <string name="morphe_spoof_video_streams_about_js">• Ако деобфускација не успе, репродукција може да откаже</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView је искључен или није инсталиран. Укључите га и ажурирајте га, иначе пуштање може пропасти</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView је застарео. Ажурирајте га, иначе пуштање може пропасти</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Присиљавање оригиналног звука није доступно</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Пријава на Android VR је потребна</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Квалитет може бити ограничен на 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Дозволи \'Android VR\' / \'visionOS\' AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Дозвољава софтверско AV1 декодирање при коришћењу \'Android VR\' / \'visionOS\' клијента</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Омогућавање ове опције може користити софтверско декодирање AV1.
+
+Репродукција видеа са AV1 може да муца или прескаче кадрове"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Варијанта JavaScript плејера</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Прикажи лажирање у „Статистици за зналце”</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Онемогући HDR видео</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR видеи изгледају превише јако, испрано или боје изгледају погрешно</string>
+  <string name="morphe_force_hdr_video_title">Форсирај HDR видео</string>
+  <string name="morphe_force_hdr_video_summary">Форсира апликацију да препозна овај уређај као HDR‑способан</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Користи ово ако HDR декодирање ради, али YouTube не нуди HDR, као што су неки HyperOS уређаји који скривају HLG.
+
+Ограничења:
+• Боје могу изгледати погрешно ако екран заправо не може приказати HDR
+• Репродукција може пропасти ако декодер не може да обради HDR
+• HDR и даље зависи од spoof клијента видео стримова"</string>
+  <string name="morphe_video_codec_title">Видео кодек</string>
+  <string name="morphe_video_codec_ai_hint">Изаберите лакши видео формат како бисте уштеделили батерију и смањили загревање</string>
+  <string name="morphe_video_codec_entry_default">Подразумевано</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Може да побољша трајање батерије и да отклони муцање при репродукцији
+• Користи више интернет података од AV1
+
+AVC (H.264)
+• Захтева клијент за лажирање видео стримова „Android Studio“, „Android VR“ или „visionOS“
+• Може још више да побољша трајање батерије
+• Може да врати недостајуће видео резолуције на старијим уређајима
+• Максимална резолуција је 1080p
+• HDR видео записи можда неће користити AVC
+• Неки уређаји не могу да форсирају AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Да бисте форсирали AVC, промените „Лажирање видео стримова“ у „Android Studio“, „Android VR“ или „visionOS“</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Праћење серија</string>
+  <string name="morphe_series_tracker_screen_summary">Прати плейлисте као серије и задржи свој положај</string>
+  <string name="morphe_series_tracker_title">Омогући праћење серија</string>
+  <string name="morphe_series_tracker_summary">Додаје страницу серија у историју и опцију пратења серија у плейлистама</string>
+  <string name="morphe_series_tracker_backup_title">Резервна копија и враћање</string>
+  <string name="morphe_series_tracker_backup_summary">Сачувајте библиотеку серија у датотеку или вратите резервну копију</string>
+  <string name="morphe_series_tracker_backup_explanation">Чува пратеће серијале, позиције епизода и изборе гледања. Дозволе за снимање и YouTube напредак нису укључене</string>
+  <string name="morphe_series_tracker_backup_preview">Додајте %1$s серија. %2$s серија које су већ у вашој библиотеци остају. Постојећи напредак видео снимака се задржава</string>
+  <string name="morphe_series_tracker_backup_restore">Врати резервну копију</string>
+  <string name="morphe_series_tracker_backup_restored">Restored %s series</string>
+  <string name="morphe_series_tracker_backup_save">Сачувај резервну копију</string>
+  <string name="morphe_series_tracker_backup_saved">Резервна копија серија је сачувана</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Освежите да бисте покушали да учитате епизоде. Приватне плејлисте захтевају приступ налогу; њихов обележивач се и даље отвара у YouTube-у</string>
+  <string name="morphe_series_tracker_clear_progress_title">Обрисати сав локални напредак?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Ово брише позиције, ручне ознаке гледања и изборе наставка за сваки видео. Сачувани серијали и њихови каталози остају. Нови преглед се снима ако је снимање омогућено</string>
+  <string name="morphe_series_tracker_clear_search">Обриши претрагу</string>
+  <string name="morphe_series_tracker_completion_title">Означи епизоде као одгледане</string>
+  <string name="morphe_series_tracker_completion_summary">Најмање %1$s%% прегледано са највише 90 секунди преостало, или %2$s секунди преостало</string>
+  <string name="morphe_series_tracker_completion_explanation">Аутоматски означавајте епизоду као прегледану након било које од ових прагова. Правило проценте такође захтева да преостане највише 90 секунди, тако да крај дугих епизода није прескочен. Правило преосталог времена важи за видео снимке дуже од једног минута; поставите вредност 0 да бисте је онемогућили. Промене се примењују на будућа ажурирања напретка. Ручни избори прегледан/није прегледан се задржавају</string>
+  <string name="morphe_series_tracker_completion_percent">Проценат погледаног (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Унесите вредност од %1$s до %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Преостале секунде (0-300; 0 онемогућава)</string>
+  <string name="morphe_series_tracker_continue_series">Настави %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Није могуће пронаћи плејлисту</string>
+  <string name="morphe_series_tracker_empty_library">Пратите плејлисту да бисте пратили њене епизоде</string>
+  <string name="morphe_series_tracker_enable">Омогући локално праћење</string>
+  <string name="morphe_series_tracker_enable_short">Омогући</string>
+  <string name="morphe_series_tracker_episode_order">Редослед епизода</string>
+  <string name="morphe_series_tracker_episode_position">Епизода %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Епизоде %1$s-%2$s од %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Ова датотека није подржана резервна копија серијала или је превише велика. Ваша библиотека није промењена</string>
+  <string name="morphe_series_tracker_error_backup_write">Није могуће сачувати резервну копију. Покушајте другу локацију</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Учитавање епизода је заузето. Покушајте поново</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Епизоде се нису могле учитати. Покушајте касније</string>
+  <string name="morphe_series_tracker_error_conflict">Овај серијал је већ сачуван или се његова плејлиста променила. Отворите га поново</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Ова епизода није доступна. Изаберите другу</string>
+  <string name="morphe_series_tracker_error_name_required">Унесите име серијала</string>
+  <string name="morphe_series_tracker_error_operation">Промена није могла бити завршена. Покушајте поново</string>
+  <string name="morphe_series_tracker_error_pending_full">Превише несачуваних измена. Прво покушајте поново да сачувате</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Плејлиста је промењена. Поново изаберите епизоду</string>
+  <string name="morphe_series_tracker_error_playlist_input">Унесите везу ка YouTube плејлисти или ID плејлисте</string>
+  <string name="morphe_series_tracker_error_resume">Наставак није могао бити потврђен. Проверите плејер и покушајте поново</string>
+  <string name="morphe_series_tracker_error_retry_later">Сачекајте пре новог освежавања</string>
+  <string name="morphe_series_tracker_error_series_changed">Овај серијал је промењен или уклоњен. Отворите библиотеку поново</string>
+  <string name="morphe_series_tracker_error_storage_busy">Чување је заузето. Покушајте поново</string>
+  <string name="morphe_series_tracker_error_storage_save">Измене се нису могле сачувати. Покушајте поново да сачувате пре затварања YouTube</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Складиште није доступно. Ваш сачувани подаци су задржани</string>
+  <string name="morphe_series_tracker_finding_playlists">Тражење плејлиста…</string>
+  <string name="morphe_series_tracker_follow">Прати серију</string>
+  <string name="morphe_series_tracker_follow_consent">"Ваш серијали и напредак остају на овом уређају, дељећи се између YouTube налога. YouTube контроле историје не мењају их. Обришите напредак из менија Серијали.
+
+Аутоматско снимање је опционо. Зауставља се у режиму инкогнито или када се налог промени"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Епизоде се нису могле учитати. Можете сачувати плејлисту као обележивач</string>
+  <string name="morphe_series_tracker_followed">Praćenje serije</string>
+  <string name="morphe_series_tracker_hide_watched">Сакриј одгледане</string>
+  <string name="morphe_series_tracker_identity_unavailable">Праћење се не може омогућити у режиму инкогнито или пре него што YouTube учита тренутно стање налога. Вратите се на Почетну и покушајте поново. Ниједна пријава није потребна</string>
+  <string name="morphe_series_tracker_marked">Епизоде су означене као одгледане</string>
+  <string name="morphe_series_tracker_new_episode">1 нова епизода</string>
+  <string name="morphe_series_tracker_new_episodes">%s new episodes</string>
+  <string name="morphe_series_tracker_no_available_episodes">Нема доступних епизода</string>
+  <string name="morphe_series_tracker_no_search_results">Серије нису пронађене</string>
+  <string name="morphe_series_tracker_open_failed">YouTube није успео да отвори ову епизоду</string>
+  <string name="morphe_series_tracker_order_starts_with">Почиње са: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Залепите везу плејлисте</string>
+  <string name="morphe_series_tracker_plan_caught_up">Ажурирано</string>
+  <string name="morphe_series_tracker_plan_changed">Изаберите епизоду</string>
+  <string name="morphe_series_tracker_plan_none">Нема доступних епизода</string>
+  <string name="morphe_series_tracker_playback_boundary">Нема више епизода у том смеру</string>
+  <string name="morphe_series_tracker_playback_changed">Плејлиста је промењена. Отворите серију да бисте изабрали где да наставите</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube није успео да отвори ову плејлисту</string>
+  <string name="morphe_series_tracker_playlist_order">Редослед плејлиста</string>
+  <string name="morphe_series_tracker_record_consent">"Снимате напредак само за своје сачуване серијале и означене видео снимке.
+
+Ова библиотека се чува на овом уређају и дели се између YouTube налога. YouTube контроле за паузирање и брисање историје не мењају је. Користите Серијали → Више → Обриши локални напредак да бисте је обрисали.
+
+Аутоматско снимање се зауставља у режиму инкогнито, када идентитет налога није доступан, или када пређете на други налог. Омогућите праћење поново да бисте га користили са тим налогом"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Евиденција напредка у пратењим серијама</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Бележи репродукцију на овом телефону за сачуване серије и обележиваче</string>
+  <string name="morphe_series_tracker_record_short">Бележи напредак на овом уређају</string>
+  <string name="morphe_series_tracker_recovery_choose">Такође можете изабрати било коју епизоду испод. Раније епизоде се не мењају</string>
+  <string name="morphe_series_tracker_recovery_continue">Наставите са епизодом %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Ова епизода се сада појављује више пута. Изаберите са које да наставите</string>
+  <string name="morphe_series_tracker_recovery_missing">Ваша сачувана епизода више није у овој листи песама. Ваша сачувана позиција се задржава</string>
+  <string name="morphe_series_tracker_removed">Серија уклоњена</string>
+  <string name="morphe_series_tracker_resume_at">Настави на %s</string>
+  <string name="morphe_series_tracker_reverse_order">Обрнут редослед плејлиста</string>
+  <string name="morphe_series_tracker_saved_position">Сачувани видео · %s</string>
+  <string name="morphe_series_tracker_search_series">Претрага серија</string>
+  <string name="morphe_series_tracker_show_button_title">Прикажи дугме Праћена серија</string>
+  <string name="morphe_series_tracker_show_button_summary">Додаје дугме у плејер за праћење или отварање серије тренутног видео снимка</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Прикажи серије у навигационој траци</string>
+  <string name="morphe_series_tracker_start_here">Почни овде</string>
+  <string name="morphe_series_tracker_start_saved">Почетна тачка је сачувана</string>
+  <string name="morphe_series_tracker_sync_checking">Проверавање YouTube напредка…</string>
+  <string name="morphe_series_tracker_sync_consent">Чита статус гледања и позиције наставка за пратеће серије из тренутног YouTube налога. Само одговарајуће епизоде се чувају на овом телефону. Провере се покрећу док је библиотека серија отворена и пре „Настави”. Историја на YouTube-у мора бити омогућена на другом уређају</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube напредак није доступан. Користи се сачувани напредак</string>
+  <string name="morphe_series_tracker_sync_partial">Неки YouTube напредак није доступан. Сачуване позиције се задржавају</string>
+  <string name="morphe_series_tracker_tracking_paused">Снимање напредка је искључено</string>
+  <string name="morphe_series_tracker_ui_all_series">Све серије</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Обриши сав локални напредак</string>
+  <string name="morphe_series_tracker_ui_clear_history">Обриши историју</string>
+  <string name="morphe_series_tracker_ui_library_options">Опције библиотеке</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Учитавање епизода…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Учитавање сачуваних серија…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Локални напредак обрисан</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Обележи као неодгледао</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Обележи као одгледао</string>
+  <string name="morphe_series_tracker_ui_more_options">Више опција</string>
+  <string name="morphe_series_tracker_ui_next_100">Следећих 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Отворите Историју из „Ви” да бисте видели серије</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Отвори плейлист на YouTube-у</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Отвори сачувани видео</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Пусти поново од 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Обележивач плейлиста</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Веза или ID плејлисте</string>
+  <string name="morphe_series_tracker_ui_previous_100">Претходних 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Освежи епизоде</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Освежавање епизода…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Уклони из библиотеке</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Поново покренути од 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Покушај поновно сачувавање</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Сачувај обележивач</string>
+  <string name="morphe_series_tracker_ui_series">Серије</string>
+  <string name="morphe_series_tracker_ui_series_name">Име серије</string>
+  <string name="morphe_series_tracker_ui_series_options">Опције серије</string>
+  <string name="morphe_series_tracker_ui_status_saved">Статус сачуван</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Користи аутоматски статус</string>
+  <string name="morphe_series_tracker_ui_watch_history">Историја гледања</string>
+  <string name="morphe_series_tracker_unavailable_episode">Недоступна епизода</string>
+  <string name="morphe_series_tracker_undo">Поништи</string>
+  <string name="morphe_series_tracker_untitled_episode">Епизода без назива</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Овај видео није у овој плејлисти</string>
+  <string name="morphe_series_tracker_view_count">%s views</string>
+  <string name="morphe_series_tracker_view_count_one">%s преглед</string>
+  <string name="morphe_series_tracker_view_series">Погледај серију</string>
+  <string name="morphe_series_tracker_watch_previous">Означи претходне епизоде као одгледане</string>
+  <string name="morphe_series_tracker_watched">Одгледано</string>
+  <string name="morphe_series_tracker_watched_count">Погледано је %1$s од %2$s епизода</string>
+  <string name="morphe_series_tracker_watched_on_advance">Обележи као гледано при преласку на следећу епизоду</string>
+  <string name="morphe_series_tracker_watched_to_here">Погледано до овог места</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Користи YouTube напредак</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Настави праћење серија након гледања на другом уређају</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Гласовни превод</string>
+  <string name="morphe_vot_screen_ai_hint">Синхронизујте стране видео снимке тако што ћете нагласно изговорити преведене титлове помоћу TTS-а</string>
+  <string name="morphe_vot_screen_summary">Читајте титлове видео снимака наглас помоћу текста у говор на уређају, синхронизовано са репродукцијом</string>
+  <string name="morphe_vot_enabled_summary">Приказује преклапајуће дугме у видео плејеру. Додирните да бисте пребацили превод, дуго додирните за брза подешавања.</string>
+  <string name="morphe_vot_tts_voice_type">Глас</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

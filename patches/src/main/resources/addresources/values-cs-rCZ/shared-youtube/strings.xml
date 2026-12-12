@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Restartovat pro dokončení nastavení</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Stahování</string>
+  <string name="morphe_download_mode_title">Režim stahování</string>
+  <string name="morphe_download_mode_entry_default">Výchozí</string>
+  <string name="morphe_download_mode_entry_in_app">Stahovat v aplikaci</string>
+  <string name="morphe_download_mode_entry_external">Externí stahovač</string>
+  <string name="morphe_download_mode_entry_export">Exportovat do dokumentů</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Falšovat video streamy</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Konfigurace maskování klienta pro prevenci problémů s přehráváním</string>
+  <string name="morphe_spoof_video_streams_summary">"Opravuje problémy s přehráváním pro většinu uživatelů požadavkem na kompatibilní video stream.
+
+Pokud jste uživatel YouTube Premium, toto nastavení nemusí být potřeba."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Opravuje videa, která se nepřehrávají, neustále načítají nebo pufrují, nebo zobrazují chybu přehrávání či hlášku „obsah není k dispozici“</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Nepodařilo se načíst žádné streamy klientů</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Výchozí klient nefunguje</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s několikrát po sobě nefungoval, ale %2$s ano.
+
+Nastavit %2$s jako výchozího klienta?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Přepnout</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Vypnutí tohoto nastavení může způsobit problémy s přehráváním</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView je vypnut nebo není nainstalován.
+
+Pro přehrávání videí je vyžadován Android System WebView. Zapněte jej a aktualizujte na nejnovější verzi.
+
+Klepněte na OK pro otevření Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Verze Android System WebView je zastaralá (verze %s).
+
+Přehrávání videí nemusí fungovat, dokud nebude Android System WebView aktualizován na nejnovější verzi.
+
+Klepněte na OK pro otevření Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView není nainstalován. Pro opravu přehrávání videí jej nainstalujte</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Zkuste zapnout: Falšovat video streamy &gt; Přihlášení do Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Výchozí klient</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Použít QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Pro deobfuskaci použít QuackJS místo yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlety JavaScript enginu</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kód JavaScript spuštěný v JavaScript enginu WebView (V8) před načtením JavaScriptu přehrávače
+
+Engine provádí deobfuskaci videoproudů pouze u klientů, kteří ji vyžadují"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlety JavaScript enginu selhaly: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skripty stránek webu</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kód spuštěný na stránce webu, kterou klienti Web a Mobile Web otevírají pro získání streamovací relace, když se stránka začíná načítat
+
+Chyba může zastavit videostreamy těchto klientů"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Spustí se jednou na každé stránce, když se stránka začíná načítat, před přehrávačem stránky
+// Chyba se zobrazí v oznámení. Po změně aplikaci restartujte
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptlety stránky webu selhaly: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Přihlášení do \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" vyžaduje samostatné přihlášení. Klepněte sem pro pokračování</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Aktuálně přihlášeno do \"Android VR\"</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Chcete-li tuto funkci použít, změňte \"Výchozí klient\" na \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ovládáno pomocí MicroG-RE
+
+Chcete-li použít starší proces přihlášení, zakažte \"Přihlásit se k aplikacím Google\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Přihlášení do \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Přihlášení k \"Android VR\" může u některých uživatelů vyřešit problémy s přehráváním
+
+Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Odhlásit se</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Pokyny</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kód pro aktivaci: %s
+
+1. Stiskněte Otevřít web níže a otevřete webovou stránku Connect a device (Připojit zařízení)
+2. Vložte ze schránky (nebo opište) kód pro aktivaci zobrazený výše
+3. Přihlašte se do Googlu, pokud bude požadováno. Pokud máte několik účtů, zvolte tento účet YouTube
+4. Stiskněte Povolit přístup YouTube VR
+5. Po zobrazení zprávy Device connected (Zařízení připojeno) se vraťte do této aplikace."</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Selhalo vydání kódu pro aktivaci</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Selhalo přidání ověřovacího tokenu</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Přihlášení bylo úspěšné</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Ověření uloženo
+
+• Vaše nastavení Morphe neimportuje ani neexportuje ověření Android VR
+• Pokud tuto aplikaci nepoužijete 6 měsíců, Google toto ověření odstraní
+• Pokud změníte heslo ke Googlu nebo toto zařízení odeberete z nastavení Googlu, budete se muset znovu přihlásit"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Webové přihlášení</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Volitelně: přihlaste se na webovou stránku YouTube, abyste mohli přehrávat videa se svým účtem. Poklepejte sem pro pokračování</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Aktuálně přihlášeno k webové stránce YouTube</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Chcete-li tuto funkci použít, změňte „Výchozí klient“ na webový klient</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Přihlaste se k webové stránce YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Webové klienty přehrávají videa bez přihlášení nebo po přihlášení k webové stránce YouTube
+
+• Po přihlášení lze přehrávat videa, která vyžadují účet, například videa s omezením věku
+• Stránka přihlášení Google se otevře v této aplikaci
+• Přihlášení slouží pouze k získání videí, která přehráváte
+• Přihlášení je uloženo pouze na tomto zařízení
+• Každý webový klient má vlastní přihlášení pro vybraného výchozího klienta
+
+Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Přihlášení uloženo
+
+• Nastavení aplikace Morphe nebude importovat/exportovat přihlášení k webové stránce YouTube
+• Pokud Google přihlášení ukončí, videa se budou přehrávat bez přihlášení, dokud se znovu nepřihlásíte
+• Odhlášení také odhlásí toto zařízení z webové stránky YouTube"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Platnost webového přihlášení vypršela, zkuste se přihlásit znovu</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Odhlášeno z webové stránky YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\"Android System WebView\" není k dispozici. Chcete-li se přihlásit, nainstalujte jej nebo povolte</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 dočasně není k dispozici (Časový limit API)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">Přihlášení do \"Android VR\" vypršelo, zkuste se do VR přihlásit znovu</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 je dočasně nedostupný (stav %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 dočasně není k dispozici</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Nelze se přihlásit do VR, autentizace webové stránky nebyla schválena</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Nelze se přihlásit do VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">Odhlášeno z \"Android VR\"</string>
+  <string name="morphe_oauth2_toast_invalid">Neplatný token pro přihlášení do VR, zkuste se přihlásit do VR znovu</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">Poskytovatel PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">Nakonfigurujte poskytovatele PoToken, abyste předešli problémům s přehráváním</string>
+  <string name="morphe_external_potoken_provider_title">Externí poskytovatel PoToken</string>
+  <string name="morphe_external_potoken_provider_summary">"Opravuje problémy s přehráváním pomocí externího generátoru PoToken (Experimentální)
+
+Pokud jste uživatelem YouTube Premium, toto nastavení nemusí být vyžadováno"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Opravuje problémy s přehráváním pomocí externího PoToken generátoru (Experimentální)
+
+Chcete-li tuto funkci použít, vypněte 'Falšovat video streamy'."</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Pokud to nefunguje, zkuste vynutit ukončení MicroG</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Otevřít nastavení PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Tato funkce je v současné době ve vývoji a nemusí fungovat
+
+Klepnutím sem stáhnete PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper už nefunguje</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Token obsažený v této verzi PotHelperu už nefunguje
+
+Zapněte „Falšovat video streamy“, abyste opravili přehrávání"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Zapnout</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Napodobit verzi aplikace</string>
+  <string name="morphe_spoof_app_version_ai_hint">Vrátí starší vzhled a rozvržení aplikace</string>
+  <string name="morphe_spoof_app_version_summary">Oklame server, aby si myslel, že používáte starší verzi aplikace a tím obnovil starší prvky uživatelského rozhraní</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Verze aplikace bude předstírána jako starší verze.
+
+To změní vzhled a funkce aplikace, ale mohou se objevit neznámé vedlejší účinky.
+
+Pokud bude později vypnuto, doporučujeme vymazat data aplikace, aby se zabránilo chybám uživatelského rozhraní"</string>
+  <string name="morphe_spoof_app_version_target_title">Cíl napodobení verze aplikace</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Obnovovací frekvence aplikace</string>
+  <string name="morphe_app_refresh_rate_default">Výchozí</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Přepsat obnovovací frekvenci</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Vždy</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Přehrávání na výšku</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Přehrávání na celou obrazovku</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Přehrávání na výšku a na celou obrazovku</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Písmo</string>
+  <string name="morphe_custom_font_type_entry_default">Výchozí</string>
+  <string name="morphe_custom_font_type_entry_system">Systémové písmo zařízení</string>
+  <string name="morphe_custom_font_file_title">Soubor vlastního písma</string>
+  <string name="morphe_custom_font_file_summary">Vyberte soubor písma TTF nebo OTF</string>
+  <string name="morphe_custom_font_file_invalid">Vybraný soubor není písmo TTF nebo OTF</string>
+  <string name="morphe_custom_font_failed_to_load">Vlastní písmo se nepodařilo načíst a je vypnuto</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Nástrojová lišta</string>
+  <string name="morphe_toolbar_screen_summary">Vyberte, které prvky se zobrazí v nástrojové liště</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Obsah</string>
+  <string name="morphe_settings_group_playback_title">Přehrávání</string>
+  <string name="morphe_settings_group_integrations_title">Integrace</string>
+  <string name="morphe_settings_group_app_title">Aplikace</string>
+  <string name="morphe_comments_screen_title">Komentáře</string>
+  <string name="morphe_feed_screen_title">Domovská stránka</string>
+  <string name="morphe_player_screen_title">Přehrávač</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Obecné</string>
+  <string name="morphe_navigation_screen_title">Navigace</string>
+  <string name="morphe_privacy_screen_title">Soukromí &amp; odkazy</string>
+  <string name="morphe_morphe_settings_screen_title">Nastavení &amp; zálohování</string>
+  <string name="morphe_video_quality_category_title">Kvalita</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Obraz</string>
+  <string name="morphe_miniplayer_screen_title">Mini přehrávač</string>
+  <string name="morphe_appearance_title">Vzhled</string>
+  <string name="morphe_comments_screen_summary">Vyberte, které prvky se mají zobrazovat v sekci komentářů</string>
+  <string name="morphe_do_not_show_again">Nezobrazovat znovu</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

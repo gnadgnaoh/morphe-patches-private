@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">설정을 완료하려면 다시 시작하세요</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">다운로드</string>
+  <string name="morphe_download_mode_title">오프라인 저장 모드</string>
+  <string name="morphe_download_mode_entry_default">기본값</string>
+  <string name="morphe_download_mode_entry_in_app">내부 다운로드</string>
+  <string name="morphe_download_mode_entry_external">외부 다운로더</string>
+  <string name="morphe_download_mode_entry_export">문서로 내보내기</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">동영상 스트림 속이기</string>
+  <string name="morphe_spoof_video_streams_screen_summary">클라이언트 동영상 스트림을 속여서 재생 문제를 방지할 수 있습니다</string>
+  <string name="morphe_spoof_video_streams_summary">"호환되는 동영상 스트림을 요청하여 대부분의 사용자의 재생 문제를 해결할 수 있습니다
+
+YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">재생되지 않거나, 계속 로딩/버퍼링 중이거나, 재생 오류 또는 \'콘텐츠를 사용할 수 없음\'이 표시되는 동영상 문제를 해결합니다</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">클라이언트 스트림을 가져올 수 없습니다</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">기본 클라이언트가 작동하지 않습니다</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s는 연속으로 여러 번 작동하지 않았지만, %2$s는 작동하였습니다. 
+
+%2$s를 기본 클라이언트로 설정하시겠습니까?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">전환</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">이 설정을 비활성화하면 재생 문제가 발생할 수 있습니다</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView가 비활성화되어 있거나 설치되어 있지 않습니다
+
+동영상을 재생하려면 Android System WebView가 필요합니다. 해당 기능을 활성화하고 최신 버전으로 업데이트하세요
+
+'확인'을 탭하면 Android 시스템 WebView를 열 수 있습니다"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView가 최신 버전이 아닙니다 (버전 %s)
+
+Android System WebView를 최신 버전으로 업데이트하지 않으면 동영상 재생에 문제가 발생할 수 있습니다
+
+'확인'을 탭하면 Android System WebView를 열 수 있습니다"</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView가 설치되어 있지 않습니다. 동영상 재생 문제를 해결하려면 Android System WebView를 설치하세요</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">다음을 활성화해 보세요: 동영상 스트림 속이기 &gt; Android VR에 로그인하기</string>
+  <string name="morphe_spoof_video_streams_client_type_title">기본 클라이언트</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS 사용</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">난독화 해제를 위해 yt-dlp-ejs(WebView) 대신 QuackJS를 사용합니다</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript 엔진 스크립틀릿</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"플레이어 JavaScript가 로드되기 전, WebView(V8)의 JavaScript 엔진에서 실행되는 JavaScript 코드입니다
+
+엔진은 이를 필요로 하는 클라이언트의 비디오 스트림만 난독화 해제합니다"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript 엔진 스크립틀릿 실패: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">웹사이트 페이지 스크립틀릿</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"웹 및 모바일 웹 클라이언트가 스트리밍 세션을 가져오기 위해 여는 웹사이트 페이지가 로드되기 시작할 때 해당 페이지에서 실행되는 JavaScript 코드입니다
+
+오류가 발생하면 이러한 클라이언트의 비디오 스트림이 중단될 수 있습니다"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// 페이지가 로드되기 시작할 때, 페이지의 플레이어보다 먼저 각 페이지에서 한 번 실행됩니다.
+// 오류는 토스트로 표시됩니다. 변경 후 앱을 재시작하십시오.
+
+// 페이지의 플레이어가 값을 읽기 전에 값을 설정합니다.
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// 네트워크 요청과 같이 페이지의 함수를 래핑합니다.
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// 페이지가 읽는 데이터를 변경합니다.
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// 페이지가 로드되면 코드를 실행합니다. console.error는 디버그 로그에 표시됩니다.
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">웹사이트 페이지 스크립틀릿 실패: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' 로그인</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">현재 \'Android VR\'에 로그인되어 있습니다</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE에서 제어함
+
+레거시 로그인 플로우를 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'에 로그인하기</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'에 로그인하면 일부 사용자의 재생 문제가 해결될 수 있습니다
+
+로그인하려면 아래에 있는 '계속' 버튼을 탭하세요"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">로그아웃</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">설명서</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"활성화 코드: %s
+
+1. 아래에 있는 '웹사이트 열기'를 탭하여 '기기 연결' 웹사이트를 엽니다
+2. 위에 표시된 활성화 코드를 클립보드로부터 붙여넣거나 입력합니다
+3. 로그인이 요청되면 Google에 로그인합니다. 계정이 여러 개인 경우에는 Morphe에서 사용하는 YouTube 계정을 선택합니다
+4. YouTube VR 액세스를 허용합니다
+5. '기기에 연결됨' 메시지가 표시되면 이 앱으로 돌아옵니다"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">활성화 코드를 발급할 수 없습니다</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">인증 토큰을 발급할 수 없습니다</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">로그인 성공</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"인증을 저장하였습니다
+
+• Morphe 설정에서 Android VR 인증을 가져오거나 내보낼 수 없습니다
+• 이 앱을 6개월 동안 사용하지 않으면 Google에서 이 인증을 취소합니다
+• Google 암호를 변경하거나 Google 설정에서 이 기기 등록을 해제하면 다시 로그인해야 합니다"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">웹 로그인</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">선택 사항: 계정으로 동영상을 재생하려면 YouTube 웹사이트에 로그인하세요. 여기를 탭하여 계속하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">현재 YouTube 웹사이트에 로그인되어 있습니다</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">이 기능을 사용하려면 \'기본 클라이언트\'를 웹 클라이언트로 변경하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">YouTube 웹사이트에 로그인</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"웹 클라이언트는 로그아웃 상태 또는 YouTube 웹사이트에 로그인한 상태에서 동영상을 재생합니다
+
+• 로그인하면 연령 제한 동영상과 같이 계정이 필요한 동영상을 재생할 수 있습니다
+• 이 앱에서 Google 로그인 페이지가 열립니다
+• 로그인은 재생하려는 동영상을 가져오는 용도로만 사용됩니다
+• 로그인 정보는 이 기기에만 저장됩니다
+• 선택한 기본 클라이언트에 대해 각 웹 클라이언트마다 별도의 로그인이 필요합니다
+
+로그인하려면 아래의 계속 버튼을 누르세요"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"로그인이 저장되었습니다
+
+• Morphe 설정은 YouTube 웹사이트 로그인을 가져오거나 내보내지 않습니다
+• Google에서 로그인을 종료하면 다시 로그인할 때까지 로그아웃 상태로 동영상이 재생됩니다
+• 로그아웃하면 이 기기의 YouTube 웹사이트에서도 로그아웃됩니다"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">웹 로그인이 만료되었습니다. 다시 로그인하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">YouTube 웹사이트에서 로그아웃되었습니다</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\'를 사용할 수 없습니다. 로그인하려면 설치하거나 활성화하세요</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2를 일시적으로 사용할 수 없습니다 (API 시간 초과)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' 로그인이 만료되었습니다. VR에 다시 로그인하세요</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2을 일시적으로 사용할 수 없습니다 (상태 코드: %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2를 일시적으로 사용할 수 없습니다</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">VR에 로그인할 수 없습니다. 웹사이트 인증이 승인되지 않았습니다</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">VR에 로그인할 수 없습니다: %s</string>
+  <string name="morphe_oauth2_toast_reset">\'Android VR\'에서 로그아웃되었습니다</string>
+  <string name="morphe_oauth2_toast_invalid">잘못된 VR 로그인 토큰입니다. 다시 VR에 로그인하세요</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken 제공자</string>
+  <string name="morphe_potoken_provider_screen_summary">PoToken 제공자를 구성하여 재생 문제를 해결할 수 있습니다</string>
+  <string name="morphe_external_potoken_provider_title">외부 PoToken 제공자</string>
+  <string name="morphe_external_potoken_provider_summary">"외부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
+
+YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"외부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
+
+이 기능을 사용하려면, '동영상 스트림 속이기'를 비활성화하세요"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">이 기능이 작동하지 않는다면, MicroG를 강제로 종료하세요</string>
+  <string name="morphe_external_potoken_provider_settings_summary">PotHelper 설정을 실행할 수 있습니다</string>
+  <string name="morphe_external_potoken_provider_about_summary">"이 기능은 현재 개발 중이며 작동하지 않을 수 있습니다
+
+PotHelper를 다운로드하려면 여기를 탭하세요"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper가 더 이상 작동하지 않습니다</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"이 버전에 내장된 PotHelper 토큰이 더 이상 작동하지 않습니다
+
+재생 문제를 해결하려면 '동영상 스트림 속이기' 설정을 활성화하세요"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">활성화</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">앱 버전 속이기</string>
+  <string name="morphe_spoof_app_version_ai_hint">앱의 이전 모습과 레이아웃으로 되돌립니다</string>
+  <string name="morphe_spoof_app_version_summary">서버가 사용 중인 앱 버전을 더 오래된 버전으로 인식하도록 속여, 이전 레이아웃 기능을 다시 복원합니다</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"앱 버전이 이전 앱 버전으로 속여집니다
+
+이 경우 앱 레이아웃과 기능이 변경되지만 알려지지 않은 부작용이 발생할 수 있습니다
+
+나중에 이 기능을 비활성화하면 앱 UI 버그를 방지하기 위해 앱 데이터를 지우는 것이 좋습니다"</string>
+  <string name="morphe_spoof_app_version_target_title">속이기에 사용될 앱 버전</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">앱 주사율</string>
+  <string name="morphe_app_refresh_rate_default">기본값</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">앱 주사율 재정의하기</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">항상</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">세로 모드 재생</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">전체 화면 재생</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">세로 모드 및 전체 화면 재생</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">글꼴</string>
+  <string name="morphe_custom_font_type_entry_default">기본값</string>
+  <string name="morphe_custom_font_type_entry_system">기기 시스템 글꼴</string>
+  <string name="morphe_custom_font_file_title">사용자 정의 글꼴 파일</string>
+  <string name="morphe_custom_font_file_summary">TTF 또는 OTF 글꼴 파일을 선택할 수 있습니다</string>
+  <string name="morphe_custom_font_file_invalid">선택한 파일은 TTF 또는 OTF 글꼴이 아닙니다</string>
+  <string name="morphe_custom_font_failed_to_load">사용자 정의 글꼴을 불러올 수 없어 사용 중지되었습니다</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">툴바</string>
+  <string name="morphe_toolbar_screen_summary">툴바에 표시할 구성 요소를 설정할 수 있습니다</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">콘텐츠</string>
+  <string name="morphe_settings_group_playback_title">재생</string>
+  <string name="morphe_settings_group_integrations_title">연동</string>
+  <string name="morphe_settings_group_app_title">앱</string>
+  <string name="morphe_comments_screen_title">댓글</string>
+  <string name="morphe_feed_screen_title">피드</string>
+  <string name="morphe_player_screen_title">플레이어</string>
+  <string name="morphe_video_screen_title">동영상</string>
+  <string name="morphe_general_title">일반</string>
+  <string name="morphe_navigation_screen_title">탐색</string>
+  <string name="morphe_privacy_screen_title">개인정보 보호 &amp; 링크</string>
+  <string name="morphe_morphe_settings_screen_title">설정 &amp; 백업</string>
+  <string name="morphe_video_quality_category_title">화질</string>
+  <string name="morphe_video_audio_category_title">오디오</string>
+  <string name="morphe_video_picture_category_title">화면</string>
+  <string name="morphe_miniplayer_screen_title">미니 플레이어</string>
+  <string name="morphe_appearance_title">디자인</string>
+  <string name="morphe_comments_screen_summary">댓글 섹션에 표시할 구성 요소를 설정할 수 있습니다</string>
+  <string name="morphe_do_not_show_again">다시 보지 않기</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

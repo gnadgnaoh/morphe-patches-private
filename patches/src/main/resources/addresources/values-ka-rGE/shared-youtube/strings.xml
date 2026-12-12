@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">გადატვირთეთ კონფიგურაციის დასასრულებლად</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">ჩამოტვირთულები</string>
+  <string name="morphe_download_mode_title">ჩამოტვირთვა რეჟიმი</string>
+  <string name="morphe_download_mode_entry_default">ნაგულისხმები</string>
+  <string name="morphe_download_mode_entry_in_app">ჩამოტვირთვა აპლიკაციიდან</string>
+  <string name="morphe_download_mode_entry_external">გარე ჩამტვირთავი</string>
+  <string name="morphe_download_mode_entry_export">ექსპორტი დოკუმენტებში</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">ვიდეო ნაკადების იმიტაცია</string>
+  <string name="morphe_spoof_video_streams_screen_summary">გააკონფიგურირეთ კლიენტის იმიტაცია, რათა თავიდან აიცილოთ დაკვრის პრობლემები</string>
+  <string name="morphe_spoof_video_streams_summary">"ასწორებს დაკვრის პრობლემებს მომხმარებელთა უმეტესობისთვის თავსებადი ვიდეო ნაკადის მოთხოვნით
+
+თუ თქვენ ხართ YouTube Premium-ის მომხმარებელი, ეს პარამეტრი შესაძლოა საჭირო არ იყოს"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">ასწორებს ვიდეოებს, რომლებიც არ იტვირთება, მუდმივად ტვირთვას ახორციელებს, ან აჩვენებს დაკვრის შეცდომას ან შეტყობინებას \"კონტენტი მიუწვდომელია\"</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">კლიენტის სტრიმების ჩატვირთვა ვერ მოხერხდა</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">ნაგულისხმევი კლიენტი არ მუშაობს</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s რამდენჯერმე ზედიზედ არ ამუშავდა, თუმცა %2$s-მა იმუშავა.
+
+გსურთ %2$s გახდეს ნაგულისხმევი კლიენტი?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">გადართვა</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">ამ პარამეტრის გამორთვამ შესაძლოა გამოიწვიოს დაკვრის პრობლემები</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView გამორთულია ან არ არის დაინსტალირებული.
+
+ვიდეოს მოსათამაშებლად საჭიროა Android System WebView. ჩართეთ იგი და განაახლეთ ბოლო ვერსიამდე.
+
+დააჭირეთ OK-ს Android System WebView-ის გახსნელად."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView მოძველებულია (ვერსია %s).
+
+ვიდეოს გაშვება შესაძლოა ვერ მოხერხდეს, სანამ Android System WebView არ განახლდება ბოლო ვერსიამდე.
+
+დააჭირეთ OK-ს Android System WebView-ის გახსნელად."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView არ არის დაინსტალირებული. დააინსტალირეთ ვიდეოს დაკვრის პრობლემის გამოსასწორებლად</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">სცადეთ ჩართვა: ვიდეო სტრიმების იმიტაცია &gt; Android VR-ზე ავტორიზაცია</string>
+  <string name="morphe_spoof_video_streams_client_type_title">ნაგულისხმევი კლიენტი</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">გამოიყენეთ QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">დეობფუსკაციისთვის გამოიყენეთ QuackJS yt-dlp-ejs-ის (WebView) ნაცვლად</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript-ის ძრავის სკრიპტლეტები</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript კოდი, რომელიც ეშვება WebView-ის JavaScript ძრავში (V8), პლეერის JavaScript-ის ჩატვირთვამდე
+
+ძრავი ახდენს მხოლოდ იმ კლიენტების ვიდეო ნაკადების დეობფუსკაციას, რომლებსაც ეს სჭირდებათ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript-ის ძრავის სკრიპტლეტების მუშაობა ჩაიშალა: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">ვებგვერდის გვერდის სკრიპტლეტები</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript კოდი, რომელიც ეშვება ვებსაიტის გვერდზე, რომელსაც Web და Mobile Web კლიენტები გახსნიან სტრიმინგ სესიის მისაღებად, გვერდის ჩატვირთვის დაწყებისას
+
+შეცდომამ შესაძლოა შეაჩეროს ამ კლიენტების ვიდეო ნაკადები"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ეშვება ერთხელ თითოეულ გვერდზე, გვერდის ჩატვირთვის დაწყებისას, გვერდის პლეიერის ჩატვირთვამდე
+// შეცდომა ჩნდება შეტყობინების სახით. შეცვლის შემდეგ გადატვირთეთ აპლიკაცია
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">ვებსაიტის გვერდის სკრიპტლეტების შესრულება ჩაიშალა: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ავტორიზაცია \"Android VR\"-ში</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ცალკე ავტორიზაციას საჭიროებს. გასაგრძელებლად შეეხּეთ აქ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ამჟამად ავტორიზირებული ხართ \'Android VR\'-ზე</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ამ ფუნქციის გამოსაყენებლად, შეცვალეთ \"ნაგულისხმევი კლიენტი\" მნიშვნელობით \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"მართულია MicroG-RE-ს მიერ
+
+ავტორიზაციის ძველი მეთოდის გამოსაყენებლად, გამორთეთ \"შესვლა Google-ის აპლიკაციებში\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ავტორიზაცია \'Android VR\'-ზე</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-ზე ავტორიზაციამ ზოგიერთი მომხმარებლისთვის შესაძლოა გამოსწოროს დაკვრის პრობლემები
+
+ავტორიზაციისთვის დააჭირეთ ქვემოთ მოცემულ ღილაკს „გაგრძელება“"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">გამოსვლა</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ინსტრუქციები</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"გააქტიურების კოდი: %s
+
+1. ქვემოთ დააჭირეთ ღილაკს „გახსენით ვებგვერდი“, რათა გახსნათ ვებგვერდი „მოწყობილობის დაკავშირება“
+2. ჩასვით ბუფერიდან (ან ჩაწერეთ ხელით) ზემოთ მოცემული გააქტიურების კოდი
+3. მოთხოვნის შემთხვევაში, შედით Google-ში. თუ გაქვთ რამდენიმე ანგარიში, აირჩიეთ YouTube-ის ეს ანგარიში
+4. დააჭირეთ წვდომის ნებართვას „Allow YouTube VR“
+5. ამ აპლიკაციაში დაბრუნდით მას შემდეგ, რაც დაინახავთ შეტყობინებას „მოწყობილობა დაკავშირებულია“"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">გააქტიურების კოდის გაცემა ვერ მოხერხდა</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">ავთენტიფიკაციის ტოკენის გაცემა ვერ მოხერხდა</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">ავტორიზაცია წარმატებით დასრულდა</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ავთენტიფიკაცია შენახულია
+
+• თქვენი Morphe-ის პარამეტრები არ მოახდენს Android VR ავთენტიფიკაციის იმპორტს/ექსპორტს
+• თუ ეს აპლიკაცია 6 თვის განმავლობაში არ იქნება გამოყენებული, Google წაშლის ამ ავთენტიფიკაციას
+• დაგჭირდებათ ხელახლა ავტორიზაცია, თუ შეცვლით Google-ის პაროლს ან წაშლით ამ მოწყობილობას თქვენი Google-ის პარამეტრებიდან"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ვებ-ავტორიზაცია</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">სურვილისამებრ: შედით YouTube-ის ვებგვერდზე, რათა ვიდეოები თქვენი ანგარიშით ჩართოთ. გასაგრძელებლად დააჭირეთ აქ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">ამჟამად ავტორიზებული ხართ YouTube-ის ვებგვერდზე</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">ამ ფუნქციის გამოსაყენებლად, შეცვალეთ \"ნაგულისხმევი კლიენტი\" ვებკლიენტით</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">ავტორიზაცია YouTube-ის ვებგვერდზე</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"ვებკლიენტები თავსามารถთი ვიდეოებს ავტორიზაციის გარეშე, ან YouTube-ის ვებგვერდზე ავტორიზირებულ მდგომარეობაში
+
+• ავტორიზაციის შემთხვევაში შესაძლებელია ისეთი ვიდეოების ყურება, რომლებიც მოითხოვს ანგარიშს, მაგალითად, ასაკობრივი შეზღუდვების მქონე ვიდეოები
+• Google-ის ავტორიზაციის გვერდი იხსნება ამ აპლიკაციაში
+• ავტორიზაცია გამოიყენება მხოლოდ თქვენ მიერ რჩეული ვიდეოების მისაღებად
+• ავტორიზაცია ინახება მხოლოდ ამ მოწყობილობაზე
+• თითოეულ ვებკლიენტს აქვს საკუთარი ავტორიზაცია არჩეული ნაგულისხმევი კლიენტისთვის
+
+ავტორიზაციისთვის დააჭირეთ ქვემოთ მოცემულ ღილაკს „გაგრძელება\""</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ავტორიზაცია შენახულია
+
+• Morphe-ის პარამეტრები არ მოახდენს YouTube-ის ვებსაიტზე ავტორიზაციის იმპორტს/ექსპორტს
+• თუ Google გათიშავს ავტორიზაციას, ვიდეოები ჩაირთვება ავტორიზაციის გარეშე, სანამ ხელახლა არ გაივლით ავტორიზაციას
+• სისტემიდან გამოსვლა ასევე გამოსვლის ამ მოწყობილობას YouTube-ის ვებსაიტიდან"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ვებ-ავტორიზაციის ვადა ამოიწურა, სცადეთ ხელახლა ავტორიზაცია</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">გადმოხვედრილი ხართ YouTube-ის ვებსაიტიდან</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' недоступებელია. დააინსტალირეთ ან ჩართეთ იგი ავტორიზაციისთვის</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 დროებით მიუწვდომელია (API-ს დრო დასრულდა)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\'-ის ავტორიზაციის ვადა ამოიწურა, სცადეთ VR-ში ხელახლა ავტორიზაცია</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 დროებით მიუწვდომელია (სტატუსი %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 დროებით მიუწვდომელია</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">VR-ში შესვლა შეუძლებელია, ვებსაიტის ავტორიზაცია არ დადასტურდა</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">VR-ში შესვლა შეუძლებელია: %s</string>
+  <string name="morphe_oauth2_toast_reset">გამოსული ხართ \'Android VR\'-დან</string>
+  <string name="morphe_oauth2_toast_invalid">VR-ის ავტორიზაციის ტოკენი არასწორია, სცადეთ VR-ში ხელახლა შესვლა</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken-ის პროვაიდერი</string>
+  <string name="morphe_potoken_provider_screen_summary">გააკონფიგურირეთ PoToken-ის პროვაიდერი დაკვრის პრობლემების თავიდან ასაცილებლად</string>
+  <string name="morphe_external_potoken_provider_title">PoToken-ის გარე პროვაიდერი</string>
+  <string name="morphe_external_potoken_provider_summary">"ასწორებს დაკვრის პრობლემებს PoToken-ის გარე მინტერის (minter) გამოყენებით (ექსპერიმენტული)
+
+თუ ხართ YouTube Premium-ის მომხმარებელი, ეს პარამეტრი შესაძლოა არ იყოს საჭირო"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"ასწორებს დაკვრის პრობლემებს გარე PoToken minter-ის გამოყენებით (ექსპერიმენტული)
+
+ამ ფუნქციის გამოსაყენებლად, გამორთეთ 'ვიდეო ნაკადების იმიტაცია'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">თუ არ მუშაობს, სცადეთ MicroG-ის იძულებითი დახურვა</string>
+  <string name="morphe_external_potoken_provider_settings_summary">PotHelper-ის პარამეტრების გახსნა</string>
+  <string name="morphe_external_potoken_provider_about_summary">"ეს ფუნქცია ამჟამად განვითარების პროცესშია და შესაძლოა არ ამუშაოს
+
+დააჭირეთ აქ PotHelper-ის ჩამოსატვირთად"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper აღარ მუშაობს</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper-ის ამ ვერსიაში ჩაშენებული ტოკენი აღარ მუშაობს
+
+დაკვრის გამოსასწორებლად ჩართეთ \"ვიდეო ნაკადების იმიტაცია\""</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ჩართვა</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">აპლიკაციის ვერსიის იმიტაცია</string>
+  <string name="morphe_spoof_app_version_ai_hint">დააბრუნეთ აპლიკაციის ძველი ვიზუალი და განლაგება</string>
+  <string name="morphe_spoof_app_version_summary">ატყუებს სერვერს, რათა ჩათვალოს, რომ იყენებთ აპლიკაციის ძველ ვერსიას, და ძველი ინტერფეისის ფუნქციები დააბრუნოს</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"აპლიკაციის ვერსია ჩანაცვლებული იქნება უფრო ძველი ვერსიით.
+
+ეს შეცვლის აპლიკაციის გარეგნულ მხარესა და ფუნქციებს, თუმცა შესაძლოა წარმოიშვას უცნობი გვერდითი ეფექტები.
+
+თუ მოგვიანებით გამორთავთ, რეკომენდებულია აპლიკაციის მონაცემების გასუფთავება UI ხარვეზების თავიდან ასაცილებლად"</string>
+  <string name="morphe_spoof_app_version_target_title">აპლიკაციის ვერსიის იმიტაციის სამიზნე</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">აპლიკაციის განახლების სიხშირე</string>
+  <string name="morphe_app_refresh_rate_default">ნაგულისხმები</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">განახლების სიხშირის გადაფარვა</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">ყოველთვის</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">დაკვრა პორტრეტულ რეჟიმში</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">დაკვრა სრული ეკრანით</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">პორტრეტული რეჟიმით და სრულ ეკრანზე დაკვრა</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">ფონტი</string>
+  <string name="morphe_custom_font_type_entry_default">ნაგულისხმები</string>
+  <string name="morphe_custom_font_type_entry_system">მოწყობილობის სისტემური ფონტი</string>
+  <string name="morphe_custom_font_file_title">ფონტის პერსონალური ფაილი</string>
+  <string name="morphe_custom_font_file_summary">აირჩიეთ TTF ან OTF ფონტის ფაილი</string>
+  <string name="morphe_custom_font_file_invalid">შერჩეული ფაილი არ არის TTF ან OTF ფონტი</string>
+  <string name="morphe_custom_font_failed_to_load">მორგებული ფონტის ჩატვირთვა ვერ მოხერხდა და ის გამორთულია</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">ინსტრუმენტების პანელი</string>
+  <string name="morphe_toolbar_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს ინსტრუმენტების პანელზე</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">კონტენტი</string>
+  <string name="morphe_settings_group_playback_title">აღ रिप्रोडუქცია</string>
+  <string name="morphe_settings_group_integrations_title">ინტეგრაციები</string>
+  <string name="morphe_settings_group_app_title">აპლიკაცია</string>
+  <string name="morphe_comments_screen_title">კომენტარები</string>
+  <string name="morphe_feed_screen_title">ისთი</string>
+  <string name="morphe_player_screen_title">პლეიერი</string>
+  <string name="morphe_video_screen_title">ვიდეო</string>
+  <string name="morphe_general_title">ზოგადი</string>
+  <string name="morphe_navigation_screen_title">ნავიგაცია</string>
+  <string name="morphe_privacy_screen_title">კონფიდენციალურობა &amp; ბმულები</string>
+  <string name="morphe_morphe_settings_screen_title">პარამეტრები &amp; სარეზერვო ასლი</string>
+  <string name="morphe_video_quality_category_title">ხარისხი</string>
+  <string name="morphe_video_audio_category_title">აუდიო</string>
+  <string name="morphe_video_picture_category_title">გამოსახულება</string>
+  <string name="morphe_miniplayer_screen_title">მინიპლეიერი</string>
+  <string name="morphe_appearance_title">გარეგნობა</string>
+  <string name="morphe_comments_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს კომენტარების სექციაში</string>
+  <string name="morphe_do_not_show_again">აღარ გამოჩნდეს</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

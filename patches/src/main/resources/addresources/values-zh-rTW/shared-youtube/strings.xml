@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">重新啟動以完成設定</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">下載</string>
+  <string name="morphe_download_mode_title">下載模式</string>
+  <string name="morphe_download_mode_entry_default">預設</string>
+  <string name="morphe_download_mode_entry_in_app">在應用程式內下載</string>
+  <string name="morphe_download_mode_entry_external">外部下載器</string>
+  <string name="morphe_download_mode_entry_export">匯出到文件</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">偽裝影片串流</string>
+  <string name="morphe_spoof_video_streams_screen_summary">偽裝用戶端影片串流以避免播放問題</string>
+  <string name="morphe_spoof_video_streams_summary">"透過要求相容的影片串流，修正大多數使用者的播放問題
+
+如果您是 YouTube Premium 使用者，則可能不需要此設定"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">修復無法播放、持續載入或緩衝，或顯示播放錯誤或「內容不可用」的影片</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">未能擷取任何用戶端串流</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">預設客戶端無法執行</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s 已多次無法執行，但 %2$s 可以執行。
+
+將 %2$s 設定為預設客戶端嗎？"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">切換</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">關閉此設定可能會導致播放問題</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView 已關閉或未安裝。
+
+影片播放需要 Android System WebView。請將其開啟並更新至最新版本。
+
+點擊「確定」以開啟 Android System WebView。"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView 版本過舊（版本 %s）。
+
+在 Android System WebView 更新至最新版本前，影片播放可能會失敗。
+
+點擊「確定」以開啟 Android System WebView。"</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView 未安裝。請安裝以修復影片播放</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">試試啟用：偽裝視訊串流 &gt; Android VR 登入</string>
+  <string name="morphe_spoof_video_streams_client_type_title">預設用戶端</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">使用 QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">使用 QuackJS 代替 yt-dlp-ejs (WebView) 進行反混淆</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript 引擎指令碼片段</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"在播放器 JavaScript 載入前，於 WebView (V8) 的 JavaScript 引擎中執行的 JavaScript 程式碼
+
+引擎僅會對需要解混淆的用戶端視訊串流進行解混淆"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript 引擎指令碼片段失敗：%s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">網站頁面指令碼片段</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript 程式碼會在 Web 和 Mobile Web 用戶端開啟以獲取串流工作階段的網站頁面開始載入時執行
+
+錯誤可能會停止這些用戶端的視訊串流"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// 在每個頁面開始載入時、在頁面播放器之前執行一次
+// 錯誤將顯示在 Toast 通知中。更改後請重新啟動應用程式
+
+// 在頁面播放器讀取值之前設定值
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// 包裝頁面函數，例如其網路請求
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// 更改頁面讀取的數據
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// 頁面載入後執行程式碼。console.error 會顯示在除錯日誌中
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">網站頁面指令碼執行失敗：%s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" 登入</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" 需要單獨登入。請點擊此處繼續</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">目前已登入 \"Android VR\"</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">如要使用這項功能，請將「預設用戶端」改為「Android VR」</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"由 MicroG-RE 控制
+
+如要使用舊版登入流程，請停用「登入 Google 應用程式」"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">登入 \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"登入 'Android VR' 可解決部份使用者的播放問題
+
+如要登入，請按下下方的「繼續」按鈕"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">登出</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">說明</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"啟動碼：%s
+
+1. 輕觸下方「開啟網站」以開啟「連線裝置」網站
+2. 從剪貼簿貼上（或手動輸入）上方顯示的啟動碼。
+3. 如果系統提示，請登入 Google 帳戶。如果你有多個帳戶， 請選擇這個 YouTube 帳戶
+4. 輕觸「允許 YouTube VR」存取權
+5. 看到「裝置已連結」訊息後，請返回這個應用程式"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">無法發出啟動碼</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">無法頒發驗證權杖</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">成功登入</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"驗證已儲存
+
+• 你的 Morphe 設定不會匯入/匯出 Android VR 驗證資訊。
+• 如果這個應用程式超過 6 個月未使用，Google 將會移除這個驗證授權。
+• 如果你變更 Google 密碼，或在 Google 設定中取消註冊這個裝置，則需要重新登入。"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">網頁登入</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">選填：登入 YouTube 網站以使用您的帳戶播放影片。點擊此處繼續</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">目前已登入 YouTube 網站</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">如要使用這項功能，請將「預設用戶端」改為網頁用戶端</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">登入 YouTube 網站</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web 用戶端可以在登出狀態下，或在登入 YouTube 網站的狀態下播放影片
+
+• 登入後，即可播放需要帳戶的影片，例如年齡限制影片
+• Google 登入頁面將在此應用程式中開啟
+• 登入僅用於獲取您播放的影片
+• 登入資訊僅儲存在此裝置上
+• 每個 Web 用戶端針對所選的預設用戶端都有各自的登入資訊
+
+若要登入，請按下方繼續"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"登入已儲存
+
+• 您的 Morphe 設定不會匯入/匯出 YouTube 網站的登入資訊
+• 如果 Google 終止登入，在您再次登入前，影片將在未登入狀態下播放
+• 登出同時也會將此裝置從 YouTube 網站登出"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">網頁登入已逾期，請嘗試再次登入</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">已從 YouTube 網站登出</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">無法使用 \"Android System WebView\"。請安裝或啟用它以進行登入</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 暫時不可用（API 已逾時）</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\"Android VR\" 登入逾期，請再次登入 VR</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 暫時無法使用（狀態 %s）</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 暫時不可用</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">無法登入 VR，網站驗證未獲批准</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">無法登入 VR：%s</string>
+  <string name="morphe_oauth2_toast_reset">已登出 \"Android VR\"</string>
+  <string name="morphe_oauth2_toast_invalid">VR 登入憑證無效，請再次登入 VR</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken 提供者</string>
+  <string name="morphe_potoken_provider_screen_summary">設定 PoToken 提供者以避免播放問題</string>
+  <string name="morphe_external_potoken_provider_title">外部 PoToken 提供者</string>
+  <string name="morphe_external_potoken_provider_summary">"使用外部 PoToken 鑄造器修復播放問題（實驗性）
+
+如果您是 YouTube Premium 用戶，可能不需要此設定"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"使用外部 PoToken 鑄造器修復播放問題（實驗性）
+
+要使用此功能，請關閉「欺騙影片串流」"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">如果無法運作，請嘗試強制關閉 MicroG</string>
+  <string name="morphe_external_potoken_provider_settings_summary">開啟 PotHelper 設定</string>
+  <string name="morphe_external_potoken_provider_about_summary">"此功能目前正在開發中，可能無法運作
+
+點擊此處下載 PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper 不再運作</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"此版本 PotHelper 中內建的Token不再有效
+
+開啟「偽裝視訊串流」來修復播放問題"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">開啟</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">偽裝應用程式版本</string>
+  <string name="morphe_spoof_app_version_ai_hint">恢復應用程式較舊的外觀和佈局</string>
+  <string name="morphe_spoof_app_version_summary">欺騙伺服器，使其認為您正在使用較舊的應用程式版本，以恢復舊版使用者介面功能</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。
+
+這會改變應用程式的外觀和功能，但可能會產生未知的副作用。
+
+若之後關閉此設定，建議清除應用程式資料以避免 UI 錯誤"</string>
+  <string name="morphe_spoof_app_version_target_title">應用程式偽裝目標版本</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">應用程式更新頻率</string>
+  <string name="morphe_app_refresh_rate_default">預設</string>
+  <string name="morphe_app_refresh_rate_fps">%s 幀/秒</string>
+  <string name="morphe_app_refresh_rate_type_title">覆寫更新頻率</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">一律</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">直向播放</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">全螢幕播放</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">直向與全螢幕播放</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">字型</string>
+  <string name="morphe_custom_font_type_entry_default">預設</string>
+  <string name="morphe_custom_font_type_entry_system">裝置系統字型</string>
+  <string name="morphe_custom_font_file_title">自訂字型檔案</string>
+  <string name="morphe_custom_font_file_summary">選取 TTF 或 OTF 字型檔案</string>
+  <string name="morphe_custom_font_file_invalid">所選取的檔案不是 TTF 或 OTF 字型</string>
+  <string name="morphe_custom_font_failed_to_load">無法載入自訂字型，因此已將其關閉</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">工具列</string>
+  <string name="morphe_toolbar_screen_summary">選擇工具列中顯示的元件</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">內容</string>
+  <string name="morphe_settings_group_playback_title">播放</string>
+  <string name="morphe_settings_group_integrations_title">整合</string>
+  <string name="morphe_settings_group_app_title">應用程式</string>
+  <string name="morphe_comments_screen_title">留言區</string>
+  <string name="morphe_feed_screen_title">推薦內容</string>
+  <string name="morphe_player_screen_title">播放器</string>
+  <string name="morphe_video_screen_title">影片</string>
+  <string name="morphe_general_title">一般</string>
+  <string name="morphe_navigation_screen_title">導覽</string>
+  <string name="morphe_privacy_screen_title">隱私權 &amp; 連結</string>
+  <string name="morphe_morphe_settings_screen_title">設定 &amp; 備份</string>
+  <string name="morphe_video_quality_category_title">畫質</string>
+  <string name="morphe_video_audio_category_title">音訊</string>
+  <string name="morphe_video_picture_category_title">畫面</string>
+  <string name="morphe_miniplayer_screen_title">迷你播放器</string>
+  <string name="morphe_appearance_title">外觀</string>
+  <string name="morphe_comments_screen_summary">選擇要在評論區中顯示哪些元件</string>
+  <string name="morphe_do_not_show_again">不再顯示</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

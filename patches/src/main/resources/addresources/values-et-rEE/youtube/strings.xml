@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Kuvab teie Discordi kasutajaprofiili staatuses videot, mida vaadate</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Luba kohandatud otsimisriba nupp</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Asenda otsimisriba nupp kohandatud pildiga või animeeritud GIF-failiga</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Liigutaja pilt</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Vali seadme mälust pilt või animeeritud GIF-fail</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Valitud fail ei ole toetatud pilt</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Kohandatud otsimisriba nuppi kujutavat pilti ei leitud</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Nupu suurus</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Sobita otsimisriba</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originaalne suurus</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Tööriistariba nuppude järjekord</string>
+  <string name="morphe_toolbar_buttons_order_summary">Lohistage nuppe, et muuta nende järjekorda tööriistaribal</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Altekstid</string>
+  <string name="morphe_captions_advanced_title">Täpsemad seaded</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Peida teavitusriba</string>
+  <string name="morphe_hide_snackbar_ai_hint">Väike teavitusriba, mis ilmub allu, näiteks \"Salvestatud hiljem vaatamiseks\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Kui muutsite hiljuti oma konto sisselogimise andmeid, siis eemaldage MicroG ja installige see uuesti</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Kuva sõnumeid YouTube\'i teavitusribal</string>
+  <string name="morphe_native_snackbar_summary">Morphe’i teated, nagu näiteks pleieri nupu kinnitus, kuvatakse hüpikakna asemel YouTube’i teateribal</string>
+  <string name="morphe_restore_old_settings_menus_title">Taasta YouTube\'i vana seadete ekraan</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Otsimisriba</string>
+  <string name="morphe_seekbar_screen_summary">Kohandage video progressiriba välimust ja käitumist</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Liputamisjuhted</string>
+  <string name="morphe_swipe_controls_screen_summary">Videopleieril libistades saate muuta heledust, helitugevust ja kiirust või liikuda videos</string>
+  <string name="morphe_gestures_screen_title">Liigutud</string>
+  <string name="morphe_video_speed_category_title">Taasesituskiirus</string>
+  <string name="morphe_player_fullscreen_category_title">Täisekraan</string>
+  <string name="morphe_player_autoplay_category_title">Automaatne esitus ja kordus</string>
+  <string name="morphe_player_background_category_title">Taustal esitamine</string>
+  <string name="morphe_player_end_screen_category_title">Lõppekraan</string>
+  <string name="morphe_player_components_category_title">Pleieri komponendid</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatuurid</string>
+  <string name="morphe_feed_video_menu_category_title">Videomenüü</string>
+  <string name="morphe_feed_posts_category_title">Postitused</string>
+  <string name="morphe_feed_playlists_category_title">Esitusloendid</string>
+  <string name="morphe_shorts_player_screen_title">Shorts esitaja</string>
+  <string name="morphe_shorts_player_screen_summary">Valige, millised komponendid Shortsi pleieris kuvatakse</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Taastatakse tekstide vana käitumine</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Taasta vana salvestus loendisse</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – Lülita välja paksustatud ikoonid</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Taastab kanali nime videopleyeri all</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Võltsimise kõrvaltoimed</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Esitlus võib katkeda 1. minutil</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Menüü \"Helirada\" puudub</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Puudub AV1 videokoodek</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR imersiivne režiim ei ole saadaval</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabiilne helitase ei ole saadaval</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Esitus võib lõppeda 1 sekund enne aegust</string>
+  <string name="morphe_spoof_video_streams_about_js">• Kui deobfuskatsioon ebaõnnestub, võib esitlus peatuda</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView on välja lülitatud või pole installitud. Lülitage see sisse ja uuendage, vastasel juhul võib esitlus ebaõnnestuda</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView on aegunud. Uuendage seda, vastasel juhul võib esitlus ebaõnnestuda</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Algse heli sundimine ei ole saadaval</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• On vaja sisselogida Android VR-i</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Kvaliteet võib olla piiratud 720p-ga</string>
+  <string name="morphe_spoof_video_streams_av1_title">Luba \"Android VR\" / \"visionOS\" AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Luba tarkvaraline AV1 dekodeerimine, kui kasutatakse \"Android VR\" / \"visionOS\" klienti</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Selle seade aktiveerimine võib kasutada tarkvaralist AV1 dekoodimist.
+
+AV1-i videote esitus võib tõrgata või raame kaotada"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Pleieri JavaScripti variant</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Kuva imiteerimine jaotises \"Statistika nerdidele\"</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Deaktiveeri HDR-video</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR-videod näevad liiga eredad, värvituud või on värvid valed</string>
+  <string name="morphe_force_hdr_video_title">Sunni HDR-video</string>
+  <string name="morphe_force_hdr_video_summary">Sunnib rakendust tuvastama seda seadet HDR-i toetavana</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Kasutage seda, kui HDR-i dekoodimine toimib, kuid YouTube ei paku HDR-i, näiteks mõnedel HyperOS seadmetel, mis peidavad HLG.
+
+Piirangud:
+• Värvid võivad olla valed, kui ekraan ei suuda HDR-i tegelikult kuvada
+• Esitamine võib ebaõnnestuda, kui dekooder ei suuda HDR-iga toime tulla
+• HDR sõltub endiselt videovoolide imiteeriva kliendi seadetest"</string>
+  <string name="morphe_video_codec_title">Video koodek</string>
+  <string name="morphe_video_codec_ai_hint">Valige kergem videoformaat, et säästa akut ja vähendada kuumenemist</string>
+  <string name="morphe_video_codec_entry_default">Vaikimisi</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Võib pikendada aku tööiga ja vähendada video taasesituse katkendlikkust
+• Kasutab rohkem internetiandmeid kui AV1
+
+AVC (H.264)
+• Nõuab videovoo kliendi identiteedi võltsimist, kasutades väärtust \"Android Studio\", \"Android VR\" või \"visionOS\"
+• Võib aku tööiga veelgi pikendada
+• Võib taastada vanemates seadmetes puuduvad video eraldusvõimed
+• Maksimaalne eraldusvõime on 1080p
+• HDR-videod ei pruugi AVC-d kasutada
+• Mõnes seadmes ei saa AVC kasutamist sundida"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">AVC-i sundmiseks muuda \"Videovoogude imiteerimine\" väärtuseks \"Android Studio\", \"Android VR\" või \"visionOS\"</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Sarjade jälgija</string>
+  <string name="morphe_series_tracker_screen_summary">Jälgi loendeid kui sarje ja säilita oma koht</string>
+  <string name="morphe_series_tracker_title">Luba sarjade jälgimine</string>
+  <string name="morphe_series_tracker_summary">Lisab ajaloo jaotisesse sarjade lehe ning loenditele võimaluse sarja jälgida</string>
+  <string name="morphe_series_tracker_backup_title">Varundamine ja taastamine</string>
+  <string name="morphe_series_tracker_backup_summary">Salvesta oma sarjade raamatukogu faili või taasta varukoopia</string>
+  <string name="morphe_series_tracker_backup_explanation">Salvestab jälgitud sarjad, episoodide asukohad ja vaatamisvalikud. Salvestamise ja YouTube\'i edenemise loasid ei sisaldata</string>
+  <string name="morphe_series_tracker_backup_preview">Lisatakse %1$s sarja. %2$s sarja, mis on juba teie raamatukogus, jäävad alles. Olemasolev videoedenemus säilib</string>
+  <string name="morphe_series_tracker_backup_restore">Taasta varukoopia</string>
+  <string name="morphe_series_tracker_backup_restored">Taastatud %s sarja</string>
+  <string name="morphe_series_tracker_backup_save">Salvesta varukoopia</string>
+  <string name="morphe_series_tracker_backup_saved">Sarjade varukoopia on salvestatud</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Värskendage, et proovida episodide laadimist. Privaatsetele loenditele on vaja kontopääsu; nende märkija avaneb siiski YouTube\'is</string>
+  <string name="morphe_series_tracker_clear_progress_title">Kas kustutada kogu kohalik edenemine?</string>
+  <string name="morphe_series_tracker_clear_progress_message">See kustutab kõigi videote positsioonid, vaadatud asendused ja jätkamisvalikud. Salvestatud sarjad ja nende kataloogid jäävad alles. Kui salvestamine on aktiveeritud, salvestatakse uus esitus</string>
+  <string name="morphe_series_tracker_clear_search">Tühjenda otsing</string>
+  <string name="morphe_series_tracker_completion_title">Märgi episoodid vaadatudaks</string>
+  <string name="morphe_series_tracker_completion_summary">Vaadatud on vähemalt %1$s%% ja alles on maha jäänud maksimaalselt 90 sekundit või %2$s sekundit</string>
+  <string name="morphe_series_tracker_completion_explanation">Märgi episood automaatselt vaadatuks, kui kumbki lävi on saavutatud. Protsendi reegel nõuab samal ajal, et allesjäänud aeg oleks mitte rohkem kui 90 sekundit, et pikkade episoodide lõppu ei jäetaks mööda. Jäänud aja reegel kehtib videotele, mis on pikemad kui üks minut; selle väljalülitamiseks määra väärtuseks 0. Muudatused kehtivad tulevaste edenemise värskenduste kohta. Manuaalsed vaadatud/vaatamata valikud säilivad</string>
+  <string name="morphe_series_tracker_completion_percent">Vaadatud protsent (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Sisestage väärtus vahemikus %1$s kuni %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Jäänud sekundid (0-300; 0 lülitab välja)</string>
+  <string name="morphe_series_tracker_continue_series">Jätka %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Esitusloendi ei õnnestunud leida</string>
+  <string name="morphe_series_tracker_empty_library">Jälgige loendit, et pidada ülevaadet selle episoodidest</string>
+  <string name="morphe_series_tracker_enable">Lülita sisse kohalik jälgimine</string>
+  <string name="morphe_series_tracker_enable_short">Luba</string>
+  <string name="morphe_series_tracker_episode_order">Episoodide järjestus</string>
+  <string name="morphe_series_tracker_episode_position">Episood %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Episodid %1$s-%2$s kokku %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">See fail ei ole toetatud sarjade varukoopia või on liiga suur. Teie raamatukogu ei muutunud</string>
+  <string name="morphe_series_tracker_error_backup_write">Varukoopia salvestamine ebaõnnestus. Proovige teist asukohta</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Episoodi laadimine on käigus. Proovige uuesti</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Episoode ei õnnestunud laadida. Proovi hiljem uuesti</string>
+  <string name="morphe_series_tracker_error_conflict">See sari on juba salvestatud või on selle loend muutunud. Avage see uuesti</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">See episood ei ole saadaval. Valige teine</string>
+  <string name="morphe_series_tracker_error_name_required">Sisestage sarja nimi</string>
+  <string name="morphe_series_tracker_error_operation">Muudatust ei õnnestunud teostada. Proovige uuesti</string>
+  <string name="morphe_series_tracker_error_pending_full">Liiga palju salvestamata muudatusi. Proovige esmalt uuesti salvestada</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Loend on muutunud. Valige episood uuesti</string>
+  <string name="morphe_series_tracker_error_playlist_input">Sisestage YouTube\'i loendi link või loendi ID</string>
+  <string name="morphe_series_tracker_error_resume">Jätkamist ei õnnestunud kinnitada. Kontrollige pleieri ja proovige uuesti</string>
+  <string name="morphe_series_tracker_error_retry_later">Palun oodake enne uuesti värskendamist</string>
+  <string name="morphe_series_tracker_error_series_changed">See sari on muutunud või eemaldatud. Avage raamatukogu uuesti</string>
+  <string name="morphe_series_tracker_error_storage_busy">Salvestamine on käigus. Proovige uuesti</string>
+  <string name="morphe_series_tracker_error_storage_save">Muudatusi ei õnnestunud salvestada. Proovige enne YouTube\'i sulgemist uuesti salvestada</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Salvestusala ei ole saadaval. Teie salvestatud andmed säilitati</string>
+  <string name="morphe_series_tracker_finding_playlists">Loetakse playliste...</string>
+  <string name="morphe_series_tracker_follow">Jälgi sarja</string>
+  <string name="morphe_series_tracker_follow_consent">"Sinu sarjad ja vaatamise edenemine jäävad sellesse seadmesse ning neid jagatakse erinevate YouTube'i kontode vahel. YouTube'i ajaloo juhtseadised neid ei muuda. Kustuta vaatamise edenemine sarjade menüüst.
+
+Automaatne salvestamine on valikuline. See peatub inkognito režiimis või konto vahetamisel"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Episoode ei õnnestunud laadida. Võite loendi kirjemärgina salvestada</string>
+  <string name="morphe_series_tracker_followed">Jälgitavad sarjad</string>
+  <string name="morphe_series_tracker_hide_watched">Peida vaadatud</string>
+  <string name="morphe_series_tracker_identity_unavailable">Jälitamist ei saa aktiveerida incognito režiimis või enne kui YouTube on laadinud konto praeguse oleku. Naasge avalehele ja proovige uuesti. Sisselogimist ei nõuta</string>
+  <string name="morphe_series_tracker_marked">Episoodid märgitud vaadatudaks</string>
+  <string name="morphe_series_tracker_new_episode">1 uus episood</string>
+  <string name="morphe_series_tracker_new_episodes">%s uut episodi</string>
+  <string name="morphe_series_tracker_no_available_episodes">Osad pole saadaval</string>
+  <string name="morphe_series_tracker_no_search_results">Sarje ei leitud</string>
+  <string name="morphe_series_tracker_open_failed">YouTube ei suutnud seda episoodi avada</string>
+  <string name="morphe_series_tracker_order_starts_with">Algab: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Kleebi esitusloendi link</string>
+  <string name="morphe_series_tracker_plan_caught_up">Kõik vaadatud</string>
+  <string name="morphe_series_tracker_plan_changed">Vali osa</string>
+  <string name="morphe_series_tracker_plan_none">Puuduvad esitatavad osad</string>
+  <string name="morphe_series_tracker_playback_boundary">Selles suunas pole enam episoode</string>
+  <string name="morphe_series_tracker_playback_changed">See loend on muutunud. Avage sari, et valida, kust jätkata</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube ei suutnud seda loendit avada</string>
+  <string name="morphe_series_tracker_playlist_order">Playlisti järjestus</string>
+  <string name="morphe_series_tracker_record_consent">"Salvesta edenemist ainult oma salvestatud sarjade ja märkitud videote puhul.
+
+See raamatukogu on salvestatud selles seadmes ja jagatud YouTube'i kontode vahel. YouTube'i paus ja ajaloo puhastamise juhtimispaneelid seda ei muuda. Puhastamiseks kasutage Sarjad → Rohkem → Puhasta kohalik edenemine.
+
+Automaatne salvestamine peatub incognito režiimis, kui konto identiteet pole saadaval või kui vahetate kontot. Selle kasutamiseks selle kontoga aktiveerige jälgimine uuesti"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Registreeri jälgitavate sarjade edenemine</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Registreeri esitus selles telefonis salvestatud sarjade ja märkide jaoks</string>
+  <string name="morphe_series_tracker_record_short">Registreeri edenemine selles seadmes</string>
+  <string name="morphe_series_tracker_recovery_choose">Saate valida ka alltpool ükskõik millist episoodi. Varsemaid episoode ei muuteta</string>
+  <string name="morphe_series_tracker_recovery_continue">Jätka episoodiga %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">See episood ilmub nüüd rohkem kui üks kord. Valige, millega jätkata</string>
+  <string name="morphe_series_tracker_recovery_missing">Teie salvestatud episood ei ole enam selles loendis. Teie salvestatud asukoht säilib</string>
+  <string name="morphe_series_tracker_removed">Sari eemaldatud</string>
+  <string name="morphe_series_tracker_resume_at">Jätka kohast %s</string>
+  <string name="morphe_series_tracker_reverse_order">Pööra esitusloendi järjestus pööratud</string>
+  <string name="morphe_series_tracker_saved_position">Salvestatud video · %s</string>
+  <string name="morphe_series_tracker_search_series">Otsi sarju</string>
+  <string name="morphe_series_tracker_show_button_title">Näita sarjade jälgija nuppu</string>
+  <string name="morphe_series_tracker_show_button_summary">Lisab pleieri nuppu, et jälgida või avada praeguse video sarja</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Kuva sarjad navigatsiooniribas</string>
+  <string name="morphe_series_tracker_start_here">Alusta siit</string>
+  <string name="morphe_series_tracker_start_saved">Alguspunkt salvestatud</string>
+  <string name="morphe_series_tracker_sync_checking">Kontrollitakse YouTube\'i edenemist…</string>
+  <string name="morphe_series_tracker_sync_consent">Loetakse vaadatud staatuust ja jätkamisasemid jälgitavate sarjade kohta praeguselt YouTube kontolt. Sellele telefonile salvestatakse ainult vastavad episoodid. Kontrollid toimuvad sarjade raamatukogu avamisel ja enne jätkamist. Teisel seadmel peab YouTube ajalugu olema lubatud</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube\'i edenemine pole saadaval. Kasutatakse salvestatud edenemist</string>
+  <string name="morphe_series_tracker_sync_partial">YouTube\'i edenemise andmed ei ole saadaval. Salvestatud asemed säilivad</string>
+  <string name="morphe_series_tracker_tracking_paused">Edenemise salvestamine on välja lülitatud</string>
+  <string name="morphe_series_tracker_ui_all_series">Kõik sarjad</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Kustuta kogu kohalik edenemine</string>
+  <string name="morphe_series_tracker_ui_clear_history">Kustuta ajalugu</string>
+  <string name="morphe_series_tracker_ui_library_options">Raamatukogu valikud</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Laaditakse episoode…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Laaditakse salvestatud sarje…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Kohalik edenemine tühistatud</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Märgi vaatamata jäetuks</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Märgi vaadatudaks</string>
+  <string name="morphe_series_tracker_ui_more_options">Rohkem valikuid</string>
+  <string name="morphe_series_tracker_ui_next_100">Järgmine 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Avage ajalugu jaotises Teie, et näha oma sarje</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Ava loend YouTube\'is</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Ava salvestatud video</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Esita uuesti algusest 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Loendi märkija</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Loendi link või ID</string>
+  <string name="morphe_series_tracker_ui_previous_100">Eelmised 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Värskenda episoode</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Värskendatakse episoode…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Eemalda raamatust</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Alusta uuesti algusest 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Korda salvestamist</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Salvesta märkija</string>
+  <string name="morphe_series_tracker_ui_series">Sarjad</string>
+  <string name="morphe_series_tracker_ui_series_name">Sarja nimi</string>
+  <string name="morphe_series_tracker_ui_series_options">Sarja valikud</string>
+  <string name="morphe_series_tracker_ui_status_saved">Staatus salvestatud</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Kasuta automaatset staatust</string>
+  <string name="morphe_series_tracker_ui_watch_history">Vaatamisajalugu</string>
+  <string name="morphe_series_tracker_unavailable_episode">Mittesaadav episood</string>
+  <string name="morphe_series_tracker_undo">Võta tagasi</string>
+  <string name="morphe_series_tracker_untitled_episode">Pealkirjata episood</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">See video ei ole selles loendis</string>
+  <string name="morphe_series_tracker_view_count">%s vaadalist</string>
+  <string name="morphe_series_tracker_view_count_one">%s vaatlus</string>
+  <string name="morphe_series_tracker_view_series">Vaata sarja</string>
+  <string name="morphe_series_tracker_watch_previous">Märgi eelsemad episoodid vaadatudaks</string>
+  <string name="morphe_series_tracker_watched">Vaadatud</string>
+  <string name="morphe_series_tracker_watched_count">vaadatud episoodi %1$s / %2$s</string>
+  <string name="morphe_series_tracker_watched_on_advance">Märgi vaadatudaks järgmise episoodile ligumisel</string>
+  <string name="morphe_series_tracker_watched_to_here">Vaadatud siiani</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Kasuta YouTube\'i edenemist</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Jätka jälgitud sarjade vaatamist pärast teisel seadmel vaatamist</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Hääletõlge</string>
+  <string name="morphe_vot_screen_ai_hint">Dubbeerige võõrkeelset videot, lugedes tõlgitud altekste TTS-iga valjusti</string>
+  <string name="morphe_vot_screen_summary">Loetakse video altekirju seadme tekst-kõne funktsiooni abil, sünkroonides need esitusega</string>
+  <string name="morphe_vot_enabled_summary">Kuvab videopleieris pealisnupu. Puudutage tõlgimise lülitamiseks, hoidke all kiirseadete jaoks</string>
+  <string name="morphe_vot_tts_voice_type">Hääl</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

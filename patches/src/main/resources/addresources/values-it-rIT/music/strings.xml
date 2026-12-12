@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Testi</string>
+  <string name="morphe_advanced_screen_title">Avanzate</string>
+  <string name="morphe_music_hide_repeat_button_title">Nascondi pulsante Ripeti</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Ricorda stato ripetizione</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Cambia lo stile, i pulsanti e i gesti del lettore minimizzato</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Mostra la canzone che stai ascoltando nello stato del tuo profilo utente Discord</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Boost massimo</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Riduci automaticamente la distorsione</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita il boost a +2 dB. Un boost superiore senza questa opzione deve essere confermato</string>
+  <string name="morphe_music_smart_loudness_song_boost">Aumenta il volume delle canzoni</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Richiede fino al doppio dell\'ampiezza del segnale (+6 dB). Un guadagno maggiore può causare clipping, specialmente nelle tracce ad alto volume.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Aumentare il volume di tutte le canzoni del %s%%? Un guadagno maggiore può causare clipping e distorsione. Un volume elevato può danneggiare l\'udito, gli altoparlanti e le cuffie.</string>
+</resources>

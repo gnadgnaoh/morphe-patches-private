@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">I-restart upang tapusin ang pag-setup</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Mga Download</string>
+  <string name="morphe_download_mode_title">Mode ng pag-download</string>
+  <string name="morphe_download_mode_entry_default">Awtomatiko</string>
+  <string name="morphe_download_mode_entry_in_app">Mag-download sa loob ng app</string>
+  <string name="morphe_download_mode_entry_external">Panlabas na downloader</string>
+  <string name="morphe_download_mode_entry_export">I-export sa mga dokumento</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Gayahin ang mga video stream</string>
+  <string name="morphe_spoof_video_streams_screen_summary">I-configure ang client spoofing upang maiwasan ang mga isyu sa pag-playback</string>
+  <string name="morphe_spoof_video_streams_summary">"Inaayos ang mga isyu sa pagpapatugtog para sa karamihan ng mga gumagamit sa pamamagitan ng paghingi ng tugmang video stream
+
+Kung ikaw ay isang gumagamit ng YouTube Premium, maaaring hindi na kailanganin ang setting na ito."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Inaayos ang mga video na hindi mag-play, patuloy na naglo-load o nagba-buffer, o nagpapakita ng playback error o \'hindi available ang content\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Hindi makuha ang anumang mga stream ng kliyente</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Hindi gumagana ang default na kliyente</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"Hindi gumana ang %1$s nang ilang magkakasunod na beses, ngunit gumana ang %2$s.
+
+Gawing default na kliyente ang %2$s?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Lumipat</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Maaaring magdulot ng mga isyu sa playback ang pag-off ng setting na ito</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Naka-off ang Android System WebView o hindi ito naka-install.
+
+Kailangan ng Android System WebView para sa pag-play ng video. I-on ito at i-update sa pinakabagong bersyon.
+
+I-tap ang OK para buksan ang Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Luma na ang bersyon ng Android System WebView (bersyon %s).
+
+Maaaring magkaroon ng error sa pag-play ng video hanggang sa ma-update ang Android System WebView sa pinakabagong bersyon.
+
+I-tap ang OK para buksan ang Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Hindi naka-install ang Android System WebView. I-install ito para maayos ang pag-play ng video</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Subukang paganahin: Gayahin ang mga video stream &gt; Pag-sign in sa Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Default na kliyente</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Gamitin ang QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Gamitin ang QuackJS sa halip na yt-dlp-ejs (WebView) para sa deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Mga scriptlet ng JavaScript engine</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript code na tumatakbo sa JavaScript engine ng WebView (V8), bago i-load ang JavaScript ng player
+
+Ang engine ay nagde-deobfuscate lamang ng mga video stream ng mga client na nangangailangan nito"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Nabigo ang mga scriptlet ng JavaScript engine: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Mga scriptlet ng pahina ng website</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript code na tumatakbo sa website page na binubuksan ng mga Web at Mobile Web client para makuha ang streaming session, kapag nagsisimulang mag-load ang page
+
+Ang isang error ay maaaring magpahinto sa mga video stream ng mga client na ito"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Tumatakbo nang isang beses sa bawat page, kapag nagsisimulang mag-load ang page, bago ang player ng page
+// Ang isang error ay ipapakita sa isang notification. I-restart ang app pagkatapos ng pagbabago
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Nabigong mag-load ang mga scriptlet ng website page: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Pag-sign in sa Android VR</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Nangangailangan ang \'Android VR\' ng hiwalay na pag-sign in. I-tap dito para magpatuloy</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kasalukuyang naka-sign in sa \'Android VR\'</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Upang gamitin ang tampok na ito, baguhin ang \'Default na kliyente\' sa \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolado ng MicroG-RE
+
+Upang gamitin ang legacy sign-in flow, i-disable ang 'Mag-sign in sa mga app ng Google'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Mag-sign in sa \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Maaaring ayusin ng pag-sign in sa 'Android VR' ang mga isyu sa pag-playback para sa ilang user
+
+Upang mag-sign in, pindutin ang magpatuloy sa ibaba"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Mag-sign out</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Mga Tagubilin</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Code ng pag-activate: %s 
+
+1. Pindutin ang 'Buksan ang website' sa ibaba upang buksan ang website na 'Ikonekta ang isang device' 
+2. Idikit mula sa clipboard (o i-type out) ang code ng pag-activate na ipinapakita sa itaas 
+3. Mag-sign in sa Google kung sinenyasan. Kung marami kang account, piliin ang YouTube account na ito 
+4. Pindutin ang 'Payagan ang YouTube VR' ng access 
+5. Bumalik sa app na ito pagkatapos maabot ang mensaheng 'Nakakonekta ang device'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Nabigong mag-isyu ng code ng pag-activate</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Nabigong mag-isyu ng token ng pagpapatunay</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Matagumpay na na-sign in</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Na-save ang pagpapatunay
+
+• Hindi mag-i-import/mag-export ng pagpapatunay sa Android VR ang iyong mga pagpipilian
+• Kung hindi ginagamit ang aplikasyong ito sa loob ng 6 na buwan, aalisin ng Google ang pagpapatunay na ito 
+• Kakailanganin mong mag-sign in muli kung babaguhin mo ang iyong password sa Google o aalisin sa pagkakarehistro ang device na ito sa iyong mga pagpipilian sa Google"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Pag-sign in sa Web</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Opsyonal: mag-sign in sa website ng YouTube para i-play ang mga video gamit ang iyong account. Mag-tap dito para magpatuloy</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Kasalukuyang naka-sign in sa website ng YouTube</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Upang gamitin ang tampok na ito, baguhin ang \'Default na kliyente\' sa isang Web client</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Mag-sign in sa website ng YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Ang mga web client ay nagpapatugtog ng mga video nang signed out, o signed in sa website ng YouTube
+
+• Kapag signed in, maaaring i-play ang mga video na nangangailangan ng account, gaya ng mga video na may age-restriction
+• Ang Google sign-in page ay bubukas sa app na ito
+• Ang sign-in ay ginagamit lamang upang makuha ang mga video na pinapatugtog mo
+• Ang sign-in ay naka-save lamang sa device na ito
+• Ang bawat web client ay may sariling sign-in, para sa piniling default client
+
+Para mag-sign in, pindutin ang continue sa ibaba"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Naisave ang sign-in
+
+• Hindi i-import/export ng iyong mga setting ng Morphe ang sign-in ng website ng YouTube
+• Kung tatapusin ng Google ang sign-in, mapapatugtog ang mga video nang naka-sign out hanggang sa mag-sign in ka muli
+• Ang pag-sign out ay mag-si-sign out din sa device na ito mula sa website ng YouTube"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Napaso na ang web sign in, subukang mag-sign in muli</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Naka-sign out na mula sa website ng YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">Hindi available ang \'Android System WebView\'. I-install o i-enable ito para makapag-sign in</string>
+  <string name="morphe_oauth2_connection_failure_timeout">Pansamantalang hindi magagamit ang OAuth2 (Nag-time out ang API)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Natapos ang pag-sign in sa Android VR, subukang mag-sign in muli sa VR</string>
+  <string name="morphe_oauth2_connection_failure_status">Pansamantalang hindi magagamit ang OAuth2 (katayuan %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">Pansamantalang hindi magagamit ang OAuth2</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Hindi maka-sign in sa VR, hindi naaprubahan ang pagpapatunay sa website</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Hindi maka-sign in sa VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">Nag-log out sa \'Android VR\'</string>
+  <string name="morphe_oauth2_toast_invalid">Imbalido ang sign in token ng VR, subukang mag-sign in muli sa VR</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">Tagapagbigay ng PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">I-configure ang PoToken provider upang maiwasan ang mga isyu sa pag-playback</string>
+  <string name="morphe_external_potoken_provider_title">Panlabas na PoToken provider</string>
+  <string name="morphe_external_potoken_provider_summary">"Inaayos ang mga isyu sa playback gamit ang panlabas na PoToken minter (Eksperimental)
+
+Kung ikaw ay isang YouTube Premium user, maaaring hindi kinakailangan ang setting na ito"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Inaayos ang mga isyu sa pag-playback gamit ang panlabas na PoToken minter (Eksperimental)
+
+Upang gamitin ang feature na ito, i-off ang 'Gayahin ang mga video stream'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Kung hindi ito gumana, subukang puwersahang isara ang MicroG</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Buksan ang mga setting ng PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Kasalukuyang nasa ilalim ng pag-unlad ang tampok na ito at maaaring hindi gumana
+
+Pindutin dito upang i-download ang PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">Hindi na gumagana ang PotHelper</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"Ang token na nakapaloob sa bersyong ito ng PotHelper ay hindi na gumagana
+
+I-on ang 'Gayahin ang mga video stream' upang ayusin ang pag-playback"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">I-on</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Pekein ang bersyon ng app</string>
+  <string name="morphe_spoof_app_version_ai_hint">Ibalik ang mas lumang hitsura at layout ng app</string>
+  <string name="morphe_spoof_app_version_summary">Niloloko nito ang server para isipin na gumagamit ka ng mas lumang bersyon ng app upang maibalik ang mga dating feature ng UI</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Ang bersyon ng app ay ibababa sa mas lumang bersyon.
+
+Magbabago ang hitsura at mga feature ng app, ngunit maaaring magkaroon ng mga hindi inaasahang side effects.
+
+Kung i-o-off ito sa huli, inirerekomenda ang paglinis ng data ng app upang maiwasan ang mga bug sa UI"</string>
+  <string name="morphe_spoof_app_version_target_title">Target na pekein ang bersyon ng app</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Rate ng pag-refresh ng app</string>
+  <string name="morphe_app_refresh_rate_default">Awtomatiko</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">I-override ang rate ng pag-refresh</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Palagi</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Pag-playback sa portrait</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Pag-playback sa fullscreen</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Pag-playback sa portrait at fullscreen</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Tipo ng letra</string>
+  <string name="morphe_custom_font_type_entry_default">Awtomatiko</string>
+  <string name="morphe_custom_font_type_entry_system">System font ng device</string>
+  <string name="morphe_custom_font_file_title">Custom na font file</string>
+  <string name="morphe_custom_font_file_summary">Pumili ng TTF o OTF na font file</string>
+  <string name="morphe_custom_font_file_invalid">Ang napiling file ay hindi isang TTF o OTF na font</string>
+  <string name="morphe_custom_font_failed_to_load">Hindi ma-load ang custom na font at naka-off ito</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Toolbar</string>
+  <string name="morphe_toolbar_screen_summary">Pumili kung aling mga component ang lilitaw sa toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Nilalaman</string>
+  <string name="morphe_settings_group_playback_title">Pag-play</string>
+  <string name="morphe_settings_group_integrations_title">Mga Integrasyon</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Mga Komento</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Manlalaro</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Pangkalahatan</string>
+  <string name="morphe_navigation_screen_title">Nabigasyon</string>
+  <string name="morphe_privacy_screen_title">Privacy &amp; mga link</string>
+  <string name="morphe_morphe_settings_screen_title">Mga setting &amp; backup</string>
+  <string name="morphe_video_quality_category_title">Kalidad</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Larawan</string>
+  <string name="morphe_miniplayer_screen_title">Miniplayer</string>
+  <string name="morphe_appearance_title">Hitsura</string>
+  <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>
+  <string name="morphe_do_not_show_again">Huwag nang ipakita muli</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

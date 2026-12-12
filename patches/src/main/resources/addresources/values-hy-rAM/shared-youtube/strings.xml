@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">Վերագործարկեք կարգավորումներն ավարտելու համար</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">Ներբեռնումներ</string>
+  <string name="morphe_download_mode_title">Ներբեռնման ռեժիմ</string>
+  <string name="morphe_download_mode_entry_default">Լռելյայն</string>
+  <string name="morphe_download_mode_entry_in_app">Ներբեռնում հավելվածի միջոցով</string>
+  <string name="morphe_download_mode_entry_external">Արտաքին ներբեռնող</string>
+  <string name="morphe_download_mode_entry_export">Արտահանել փաստաթղթերի մեջ</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">Կեղծել տեսանյութերի հոսքերը</string>
+  <string name="morphe_spoof_video_streams_screen_summary">Կարգավորեք հաճախորդի կեղծումը՝ վերարտադրման խնդիրները կանխելու համար</string>
+  <string name="morphe_spoof_video_streams_summary">"Ուղղում է վերարտադրման խնդիրները օգտատերերի մեծամասնության համար՝ հայցելով համատեղելի տեսանյութի հոսք
+
+Եթե դուք YouTube Premium-ի օգտատեր եք, այս կարգավորումը կարող է անհրաժեշտ չլինել"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ուղղում է տեսանյութերը, որոնք չեն նվագում, անդադար բեռնվում են կամ ցույց են տալիս նվագման սխալ կամ \"բովանդակությունը հասանելի չէ\" հաղորդագրությունը</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">Չհաջողվեց ստանալ հաճախորդների հոսքերը</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Լռելյայն հաճախորդը չի աշխատում</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s-ը մի քանի անգամ հաջորդաբար չաշխատեց, բայց %2$s-ը աշխատեց:
+
+Դարձնե՞նք %2$s-ը լռելյայն հաճախորդ:"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">Փոխել</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">Այս կարգավորման անջատումը կարող է առաջացնել վերարտադրման խնդիրներ</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView-ն անջատված է կամ տեղադրված չէ:
+
+Տեսանյութի հետևման համար անհրաժեշտ է Android System WebView-ն: Միացրեք այն և թարմացրեք մինչև վերջին տարբերակը:
+
+Սեղմեք OK՝ Android System WebView-ը բացելու համար:"</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView-ն հնացած է (%s տարբերակ):
+
+Տեսանյութի հետևումը կարող է ձախողվել, մինչև Android System WebView-ը թարմացվի մինչև վերջին տարբերակը:
+
+Սեղմեք OK՝ Android System WebView-ը բացելու համար:"</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView-ը տեղադրված չէ: Տեղադրեք այն՝ տեսանյութի հետևումը շտկելու համար</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">Փորձեք միացնել. Տեսանյութերի հոսքերի կեղծում &gt; Մուտք Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">Լռելյայն հաճախորդ</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">Օգտագործել QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">Դեոբֆուսկացիայի համար օգտագործեք QuackJS-ը yt-dlp-ejs-ի (WebView) փոխարեն</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript շարժիչի սկրիպտլետներ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript կոդ, որն աշխատում է WebView-ի (V8) JavaScript շարժիչում, նախքան player JavaScript-ի բեռնումը
+
+Շարժիչը հեռացնում է obfuscation-ը միայն այն հաճախորդների տեսանյութերի հոսքերից, որոնք դրա կարիքն ունեն"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript շարժիչի սկրիպտլետների սխալ. %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Վեբկայքի էջի սկրիպտլետներ</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript կոդ, որն աշխատում է վեբ-կայքի էջում, որը Web և Mobile Web հաճախորդները բացում են սթրիմինգային սեսիան ստանալու համար, երբ էջը սկսում է բեռնվել
+
+Սխալը կարող է կանգնեցնել այս հաճախորդների տեսանյութերի հոսքերը"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Աշխատում է մեկ անգամ յուրաքանչյուր էջում, երբ էջը սկսում է բեռնվել, նախքան էջի նվագարկիչը
+// Սխալը ցուցադրվում է ծանուցման (toast) միջոցով: Փոփոխությունից հետո վերագործարկեք հավելվածը
+
+// Սահմանեք արժեք նախքան էջի նվագարկիչը կկարդա այն
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Փաթեթավորեք էջի ֆունկցիան, օրինակ՝ դրա ցանցային հարցումները
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Փոխեք տվյալները, որոնք կարդում է էջը
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Աշխատեցրեք կոդը, երբ էջը բեռնված է: console.error-ը ցուցադրվում է debug լոգում
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Վեբ-կայքի էջի սկրիպտլեթները ձախողվեցին. %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Մուտք \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-ը պահանջում է առանձին մուտք: Շարունակելու համար հպեք այստեղ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Այս պահին մուտք եք կատարել \'Android VR\'</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Այս ֆունկցիան օգտագործելու համար փոխեք \"Լռելյայն հաճախորդը\"-ն \"Android VR\"-ի</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Վերահսկվում է MicroG-RE-ի կողմից
+
+Մուտքի հին տարբերակն օգտագործելու համար անջատեք \"Մուտք գործեք Google հավելվածներ\" տարբերակը"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Մուտք կատարեք \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' մուտքը կարող է լուծել վերարտադրման խնդիրները որոշ օգտատերերի համար
+
+Մուտք կատարելու համար սեղմեք ներքևում գտնվող «Շարունակել» կոճակը"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">Ելք</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">Հրահանգներ</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Ակտիվացման կոդ՝ %s
+
+1. Սեղմեք ստորև գտնվող «Բացել կայքը» կոճակը՝ «Սարքի միացում» կայքը բացելու համար
+2. Տեղադրեք (կամ մուտքագրեք) վերևում ցուցադրված ակտիվացման կոդը
+3. Մուտք գործեք Google հաշիվ, եթե պահանջվի։ Եթե ունեք մի քանի հաշիվ, ընտրեք YouTube-ի այս հաշիվը
+4. Սեղմեք «Թույլ տվեք YouTube VR-ին»
+5. Վերադարձեք այս հավելվածին «Սարքը միացված է» հաղորդագրությունը ստանալուց հետո"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">Ակտիվացման կոդը տրամադրելը ձախողվեց</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">Հավաստագրման տոկենը տրամադրելը ձախողվեց</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">Մուտքը հաջողությամբ կատարվեց</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Հավաստիացումը պահպանված է
+
+• Ձեր Morphe կարգավորումները չեն ներմուծի/արտահանի Android VR հավաստիացումը
+• Եթե այս հավելվածը չօգտագործվի 6 ամիս, Google-ը կհեռացնի այս հավաստիացումը
+• Ձեզ պետք կլինի նորից մուտք գործել, եթե փոխեք Google-ի ձեր գաղտնաբառը կամ հեռացնեք այս սարքը Google-ի ձեր կարգավորումներից"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">Վեբ մուտք</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">Կամընտիր․ մուտք գործեք YouTube կայք, որպեսզի տեսանյութերը դիտեք ձեր հաշվով: Շարունակելու համար հպեք այստեղ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">Այս պահին մուտք եք գործել YouTube կայք</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">Այս հնարավորությունից օգտվելու համար փոխեք \"Լռելյայն հաճախորդը\" վեբ հաճախորդի</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">Մուտք գործեք YouTube կայք</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Վեբ հաճախորդները տեսանյութերը նվագում են առանց մուտքի կամ YouTube կայքի մուտքով
+
+• Մուտք գործած լինելու դեպքում կարելի է նվագարկել նաև այն տեսանյութերը, որոնք պահանջում են հաշիվ, օրինակ՝ ըստ տարիքի սահմանափակում ունեցող տեսանյութերը
+• Google-ի մուտքի էջը բացվում է այս հավելվածում
+• Մուտքն օգտագործվում է միայն ձեր նվագարկած տեսանյութերը ստանալու համար
+• Մուտքը պահպանվում է միայն այս սարքի վրա
+• Յուրաքանչյուր վեբ հաճախորդ ունի իր սեփական մուտքը՝ ընտրված լռելյայն հաճախորդի համար
+
+Մուտք գործելու համար սեղմեք ներքևում գտնվող «Շարունակել» կոճակը"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Մուտքի տվյալները պահվեցին
+
+• Ձեր Morphe կարգավորումները չեն ներմուծի/արտահանի YouTube կայքի մուտքի տվյալները
+• Եթե Google-ը դադարեցնի մուտքը, տեսանյութերը կնվագեն առանց մուտքի, մինչև նորից մուտք գործելը
+• Մուտքից դուրս գալը նաև կդուրս գցի այս սարքը YouTube կայքից"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">Վեբ մուտքի ժամկետն անցել է, փորձեք նորից մուտք գործել</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">Դուրս եք գալել YouTube կայքից</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\'-ը հասանելի չէ: Տեղադրեք կամ միացրեք այն մուտք գործելու համար</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2-ը ժամանակավորապես հասանելի չէ (API-ի ժամանակը սպառվել է)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\'-ի մուտքի ժամկետն անցել է, փորձեք նորից մուտք գործել VR</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2-ը ժամանակավորապես հասանելի չէ (կարգավիճակ %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2-ը ժամանակավորապես հասանելի չէ</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">Չի հաջողվում մուտք գործել VR, կայքի նույնականացումը չի հաստատվել</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">Հնարավոր չէ մուտք գործել VR. %s</string>
+  <string name="morphe_oauth2_toast_reset">Դուրս եք եկել \'Android VR\'-ից</string>
+  <string name="morphe_oauth2_toast_invalid">VR մուտքի տոկենը անվավեր է, փորձեք կրկին մուտք գործել VR</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">PoToken մատակարար</string>
+  <string name="morphe_potoken_provider_screen_summary">Կարգավորեք PoToken մատակարարը՝ վերարտադրման խնդիրները կանխելու համար</string>
+  <string name="morphe_external_potoken_provider_title">Արտաքին PoToken մատակարար</string>
+  <string name="morphe_external_potoken_provider_summary">"Ուղղում է վերարտադրման խնդիրները՝ օգտագործելով արտաքին PoToken minter (Փորձարարական)
+
+Եթե դուք YouTube Premium-ի օգտատեր եք, այս կարգավորումը կարող է անհրաժեշտ չլինել"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"Ուղղում է վերարտադրման խնդիրները՝ օգտագործելով արտաքին PoToken minter (Փորձարարական)
+
+Այս գործառույթն օգտագործելու համար անջատեք \"Կեղծել տեսանյութերի հոսքերը\""</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">Եթե այն չի աշխատում, փորձեք ստիպողաբար փակել MicroG-ն</string>
+  <string name="morphe_external_potoken_provider_settings_summary">Բացել PotHelper-ի կարգավորումները</string>
+  <string name="morphe_external_potoken_provider_about_summary">"Այս գործառույթը ներկայումս մշակվում է և կարող է չաշխատել
+
+Հպեք այստեղ PotHelper-ը ներբեռնելու համար"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper-ն այլևս չի աշխատում</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"PotHelper-ի այս տարբերակում ներկառուցված տոկենն այլևս չի աշխատում
+
+Միացրեք «Կեղծել տեսանյութերի հոսքերը»՝ վերարտադրումը շտկելու համար"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Միացնել</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">Կեղծել հավելվածի տարբերակը</string>
+  <string name="morphe_spoof_app_version_ai_hint">Վերականգնել հավելվածի ավելի հին տեսքն ու դասավորությունը</string>
+  <string name="morphe_spoof_app_version_summary">Խաբում է սերվերին՝ ստիպելով կարծել, թե դուք օգտագործում եք հավելվածի հին տարբերակ, որպեսզի վերականգնեք UI-ի հին հնարավորությունները</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"Հավելվածի տարբերակը կփոխարինվի ավելի հին տարբերակով
+
+Սա կփոխի հավելվածի տեսքն ու հնարավորությունները, սակայն կարող են առաջանալ անհայտ կողմնակի էֆեկտներ
+
+Եթե հետագայում անջատեք այս ֆունկցիան, խորհուրդ է տրվում մաքրել հավելվածի տվյալները՝ UI սխալներից խուսափելու համար"</string>
+  <string name="morphe_spoof_app_version_target_title">Կեղծել հավելվածի տարբերակի թիրախը</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">Հավելվածի թարմացման հաճախականությունը</string>
+  <string name="morphe_app_refresh_rate_default">Լռելյայն</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">Փոխարինել թարմացման հաճախականությունը</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">Միշտ</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">Վերարտադրում ուղղահայաց ռեժիմում</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">Վերարտադրում լիաէկրան ռեժիմում</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">Վերարտադրում ուղղահայաց և լիաէկրան ռեժիմում</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">Տառատեսակ</string>
+  <string name="morphe_custom_font_type_entry_default">Լռելյայն</string>
+  <string name="morphe_custom_font_type_entry_system">Սարքի համակարգային տառատեսակ</string>
+  <string name="morphe_custom_font_file_title">Տառատեսակի հատուկ ֆայլ</string>
+  <string name="morphe_custom_font_file_summary">Ընտրեք TTF կամ OTF տառատեսակի ֆայլ</string>
+  <string name="morphe_custom_font_file_invalid">Ընտրված ֆայլը TTF կամ OTF տառատեսակ չէ</string>
+  <string name="morphe_custom_font_failed_to_load">Անհատական տառատեսակը չհաջողվեց բեռնել և այն անջատվել է</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">Գործիքների վահանակ</string>
+  <string name="morphe_toolbar_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն գործիքների վահանակում</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Բովանդակություն</string>
+  <string name="morphe_settings_group_playback_title">Վերարտադրում</string>
+  <string name="morphe_settings_group_integrations_title">Ինտեգրումներ</string>
+  <string name="morphe_settings_group_app_title">Հավելված</string>
+  <string name="morphe_comments_screen_title">Մեկնաբանություններ</string>
+  <string name="morphe_feed_screen_title">Լրահոս</string>
+  <string name="morphe_player_screen_title">Նվագարկիչ</string>
+  <string name="morphe_video_screen_title">Տեսանյութ</string>
+  <string name="morphe_general_title">Ընդհանուր</string>
+  <string name="morphe_navigation_screen_title">Նավիգացիա</string>
+  <string name="morphe_privacy_screen_title">Գաղտնիություն և հղումներ</string>
+  <string name="morphe_morphe_settings_screen_title">Կարգավորումներ և պահպանում</string>
+  <string name="morphe_video_quality_category_title">Որակ</string>
+  <string name="morphe_video_audio_category_title">Աուդիո</string>
+  <string name="morphe_video_picture_category_title">Պատկեր</string>
+  <string name="morphe_miniplayer_screen_title">Մինի-նվագիչ</string>
+  <string name="morphe_appearance_title">Արտաքին տեսք</string>
+  <string name="morphe_comments_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն մեկնաբանությունների բաժնում</string>
+  <string name="morphe_do_not_show_again">Այլևս չցուցադրել</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

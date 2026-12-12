@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Rodo vaizdo įrašą, kurį žiūrite, jūsų „Discord“ vartotojo profilio būsenoje</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Įjungti specialų ieškimo juostos žymeklį</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Pakeiskite ieškimo juostos žymeklį specialiu vaizdu arba animuotu GIF failu</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Žymeklio vaizdas</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Pasirinkite vaizdą arba animuotą GIF failą iš įrenginio atminties</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Pasirinktas failas nėra palaikomas vaizdas</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Specialus ieškimo juostos žymeklio vaizdas nerastas</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Žymeklio dydis</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Pritaikyti prie ieškimo juostos</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Originalus dydis</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Įrankių juostos mygtukų tvarka</string>
+  <string name="morphe_toolbar_buttons_order_summary">Vilkite mygtukus, kad pakeistumėte jų tvarką įrankių juostoje</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Subtitrai</string>
+  <string name="morphe_captions_advanced_title">Išplėstiniai</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Slėpti pranešimų juostą</string>
+  <string name="morphe_hide_snackbar_ai_hint">Maža žinutės juosta, kuri iššoka apačioje, pavyzdžiui, „Išsaugota į žiūrėti vėliau“</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Jei neseniai pakeitėte savo paskyros prisijungimo duomenis, tada pašalinkite ir iš naujo įdiekite „MicroG“ programą</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Rodyti žinutes YouTube „snackbar\" valdyme</string>
+  <string name="morphe_native_snackbar_summary">„Morphe\" žinutės, pavyzdžiui, grojimo mygtuko patvirtinimas, rodomos YouTube „snackbar\" valdyme, o ne švyturiame</string>
+  <string name="morphe_restore_old_settings_menus_title">Atkurti senąjį „YouTube“ nustatymų ekraną</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Prasukimo juosta</string>
+  <string name="morphe_seekbar_screen_summary">Pritaikykite vaizdo įrašo eigos juostos išvaizdą ir elgesį</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Braukimo valdikliai</string>
+  <string name="morphe_swipe_controls_screen_summary">Braukite per vaizdo įrašo grotuvą, kad pakeistumėte ryškumą, garsumą ir greitį arba perkeltumėte į kitą vietą</string>
+  <string name="morphe_gestures_screen_title">Gestai</string>
+  <string name="morphe_video_speed_category_title">Atkūrimo greitis</string>
+  <string name="morphe_player_fullscreen_category_title">Visas ekranas</string>
+  <string name="morphe_player_autoplay_category_title">Automatinis grovimas ir ciklas</string>
+  <string name="morphe_player_background_category_title">Grovimas fone</string>
+  <string name="morphe_player_end_screen_category_title">Pabaigos ekranas</string>
+  <string name="morphe_player_components_category_title">Leidėjo komponentai</string>
+  <string name="morphe_feed_thumbnails_category_title">Miniatūros</string>
+  <string name="morphe_feed_video_menu_category_title">Vaizdo įrašo meniu</string>
+  <string name="morphe_feed_posts_category_title">Įrašai</string>
+  <string name="morphe_feed_playlists_category_title">Grojaraščiai</string>
+  <string name="morphe_shorts_player_screen_title">„Shorts“ grotuvas</string>
+  <string name="morphe_shorts_player_screen_summary">Pasirinkite, kurie komponentai rodomi „Shorts“ grotuve</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 – Atkurti senąją subtitrų elgseną</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 – atkurti senąjį išsaugojimą į grojaraštį</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 – išjungti paryškintas piktogramas</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 – atkurti kanalo pavadinimą po vaizdo grotuvu</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Klastojimo šalutiniai poveikiai</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Atkūrimas gali nutrūkti po 1 minutės.</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Trūksta meniu „Garso takelis“.</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Nėra AV1 vaizdo kodeko</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR įtraukiančios realybės režimas nepasiekiamas</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stabilus garsas nepasiekiamas.</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Atkūrimas gali baigtis 1 sekundę anksčiau.</string>
+  <string name="morphe_spoof_video_streams_about_js">• Jei deobfuskacija nepavyksta, atkūrimas gali nepavykti</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• \"Android System WebView\" išjungta arba neįdiegta. Įjunkite ir atnaujinkite ją, kitaip atkūrimas gali nepavykti</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• \"Android System WebView\" versija pasenusi. Atnaujinkite ją, kitaip atkūrimas gali nepavykti</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• „Priversti originalų garsą“ nepasiekiamas.</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Prisijungimas prie „Android VR“ privalomas.</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Kokybė gali būti ribota iki 720p.</string>
+  <string name="morphe_spoof_video_streams_av1_title">Leidžiamas „Android VR“ / „visionOS“ AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Leidžia programinį AV1 dekodavimą naudojant „Android VR“ / „visionOS“ klientą</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Įgalinus šį nustatymą gali būti naudojamas programinis AV1 dekodavimas.
+
+Vaizdo įrašų atkūrimas su AV1 gali strigti arba praleisti kadrus"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Grotuvo JavaScript variantas</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Rodyti maskavimą skiltyje „Stats for nerds“</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Išjungti HDR vaizdo įrašus</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR vaizdo įrašai atrodo per ryškiai, išblukusiai arba spalvos atrodo netinkamai</string>
+  <string name="morphe_force_hdr_video_title">Priverstinai įjungti HDR vaizdo įrašus</string>
+  <string name="morphe_force_hdr_video_summary">Priverčia programą atpažinti šį įrenginį kaip palaikantį HDR</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Naudokite tai, jei HDR dekodavimas veikia, bet „YouTube“ nesiūlo HDR, pvz., kai kuriuose „HyperOS“ įrenginiuose, kurie paslepia HLG.
+
+Apribojimai:
+• Spalvos gali atrodyti neteisingai, jei ekranas iš tikrųjų negali rodyti HDR
+• Atkūrimas gali nepavykti, jei dekoderis negali apdoroti HDR
+• HDR vis tiek priklauso nuo vaizdo įrašų srautų maskavimo kliento"</string>
+  <string name="morphe_video_codec_title">Vaizdo įrašų kodekas</string>
+  <string name="morphe_video_codec_ai_hint">Pasirinkite lengvesnį vaizdo įrašo formatą, kad sutaupytumėte akumuliatoriaus ir sumažintumėte įkaitį</string>
+  <string name="morphe_video_codec_entry_default">Numatytasis</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Gali prailginti akumuliatoriaus veikimą ir pašalinti vaizdo atkūrimo trikdžius.
+• Naudoja daugiau interneto duomenų nei AV1.
+
+AVC (H.264)
+• Privalomas „Android Studio“, „Android VR“ arba „visionOS“ vaizdo įrašo srauto kliento programos imitavimas.
+• Gali dar labiau pailginti akumuliatoriaus veikimą.
+• Gali atkurti trūkstamas vaizdo raiškas senesniuose įrenginiuose.
+• Maksimali raiška yra 1080p.
+• HDR vaizdo įrašams AVC negali būti naudojamas.
+• Kai kurie įrenginiai negali priversti AVC."</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Norėdami priverstinai naudoti AVC, pakeiskite „Maskuoti vaizdo srautus“ į „Android Studio“, „Android VR“ arba „visionOS“</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Serijų sekimas</string>
+  <string name="morphe_series_tracker_screen_summary">Sekite grojaraščius kaip serijas ir išsaugokite savo vietą</string>
+  <string name="morphe_series_tracker_title">Įgalinti serijų stebėjimą</string>
+  <string name="morphe_series_tracker_summary">Pridedamas serijų puslapis istorijoje ir „Stebėti serijas“ parinktis grojaraščiams</string>
+  <string name="morphe_series_tracker_backup_title">Atsarginės kopijos kūrimas ir atstatymas</string>
+  <string name="morphe_series_tracker_backup_summary">Išsaugokite serijų biblioteką faile arba atstatykite atsarginę kopiją</string>
+  <string name="morphe_series_tracker_backup_explanation">Išsaugo stebimas serijas, epizodų pozicijas ir peržiūros pasirinkimus. Įrašymo ir „YouTube“ progreso leidimai neįtraukiami</string>
+  <string name="morphe_series_tracker_backup_preview">Pridėti %1$s serijas. Jūsų bibliotekoje jau esančios %2$s serijos išlaikytos. Egzistuojantis vaizdo įrašų progresas išlaikytas</string>
+  <string name="morphe_series_tracker_backup_restore">Atstatyti atsarginę kopiją</string>
+  <string name="morphe_series_tracker_backup_restored">Atkurta %s serija</string>
+  <string name="morphe_series_tracker_backup_save">Išsaugoti atsarginę kopiją</string>
+  <string name="morphe_series_tracker_backup_saved">Serijų atsarginė kopija išsaugota</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Atnaujinkite, kad bandytumėte įkelti epizodus. Privatūs sąrašai reikalauja paskyros prieigos; jų žymės nuoroda vis tiek atidaroma „YouTube“</string>
+  <string name="morphe_series_tracker_clear_progress_title">Ar tikrai norite valyti visą vietinę eigą?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Tai išvalo pozicijas, peržiūros apribojimus ir tęsinio pasirinkimus visiems vaizdo įrašams. Išsaugotos serijos ir jų katalogai lieka. Jei įgalintas įrašymas, bus registruojamas naujas atkūrimas</string>
+  <string name="morphe_series_tracker_clear_search">Išvalyti paiešką</string>
+  <string name="morphe_series_tracker_completion_title">Pažymėti epizodus peržiūrėtais</string>
+  <string name="morphe_series_tracker_completion_summary">Mažiausiai %1$s%% peržiūrėta, likus ne daugiau kaip 90 sekundžių, arba liko %2$s sekundžių</string>
+  <string name="morphe_series_tracker_completion_explanation">Automatiškai pažymėkite epizodą kaip peržiūrėtą pasiekus vieną iš ribų. Procentų taisyklė taip pat reikalauja, kad liktų ne daugiau kaip 90 sekundžių, todėl ilgų epizodų pabaiga nėra praleidžiama. Likusių laiko taisyklė taikoma vaizdo įrašams, ilgesniems nei vieną minutę; nustatykite 0, kad ją išjungtumėte. Pakeitimai taikomi būsimiems progreso atnaujinimams. Rankiniai peržiūrėto/neperžiūrėto pasirinkimai išsaugomi</string>
+  <string name="morphe_series_tracker_completion_percent">Procentas peržiūrėta (1–100)</string>
+  <string name="morphe_series_tracker_completion_range">Įveskite reikšmę nuo %1$s iki %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Likusios sekundės (0–300; 0 išjungia)</string>
+  <string name="morphe_series_tracker_continue_series">Tęsti %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Nepavyko rasti grojaraščio</string>
+  <string name="morphe_series_tracker_empty_library">Sekite sąrašą, kad stebėtumėte jo epizodus</string>
+  <string name="morphe_series_tracker_enable">Įjungti vietinį sekimą</string>
+  <string name="morphe_series_tracker_enable_short">Įjungti</string>
+  <string name="morphe_series_tracker_episode_order">Epizodų tvarka</string>
+  <string name="morphe_series_tracker_episode_position">Epizodas %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Epizodai %1$s–%2$s iš %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Šis failas nėra palaikoma serijų atsarginė kopija arba jis per didelis. Jūsų biblioteka nebuvo pakeista</string>
+  <string name="morphe_series_tracker_error_backup_write">Nepavyko išsaugoti atsarginės kopijos. Bandykite kitą vietą</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Epizodų įkėlimas vykdomas. Bandykite dar kartą</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Epizodų nepavyko įkelti. Bandykite vėliau</string>
+  <string name="morphe_series_tracker_error_conflict">Ši serija jau išsaugota arba jos sąrašas pasikeitė. Atidarykite ją iš naujo</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Šis epizodas neprieinamas. Pasirinkite kitą</string>
+  <string name="morphe_series_tracker_error_name_required">Įveskite serijos pavadinimą</string>
+  <string name="morphe_series_tracker_error_operation">Pakeitimo nepavyko užbaigti. Bandykite dar kartą</string>
+  <string name="morphe_series_tracker_error_pending_full">Pernelyg daug neišsaugotų pakeitimų. Pirmiausia bandykite išsaugoti dar kartą</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Sąrašas pasikeitė. Vėl pasirinkite epizodą</string>
+  <string name="morphe_series_tracker_error_playlist_input">Įveskite „YouTube“ sąrašo nuorodą arba sąrašo ID</string>
+  <string name="morphe_series_tracker_error_resume">Tęsinio nepavyko patvirtinti. Patikrinkite valdiklį ir bandykite dar kartą</string>
+  <string name="morphe_series_tracker_error_retry_later">Prašome palaukti prieš atnaujindami dar kartą</string>
+  <string name="morphe_series_tracker_error_series_changed">Ši serija pasikeitė arba buvo pašalinta. Atidarykite biblioteką iš naujo</string>
+  <string name="morphe_series_tracker_error_storage_busy">Išsaugojimas vykdomas. Bandykite dar kartą</string>
+  <string name="morphe_series_tracker_error_storage_save">Pakeitimų nepavyko išsaugoti. Prieš uždarydami „YouTube“, bandykite išsaugoti dar kartą</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Laikmena neprieinama. Jūsų išsaugoti duomenys buvo išlaikyti</string>
+  <string name="morphe_series_tracker_finding_playlists">Ieškomi grojaraščiai…</string>
+  <string name="morphe_series_tracker_follow">Stebėti seriją</string>
+  <string name="morphe_series_tracker_follow_consent">"Jūsų serijos ir progresas lieka šiame įrenginyje, bendrinami tarp „YouTube“ paskyrų. „YouTube“ istorijos valdymo priemonės jų nekeičia. Progresą išvalykite iš Serijos meniu.
+
+Automatinis įrašymas neprivalomas. Jis sustabdomas slaptajame režime arba pakeitus paskyrą"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Epizodų nepavyko įkelti. Galite išsaugoti sąrašą kaip žymę</string>
+  <string name="morphe_series_tracker_followed">Stebimos serijos</string>
+  <string name="morphe_series_tracker_hide_watched">Slėpti peržiūrėtus</string>
+  <string name="morphe_series_tracker_identity_unavailable">Sekimo negalima įjungti slaptajame režime arba kol „YouTube“ neįkėlė dabartinės paskyros būsenos. Grįžkite į Pradžios ekraną ir bandykite dar kartą. Prisijungti nėra būtina</string>
+  <string name="morphe_series_tracker_marked">Peržiūrėti pažymėti epizodai</string>
+  <string name="morphe_series_tracker_new_episode">1 naujas epizodas</string>
+  <string name="morphe_series_tracker_new_episodes">%s nauji epizodai</string>
+  <string name="morphe_series_tracker_no_available_episodes">Netinka epizodai</string>
+  <string name="morphe_series_tracker_no_search_results">Jokių serijų nerasta</string>
+  <string name="morphe_series_tracker_open_failed">„YouTube“ nepavyko atidaryti šio epizodo</string>
+  <string name="morphe_series_tracker_order_starts_with">Prasideda nuo: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Įklijuoti grojaraščio nuorodą</string>
+  <string name="morphe_series_tracker_plan_caught_up">Atnaujinta</string>
+  <string name="morphe_series_tracker_plan_changed">Pasirinkite epizodą</string>
+  <string name="morphe_series_tracker_plan_none">Nėra grojamų epizodų</string>
+  <string name="morphe_series_tracker_playback_boundary">Šia kryptimi epizodų nebėra</string>
+  <string name="morphe_series_tracker_playback_changed">Sąrašas pasikeitė. Atidarykite seriją, kad pasirinktumėte, kur tęsti</string>
+  <string name="morphe_series_tracker_playlist_failed">„YouTube“ nepavyko atidaryti šio sąrašo</string>
+  <string name="morphe_series_tracker_playlist_order">Grojaraščio tvarka</string>
+  <string name="morphe_series_tracker_record_consent">"Fiksuokite eigą tik savo išsaugotoms serijoms ir pažymėtiems vaizdo įrašams.
+
+Ši biblioteka saugoma šiame įrenginyje ir bendrinama tarp „YouTube“ paskyrų. „YouTube“ pauzės ir istorijos valdymo priemonės jos nekeičia. Norėdami ją ištrinti, naudokite Serijos → Daugiau → Išvalyti vietinę eigą.
+
+Automatinis įrašymas sustabdomas slaptajame režime, kai paskyros tapatybė nepasiekiama, arba perjungus į kitą paskyrą. Įgalinkite sekimą iš naujo, kad galėtumėte jį naudoti su ta paskyra"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Fiksuoti stebimų serijų eigą</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Fiksuoti grojimą šiame telefone išsaugotoms serijoms ir žymoms</string>
+  <string name="morphe_series_tracker_record_short">Fiksuoti eiga šiame įrenginyje</string>
+  <string name="morphe_series_tracker_recovery_choose">Taip pat galite pasirinkti bet kurį žemiau esantį epizodą. Ankstesni epizodai nekeičiami</string>
+  <string name="morphe_series_tracker_recovery_continue">Tęsti su epizodu %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Šis epizodas dabar atrodo daugiau nei vieną kartą. Pasirinkite, iš kurio tęsti</string>
+  <string name="morphe_series_tracker_recovery_missing">Jūsų išsaugotas epizodas nebėra šiame sąraše. Jūsų išsaugota pozicija išlaikyta</string>
+  <string name="morphe_series_tracker_removed">Serijos pašalintos</string>
+  <string name="morphe_series_tracker_resume_at">Tęsti nuo %s</string>
+  <string name="morphe_series_tracker_reverse_order">Grojaraščio tvarka atvirkščiai</string>
+  <string name="morphe_series_tracker_saved_position">Išsaugotas vaizdo įrašas · %s</string>
+  <string name="morphe_series_tracker_search_series">Ieškoti serijos</string>
+  <string name="morphe_series_tracker_show_button_title">Rodyti serijų sekikio mygtuką</string>
+  <string name="morphe_series_tracker_show_button_summary">Prideda valdiklio mygtuką, kad būtų galima sekti arba atidaryti dabartinio vaizdo įrašo seriją</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Rodyti serijas naršymo juostoje</string>
+  <string name="morphe_series_tracker_start_here">Pradėti čia</string>
+  <string name="morphe_series_tracker_start_saved">Pradžios vieta išsaugota</string>
+  <string name="morphe_series_tracker_sync_checking">Tikrinama „YouTube“ eiga…</string>
+  <string name="morphe_series_tracker_sync_consent">Skaitote peržiūrėtos būsenos ir tęsinio pozicijų duomenis iš jūsų sekimų serijų pagal dabartinę „YouTube“ paskyrą. Šiame telefone išsaugomi tik sutampančios epizodai. Tikrinimai vykdomi, kai serijų biblioteka atidaryta ir prieš Tęsti. Kitame įrenginyje turi būti įgalinta „YouTube“ istorija</string>
+  <string name="morphe_series_tracker_sync_failed">„YouTube“ progresas neprieinamas. Naudotas išsaugotas progresas</string>
+  <string name="morphe_series_tracker_sync_partial">Kai kuriais „YouTube“ progresais negalima pasinaudoti. Išsaugotos pozicijos išlaikytos</string>
+  <string name="morphe_series_tracker_tracking_paused">Eigos registracija išjungta</string>
+  <string name="morphe_series_tracker_ui_all_series">Visos serijos</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Valyti visą vietinę eigą</string>
+  <string name="morphe_series_tracker_ui_clear_history">Valyti istoriją</string>
+  <string name="morphe_series_tracker_ui_library_options">Bibliotekos nustatymai</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Kraunami epizodai…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Kraunamos išsaugotos serijos…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Vietinė eiga išvalyta</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Pažymėti kaip neperžiūrėtą</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Pažymėti kaip peržiūrėtą</string>
+  <string name="morphe_series_tracker_ui_more_options">Daugiau parinkčių</string>
+  <string name="morphe_series_tracker_ui_next_100">Kiti 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Atidarykite „Istoriją“ skiltyje „Jūs“, kad peržiūrėtumėte savo serijas</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Atidaryti grojaraštį „YouTube“</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Atidaryti išsaugotą vaizdo įrašą</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Paleisti iš naujo nuo 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Grojaraščio žymė</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Grojaraščio nuoroda arba ID</string>
+  <string name="morphe_series_tracker_ui_previous_100">Ankstesni 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Atnaujinti epizodus</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Atnaujinami epizodai…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Šalinti iš bibliotekos</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Paleisti nuo 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Kartoti bandymą išsaugoti</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Įtraukti žymę</string>
+  <string name="morphe_series_tracker_ui_series">Serijos</string>
+  <string name="morphe_series_tracker_ui_series_name">Serijos pavadinimas</string>
+  <string name="morphe_series_tracker_ui_series_options">Serijos nustatymai</string>
+  <string name="morphe_series_tracker_ui_status_saved">Būsena išsaugota</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Naudoti automatinį būseną</string>
+  <string name="morphe_series_tracker_ui_watch_history">Peržiūros istorija</string>
+  <string name="morphe_series_tracker_unavailable_episode">Nepasiekiamas epizodas</string>
+  <string name="morphe_series_tracker_undo">Anuliuoti</string>
+  <string name="morphe_series_tracker_untitled_episode">Be pavadinimo epizodas</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Šis vaizdo įrašas nėra šiame sąraše</string>
+  <string name="morphe_series_tracker_view_count">%s peržiūros</string>
+  <string name="morphe_series_tracker_view_count_one">%s peržiūra</string>
+  <string name="morphe_series_tracker_view_series">Peržiūrėti seriją</string>
+  <string name="morphe_series_tracker_watch_previous">Pažymėti ankstesnius epizodus kaip peržiūrėtus</string>
+  <string name="morphe_series_tracker_watched">Peržiūrėta</string>
+  <string name="morphe_series_tracker_watched_count">Peržiūrėti epizodai: %1$s / %2$s</string>
+  <string name="morphe_series_tracker_watched_on_advance">Pažymėti kaip peržiūrėtą, pereinant prie kito epizodo</string>
+  <string name="morphe_series_tracker_watched_to_here">Čia peržiūrėta</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Naudoti „YouTube“ eigą</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Tęsti stebimas serijas po to, kai jas matote kituose įrenginiuose</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Balso vertimas</string>
+  <string name="morphe_vot_screen_ai_hint">Dubliuokite užsienio vaizdo įrašus garsiai perskaitydami išverstus subtitrus naudojant TTS</string>
+  <string name="morphe_vot_screen_summary">Skaito vaizdo įrašo subtitrus garsiai naudodamas įrenginio teksto į kalbą sintezatorių, sinchronizuotą su atkūrimu</string>
+  <string name="morphe_vot_enabled_summary">Rodo perdangos mygtuką vaizdo įrašų grotuve. Bakstelėkite, kad perjungtumėte vertimą; palaikykite, kad atidarytumėte sparčiuosius nustatymus</string>
+  <string name="morphe_vot_tts_voice_type">Balsas</string>
+  <string name="morphe_shorts_title">„Shorts“</string>
+</resources>

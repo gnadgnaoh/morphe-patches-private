@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">Текстови</string>
+  <string name="morphe_advanced_screen_title">Напредно</string>
+  <string name="morphe_music_hide_repeat_button_title">Скриј копче за повторување</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">Запомни состојба на повторување</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">Променете го стилот, копчињата и гестурите на миниплејерот</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Го прикажува песната што ја слушате во статусот на вашиот Discord кориснички профил</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">Максимално засилување</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Автоматски намали го изкривувањето</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Го ограничува засилувањето на +2 dB. Повисоко засилување без оваа опција мора да се потврди</string>
+  <string name="morphe_music_smart_loudness_song_boost">Засилување на јачината на песната</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Забарушува до двапати амплитудата на сигналот (+6 dB). Поголемото засилување може да предизвика клипирање, особено кај гласните песни.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Засилете ги сите песни за %s%%? Поголемото засилување може да предизвика клипирање и дисторзија. Високата јачина на звукот може да го оштети вашиот слух, звучниците и слушалките.</string>
+</resources>

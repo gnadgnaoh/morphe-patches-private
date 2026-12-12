@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">ເລີ່ມແອັບໃໝ່ເພື່ອຕັ້ງຄ່າໃຫ້ສຳເລັດ</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">ການດາວໂຫຼດ</string>
+  <string name="morphe_download_mode_title">ໂໝດດາວໂຫຼດ</string>
+  <string name="morphe_download_mode_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_download_mode_entry_in_app">ດາວໂຫຼດໃນແອັບ</string>
+  <string name="morphe_download_mode_entry_external">ຕົວດາວໂຫຼດພາຍນອກ</string>
+  <string name="morphe_download_mode_entry_export">ສົ່ງອອກໄປຍັງເອກະສານ</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">ປອມແປງສະຕຣີມວິດີໂອ</string>
+  <string name="morphe_spoof_video_streams_screen_summary">ກຳນົດຄ່າການປອມແປງຄລາຍເອັນ ເພື່ອປ້ອງກັນບັນຫາໃນການຫຼິ້ນວິດີໂອ</string>
+  <string name="morphe_spoof_video_streams_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບຜູ້ໃຊ້ສ່ວນໃຫຍ່ ໂດຍການຮ້ອງຂໍສະຕຣີມວິດີໂອທີ່ເຂົ້າກັນໄດ້
+
+ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">ແກ້ໄຂວິດີໂອທີ່ບໍ່ສາມາດຫຼິ້ນໄດ້, ໂຫຼດຕະຫຼອດ ຫຼື ບັບເຟີລິງ, ຫຼື ສະແດງຂໍ້ຜິດພາດໃນການຫຼິ້ນ ຫຼື \'ເນື້ອຫາບໍ່ມີໃຫ້ໃຊ້ງານ\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">ບໍ່ສາມາດດຶງຂໍ້ມູນສະຕຣີມຂອງລູກຄ້າໄດ້</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">ຄລາຍເອັນເລີ່ມຕົ້ນບໍ່ເຮັດວຽກ</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s ບໍ່ເຮັດວຽກຫຼາຍຄັ້ງຕິດຕໍ່ກັນ, ແຕ່ %2$s ເຮັດວຽກໄດ້.
+
+ຕັ້ງຄ່າ %2$s ໃຫ້ເປັນຄລາຍເອັນເລີ່ມຕົ້ນບໍ?"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">ປ່ຽນ</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">ການປິດການຕັ້ງຄ່ານີ້ອາດເຮັດໃຫ້ເກີດບັນຫາໃນການຫຼິ້ນວິດີໂອ</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView ຖືກປິດ ຫຼື ບໍ່ໄດ້ຕິດຕັ້ງ.
+
+ການຫຼິ້ນວິດີໂອຕ້ອງໃຊ້ Android System WebView. ກະລຸນາເປີດໃຊ້ ແລະ ອັບເດດໃຫ້ເປັນເວີຊັນຫຼ້າສຸດ.
+
+ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView ເກົ່າເກີນໄປ (ເວີຊັນ %s).
+
+ການຫຼິ້ນວິດີໂອອາດຈະລົ້ມເຫຼວ ຈົນກວ່າ Android System WebView ຈະຖືກອັບເດດເປັນເວີຊັນຫຼ້າສຸດ.
+
+ແຕະ ຕົກລົງ ເພື່ອເປີດ Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView ບໍ່ໄດ້ຕິດຕັ້ງ. ຕິດຕັ້ງເພື່ອແກ້ໄຂການຫຼິ້ນວິດີໂອ</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">ລອງເປີດໃຊ້: Spoof video streams &gt; ການເຂົ້າສູ່ລະບົບ Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">ໄຄລຽນເລີ່ມຕົ້ນ</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">ໃຊ້ QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">ໃຊ້ QuackJS ແທນ yt-dlp-ejs (WebView) ສຳລັບການຖອດລະຫັດ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">ສະຄຣິບເລັດຂອງ JavaScript engine</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"ໂຄ້ດ JavaScript ທີ່ເຮັດວຽກໃນ JavaScript engine ຂອງ WebView (V8), ກ່ອນທີ່ JavaScript ຂອງເຄື່ອງຫຼິ້ນຈະຖືກໂຫລດ
+
+Engine ຈະຖອດລະຫັດພຽງແຕ່ສະຕີມວິດີໂອຂອງລູກຄ້າທີ່ຕ້ອງການເທົ່ານັ້ນ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">ສະຄຣິບເລັດຂອງ JavaScript engine ລົ້ມເຫຼວ: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">ສະຄຣິບເລັດຂອງໜ້າເວັບໄຊ</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"ໂຄ້ດ JavaScript ທີ່ເຮັດວຽກໃນໜ້າເວັບໄຊທີ່ໄຄລຽນ Web ແລະ Mobile Web ເປີດເພື່ອຮັບເຊດຊັນການສະຕີມ, ເມື່ອໜ້າເວັບເລີ່ມໂຫຼດ
+
+ຂໍ້ຜິດພາດສາມາດເຮັດໃຫ້ການສະຕີມວິດີໂອຂອງໄຄລຽນເຫຼົ່ານີ້ຢຸດລົງ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ເຮັດວຽກຄັ້ງດຽວໃນແຕ່ລະໜ້າ, ເມື່ອໜ້າເວັບເລີ່ມໂຫຼດ, ກ່ອນເຄື່ອງຫຼິ້ນຂອງໜ້າເວັບ
+// ຂໍ້ຜິດພາດຈະຖືກສະແດງໃນການແຈ້ງເຕືອນແບບ toast. ໃຫ້ເລີ່ມແອັບໃໝ່ຫຼັງຈາກການປ່ຽນແປງ
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">ສະຄຣິບເລັດຂອງໜ້າເວັບໄຊລົ້ມເຫຼວ: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ການລົງຊື່ເຂົ້າໃຊ້ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ຮຽກຮ້ອງໃຫ້ມີການລົງຊື່ເຂົ້າໃຊ້ແຍກຕ່າງຫາກ. ແຕະບ່ອນນີ້ເພື່ອດຳເນີນການຕໍ່</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\' ແລ້ວ</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG-RE
+
+ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດການໃຊ້ງານ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ການລົງຊື່ເຂົ້າໃຊ້ໃນ 'Android VR' ສາມາດແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບບາງຜູ້ໃຊ້
+
+ເພື່ອລົງຊື່ເຂົ້າໃຊ້, ໃຫ້ກົດດຳເນີນການຕໍ່ດ້ານລຸ່ມ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">ອອກຈາກລະບົບ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ຄຳແນະນຳ</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"ລະຫັດການເປີດນຳໃຊ້: %s
+
+1. ແຕະ 'ເປີດເວັບໄຊ' ດ້ານລຸ່ມເພື່ອເປີດເວັບໄຊ 'ເຊື່ອມຕໍ່ອຸປະກອນ'
+2. ວາງລະຫັດການເປີດນຳໃຊ້ທີ່ສະແດງຢູ່ຂ້າງເທິງຈາກຄລິບບອດ (ຫຼື ພິມໃສ່)
+3. ເຂົ້າສູ່ລະບົບ Google ຖ້າມີການຮ້ອງຂໍ. ຖ້າທ່ານມີຫຼາຍບັນຊີ ໃຫ້ເລືອກບັນຊີ YouTube ນີ້
+4. ແຕະ 'ອະນຸຍາດ' ໃຫ້ YouTube VR ເຂົ້າເຖິງ
+5. ກັບຄືນມາທີ່ແອັບນີ້ຫຼັງຈາກເຫັນຂໍ້ຄວາມ 'ເຊື່ອມຕໍ່ອຸປະກອນແລ້ວ'"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">ບໍ່ສາມາດອອກລະຫັດການເປີດນຳໃຊ້ໄດ້</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">ບໍ່ສາມາດອອກໂທເຄັນການຢືນຢັນຕົວຕົນໄດ້</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">ເຂົ້າສູ່ລະບົບສຳເລັດແລ້ວ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"ບັນທຶກການຢືນຢັນຕົວຕົນແລ້ວ
+
+• ການຕັ້ງຄ່າ Morphe ຂອງທ່ານຈະບໍ່ນຳເຂົ້າ/ສົ່ງອອກ ການຢືນຢັນຕົວຕົນ Android VR
+• ຖ້າແອັບນີ້ບໍ່ໄດ້ຖືກນຳໃຊ້ເປັນເວລາ 6 ເດືອນ Google ຈະລຶບການຢືນຢັນຕົວຕົນນີ້ອອກ
+• ທ່ານຈະຕ້ອງເຂົ້າສູ່ລະບົບຄືນໃໝ່ ຖ້າທ່ານປ່ຽນລະຫັດຜ່ານ Google ຫຼື ຍົກເລີກການລົງທະບຽນອຸປະກອນນີ້ຈາກການຕັ້ງຄ່າ Google ຂອງທ່ານ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">ລົງຊື່ເຂົ້າໃຊ້ເວັບ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">ທາງເລືອກ: ລົງຊື່ເຂົ້າໃຊ້ເວັບໄຊທ໌ YouTube ເພື່ອຫຼິ້ນວິດີໂອດ້ວຍບັນຊີຂອງທ່ານ. ແຕະບ່ອນນີ້ເພື່ອສືບຕໍ່</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນເວັບໄຊທ໌ YouTube ແລ້ວ</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">ເພື່ອໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນລູກຄ້າເວັບ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">ລົງຊື່ເຂົ້າໃຊ້ໃນເວັບໄຊທ໌ YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"ລູກຄ້າເວັບຈະຫຼິ້ນວິດີໂອໃນຂະນະທີ່ບໍ່ໄດ້ລົງຊື່ເຂົ້າໃຊ້, ຫຼື ລົງຊື່ເຂົ້າໃຊ້ໃນເວັບໄຊທ໌ YouTube
+
+• ເມື່ອລົງຊື່ເຂົ້າໃຊ້, ວິດີໂອທີ່ຕ້ອງມີບັນຊີຈຶ່ງຈະຫຼິ້ນໄດ້, ເຊັ່ນ ວິດີໂອທີ່ຈຳກັດອາຍຸ
+• ໜ້າລົງຊື່ເຂົ້າໃຊ້ Google ຈະເປີດຂຶ້ນໃນແອັບນີ້
+• ການລົງຊື່ເຂົ້າໃຊ້ແມ່ນໃຊ້ພຽງເພື່ອໃຫ້ໄດ້ວິດີໂອທີ່ທ່ານຫຼິ້ນເທົ່ານັ້ນ
+• ການລົງຊື່ເຂົ້າໃຊ້ຈະຖືກບັນທຶກໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ
+• ລູກຄ້າເວັບແຕ່ລະລາຍມີການລົງຊື່ເຂົ້າໃຊ້ຂອງຕົນເອງ, ສຳລັບລູກຄ້າເລີ່ມຕົ້ນທີ່ເລືອກໄວ້
+
+ເພື່ອລົງຊື່ເຂົ້າໃຊ້, ໃຫ້ກົດດຳເນີນການຕໍ່ລຸ່ມນີ້"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ບັນທຶກການລົງຊື່ເຂົ້າໃຊ້ແລ້ວ
+
+• ການຕັ້ງຄ່າ Morphe ຂອງທ່ານຈະບໍ່ນຳເຂົ້າ/ສົ່ງອອກ ການລົງຊື່ເຂົ້າໃຊ້ເວັບໄຊ YouTube
+• ຖ້າ Google ຍົກເລີກການລົງຊື່ເຂົ້າໃຊ້, ວິດີໂອຈະຖືກຫຼິ້ນໃນສະພາວະທີ່ບໍ່ໄດ້ລົງຊື່ເຂົ້າໃຊ້ ຈົນກວ່າທ່ານຈະລົງຊື່ເຂົ້າໃຊ້ໃໝ່
+• ການອອກຈາກລະບົບ ຈະເຮັດໃຫ້ອຸປະກອນນີ້ອອກຈາກລະບົບຂອງເວັບໄຊ YouTube ດ້ວຍ"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ການລົງຊື່ເຂົ້າໃຊ້ເວັບໝົດອາຍຸ, ກະລຸນາລອງລົງຊື່ເຂົ້າໃຊ້ໃໝ່</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">ອອກຈາກລະບົບຂອງເວັບໄຊ YouTube ແລ້ວ</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' ບໍ່ພ້ອມໃຊ້ງານ. ກະລຸນາຕິດຕັ້ງ ຫຼື ເປີດໃຊ້ງານເພື່ອເຂົ້າສູ່ລະບົບ</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 ບໍ່ສາມາດນຳໃຊ້ໄດ້ຊົ່ວຄາວ (API ໝົດເວລາ)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">ການເຂົ້າສູ່ລະບົບ \'Android VR\' ໝົດອາຍຸ, ກະລຸນາລອງເຂົ້າສູ່ລະບົບ VR ອີກຄັ້ງ</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 ບໍ່ສາມາດນຳໃຊ້ໄດ້ຊົ່ວຄາວ (ສະຖານະ %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 ບໍ່ສາມາດນຳໃຊ້ໄດ້ຊົ່ວຄາວ</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ VR ໄດ້, ການຢືນຢັນຕົວຕົນຜ່ານເວັບໄຊບໍ່ໄດ້ຮັບການອະນຸມັດ</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ VR ໄດ້: %s</string>
+  <string name="morphe_oauth2_toast_reset">ອອກຈາກລະບົບຂອງ \'Android VR\' ແລ້ວ</string>
+  <string name="morphe_oauth2_toast_invalid">ໂທເຄັນການເຂົ້າສູ່ລະບົບ VR ບໍ່ຖືກຕ້ອງ, ກະລຸນາລອງເຂົ້າສູ່ລະບົບ VR ອີກຄັ້ງ</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">ຜູ້ໃຫ້ບໍລິການ PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">ກຳນົດຄ່າຜູ້ໃຫ້ບໍລິການ PoToken ເພື່ອປ້ອງກັນບັນຫາໃນການຫຼິ້ນ</string>
+  <string name="morphe_external_potoken_provider_title">ຜູ້ໃຫ້ບໍລິການ PoToken ພາຍນອກ</string>
+  <string name="morphe_external_potoken_provider_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນໂດຍໃຊ້ PoToken minter ພາຍນອກ (ທົດລອງ)
+
+ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນໂດຍໃຊ້ PoToken minter ພາຍນອກ (ທົດລອງ)
+
+ເພື່ອໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ປິດ 'ປອມແປງສະຕຣີມວິດີໂອ'"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">ຖ້າມັນບໍ່ເຮັດວຽກ, ໃຫ້ລອງປິດ MicroG ແບບບັງຄັບ</string>
+  <string name="morphe_external_potoken_provider_settings_summary">ເປີດການຕັ້ງຄ່າ PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"ຟີເຈີນີ້ກຳລັງຢູ່ໃນຂັ້ນຕອນການພັດທະນາ ແລະ ອາດຈະບໍ່ເຮັດວຽກ
+
+ແຕະທີ່ນີ້ເພື່ອດາວໂຫຼດ PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ບໍ່ເຮັດວຽກອີກຕໍ່ໄປ</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"ໂທເຄັນທີ່ຕິດຕັ້ງມາໃນ PotHelper ເວີຊັນນີ້ ບໍ່ສາມາດໃຊ້ງານໄດ້ອີກຕໍ່ໄປ
+
+ເປີດ 'Spoof video streams' ເພື່ອແກ້ໄຂການຫຼິ້ນວິດີໂອ"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ເປີດ</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">ປອມແປງເວີຊັນຂອງແອັບ</string>
+  <string name="morphe_spoof_app_version_ai_hint">ນຳເອົາຮູບລັກສະນະ ແລະ ເຄົ້າໂຄງແບບເກົ່າຂອງແອັບກັບຄືນມາ</string>
+  <string name="morphe_spoof_app_version_summary">ຫຼອກເຊີເວີໃຫ້ຄິດວ່າທ່ານກຳລັງໃຊ້ແອັບເວີຊັນເກົ່າ ເພື່ອຟື້ນຟູຄຸນສົມບັດ UI ແບບເກົ່າ</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"ເວີຊັນຂອງແອັບຈະຖືກປອມແປງເປັນເວີຊັນທີ່ເກົ່າກວ່າ.
+
+ສິ່ງນີ້ຈະປ່ຽນຮູບລັກສະນະ ແລະ ຄຸນສົມບັດຂອງແອັບ, ແຕ່ອາດເກີດຜົນຂ້າງຄຽງທີ່ບໍ່ຮູ້ສາເຫດ.
+
+ຫາກປິດການນຳໃຊ້ໃນພາຍຫຼັງ, ແນະນຳໃຫ້ລຶບຂໍ້ມູນແອັບເພື່ອປ້ອງກັນຂໍ້ຜິດພາດຂອງ UI"</string>
+  <string name="morphe_spoof_app_version_target_title">ປອມແປງເວີຊັນເປົ້າໝາຍຂອງແອັບ</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">ອັດຕາການຣີເຟຣຊຂອງແອັບ</string>
+  <string name="morphe_app_refresh_rate_default">ຄ່າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">ປ່ຽນແທນອັດຕາການຣີເຟຣຊ</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">ຕະຫຼອດເວລາ</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">ການຫຼິ້ນແບບແນວຕັ້ງ</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">ຫຼິ້ນແບບເຕັມຈໍ</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">ຫຼິ້ນແບບຕັ້ງ ແລະ ເຕັມຈໍ</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">ຟອນ</string>
+  <string name="morphe_custom_font_type_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_custom_font_type_entry_system">ຟອນລະບົບຂອງອຸປະກອນ</string>
+  <string name="morphe_custom_font_file_title">ໄຟລ໌ຟອນທີ່ກຳນົດເອງ</string>
+  <string name="morphe_custom_font_file_summary">ເລືອກໄຟລ໌ຟອນ TTF ຫຼື OTF</string>
+  <string name="morphe_custom_font_file_invalid">ໄຟລ໌ທີ່ເລືອກບໍ່ແມ່ນຟອນ TTF ຫຼື OTF</string>
+  <string name="morphe_custom_font_failed_to_load">ບໍ່ສາມາດໂຫຼດຟອນຕ໌ທີ່ກຳນົດເອງໄດ້ ແລະ ຖືກປິດການໃຊ້ງານ</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">ແຖບເຄື່ອງມື</string>
+  <string name="morphe_toolbar_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນແຖບເຄື່ອງມື</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ເນື້ອຫາ</string>
+  <string name="morphe_settings_group_playback_title">ການຫຼິ້ນ</string>
+  <string name="morphe_settings_group_integrations_title">ການເຊື່ອມຕໍ່</string>
+  <string name="morphe_settings_group_app_title">ແອັບ</string>
+  <string name="morphe_comments_screen_title">ຄວາມຄິດເຫັນ</string>
+  <string name="morphe_feed_screen_title">ຟີດ</string>
+  <string name="morphe_player_screen_title">ເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_video_screen_title">ວິດີໂອ</string>
+  <string name="morphe_general_title">ທົ່ວໄປ</string>
+  <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
+  <string name="morphe_privacy_screen_title">ຄວາມເປັນສ່ວນຕົວ &amp; ລິ້ງ</string>
+  <string name="morphe_morphe_settings_screen_title">ການຕັ້ງຄ່າ &amp; ການສຳຮອງຂໍ້ມູນ</string>
+  <string name="morphe_video_quality_category_title">ຄຸນນະພາບ</string>
+  <string name="morphe_video_audio_category_title">ສຽງ</string>
+  <string name="morphe_video_picture_category_title">ຮູບພາບ</string>
+  <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_appearance_title">ຮູບລັກສະນະ</string>
+  <string name="morphe_comments_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນພາກສ່ວນຄຳຄິດເຫັນ</string>
+  <string name="morphe_do_not_show_again">ບໍ່ໃຫ້ສະແດງອີກ</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

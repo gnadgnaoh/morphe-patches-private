@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.initialization.initializationPatch -->
+  <string name="morphe_restart_first_run">دەستپێکردنەوە بۆ تەواوکردنی ئامادەکردن</string>
+  <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_external_downloader_screen_title">دابەزاندنەکان</string>
+  <string name="morphe_download_mode_title">شێوازی دابەزاندن</string>
+  <string name="morphe_download_mode_entry_default">بنەڕەت</string>
+  <string name="morphe_download_mode_entry_in_app">دابەزاندن لە ناو ئەپەکەدا</string>
+  <string name="morphe_download_mode_entry_external">دابەزاندەری دەرەکی</string>
+  <string name="morphe_download_mode_entry_export">هەناردەکردن بۆ بەڵگەنامەکان</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_screen_title">چەواککردنی ڕەوتی ڤیدیۆ</string>
+  <string name="morphe_spoof_video_streams_screen_summary">شێوەپێدانی spoofing کلایەنت بۆ ڕێگرتن لە کێشەکانی پەخش کردنەوە</string>
+  <string name="morphe_spoof_video_streams_summary">"کێشەکانی لێدانی ڤیدیۆ بۆ زۆربەی بەکارهێنەران چاک دەکات لە ڕێگەی داواکردنی ستریمێکی ڤیدیۆی گونجاو
+
+ئەگەر تۆ بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">چاککردنی ئەو ڤیدیۆیانەی کە لێنادرێن، یان بەردەوام لۆد دەکەن، یان هەڵەی لێدان دەدەن یان دەڵێت \'ناوەڕۆکەکە بەردەست نییە\'</string>
+  <string name="morphe_spoof_video_streams_no_clients_toast">نەتوانرا هیچ ڕەوتێکی کلاینت بهێنرێت</string>
+  <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">کلاینتی پێشنیارکراو کار ناکات</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s چەندین جار لە دوای یەک کار نەکرد، بەڵام %2$s کاری کرد.
+
+ئایا %2$s بکرێت بە کلاینتی پێشنیارکراو؟"</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_switch">گۆڕین</string>
+  <string name="morphe_spoof_video_streams_user_dialog_message">کوژاندنەوەی ئەم ڕێکخستنە ڕەنگە ببێتە هۆی کێشە لە کاتی لێدانی ڤیدیۆکاندا</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_missing">"Android System WebView کوژاوەتەوە یان دامەزراندنی نەکراوە.
+
+دوایەکی ڤیدیۆیی پێویستی بە Android System WebView هەیە. دایبگیرانە و نوێی بکەرەوە بۆ نوێترین وەشان.
+
+کلیک لەسەر OK بکە بۆ کردنەوەی Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_dialog_message_outdated">"Android System WebView کۆن بووە (وەشانی %s).
+
+رەنگە دوایەکی ڤیدیۆیی سەرکەوتوو نەبێت تا Android System WebView نوێ نەکرێتەوە بۆ نوێترین وەشان.
+
+کلیک لەسەر OK بکە بۆ کردنەوەی Android System WebView."</string>
+  <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView دامەزراندنی نەکراوە. بۆ چاککردنی دوایەکی ڤیدیۆیی، دامەزراندنی بکە</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
+         "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">هەوڵ بدە چالاکی بکە: چەواککردنی ڕەوتی ڤیدیۆ &gt; چوونەژوورەوە بۆ Android VR</string>
+  <string name="morphe_spoof_video_streams_client_type_title">کلاینتی بنەڕەت</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_title">بەکارهێنانی QuackJS</string>
+  <string name="morphe_spoof_video_streams_player_js_quack_summary">بۆ لادانی تەڵخکردن، QuackJS بەکاربهێنە لەجیاتی yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">سکریپتڵەتی بزوێنەری JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"کۆدی JavaScript لە بزوێنەری JavaScriptی WebView (V8)دا کار دەکات، پێش ئەوەی JavaScriptی پلەیەرەکە بارببێت
+
+بزوێنەرەکە تەنها ستریمەکانی ڤیدیۆی ئەو کلاینتانە دەگۆڕێت کە پێویستیان پێی بێت"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">سکریپتڵەتی بزوێنەری JavaScript سەرکەوتوو نەبوو: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">سکریپتۆلەتەکانی لاپەڕەی وێب سایت</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"کۆدی JavaScript لە لاپەڕەی وێبەکەدا ڕێدەکرێت کە کلاینتەکانی Web و Mobile Web دەیانکەنەوە بۆ بەدەستهێنانی دانیشتنی ستریمینگ، کاتێک لاپەڕەکە دەست دەکات بە بارکردن
+
+هەڵەیەک ڕەنگە بواتە هۆی ڕاوستانی ستریمەکانی ڤیدیۆی ئەم کلاینتانە"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// یەکجار لە هەر لاپەڕەیەکدا ڕێدەکرێت، کاتێک لاپەڕەکە دەست دەکات بە بارکردن، پێش پلەیەری لاپەڕەکە
+// هەڵەیەک لە ئاگادارکەرەوەیەکی کورت دەردەکەوێت. دوای هەر گۆڕانکارییەک ئەپەکە دووبارە پێداگێڕانەوە
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">سکریپتڵەتی لاپەڕەی وێبەکە شکستیان هێنا: %s</string>
+  <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">چوونەژوورەوە بۆ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' پێویستی بە چوونەژوورەوەیەکی سەربەخۆ هەیە. لێرە کلیک بکە بۆ بەردەوامبوون</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ئێستا چووەتە ژوورەوە بۆ \'Android VR\'</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"لایەنێک لە MicroG-RE کۆنترۆڵ دەکرێت
+
+بۆ بەکارهێنانی ڕێگەی چوونەژوورەوە کۆنەکە، 'چوونەژوورەوە بۆ ئەپەکانی گوگڵ' لادەبەرە"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">چوونەژوورەوە بۆ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"چوونەژوورەوە بۆ 'Android VR' دەتوانێت کێشەکانی لێدان بۆ هەندێک بەکارهێنەر چارەسەر بکات
+
+بۆ چوونەژوورەوە، کلیک لەسەر بەردەوامبوون لە خوارەوە بکە"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">چوونەدەرەوە</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">ڕێنماییەکان</string>
+  <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"کۆدی چالاککردن: %s
+
+1. کلیک لەسەر 'Open website' ی خوارەوە بکە بۆ کردنەوەی سایتی 'Connect a device'
+2. کۆدی چالاککردنی سەرەوە لە کلیپبۆردەوە بلکێنە (یان بە دەست بینووسە)
+3. ئەگەر داوا کرا، بچۆ ژوورەوە بۆ Google. ئەگەر چەند هەژمارێکت هەیە، ئەم هەژمارەی YouTube هەڵبژێرە
+4. کلیک لەسەر 'Allow YouTube VR' بکە
+5. دوای گەیشتن بە پەیامی 'Device connected' بگەڕێوە بۆ ئەم ئەپە"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">دەرکردنی کۆدی چالاککردن سەرکەوتوو نەبوو</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_authorization_code_failed">دەرکردنی تۆکنی پشتڕاستکردنەوە سەرکەوتوو نەبوو</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">بە سەرکەوتوویی چوویتە ژوورەوە</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"پشتڕاستکردنەکە پاشکەوت کرا
+
+• ڕێکخستنەکانی Morphe پشتڕاستکردنی Android VR ناهێنێت یان هەناردە ناکات
+• ئەگەر ئەم ئەپە بۆ ٦ مانگ بەکار نەهێنرێت، گوگڵ ئەم پشتڕاستکردنە لا دەبات
+• ئەگەر وشەی نهێنی گوگڵەکەت بگۆڕیت یان ئەم ئامێرە لە ڕێکخستنەکانی گوگڵدا لاببەیت، پێویست دەبێت دووبارە بچیتە ژوورەوە"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_title">چوونەژوورەوەی وێب</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">ئارەزوومەندانە: بچۆ ژوورەوە بۆ ماڵپەڕی YouTube بۆ ئەوەی ڤیدیۆکان بە هەژمارەکەت لایبەن. لێرە کلیک بکە بۆ بەردەوامبوون</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">لە ئێستادا چوونەژوورەوە لە ماڵپەڕی YouTube کراوە</string>
+  <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
+  <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ کڕیاری وێب</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">چوونەژوورەوە لە ماڵپەڕی YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"کلایەنتەکانی وێب ڤیدیۆکان لای خۆیان دەلەکەن بەبێ چوونەژوور، یان بە چوونەژوور بۆ ماڵپەڕی YouTube
+
+• لە کاتی چوونەژووردا، ئەو ڤیدیۆیانەی پێویستیان بە ئەکاونتە دەکرێت لایبدرێن، وەک ئەو ڤیدیۆیانەی سنووردارکراون بە تەمەن
+• لاپەڕەی چوونەژووری گووگڵ لەم ئەپەدا دەکرێتەوە
+• چوونەژوور تەنها بۆ بەدەستهێنانی ئەو ڤیدیۆیانەیە کە لای دەدەن
+• زانیارییەکانی چوونەژوور تەنها لەم ئامێرەدا پاشکەوت دەکرێن
+• هەر کلایەنتێکی وێب چوونەژووری تایبەت بە خۆی هەیە، بۆ ئەو کلایەنتەی کە وەک کەسایەتی سەرەکی هەڵبژێردراوە
+
+بۆ چوونەژوور، لە خوارەوە پەستان بدە لە بەردەوامبە"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"چوونەژوورەوە هەژمارکرا
+
+• ڕێکخستنەکانی Morphe ڕێگەی بە ئیمپۆرت/ئێکسپۆرت ناکات بۆ چوونەژوورەوەی ماڵپەڕی YouTube
+• ئەگەر Google چوونەژوورەوەکەی کۆتایی پێبکات، ڤیدیۆکان بەبێ چوونەژوورەوە دەلەکەن تاوەکو دووبارە بچیتە ژوورەوە
+• دەرچوون لە هەژمار، ئەم ئامێرەش لە ماڵپەڕی YouTube دەردەهێنێت"</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">ماوەی چوونەژوورەوەی وێب بەسەرچووە، هەوڵ بدە دووبارە بچیتە ژوورەوە</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">دەرچوون لە ماڵپەڕی YouTube</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' بەردەست نییە. بۆ چوونەژوورەوە دایببەزێنە یان چالاکی بکە</string>
+  <string name="morphe_oauth2_connection_failure_timeout">OAuth2 بەردەست نییە (کاتی API تەواو بوو)</string>
+  <string name="morphe_oauth2_connection_failure_status_400">ماوەی چوونەژوورەوەی \'Android VR\' بەسەرچووە، دووبارە هەوڵ بدەرەوە بۆ چوونەژوورەوە بۆ VR</string>
+  <string name="morphe_oauth2_connection_failure_status">OAuth2 بۆ ماوەیەک بەردەست نییە (دۆخی %s)</string>
+  <string name="morphe_oauth2_connection_failure_generic">OAuth2 بەشێوەیەکی کاتی بەردەست نییە</string>
+  <string name="morphe_oauth2_connection_failure_auth_not_approved">ناتوانرێت بچیتە ژوورەوە بۆ VR، پشتڕاستکردنی ماڵپەڕەکە پەسەند نەکرا</string>
+  <string name="morphe_oauth2_connection_failure_auth_error">ناتوانرێت بچیتە ژوورەوە بۆ VR: %s</string>
+  <string name="morphe_oauth2_toast_reset">لە \'Android VR\' چوویتەدەرەوە</string>
+  <string name="morphe_oauth2_toast_invalid">نیشانەی چوونەژوورەوەی VR نادروستە، دووبارە هەوڵ بدەرەوە بۆ چوونەژوورەوە بۆ VR</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_potoken_provider_screen_title">دابینکەری PoToken</string>
+  <string name="morphe_potoken_provider_screen_summary">شێوەپێدانی دابینکەری PoToken بۆ ڕێگرتن لە کێشەکانی پەخش کردنەوە</string>
+  <string name="morphe_external_potoken_provider_title">دابینکەری PoToken دەرەکی</string>
+  <string name="morphe_external_potoken_provider_summary">"کێشەکانی لێدانی ڤیدیۆ چاک دەکات بە بەکارهێنانی PoToken minter ی دەرەکی (تاقیکاری)
+
+ئەگەر بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
+  <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
+         'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_unavailable_summary">"کێشەکانی لێدانی ڤیدیۆ چاک دەکات بە بەکارهێنانی PoToken minter ی دەرەکی (تاقیکاری)
+
+بۆ بەکارهێنانی ئەم تایبەتمەندییە، 'Spoof video streams' بکوژێنەوە"</string>
+  <string name="morphe_external_potoken_provider_user_dialog_message">ئەگەر کارنەکرد، هەوڵ بدە MicroG بە زۆر دابخیت</string>
+  <string name="morphe_external_potoken_provider_settings_summary">کردنەوەی ڕێکخستنەکانی PotHelper</string>
+  <string name="morphe_external_potoken_provider_about_summary">"ئەم تایبەتمەندییە لە ئێستادا لە قۆناغی پەرەپێدان دایە و ڕەنگە کارنەکات
+
+لێرە کلیک بکە بۆ دابەزاندنی PotHelper"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_title">PotHelper ئیتر کار ناکات</string>
+  <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
+  <string name="morphe_external_potoken_provider_expired_dialog_message">"تۆکەنەکەی ناو ئەم وەشانەی PotHelper ئیتر کار ناکات
+
+بۆ چاککردنی پەخش، 'Spoof video streams' چالاک بکە"</string>
+  <string name="morphe_external_potoken_provider_expired_dialog_turn_on">چالاککردن</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_title">شێوەگۆڕینی وەشانی ئەپڵیکەیشن</string>
+  <string name="morphe_spoof_app_version_ai_hint">گەڕانەوەی شێواز و ڕێکخستنی کۆنی ئەپەکە</string>
+  <string name="morphe_spoof_app_version_summary">سێرڤەر فریو دەدات بە بیرکردنەوەی ئەوەی کە وەشانێکی کۆنتری ئەپ بەکاردەهێنیت، بۆ گەڕاندنەوەی تایبەتمەندییە کۆنەکانی ڕووکار</string>
+  <string name="morphe_spoof_app_version_user_dialog_message">"وەشانی ئەپەکە دەگۆڕدرێت بۆ وەشانێکی کۆنتر.
+
+ئەمە شێوە و تایبەتمەندییەکانی ئەپەکە دەگۆڕێت، بەڵام ڕەنگە کاریگەری لاوەکی نادیار ڕووبدات.
+
+ئەگەر دواتر کوژێنرایەوە، پێشنیار دەکرێت داتاکانی ئەپەکە پاک بکرێنەوە بۆ ڕێگری لە کێشەکانی UI"</string>
+  <string name="morphe_spoof_app_version_target_title">ئامانجی شێوەگۆڕینی وەشانى ئەپڵیکەیشن</string>
+  <!-- misc.framerate.baseAppRefreshRatePatch -->
+  <string name="morphe_app_refresh_rate_title">ڕێژەی نوێبوونەوەی ئەپ</string>
+  <string name="morphe_app_refresh_rate_default">بنەڕەت</string>
+  <string name="morphe_app_refresh_rate_fps">%s FPS</string>
+  <string name="morphe_app_refresh_rate_type_title">گۆڕینی ڕێژەی نوێبوونەوە</string>
+  <string name="morphe_app_refresh_rate_type_entry_1">هەمیشە</string>
+  <string name="morphe_app_refresh_rate_type_entry_2">لێدان لە شێوەی ستوونی</string>
+  <string name="morphe_app_refresh_rate_type_entry_3">لێدان لە شێوەی شاشەی تەواو</string>
+  <string name="morphe_app_refresh_rate_type_entry_4">لە کاتی لێدان بە شێوەی ستوونی و شاشەی تەواودا</string>
+  <!-- layout.font.baseCustomFontPatch -->
+  <string name="morphe_custom_font_type_title">فۆنت</string>
+  <string name="morphe_custom_font_type_entry_default">بنەڕەت</string>
+  <string name="morphe_custom_font_type_entry_system">فۆنتی سیستەمی ئامێر</string>
+  <string name="morphe_custom_font_file_title">فایلی فۆنتی تایبەت</string>
+  <string name="morphe_custom_font_file_summary">فایلێکی فۆنتی TTF یان OTF هەڵبژێرە</string>
+  <string name="morphe_custom_font_file_invalid">ئەو فایلەی هەڵبژێردراوە فۆنتی TTF یان OTF نییە</string>
+  <string name="morphe_custom_font_failed_to_load">نەتوانرا فۆنتە تایبەتەکە بار بکرێت و کوژێنرایەوە</string>
+  <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
+  <string name="morphe_toolbar_screen_title">شریتی ئامرازەکان</string>
+  <string name="morphe_toolbar_screen_summary">دیاریکە کام پێکهاتەکان لە تولبارەکەدا دەردەکەون</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ناوەڕۆک</string>
+  <string name="morphe_settings_group_playback_title">دووبارە لایەن</string>
+  <string name="morphe_settings_group_integrations_title">تێکەڵکردنەکان</string>
+  <string name="morphe_settings_group_app_title">ئەپ</string>
+  <string name="morphe_comments_screen_title">کۆمێنتەکان</string>
+  <string name="morphe_feed_screen_title">پێشهات</string>
+  <string name="morphe_player_screen_title">لێدەر</string>
+  <string name="morphe_video_screen_title">ڤیدێۆ</string>
+  <string name="morphe_general_title">گشتی</string>
+  <string name="morphe_navigation_screen_title">ناڤیگەیشن</string>
+  <string name="morphe_privacy_screen_title">پاراستنی نهێنی و لینکەکان</string>
+  <string name="morphe_morphe_settings_screen_title">ڕێکخستنەکان و پشتەنگ</string>
+  <string name="morphe_video_quality_category_title">کوالێتی</string>
+  <string name="morphe_video_audio_category_title">دەنگ</string>
+  <string name="morphe_video_picture_category_title">وێنە</string>
+  <string name="morphe_miniplayer_screen_title">مینیپڵەیەر</string>
+  <string name="morphe_appearance_title">ڕووکار</string>
+  <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>
+  <string name="morphe_do_not_show_again">دووبارە نیشانی مەدە</string>
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+</resources>

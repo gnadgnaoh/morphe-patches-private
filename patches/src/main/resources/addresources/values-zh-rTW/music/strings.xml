@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_music_screen_04_lyrics_title">歌詞</string>
+  <string name="morphe_advanced_screen_title">進階</string>
+  <string name="morphe_music_hide_repeat_button_title">隱藏重複按鈕</string>
+  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
+  <string name="morphe_music_remember_repeat_state_title">記住重複狀態</string>
+  <!-- layout.buttons.navigation.navigationBarPatch -->
+  <string name="morphe_music_miniplayer_screen_summary">更改迷你播放器的樣式、按鈕和手勢</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用戶設定狀態中顯示您正在收聽的歌曲</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <string name="morphe_music_smart_loudness_max_gain">最大增益</string>
+  <string name="morphe_music_smart_loudness_auto_limit">自動減少失真</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">將增益限制在 +2 dB。若在此設定下需要更高增益，則需經過確認</string>
+  <string name="morphe_music_smart_loudness_song_boost">歌曲音量增強</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">請求高達兩倍的訊號幅度 (+6 dB)。較高的增益可能會導致削波，尤其是在音量較大的軌道上。</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">將所有歌曲提升 %s%%？較高的增益可能會導致削波和失真。高音量可能會損害您的聽力、揚聲器和耳機。</string>
+</resources>

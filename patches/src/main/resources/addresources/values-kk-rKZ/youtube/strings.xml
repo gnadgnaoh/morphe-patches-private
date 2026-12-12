@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord пайдаланушы профилінің мәртебесінде сіз қарап отырған бейнені көрсетеді</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Custom seekbar ползуны белгісін қосу</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Seekbar ползуны белгісін жеке кескінмен немесе анимацияланған GIF-пен алмастырыңыз</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Белгі кескіні</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Құрылғы жадынан кескін немесе анимацияланған GIF таңдаңыз</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Таңдалған файл қолдау көрсетілмейтін кескін</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Custom seekbar ползуны белгісінің кескіні табылмады</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Белгі өлшемі</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-ға сәйкестендіру</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Түпнұсқа өлшемі</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Құралдар панелі батырмаларының реті</string>
+  <string name="morphe_toolbar_buttons_order_summary">Құралдар панеліндегі батырмалардың ретін өзгерту үшін оларды сүйреңіз</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Субтитрлер</string>
+  <string name="morphe_captions_advanced_title">Кеңейтілген</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Snackbar-ды жасыру</string>
+  <string name="morphe_hide_snackbar_ai_hint">Төменгі жағында пайда болатын «Кейінірек қарауға сақталды» сияқты кішігірім хабарлама жолағы</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Егер сіз жақында аккаунт кіріс деректерін өзгерткен болсаңыз, онда MicroG қолданбасын жойып, қайта орнатыңыз</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Хабарламаларды YouTube snackbar-да көрсету</string>
+  <string name="morphe_native_snackbar_summary">Morphe хабарламалары, мысалы, плеер түймесінің расталуы, қалқымалы терезенің орнына YouTube snackbar-ында көрсетіледі</string>
+  <string name="morphe_restore_old_settings_menus_title">YouTube-тің ескі баптаулар экранын қалпына келтіру</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Іздеу жолағы</string>
+  <string name="morphe_seekbar_screen_summary">Видео прогресс жолағының сыртқы түрі мен жұмысын баптаңыз</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Сырғыту басқаруы</string>
+  <string name="morphe_swipe_controls_screen_summary">Жарықтықты, дыбыс деңгейін және жылдамдықты өзгерту немесе орай жылжыту үшін видеоплеерде сырғытыңыз</string>
+  <string name="morphe_gestures_screen_title">Жесттер</string>
+  <string name="morphe_video_speed_category_title">Ойнату жылдамдығы</string>
+  <string name="morphe_player_fullscreen_category_title">Толық экран</string>
+  <string name="morphe_player_autoplay_category_title">Автоойнату және қайталау</string>
+  <string name="morphe_player_background_category_title">Фондық ойнату</string>
+  <string name="morphe_player_end_screen_category_title">Соңғы экран</string>
+  <string name="morphe_player_components_category_title">Плеер компоненттері</string>
+  <string name="morphe_feed_thumbnails_category_title">Шағын суреттер</string>
+  <string name="morphe_feed_video_menu_category_title">Бейне мәзірі</string>
+  <string name="morphe_feed_posts_category_title">Жазбалар</string>
+  <string name="morphe_feed_playlists_category_title">Плейлисттер</string>
+  <string name="morphe_shorts_player_screen_title">Shorts плееры</string>
+  <string name="morphe_shorts_player_screen_summary">Shorts плеерінде қай компоненттер пайда болатынын таңдаңыз</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Субтитрлердің ескі жұмыс істеу принципін қалпына келтіру</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Ескі сақталымды плейлистке қалпына келтіру</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Қалың белгішелерді өшіру</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео плеерінің астындағы арна атауын қалпына келтіру</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Спуфингтің жанама әсерлері</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Ойнату 1 минуттан кейін тоқтауы мүмкін</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• \'Аудио жолағы\' мәзірі жоқ</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• AV1 бейне кодегі жоқ</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR иммерсивті режимі қолжетімді емес</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Тұрақты дыбыс деңгейі қолжетімді емес</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Ойнату 1 секунд ерте аяқталуы мүмкін</string>
+  <string name="morphe_spoof_video_streams_about_js">• Деобфускация сәтсіз аяқталса, ойнату істемеуі мүмкін</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView өшірілген немесе орнатылмаған. Оны қосыңыз және жаңартыңыз, әйтпесе ойнату сәтсіз аяқталуы мүмкін</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView ескірген. Оны жаңартыңыз, әйтпесе ойнату сәтсіз аяқталуы мүмкін</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Түпнұсқа аудионы күштеу қолжетімді емес</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Android VR-ге кіру талап етіледі</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Сапа 720p-мен шектелуі мүмкін</string>
+  <string name="morphe_spoof_video_streams_av1_title">\'Android VR\' / \'visionOS\' AV1 рұқсат беру</string>
+  <string name="morphe_spoof_video_streams_av1_summary">\'Android VR\' / \'visionOS\' клиентін қолданғанда AV1 бағдарламалық декодтауға рұқсат береді</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Бұл параметрді қосу бағдарламалық AV1 декодтауды пайдалануы мүмкін.
+
+AV1-мен бейнеойнату кезінде секірулер болуы немесе кадрлар түсіп қалуы мүмкін"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Плеердің JavaScript нұсқасы</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">\'Нердтерге арналған статистикада\' имитациялауды көрсету</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">HDR бейнесін өшіру</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR бейнелер тым жарық, түстері блекіріп немесе дұрыс емес көрінеді</string>
+  <string name="morphe_force_hdr_video_title">HDR бейнесін мәжбүрлеу</string>
+  <string name="morphe_force_hdr_video_summary">Қолданбаға бұл құрылғыны HDR-ге қабілетті деп тануды мәжбүрлейді</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"HDR декодтау жұмыс істеп, бірақ YouTube HDR-ді ұсынбаған жағдайда қолданыңыз, мысалы, HLG-ні жасыратын кейбір HyperOS құрылғыларында.
+
+Шектеулері:
+• Егер дисплей HDR-ді шығара алмаса, түстер дұрыс көрінбеуі мүмкін
+• Егер декодер HDR-ді өңдей алмаса, ойнату сәтсіз аяқталуы мүмкін
+• HDR әлі де бейне ағындарын имитациялайтын клиентке байланысты"</string>
+  <string name="morphe_video_codec_title">Бейне кодеки</string>
+  <string name="morphe_video_codec_ai_hint">Батареяны үнемдеу және қызуды азайту үшін жеңіл бейне форматын таңдаңыз</string>
+  <string name="morphe_video_codec_entry_default">Әдепкі</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Батарея қуатының ұзақтығын жақсартып, ойнату кезіндегі секіруді жоя алады
+• AV1-ге қарағанда көбірек интернет деректерін пайдаланады
+
+AVC (H.264)
+• «Android Studio», «Android VR» немесе «visionOS» бейне ағынын имитациялау клиентін қажет етеді
+• Батарея қуатының ұзақтығын бұдан да жақсарта алады
+• Ескі құрылғыларда жетіспейтін бейне ажыратымдылығын қалпына келтіре алады
+• Максималды ажыратымдылық — 1080p
+• HDR бейнелері AVC-ны пайдаланбауы мүмкін
+• Кейбір құрылғыларда AVC-ны күштеу мүмкін емес"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">AVC-ны күштеу үшін «Бейне ағындарын имитациялау» параметрін «Android Studio», «Android VR» немесе «visionOS» мәніне өзгертіңіз</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Серияларды бақылау</string>
+  <string name="morphe_series_tracker_screen_summary">Плейлисттерді серия ретінде бақылаңыз және өз орныңызды сақтаңыз</string>
+  <string name="morphe_series_tracker_title">Серияларды бақылауды қосу</string>
+  <string name="morphe_series_tracker_summary">Тарихқа «Сериялар» бетін және плейлисттерге «Серияны бақылау» мүмкіндігін қосады</string>
+  <string name="morphe_series_tracker_backup_title">Резервтік көшірме жасау және қалпына келтіру</string>
+  <string name="morphe_series_tracker_backup_summary">Сериалдар кітапханасын файлға сақтаңыз немесе резервтік көшірмені қалпына келтіріңіз</string>
+  <string name="morphe_series_tracker_backup_explanation">Бақылап отырған серияларды, серия позицияларын және қаралған таңдауларды сақтайды. Жазу және YouTube прогресіне рұқсаттар қосылған жоқ</string>
+  <string name="morphe_series_tracker_backup_preview">%1$s серия қосылды. Кітапханаңыздағы %2$s серия сақталады. Бар видео прогресі сақталады</string>
+  <string name="morphe_series_tracker_backup_restore">Резервтік көшірмені қалпына келтіру</string>
+  <string name="morphe_series_tracker_backup_restored">%s сериал қалпына келтірілді</string>
+  <string name="morphe_series_tracker_backup_save">Резервтік көшірмені сақтау</string>
+  <string name="morphe_series_tracker_backup_saved">Сериалдың резервтік көшірмесі сақталды</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Бөлімдерді жүктеуді қайта көру үшін жаңартыңыз. Жеке плейлисттерге аккаунтқа кіру қажет; олардың белгілемесі YouTube-те әлі де ашылады</string>
+  <string name="morphe_series_tracker_clear_progress_title">Барлық жергілікті прогресті тазалау керек пе?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Бұл әрбір бейне үшін позицияларды, қаралғандық белгілеулерді және жалғастыру таңдауларын тазартады. Сақталған сериялар мен олардың каталогтары қалады. Егер жазу қосылған болса, жаңа ойнату жазылады</string>
+  <string name="morphe_series_tracker_clear_search">Іздеуді тазалау</string>
+  <string name="morphe_series_tracker_completion_title">Эпизодтарды қаралды деп белгілеу</string>
+  <string name="morphe_series_tracker_completion_summary">Кемінде %1$s%% қаралды, сонымен қатар 90 секундтан аз уақыт қалды немесе %2$s секунд қалды</string>
+  <string name="morphe_series_tracker_completion_explanation">Кез келген шекті мәнге жеткенде серияны автоматты түрде көрілді деп белгілеу. Пайыздық ереже бойынша соңына 90 секундтан көп уақыт қалмауы тиіс, сонда ұзақ сериялардың соңы өткізіліп кетпейді. Қалған уақыт ережесі бір минуттан ұзақ бейнебаяндарға қолданылады; оны өшіру үшін 0 мәнін орнатыңыз. Өзгерістер болашақ прогресс жаңартуларына қолданылады. Қолмен белгіленген көрілді/көрілмеді таңдаулары сақталады</string>
+  <string name="morphe_series_tracker_completion_percent">Көрілген пайызы (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">%1$s пен %2$s аралығындағы мәнді енгізіңіз</string>
+  <string name="morphe_series_tracker_completion_seconds">Қалған секундтар (0-300; 0 өшіреді)</string>
+  <string name="morphe_series_tracker_continue_series">%s жалғастыру</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Плейлист табылмады</string>
+  <string name="morphe_series_tracker_empty_library">Эпизодтарды бақылау үшін плейлистке жазылыңыз</string>
+  <string name="morphe_series_tracker_enable">Жергілікті бақылауды қосу</string>
+  <string name="morphe_series_tracker_enable_short">Қосу</string>
+  <string name="morphe_series_tracker_episode_order">Эпизодтар реті</string>
+  <string name="morphe_series_tracker_episode_position">%1$s-эпизод · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">%3$s сериясының %1$s-%2$s бөлімдері</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Бұл файл қолдау көрсетілмейтін серия резервтік көшірмесі немесе тым үлкен. Кітапханаңыз өзгертілмеді</string>
+  <string name="morphe_series_tracker_error_backup_write">Резервтік көшірмені сақтау мүмкін болмады. Басқа орнын таңдап көріңіз</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Эпизодты жүктеу процесі жүріп жатыр. Қайта көріңіз</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Эпизодтарды жүктеу мүмкін болмады. Кейінірек қайталап көріңіз</string>
+  <string name="morphe_series_tracker_error_conflict">Бұл сериал сақталған немесе оның плейлисті өзгерген. Оны қайта ашыңыз</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Бұл эпизод қолжетімсіз. Басқасын таңдаңыз</string>
+  <string name="morphe_series_tracker_error_name_required">Сериал атауын енгізіңіз</string>
+  <string name="morphe_series_tracker_error_operation">Өзгерісті аяқтау мүмкін болмады. Қайта көріңіз</string>
+  <string name="morphe_series_tracker_error_pending_full">Сақталмаған өзгерістер тым көп. Алдымен қайта сақтауды көріңіз</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Плейлист өзгерді. Эпизодты қайта таңдаңыз</string>
+  <string name="morphe_series_tracker_error_playlist_input">YouTube плейлистінің сілтемесін немесе плейлист ID-ін енгізіңіз</string>
+  <string name="morphe_series_tracker_error_resume">Жалғастыруды растау мүмкін болмады. Плеерді тексеріп, қайта көріңіз</string>
+  <string name="morphe_series_tracker_error_retry_later">Қайта жаңарту алдында күтіңіз</string>
+  <string name="morphe_series_tracker_error_series_changed">Бұл сериал өзгертілді немесе жойылды. Кітапхананы қайта ашыңыз</string>
+  <string name="morphe_series_tracker_error_storage_busy">Сақтау процесі жүріп жатыр. Қайта көріңіз</string>
+  <string name="morphe_series_tracker_error_storage_save">Өзгерістерді сақтау мүмкін болмады. YouTube-ті жаппас бұрын қайта сақтап көріңіз</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Жад қолжетімді емес. Сақталған деректеріңіз сақталды</string>
+  <string name="morphe_series_tracker_finding_playlists">Плейлисттер ізделіп жатыр…</string>
+  <string name="morphe_series_tracker_follow">Сериалды бақылау</string>
+  <string name="morphe_series_tracker_follow_consent">"Сіздің серияларыңыз бен прогресіңіз осы құрылғыда сақталады және YouTube аккаунттары арасында бөліседі. YouTube тарихының басқару құралдары оларды өзгертпейді. Прогресті «Сериялар» мәзірінен тазалаңыз.
+
+Автоматты жазу қосымша функция болып табылады. Ол инкогнито режимінде немесе аккаунт өзгергенде тоқтайды"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Бөлімдерді жүктеу мүмкін болмады. Плейлистті белгілеме ретінде сақтай аласыз</string>
+  <string name="morphe_series_tracker_followed">Бақыланатын сериялар</string>
+  <string name="morphe_series_tracker_hide_watched">Көрілгендерді жасыру</string>
+  <string name="morphe_series_tracker_identity_unavailable">Бақылауды инкогнито режимінде немесе YouTube ағымдағы аккаунт күйін жүктегенге дейін қосу мүмкін емес. Басты бетке оралып, қайтадан байқап көріңіз. Кіру талап етілмейді</string>
+  <string name="morphe_series_tracker_marked">Эпизодтар қаралды деп белгіланды</string>
+  <string name="morphe_series_tracker_new_episode">1 жаңа эпизод</string>
+  <string name="morphe_series_tracker_new_episodes">%s жаңа эпизод</string>
+  <string name="morphe_series_tracker_no_available_episodes">Эпизодтар қолжетімді емес</string>
+  <string name="morphe_series_tracker_no_search_results">Сериалдар табылмады</string>
+  <string name="morphe_series_tracker_open_failed">YouTube бұл бөлімді аша алмады</string>
+  <string name="morphe_series_tracker_order_starts_with">Басталуы: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Плейлист сілтемесін қойыңыз</string>
+  <string name="morphe_series_tracker_plan_caught_up">Жаңартылған</string>
+  <string name="morphe_series_tracker_plan_changed">Эпизодты таңдаңыз</string>
+  <string name="morphe_series_tracker_plan_none">Ойнатылатын эпизодтар жоқ</string>
+  <string name="morphe_series_tracker_playback_boundary">Бұл бағытта бөлімдер қалмады</string>
+  <string name="morphe_series_tracker_playback_changed">Бұл плейлист өзгертілді. Қай жерден жалғастыруды таңдау үшін серияны ашыңыз</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube бұл плейлистті аша алмады</string>
+  <string name="morphe_series_tracker_playlist_order">Плейлист реті</string>
+  <string name="morphe_series_tracker_record_consent">"Прогресті тек сақталған серияларыңыз бен белгіленген бейнелер үшін жазыңыз
+
+Бұл кітапхана осы құрылғыда сақталады және YouTube аккаунттары арасында бөліседі. YouTube-тің тарихты тоқтату және тазалау бағдарлаулары оны өзгертпейді. Оны өшіру үшін Сериялар → Көбірек → Жергілікті прогресті тазалау функциясын қолданыңыз
+
+Автоматты жазу инкогнито режимінде, аккаунт деректері қолжетімсіз болғанда немесе басқа аккаунтқа ауысқанда тоқтайды. Оны сол аккаунтпен қолдану үшін бақылауды қайта қосыңыз"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Бақыланатын сериялардың прогресін жазу</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Сақталған сериялар мен белгілер үшін осы телефонда ойнатуды жазу</string>
+  <string name="morphe_series_tracker_record_short">Прогресті осы құрылғыда жазу</string>
+  <string name="morphe_series_tracker_recovery_choose">Сондай-ақ төмендегі кез келген серияны таңдай аласыз. Алдыңғы сериялар өзгертілмейді</string>
+  <string name="morphe_series_tracker_recovery_continue">%1$s · %2$s сериясынан жалғастыру</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Бұл серия енді бірнеше рет көрсетіледі. Қайсысынан жалғастыруды таңдаңыз</string>
+  <string name="morphe_series_tracker_recovery_missing">Сіз сақтаған серия енді бұл плейлистте жоқ. Сақталған позицияңыз сақталды</string>
+  <string name="morphe_series_tracker_removed">Сериал жойылды</string>
+  <string name="morphe_series_tracker_resume_at">%s кезінде жалғастыру</string>
+  <string name="morphe_series_tracker_reverse_order">Плейлист ретін кері айналдыру</string>
+  <string name="morphe_series_tracker_saved_position">Сақталған бейне · %s</string>
+  <string name="morphe_series_tracker_search_series">Сериалдарды іздеу</string>
+  <string name="morphe_series_tracker_show_button_title">«Серияларды бақылау» батырмасын көрсету</string>
+  <string name="morphe_series_tracker_show_button_summary">Ағымдағы бейненің сериясын бақылау немесе ашу үшін плеер батырмасын қосады</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Навигациялық жолақта серияларды көрсету</string>
+  <string name="morphe_series_tracker_start_here">Осы жерден бастау</string>
+  <string name="morphe_series_tracker_start_saved">Басталу нүктесі сақталды</string>
+  <string name="morphe_series_tracker_sync_checking">YouTube прогресі тексерілуде…</string>
+  <string name="morphe_series_tracker_sync_consent">Ағымдағы YouTube аккаунтынан бақылап отырған серияларыңыздың қаралған мәртебесін және тоқтатылған позицияларын оқыңыз. Тек сәйкес келетін сериялар осы телефонда сақталады. Тексерулер сериялар кітапханасы ашық кезде және «Жалғастыру» батырмасынан бұрын орындалады. Басқа құрылғыңызда YouTube тарихы қосулы болуы керек</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube прогресі қолжетімсіз. Сақталған прогрес қолданылуда</string>
+  <string name="morphe_series_tracker_sync_partial">YouTube прогресінің кейбірі қолжетімсіз. Сақталған позициялар сақталады</string>
+  <string name="morphe_series_tracker_tracking_paused">Прогресті жазу өшірілген</string>
+  <string name="morphe_series_tracker_ui_all_series">Барлық сериялар</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Барлық жергілікті прогресті тазалау</string>
+  <string name="morphe_series_tracker_ui_clear_history">Тарихты тазалау</string>
+  <string name="morphe_series_tracker_ui_library_options">Кітапхана параметрлері</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Эпизодтар жүктелуде…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Сақталған сериялар жүктелуде…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Жергілікті прогресс тазартылды</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Көрген жоқпын деп белгілеу</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Көрдім деп белгілеу</string>
+  <string name="morphe_series_tracker_ui_more_options">Көбірек опциялар</string>
+  <string name="morphe_series_tracker_ui_next_100">Келесі 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Серияларыңызды көру үшін «Сіз» бөлімінен Тарихты ашыңыз</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Плейлистті YouTube-те ашу</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Сақталған бейнені ашу</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">0:00-ден қайта ойнату</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Плейлист белгісі</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Плейлист сілтемесі немесе ID</string>
+  <string name="morphe_series_tracker_ui_previous_100">Алдыңғы 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Эпизодтарды жаңарту</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Эпизодтар жаңартылуда…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Кітапханадан жою</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">0:00-ден қайта бастау</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Сақтауды қайта көру</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Белгіні сақтау</string>
+  <string name="morphe_series_tracker_ui_series">Сериялар</string>
+  <string name="morphe_series_tracker_ui_series_name">Серия атауы</string>
+  <string name="morphe_series_tracker_ui_series_options">Серия параметрлері</string>
+  <string name="morphe_series_tracker_ui_status_saved">Күй сақталды</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Автоматты күйді қолдану</string>
+  <string name="morphe_series_tracker_ui_watch_history">Көру тарихы</string>
+  <string name="morphe_series_tracker_unavailable_episode">Қолжетімсіз бөлім</string>
+  <string name="morphe_series_tracker_undo">Кері алу</string>
+  <string name="morphe_series_tracker_untitled_episode">Атауы жоқ бөлім</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Бұл бейне осы плейлисте жоқ</string>
+  <string name="morphe_series_tracker_view_count">%s қаралым</string>
+  <string name="morphe_series_tracker_view_count_one">%s қаралым</string>
+  <string name="morphe_series_tracker_view_series">Сериалды қарау</string>
+  <string name="morphe_series_tracker_watch_previous">Алдыңғы эпизодтарды көрілген деп белгілеу</string>
+  <string name="morphe_series_tracker_watched">Көрілді</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s эпизод қаралды</string>
+  <string name="morphe_series_tracker_watched_on_advance">Келесі серияға өткенде «көрдім» деп белгілеу</string>
+  <string name="morphe_series_tracker_watched_to_here">Осы жерге дейін қаралды</string>
+  <string name="morphe_series_tracker_youtube_progress_title">YouTube прогресін қолдану</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Басқа құрылғыда қарағаннан кейін бақыланатын сериалды жалғастыру</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Дауыстық аударма</string>
+  <string name="morphe_vot_screen_ai_hint">TTS көмегімен аударылған субтитрлерді дауыстап оқу арқылы шетелдік бейнелерді дубляждаңыз</string>
+  <string name="morphe_vot_screen_summary">Видео субтитрлерін құрылғыдағы сөйлеу синтезімен дауыстап оқиды, ойнатумен синхрондалады</string>
+  <string name="morphe_vot_enabled_summary">Бейнеойнатқышта қабат батырмасын көрсетеді. Аударманы қосу/өшіру үшін бір рет басыңыз, жылдам параметрлер үшін басып тұрыңыз</string>
+  <string name="morphe_vot_tts_voice_type">Дауыс</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

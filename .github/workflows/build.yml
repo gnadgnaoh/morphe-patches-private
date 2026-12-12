@@ -1,0 +1,92 @@
+name: Build patches
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      sync:
+        description: Take the GmsCore, Spoof video streams and PoToken patches from upstream first
+        type: boolean
+        default: false
+  # Every day: take upstream changes of the Morphe patches, build and release when anything changed.
+  schedule:
+    - cron: "17 2 * * *"
+
+concurrency:
+  group: build-patches
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Take upstream changes
+        id: sync
+        if: ${{ github.event_name == 'schedule' || inputs.sync }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/sync-upstream.sh
+          if git diff --cached --quiet; then
+            echo "No upstream changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Java
+        if: ${{ steps.sync.outputs.changed != 'false' }}
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        if: ${{ steps.sync.outputs.changed != 'false' }}
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Check string resources
+        if: ${{ steps.sync.outputs.changed != 'false' }}
+        run: chmod +x gradlew && ./gradlew :patches:checkStringResources --no-daemon
+
+      # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
+      # that same archive without DEX, so Android packaging must run last.
+      - name: Build Android bundle
+        if: ${{ steps.sync.outputs.changed != 'false' }}
+        run: ./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon
+
+      # Only a build that passed changes main.
+      - name: Commit upstream changes
+        if: ${{ steps.sync.outputs.changed == 'true' }}
+        run: |
+          git commit -m "Take upstream changes of the Morphe patches"
+          git push origin HEAD:main
+
+      - name: Release
+        if: ${{ steps.sync.outputs.changed != 'false' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          shopt -s nullglob
+          files=(patches/build/libs/patches-*.mpp)
+          [ ${#files[@]} -eq 1 ] || { echo "::error::Expected one patches file"; ls patches/build/libs; exit 1; }
+          base=$(basename "${files[0]}" .mpp); base=${base#patches-}
+          version="${base}-x${{ github.run_number }}"
+          cp "${files[0]}" "patches-${version}.mpp"
+          gh release create "v${version}" "patches-${version}.mpp" --title "v${version}" \
+            --notes "Built from $(git rev-parse --short HEAD)." --target "$(git rev-parse HEAD)"
+          # Keep the last 3 releases.
+          gh release list --limit 100 --json tagName --jq '.[3:][].tagName' | while read -r old; do
+            gh release delete "$old" --yes --cleanup-tag
+          done

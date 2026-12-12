@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Ցուցադրում է դիտած տեսանյութը ձեր Discord-ի օգտատիրոջ պրոֆիլի կարգավիճակում</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Միացնել seekbar-ի հատուկ կոճակը</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Փոխարինել seekbar-ի կոճակը հատուկ պատկերով կամ անիմացիոն GIF-ով</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Կոճակի պատկերը</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Ընտրել պատկեր կամ անիմացիոն GIF սարքի հիշողությունից</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Ընտրված ֆայլը աջակցվող պատկեր չէ</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Custom seekbar-ի թամբի պատկերը չի գտնվել</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Թամբի չափսը</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Համապատասխանեցնել seekbar-ին</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Բնօրինակ չափսը</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Գործիքագոտու կոճակների հերթականությունը</string>
+  <string name="morphe_toolbar_buttons_order_summary">Քաշեք կոճակները՝ գործիքագոտում դրանց հերթականությունը փոխելու համար</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Ենթագրեր</string>
+  <string name="morphe_captions_advanced_title">Ընդլայնված</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Թաքցնել snackbar-ը</string>
+  <string name="morphe_hide_snackbar_ai_hint">Փոքր հաղորդագրությունների տողը, որը հայտնվում է ներքևում, օրինակ՝ \"Պահպանված է՝ ավելի ուշ դիտելու համար\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Եթե դուք վերջերս փոխել եք ձեր հաշվի մուտքի տվյալները, ապա հեռացրեք և նորից տեղադրեք MicroG</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Ցուցադրել հաղորդագրությունները YouTube-ի snackbar-ում</string>
+  <string name="morphe_native_snackbar_summary">Morphe-ի հաղորդագրությունները, օրինակ՝ նվագարկիչի կոճակի հաստատումը, ցուցադրվում են YouTube-ի snackbar-ում առանձին պատուհանի փոխարեն</string>
+  <string name="morphe_restore_old_settings_menus_title">Վերականգնել YouTube-ի կարգավորումների հին էջը</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Սահիչ</string>
+  <string name="morphe_seekbar_screen_summary">Անհատականացրեք տեսանյութի առաջդիմության սալի տեսքը և գործողությունները</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Սահեցման կառավարում</string>
+  <string name="morphe_swipe_controls_screen_summary">Սահեցրեք տեսանյութի նվագարկիչի վրա՝ փոխելու լուսավորությունը, ձայնի ուժը և արագությունը, կամ տեղափոխվելու տեսանյութի որևէ հատված</string>
+  <string name="morphe_gestures_screen_title">Զհեստեր</string>
+  <string name="morphe_video_speed_category_title">Վերարտադրման արագություն</string>
+  <string name="morphe_player_fullscreen_category_title">Լրամասն էկրան</string>
+  <string name="morphe_player_autoplay_category_title">Ավտոմատ նվագարկում և կրկնություն</string>
+  <string name="morphe_player_background_category_title">Ֆոնային նվագարկում</string>
+  <string name="morphe_player_end_screen_category_title">Վերջնական էկրան</string>
+  <string name="morphe_player_components_category_title">Նվագարկիչի բաղադրիչներ</string>
+  <string name="morphe_feed_thumbnails_category_title">Մինիատյուրներ</string>
+  <string name="morphe_feed_video_menu_category_title">Տեսանյութի մենյու</string>
+  <string name="morphe_feed_posts_category_title">Տարածումներ</string>
+  <string name="morphe_feed_playlists_category_title">Պլեյլիստեր</string>
+  <string name="morphe_shorts_player_screen_title">Shorts-ի նվագիչ</string>
+  <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Վերականգնել ենթագրերի հին վարքագիծը</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Վերականգնել հին պահպանումը ցուցակում</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Անջատել թավ պատկերակները</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Վերականգնել ալիքի անվանումը տեսանյութի նվագարկիչի տակ</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Կեղծման կողմնակի ազդեցությունները</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Վերարտադրումը կարող է ընդհատվել 1 րոպեի դեպքում</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• \'Աուդիո ձայնուղի\' մենյուն բացակայում է</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• AV1 տեսանյութերի կոդեկի բացակայություն</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR ընկղմումային ռեժիմը հասանելի չէ</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Կայուն ձայնայնությունը հասանելի չէ</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Վերարտադրությունը կարող է ավարտվել 1 վայրկյան շուտ</string>
+  <string name="morphe_spoof_video_streams_about_js">• Եթե deobfuscation-ը ձախողվի, միացումը կարող է չաշխատել</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView-ն անջատված է կամ տեղադրված չէ: Միացրեք և թարմացրեք այն, այլապես վերարտադրումը կարող է ձախտվել</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView-ն հնացած է: Թարմացրեք այն, այլապես վերարտադրումը կարող է ձախտվել</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Բնօրինակ ձայնի պարտադրումը հասանելի չէ</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Պահանջվում է մուտք գործել Android VR</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Որակը կարող է սահմանափակվել մինչև 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Թույլատրել \"Android VR\" / \"visionOS\" AV1-ը</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Թույլ է տալիս AV1-ի ծրագրային դեկոդավորում \"Android VR\" / \"visionOS\" հաճախորդի օգտագործման ժամանակ</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Այս կարգավորման ակտիվացումը կարող է օգտագործել AV1-ի ծրագրային դեկոդավորումը
+
+AV1-ով տեսանյութի վերարտադրությունը կարող է կտրվել կամ կադրեր բաց թողնել"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">Player-ի JavaScript տարբերակը</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Ցուցադրել կեղծումը \'Stats for nerds\'-ում</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Անջատել HDR տեսանյութերը</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR տեսանյութերը չափազանց պայծառ են, գույները թափացած են կամ սխալ են թվում</string>
+  <string name="morphe_force_hdr_video_title">Հարկադիր HDR տեսանյութ</string>
+  <string name="morphe_force_hdr_video_summary">Ստիպում է հավելվածին ճանաչել այս սարքը որպես HDR-ի հնարավորություն ունեցող</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Օգտագործեք սա, եթե HDR-ի վերծանումն աշխատում է, բայց YouTube-ը չի առաջարկում HDR, օրինակ՝ որոշ HyperOS սարքերի դեպքում, որոնք թաքցնում են HLG-ն:
+
+Սահմանափակումներ.
+• Գույները կարող են սխալ երևալ, եթե էկրանն իրականում չի կարող ցուցադրել HDR
+• Նվագարկումը կարող է ձախողվել, եթե վերծանողը չի կարող մշակել HDR-ը
+• HDR-ը դեռևս կախված է տեսանյութերի հոսքերի կեղծող հաճախորդից"</string>
+  <string name="morphe_video_codec_title">Տեսանյութի կոդեկ</string>
+  <string name="morphe_video_codec_ai_hint">Ընտրեք տեսանյութի ավելի թեթև ձևաչափ՝ մարտկոցը խնայելու և տաքացումը նվազեցնելու համար</string>
+  <string name="morphe_video_codec_entry_default">Լռելյայն</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Կարող է բարելավել մարտկոցի կյանքի տևողությունը և շտկել տեսանյութի կտտոցները
+• Օգտագործում է ավելի շատ ինտերնետ տվյալներ, քան AV1-ը
+
+AVC (H.264)
+• Պահանջում է «Android Studio», «Android VR» կամ «visionOS» տեսանյութի հոսքերի կեղծման հաճախորդ
+• Կարող է էլ ավելի բարելավել մարտկոցի կյանքի տևողությունը
+• Կարող է վերականգնել բացակայող տեսանյութի լուծաչափերը հին սարքերի վրա
+• Առավելագույն լուծաչափը 1080p է
+• HDR տեսանյութերը կարող են չօգտագործել AVC
+• Որոշ սարքեր չեն կարող պարտադրել AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">AVC-ն պարտադրելու համար փոխեք «Տեսանյութի հոսքերի կեղծումը»՝ «Android Studio», «Android VR» կամ «visionOS» տարբերակների</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Սերիալների հետևող</string>
+  <string name="morphe_series_tracker_screen_summary">Հետևեք նվագացուցակներին որպես սերիալների և պահպանեք ձեր տեղը</string>
+  <string name="morphe_series_tracker_title">Միացնել սերիալների հետևումը</string>
+  <string name="morphe_series_tracker_summary">Ավելացնում է Սերիալների էջ Պատմության բաժնում և «Հետևել սերիալին» տարբերակ նվագացուցակների համար</string>
+  <string name="morphe_series_tracker_backup_title">Պահուստային պատճենում և վերականգնում</string>
+  <string name="morphe_series_tracker_backup_summary">Պահպանեք ձեր սերիալների գրադարանը ֆայլի մեջ կամ վերականգնեք պահուստային պատճենը</string>
+  <string name="morphe_series_tracker_backup_explanation">Պահպանում է հետևած սերիալները, էպիզոդների դիրքերը և դիտված ընտրությունները: Ձայնագրման և YouTube-ի առաջընթացի թույլտվությունները ներառված չեն:</string>
+  <string name="morphe_series_tracker_backup_preview">Ավելացնել %1$s սերիալ: Ձեր գրադարանում արդեն եղած %2$s սերիալները պահպանվում են: Վիդեոների առկա առաջընթացը պահպանվում է:</string>
+  <string name="morphe_series_tracker_backup_restore">Վերականգնել պահուստային պատճենը</string>
+  <string name="morphe_series_tracker_backup_restored">Վերականգնվեց %s սերիան</string>
+  <string name="morphe_series_tracker_backup_save">Պահպանել պահուստային պատճենը</string>
+  <string name="morphe_series_tracker_backup_saved">Սերիալների պահուստային պատճենը պահպանված է</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Թարմացրեք՝ էպիզոդների բեռնումը փորձելու համար: Մասնավոր ցուցակների համար անհրաժեշտ է հաշվի հասանելիություն. դրանց նշումները դեռևս բացվում են YouTube-ում:</string>
+  <string name="morphe_series_tracker_clear_progress_title">Մաքրե՞լ ողջ տեղական առաջընթացը։</string>
+  <string name="morphe_series_tracker_clear_progress_message">Սա մաքրում է դիրքերը, դիտումների փոփոխությունները և վերսկսման ընտրությունները յուրաքանչյուր տեսանյութի համար: Պահպանված սերիաները և դրանց կատալոգները մնում են: Նոր վերարտադրությունը կձայնագրվի, եթե ձայնագրումն ակտիվ է</string>
+  <string name="morphe_series_tracker_clear_search">Մաքրել որոնումը</string>
+  <string name="morphe_series_tracker_completion_title">Նշել դիտված էպիզոդները</string>
+  <string name="morphe_series_tracker_completion_summary">Դիտված է առնվազն %1$s%%՝ առավելագույնը 90 վայրկյան մնացած, կամ մնացել է %2$s վայրկյան</string>
+  <string name="morphe_series_tracker_completion_explanation">Ավտոմատ կերպով նշեք էպիզոդը որպես դիտված ցանկացած շեմին հասնելուց հետո: Տոկոսային կանոնը նաև պահանջում է, որ մնացած ժամանակը չգերազանցի 90 վայրկյանը, որպեսզի երկար էպիզոդների վերջը բաց չթողնվի: Մնացած ժամանակի կանոնը կիրառվում է մեկ րոպեից ավելի երկար տեսանյութերի համար. սահմանեք այն 0-ի, որպեսզի անջատեք այն: Փոփոխությունները կիրառվում են առաջիկա առաջընթացի թարմացումների համար: Ձեռքով կատարված դիտված/չդիտված ընտրությունները պահպանվում են</string>
+  <string name="morphe_series_tracker_completion_percent">Դիտված տոկոսը (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Մուտքագրեք արժեք %1$s-ից %2$s-ի միջակայքում</string>
+  <string name="morphe_series_tracker_completion_seconds">Մնացած վայրկյանները (0-300; 0-ն անջատում է)</string>
+  <string name="morphe_series_tracker_continue_series">Շարունակել %s-ը</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Չհաջողվեց գտնել նվագացուցակը</string>
+  <string name="morphe_series_tracker_empty_library">Հետևեք փլեյլիստին՝ դրա էպիզոդները հետևելու համար</string>
+  <string name="morphe_series_tracker_enable">Միացնել տեղային հետևումը</string>
+  <string name="morphe_series_tracker_enable_short">Միացնել</string>
+  <string name="morphe_series_tracker_episode_order">Էպիզոդների հերթականություն</string>
+  <string name="morphe_series_tracker_episode_position">Էպիզոդ %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Էպիզոդներ %1$s-%2$s %3$s-ից</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Այս ֆայլը սերիալների պահուստային պատճենի աջակցվող ձևաչափ չէ կամ չափազանց մեծ է: Ձեր գրադարանը չի փոփոխվել</string>
+  <string name="morphe_series_tracker_error_backup_write">Չհաջողվեց պահպանել պահուստային պատճենը: Փորձեք այլ տեղ</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Էպիզոդների բեռնումը ընթացքի մեջ է: Փորձեք կրկին</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Էպիզոդները չհաջողվեց բեռնել: Փորձեք ավելի ուշ</string>
+  <string name="morphe_series_tracker_error_conflict">Այս սերիան արդեն պահպանված է, կամ նվագացուցակը փոխվել է: Բացեք այն նորից</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Այս էպիզոդը հասանելի չէ: Ընտրեք մեկ այլ էպիզոդ</string>
+  <string name="morphe_series_tracker_error_name_required">Մուտքագրեք սերիայի անվանումը</string>
+  <string name="morphe_series_tracker_error_operation">Փոփոխությունը չհաջողվեց կատարել: Փորձեք նորից</string>
+  <string name="morphe_series_tracker_error_pending_full">Չպահպանված փոփոխությունների քանակը չափազանց մեծ է: Նախ փորձեք կրկին պահպանել</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Ցուցակը փոխվել է: Ընտրեք էպիզոդը նորից</string>
+  <string name="morphe_series_tracker_error_playlist_input">Մուտքագրեք YouTube-ի ցուցակի հղումը կամ ցուցակի ID-ն</string>
+  <string name="morphe_series_tracker_error_resume">Շարունակությունը չհաջողվեց հաստատել: Ստուգեք նվագարկիչը և փորձեք նորից</string>
+  <string name="morphe_series_tracker_error_retry_later">Խնդրում ենք սպասել նախքան կրկին թարմացնելը</string>
+  <string name="morphe_series_tracker_error_series_changed">Այս սերիան փոխվել է կամ հեռացվել: Բացեք գրադարանը նորից</string>
+  <string name="morphe_series_tracker_error_storage_busy">Պահպանումը ընթացքի մեջ է: Փորձեք կրկին</string>
+  <string name="morphe_series_tracker_error_storage_save">Փոփոխությունները չհաջողվեցին պահպանել: Փորձեք կրկին պահպանել նախքան YouTube-ը փակելը</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Պահոցը հասանելի չէ: Ձեր պահպանված տվյալները պահպանվել են</string>
+  <string name="morphe_series_tracker_finding_playlists">Փնտրվում են նվագացուցակները…</string>
+  <string name="morphe_series_tracker_follow">Հետևել սերիալին</string>
+  <string name="morphe_series_tracker_follow_consent">"Ձեր սերիալները և առաջընթացը մնում են այս սարքի վրա՝ հասանելի լինելով YouTube-ի հաշիվների համար: YouTube-ի պատմության կառավարման գործիքները չեն փոխում դրանք: Մաքրեք առաջընթացը «Սերիալներ» մենյուից:
+
+Ավտոմատ գրանցումը կամընտիր է: Այն դադարեցվում է գաղտնի ռեժիմում կամ հաշվի փոփոխության ժամանակ"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Էպիզոդները հնարավոր չէր բեռնել: Դուք կարող եք պահպանել վարցանկը որպես նշում</string>
+  <string name="morphe_series_tracker_followed">Հետևում եմ սերիալին</string>
+  <string name="morphe_series_tracker_hide_watched">Թաքցնել դիտվածները</string>
+  <string name="morphe_series_tracker_identity_unavailable">Հետևումը հնարավոր չէ միացնել գաղտնի ռեժիմում կամ նախքան YouTube-ի կողմից ընթացիկ հաշվի վիճակի բեռնումը: Վերադարձեք Գլխավոր էջ և փորձեք նորից: Մուտք գործելու անհրաժեշտություն չկա:</string>
+  <string name="morphe_series_tracker_marked">Էպիզոդները նշված են որպես դիտված</string>
+  <string name="morphe_series_tracker_new_episode">1 նոր էպիզոդ</string>
+  <string name="morphe_series_tracker_new_episodes">%s նոր էպիզոդ</string>
+  <string name="morphe_series_tracker_no_available_episodes">Հասանելի էպիզոդներ չկան</string>
+  <string name="morphe_series_tracker_no_search_results">Սերիալներ չեն գտնվել</string>
+  <string name="morphe_series_tracker_open_failed">YouTube-ը չկարողացավ բացել այս էպիզոդը</string>
+  <string name="morphe_series_tracker_order_starts_with">Սկսվում է՝ %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Տեղադրեք նվագացուցակի հղումը</string>
+  <string name="morphe_series_tracker_plan_caught_up">Թարմացված է</string>
+  <string name="morphe_series_tracker_plan_changed">Ընտրեք էպիզոդ</string>
+  <string name="morphe_series_tracker_plan_none">Չկան դիտելի էպիզոդներ</string>
+  <string name="morphe_series_tracker_playback_boundary">Այս ուղղությամբ էպիզոդներ այլևս չկան</string>
+  <string name="morphe_series_tracker_playback_changed">Այս նվագացուցակը փոխվել է: Բացեք սերիալը՝ ընտրելու համար, թե որտեղից շարունակել</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube-ը չկարողացավ բացել այս նվագացուցակը</string>
+  <string name="morphe_series_tracker_playlist_order">Պլեյլիստի հերթականություն</string>
+  <string name="morphe_series_tracker_record_consent">"Գրանցեք առաջընթացը միայն ձեր պահպանված սերիալների և նշումների մեջ ավելացված տեսանյութերի համար:
+
+Այս գրադարանը պահպանվում է այս սարքի վրա և հասանելի է բոլոր YouTube հաշիվների համար: YouTube-ի դադարեցման և պատմության մաքրման հսկիչները չեն փոխում այն: Ջնջելու համար օգտագործեք Սերիաներ → Ավելին → Մաքրել տեղական առաջընթացը:
+
+Ավտոմատ գրանցումը դադարում է գաղտնի ռեժիմում, երբ հաշվի տվյալները հասանելի չեն, կամ երբ դուք անցնում եք այլ հաշվի: Միացրեք հետևումը նորից՝ այդ հաշվի հետ օգտագործելու համար"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Գրանցել հետևվող սերիալների առաջընթացը</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Գրանցել վերարտադրումը այս հեռախոսի վրա պահպանված սերիալների և նշումների համար</string>
+  <string name="morphe_series_tracker_record_short">Գրանցել առաջընթացը այս սարքի վրա</string>
+  <string name="morphe_series_tracker_recovery_choose">Դուք կարող եք նաև ընտրել ցանկացած էպիզոդ ստորև: Նախորդ էպիզոդները չեն փոփոխվել</string>
+  <string name="morphe_series_tracker_recovery_continue">Շարունակել %1$s էպիզոդից · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Այս էպիզոդն այժմ հայտնվում է մեկից ավելի անգամ: Ընտրեք, թե որից շարունակել</string>
+  <string name="morphe_series_tracker_recovery_missing">Ձեր պահպանված էպիզոդն այլևս չկա այս նվագացուցակում: Ձեր պահպանված դիրքը մնացել է</string>
+  <string name="morphe_series_tracker_removed">Սերիան հեռացված է</string>
+  <string name="morphe_series_tracker_resume_at">Շարունակել %s-ից</string>
+  <string name="morphe_series_tracker_reverse_order">Հակառակ պլեյլիստի հերթականություն</string>
+  <string name="morphe_series_tracker_saved_position">Պահպանված տեսանյութ · %s</string>
+  <string name="morphe_series_tracker_search_series">Փնտրել սերիալներ</string>
+  <string name="morphe_series_tracker_show_button_title">Ցուցադրել Սերիալների հետևողի կոճակը</string>
+  <string name="morphe_series_tracker_show_button_summary">Ավելացնում է նվագարկիչի կոճակ՝ հետևելու կամ բացելու ընթացիկ տեսանյութի սերիալը</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Ցուցադրել սերիաները նավիգացիայի վահանակում</string>
+  <string name="morphe_series_tracker_start_here">Սկսել այստեղից</string>
+  <string name="morphe_series_tracker_start_saved">Մեկնարկային կետը պահպանված է</string>
+  <string name="morphe_series_tracker_sync_checking">Ստուգվում է YouTube-ի առաջընթացը…</string>
+  <string name="morphe_series_tracker_sync_consent">Կարդալ դիտված կարգավիճակը և վերսկսման դիրքերը ձեր հետևած սերիալների համար ընթացիկ YouTube հաշվից: Այս հեռախոսում պահվում են միայն համապատասխանող էպիզոդները: Ստուգումները կատարվում են, երբ սերիալների գրադարանը բաց է և նախքան «Շարունակել»-ը: YouTube-ի պատմությունը պետք է միացված լինի ձեր մյուս սարքի վրա</string>
+  <string name="morphe_series_tracker_sync_failed">YouTube-ի առաջընթացը հասանելի չէ: Օգտագործվում է պահպանված առաջընթացը</string>
+  <string name="morphe_series_tracker_sync_partial">YouTube-ի որոշ առաջընթացներ հասանելի չեն: Պահպանված դիրքերը մնում են:</string>
+  <string name="morphe_series_tracker_tracking_paused">Առաջընթացի գրանցումն անջատված է</string>
+  <string name="morphe_series_tracker_ui_all_series">Բոլոր սերիալները</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Մաքրել ողջ տեղական առաջընթացը</string>
+  <string name="morphe_series_tracker_ui_clear_history">Մաքրել պատմությունը</string>
+  <string name="morphe_series_tracker_ui_library_options">Գրադարանի կարգավորումներ</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Բեռնվում են էպիզոդները…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Բեռնվում են պահպանված սերիաները…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Տեղական առաջընթացը մաքրվել է</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Հեռացնել դիտված նշումը</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Նշել որպես դիտված</string>
+  <string name="morphe_series_tracker_ui_more_options">Լրացուցիչ տարբերակներ</string>
+  <string name="morphe_series_tracker_ui_next_100">Հաջորդ 100-ը</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Բացեք «Դուք» բաժնի պատմությունը՝ ձեր սերիաները տեսնելու համար</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Բացել նվագացուցակը YouTube-ում</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Բացել պահպանված տեսանյութը</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Նորից նվագարկել 0:00-ից</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Պլեյլիստի նշում</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Նվագացուցակի հղումը կամ ID-ն</string>
+  <string name="morphe_series_tracker_ui_previous_100">Նախորդ 100-ը</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Թարմացնել էպիզոդները</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Թարմացվում են դրվագները…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Հեռացնել գրադարանից</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Վերագործարկել 0:00-ից</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Կրկնել պահպանումը</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Պահպանել նշումը</string>
+  <string name="morphe_series_tracker_ui_series">Սերիաներ</string>
+  <string name="morphe_series_tracker_ui_series_name">Սերիայի անվանումը</string>
+  <string name="morphe_series_tracker_ui_series_options">Սերիայի կարգավորումներ</string>
+  <string name="morphe_series_tracker_ui_status_saved">Կարգավիճակը պահպանված է</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Օգտագործել ավտոմատ կարգավիճակը</string>
+  <string name="morphe_series_tracker_ui_watch_history">Դիտման պատմություն</string>
+  <string name="morphe_series_tracker_unavailable_episode">Անհասանելի էպիզոդ</string>
+  <string name="morphe_series_tracker_undo">Չեղարկել</string>
+  <string name="morphe_series_tracker_untitled_episode">Անանուն էպիզոդ</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Այս տեսանյութը չկա այս նվագացուցակում</string>
+  <string name="morphe_series_tracker_view_count">%s դիտում</string>
+  <string name="morphe_series_tracker_view_count_one">%s դիտում</string>
+  <string name="morphe_series_tracker_view_series">Տեսնել սերիալը</string>
+  <string name="morphe_series_tracker_watch_previous">Նշել նախորդ էպիզոդները որպես դիտված</string>
+  <string name="morphe_series_tracker_watched">Դիտված է</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s դիտված էպիզոդներ</string>
+  <string name="morphe_series_tracker_watched_on_advance">Նշել որպես դիտված հաջորդ դրվագին անցնելիս</string>
+  <string name="morphe_series_tracker_watched_to_here">Դիտել եմ մինչև այստեղ</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Օգտագործել YouTube-ի առաջընթացը</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Շարունակել հետևված սերիալները այլ սարքով դիտելուց հետո</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Ձայնային թարգմանություն</string>
+  <string name="morphe_vot_screen_ai_hint">Դուբլ ažիրեք օտարերկրյա տեսանյութերը՝ թարգմանված ենթագրերը բարձրաձայն կարդալով TTS-ի միջոցով</string>
+  <string name="morphe_vot_screen_summary">Բարձրաձայն կարդալ տեսանյութի ենթագրերը՝ օգտագործելով սարքի տեքստ-to-speech-ը, համաժամեցնելով նվագարկման հետ</string>
+  <string name="morphe_vot_enabled_summary">Ցույց է տալիս վերադրվող կոճակ տեսանյութի նվագարկիչում: Հպեք՝ թարգմանությունը միացնելու/անջատելու համար, սեղմեք և պահեք՝ արագ կարգավորումների համար</string>
+  <string name="morphe_vot_tts_voice_type">Ձայն</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>

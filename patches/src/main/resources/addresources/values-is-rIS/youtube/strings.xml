@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
+
+    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
+    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
+
+    Raw strings are required because Crowdin AI translations regularly gets confused and
+    replace \n with an encoded new line character.
+
+    Bad:
+
+    Good:
+
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
+-->
+<resources>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Sýnir myndskeiðið sem þú ert að horfa á í stöðu notandaprófíls þíns á Discord</string>
+  <!-- interaction.seekbar.customSeekbarThumbPatch -->
+  <string name="morphe_custom_seekbar_thumb_title">Virkja sérsniðinn vísir á tímalínu</string>
+  <string name="morphe_custom_seekbar_thumb_summary">Skiptu vísir tímalínunnar út fyrir sérsniðna mynd eða hreyfimynd GIF</string>
+  <string name="morphe_custom_seekbar_thumb_file_title">Mynd fyrir vísir</string>
+  <string name="morphe_custom_seekbar_thumb_file_summary">Veldu mynd eða hreyfimynd GIF úr geymslu tækis</string>
+  <string name="morphe_custom_seekbar_thumb_file_invalid">Valda skýrsluna er ekki studnum myndformati</string>
+  <string name="morphe_custom_seekbar_thumb_file_not_found">Sérsniðin mynd fyrir vísir tímalínunnar fannst ekki</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_title">Stærð vísara</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Passa við tímalínu</string>
+  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Upprunaleg stærð</string>
+  <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
+  <string name="morphe_toolbar_buttons_order_title">Röð hnappa í verkfærastikunni</string>
+  <string name="morphe_toolbar_buttons_order_summary">Dragðu hnappana til að breyta röð þeirra í verkfærastikunni</string>
+  <!-- layout.captions.captionsPatch -->
+  <string name="morphe_captions_screen_title">Textar</string>
+  <string name="morphe_captions_advanced_title">Ítarlegar stillingar</string>
+  <string name="morphe_dearrow_vote_title">DeArrow</string>
+  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
+  <string name="morphe_hide_snackbar_title">Fela skyndiskilaboð</string>
+  <string name="morphe_hide_snackbar_ai_hint">Lítla skilaboðaslínan sem birtist neðst, eins og \"Vistað í horfa síðar\"</string>
+  <!-- misc.gms.accountCredentialsInvalidTextPatch -->
+  <string name="microg_offline_account_login_error">Ef þú hefur nýlega breytt innskráningarupplýsingum reikningsins, fjarlægðu þá og settu MicroG upp aftur</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_native_snackbar_title">Sýna skilaboð í YouTube-snackbar</string>
+  <string name="morphe_native_snackbar_summary">Skilaboð frá Morphe, eins og staðfesting á hnappi spilara, birtast í YouTube-snackbar í stað sprettiglugga</string>
+  <string name="morphe_restore_old_settings_menus_title">Endurheimta gamla stillingaskjá YouTube</string>
+  <string name="morphe_settings_screen_07_seekbar_title">Staðsetningarstika</string>
+  <string name="morphe_seekbar_screen_summary">Sérsníddu útlit og hegðun framfarastikar myndbandsins</string>
+  <string name="morphe_settings_screen_08_swipe_controls_title">Stýringar með sveipum</string>
+  <string name="morphe_swipe_controls_screen_summary">Strikaðu yfir myndbandspilaranum til að breyta bjarta, hljóðstyrk og hraða, eða til að spóla</string>
+  <string name="morphe_gestures_screen_title">Táknstýringar</string>
+  <string name="morphe_video_speed_category_title">Spilunarhraði</string>
+  <string name="morphe_player_fullscreen_category_title">Fullskjár</string>
+  <string name="morphe_player_autoplay_category_title">Sjálfvirk spilun og lykkja</string>
+  <string name="morphe_player_background_category_title">Spilun í bakgrunni</string>
+  <string name="morphe_player_end_screen_category_title">Lokaskjár</string>
+  <string name="morphe_player_components_category_title">Hlutir spilarans</string>
+  <string name="morphe_feed_thumbnails_category_title">Forsýnishlutir</string>
+  <string name="morphe_feed_video_menu_category_title">Myndskeiðamatork</string>
+  <string name="morphe_feed_posts_category_title">Færslur</string>
+  <string name="morphe_feed_playlists_category_title">Spilunarlistar</string>
+  <string name="morphe_shorts_player_screen_title">Síða Shorts-spilara</string>
+  <string name="morphe_shorts_player_screen_summary">Veldu hvaða hlutar birtast í Shorts-spilaranum</string>
+  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Endurheimta gamla hegðun texta</string>
+  <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Endurheimta gamla vistun á spilunarlista</string>
+  <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Slökkva á feitum táknum</string>
+  <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Endurheimta rásarnafn undir myndspilara</string>
+  <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_about_title">Aukaverkanir þess að falsa</string>
+  <string name="morphe_spoof_video_streams_about_failure">• Spilun gæti mistekist eftir 1 mínútu</string>
+  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Valmyndin \'Hljóðrás\' vantar</string>
+  <string name="morphe_spoof_video_streams_about_no_av1">• Enginn AV1 myndbandskóðek</string>
+  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR umlykjandi hamur er ekki í boði</string>
+  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stöðugur hljóðstyrkur er ekki í boði</string>
+  <string name="morphe_spoof_video_streams_about_end_early">• Spilun getur endað 1 sekúndu of snemma</string>
+  <string name="morphe_spoof_video_streams_about_js">• Ef afkóðun mistekst getur spilun mistekist</string>
+  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
+  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView er slökkt eða ekki uppsett. Kveiktu á því og uppfærið það, annars gæti spilunin mistekist</string>
+  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView er úrelt. Uppfærið það, annars gæti spilunin mistekist</string>
+  <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
+  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Þvinguð upprunaleg hljóð eru ekki í boði</string>
+  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Innskráning í Android VR er nauðsynleg</string>
+  <!-- Quality refers to video quality -->
+  <string name="morphe_spoof_video_streams_about_720p_max">• Gæði gætu verið takmörkuð við 720p</string>
+  <string name="morphe_spoof_video_streams_av1_title">Leyfa \'Android VR\' / \'visionOS\' AV1</string>
+  <string name="morphe_spoof_video_streams_av1_summary">Leyfir hugbúnaðarafkóðun AV1 þegar \'Android VR\' / \'visionOS\' biðlarinn er notaður</string>
+  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Með þessari stillingu gæti verið notuð hugbúnaðarafkóðun á AV1.
+
+Spilun myndskeiða með AV1 gæti hikað eða sleppt römmum"</string>
+  <string name="morphe_spoof_video_streams_player_js_variant_title">JavaScript-afbrigði spilara</string>
+  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Sýna falsanir í \'Stats for nerds\'</string>
+  <!-- video.codecs.disableVideoCodecsPatch -->
+  <string name="morphe_disable_hdr_video_title">Slökkva á HDR myndskeiðum</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR myndbönd lita svo björt, bleikt eða litirnir virðast rangir</string>
+  <string name="morphe_force_hdr_video_title">Þvinga HDR-myndskeið</string>
+  <string name="morphe_force_hdr_video_summary">Lætur forritið telja þetta tæki HDR-hæft</string>
+  <string name="morphe_force_hdr_video_user_dialog_message">"Notaðu þetta ef HDR-afkóðun virkar en YouTube býður ekki upp á HDR, eins og sum HyperOS tæki sem fela HLG.
+
+Takmarkanir:
+• Litir geta litið rangt út ef skjárinn getur ekki sýnt HDR
+• Spilun getur mistekist ef afkóðarinn ræður ekki við HDR
+• HDR er enn háð spoof-biðlaranum fyrir myndstrauma"</string>
+  <string name="morphe_video_codec_title">Myndskeiðskóðek</string>
+  <string name="morphe_video_codec_ai_hint">Veldu léttara myndbandasnið til að spara rafhlöðu og draga úr hita</string>
+  <string name="morphe_video_codec_entry_default">Sjálfgefið</string>
+  <string name="morphe_video_codec_user_dialog_message">"VP9
+• Getur bætt rafhlöðuendingu og lagað hik í spilun
+• Notar meira af internetgögnum en AV1
+
+AVC (H.264)
+• Krefst falsaðs myndstreymisbiðlara: 'Android Studio', 'Android VR' eða 'visionOS'
+• Getur bætt rafhlöðuendingu enn frekar
+• Getur endurheimt myndupplausnir sem vantar á eldri tækjum
+• Hámarksupplausn er 1080p
+• HDR myndbönd gætu ekki notað AVC
+• Sum tæki geta ekki þvingað fram AVC"</string>
+  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
+  <string name="morphe_video_codec_avc_not_available">Til að þvinga fram AVC skaltu breyta \'Falsa myndstreymi\' í \'Android Studio\', \'Android VR\' eða \'visionOS\'</string>
+  <!-- video.series.seriesTrackerPatch -->
+  <string name="morphe_series_tracker_screen_title">Röðarfylgjari</string>
+  <string name="morphe_series_tracker_screen_summary">Fylgstu með spilunarlistum sem þáttaröðum og haltu stöðu þinni</string>
+  <string name="morphe_series_tracker_title">Virkja rakningu þáttaraða</string>
+  <string name="morphe_series_tracker_summary">Bætir við síðu fyrir þáttaraðir í Sögu og valkosti til að fylgjast með þáttaröðum í spilunarlistum</string>
+  <string name="morphe_series_tracker_backup_title">Afrit og endurheimt</string>
+  <string name="morphe_series_tracker_backup_summary">Vista þáttaraðasafnið þitt í skrá eða endurheimta afrit</string>
+  <string name="morphe_series_tracker_backup_explanation">Vistar þáttaraðir sem fylgst er með, stöður þátta og valin áhorf. Heimildir fyrir skráningu og framvindu YouTube eru ekki innifaldar</string>
+  <string name="morphe_series_tracker_backup_preview">Bæta við %1$s þáttaröðum. %2$s þáttaröðum sem þegar eru í safninu þínu er haldið. Núverandi framvinda myndskeiða er varðveitt</string>
+  <string name="morphe_series_tracker_backup_restore">Endurheimta afrit</string>
+  <string name="morphe_series_tracker_backup_restored">Endurheimtar %s seríur</string>
+  <string name="morphe_series_tracker_backup_save">Vista afrit</string>
+  <string name="morphe_series_tracker_backup_saved">Afrit þáttaraðar vistað</string>
+  <string name="morphe_series_tracker_catalog_unavailable">Endurnýjaðu til að reyna að hlaða þáttum. Einkaspilunarlistar krefjast reikningsaðgangs; bókamerkið opnast samt í YouTube</string>
+  <string name="morphe_series_tracker_clear_progress_title">Hreinsa alla staðbundna framvindu?</string>
+  <string name="morphe_series_tracker_clear_progress_message">Þetta hreinsar staðsetningar, áhorfsyfirskrift og valin upphaf fyrir hvert myndskeið. Vistaðar þáttaraðir og söfn þeirra haldast. Ný spilun verður skráð ef skráning er virkjuð</string>
+  <string name="morphe_series_tracker_clear_search"> Hreinsa leit </string>
+  <string name="morphe_series_tracker_completion_title">Merkja þætti sem skoðaða</string>
+  <string name="morphe_series_tracker_completion_summary">Að minnsta kosti %1$s%% skoðað með mest 90 sekúndum eftir, eða %2$s sekúndur eftir</string>
+  <string name="morphe_series_tracker_completion_explanation">Merkir þátt sjálfkrafa sem skoðaðan eftir hvort sem þröskuldurinn er náð. Prósentureglan krefst einnig að mest 90 sekúndur séu eftir, svo lok langra þátta sé ekki sleppt. Reglan um eftirstandandi tíma gildir um myndskeið lengri en eina mínútu; stilltu á 0 til að slökkva á henni. Breytingar gilda um framtíðaruppfærslur framvindu. Handvirk val á skoðað/óskoðað er varðveitt</string>
+  <string name="morphe_series_tracker_completion_percent">Hlutfall skoðað (1-100)</string>
+  <string name="morphe_series_tracker_completion_range">Sláðu inn gildi frá %1$s til %2$s</string>
+  <string name="morphe_series_tracker_completion_seconds">Sekúndur eftir (0-300; 0 slekkur á)</string>
+  <string name="morphe_series_tracker_continue_series">Halda áfram með %s</string>
+  <string name="morphe_series_tracker_discovery_unavailable">Fann ekki spilunarlista</string>
+  <string name="morphe_series_tracker_empty_library">Fylgstu með spilunarlista til að halda utan um þætti hans</string>
+  <string name="morphe_series_tracker_enable">Kveikja á staðbundinni rakningu</string>
+  <string name="morphe_series_tracker_enable_short">Virkja</string>
+  <string name="morphe_series_tracker_episode_order">Röð þátta</string>
+  <string name="morphe_series_tracker_episode_position">Þáttur %1$s · %2$s</string>
+  <string name="morphe_series_tracker_episode_range">Þættir %1$s-%2$s af %3$s</string>
+  <string name="morphe_series_tracker_error_backup_invalid">Þessi skrá er ekki studd þáttaraðaafrit, eða er of stór. Safninu þínu var ekki breytt</string>
+  <string name="morphe_series_tracker_error_backup_write">Ekki tókst að vista afritið. Prófaðu annan stað</string>
+  <string name="morphe_series_tracker_error_catalog_busy">Hleðsla þátta er upptekin. Reyndu aftur</string>
+  <string name="morphe_series_tracker_error_catalog_unavailable">Ekki var hægt að hlaða þáttum. Reyndu aftur síðar</string>
+  <string name="morphe_series_tracker_error_conflict">Þessi þáttaröð er þegar vistuð, eða spilunarlistinn breyttist. Opnaðu hana aftur</string>
+  <string name="morphe_series_tracker_error_episode_unavailable">Þessi þáttur er ekki tiltækur. Veldu annan</string>
+  <string name="morphe_series_tracker_error_name_required">Sláðu inn heiti þáttaraðar</string>
+  <string name="morphe_series_tracker_error_operation">Ekki tókst að ljúka breytingunni. Reyndu aftur</string>
+  <string name="morphe_series_tracker_error_pending_full">Of margar óvistaðar breytingar. Reyndu að vista fyrst aftur</string>
+  <string name="morphe_series_tracker_error_playlist_changed">Spilunarlistinn breyttist. Veldu þáttinn aftur</string>
+  <string name="morphe_series_tracker_error_playlist_input">Sláðu inn hlekk á YouTube-spilunarlista eða auðkenni hans</string>
+  <string name="morphe_series_tracker_error_resume">Ekki tókst að staðfesta áframhald. Athugaðu spilarann og reyndu aftur</string>
+  <string name="morphe_series_tracker_error_retry_later">Bíddu áður en þú endurnýjar aftur</string>
+  <string name="morphe_series_tracker_error_series_changed">Þessi þáttaröð breyttist eða var fjarlægð. Opnaðu safnið aftur</string>
+  <string name="morphe_series_tracker_error_storage_busy">Vistun er upptekin. Reyndu aftur</string>
+  <string name="morphe_series_tracker_error_storage_save">Ekki tókst að vista breytingar. Reyndu að vista aftur áður en YouTube er lokað</string>
+  <string name="morphe_series_tracker_error_storage_unavailable">Geymsla er ekki tiltæk. Vistuð gögn voru varðveitt</string>
+  <string name="morphe_series_tracker_finding_playlists">Finn spilunarlista…</string>
+  <string name="morphe_series_tracker_follow">Fylgjast með þáttaröð</string>
+  <string name="morphe_series_tracker_follow_consent">"Þáttaraðirnar þínar og framvinda eru áfram á þessu tæki og deilt á milli YouTube-reikninga. Stjórntæki ferils YouTube breyta þeim ekki. Hreinsaðu framvinduna úr valmynd Þáttaraða.
+
+Sjálfvirk skráning er valfrjáls. Hún stöðvast í huliðsham eða þegar reikningurinn breytist"</string>
+  <string name="morphe_series_tracker_follow_unavailable">Ekki var hægt að hlaða þáttum. Þú getur vistað spilunarlistann sem bókamerki</string>
+  <string name="morphe_series_tracker_followed">Fylgist með þáttaröðum</string>
+  <string name="morphe_series_tracker_hide_watched">Fela skoðaða</string>
+  <string name="morphe_series_tracker_identity_unavailable">Ekki er hægt að virkja rakningu í huliðsham eða áður en YouTube hefur hlaðið núverandi reikningsstöðu. Farðu á forsíðuna og reyndu aftur. Innskráningar er ekki krafist</string>
+  <string name="morphe_series_tracker_marked">Þættir merktir sem skoðaðir</string>
+  <string name="morphe_series_tracker_new_episode">1 nýr þáttur</string>
+  <string name="morphe_series_tracker_new_episodes">%s nýir þættir</string>
+  <string name="morphe_series_tracker_no_available_episodes">Engir þættir tiltækir</string>
+  <string name="morphe_series_tracker_no_search_results">Engar þáttaraðir fundust</string>
+  <string name="morphe_series_tracker_open_failed">YouTube gat ekki opnað þennan þátt</string>
+  <string name="morphe_series_tracker_order_starts_with">Hefist á: %s</string>
+  <string name="morphe_series_tracker_paste_playlist">Líma hlekk á spilunarlista</string>
+  <string name="morphe_series_tracker_plan_caught_up">Uppfært</string>
+  <string name="morphe_series_tracker_plan_changed">Veldu þátt</string>
+  <string name="morphe_series_tracker_plan_none">Engir þættir sem hægt er að spila</string>
+  <string name="morphe_series_tracker_playback_boundary">Engir fleiri þættir í þessa átt</string>
+  <string name="morphe_series_tracker_playback_changed">Þessi spilunarlisti breyttist. Opnaðu þáttaröðina til að velja hvar á að halda áfram</string>
+  <string name="morphe_series_tracker_playlist_failed">YouTube gat ekki opnað þennan spilunarlista</string>
+  <string name="morphe_series_tracker_playlist_order">Röð spilunarlista</string>
+  <string name="morphe_series_tracker_record_consent">"Skráðu framvindu aðeins fyrir vistaðar þáttaraðir og bókamerkt myndskeið.
+
+Safnið er geymt á þessu tæki og deilt á milli YouTube-reikninga. Stjórntæki YouTube fyrir hlé og feril breyta því ekki. Notaðu Þáttaraðir → Meira → Hreinsa staðbundna framvindu til að eyða því.
+
+Sjálfvirk skráning stöðvast í huliðsham, þegar auðkenni reiknings er ekki tiltækt, eða þegar þú skiptir yfir á annan reikning. Virkjaðu rakningu aftur til að nota hana með þeim reikningi"</string>
+  <string name="morphe_series_tracker_record_followed_progress_title">Skrá framvindu fylgdra þáttaraða</string>
+  <string name="morphe_series_tracker_record_followed_progress_summary">Skráir spilun í þessum síma fyrir vistaðar þáttaraðir og bókamerki</string>
+  <string name="morphe_series_tracker_record_short">Skrá framvindu á þessu tæki</string>
+  <string name="morphe_series_tracker_recovery_choose">Þú getur einnig valið hvaða þátt sem er hér að neðan. Eldri þættir breytast ekki</string>
+  <string name="morphe_series_tracker_recovery_continue">Halda áfram með þátt %1$s · %2$s</string>
+  <string name="morphe_series_tracker_recovery_duplicate">Þessi þáttur birtist nú oftar en einu sinni. Veldu hvorn á að halda áfram frá</string>
+  <string name="morphe_series_tracker_recovery_missing">Vistaði þátturinn þinn er ekki lengur á þessum spilunarlista. Vistuðu staðsetningunni þinni er haldið</string>
+  <string name="morphe_series_tracker_removed">Þáttaröð fjarlægð</string>
+  <string name="morphe_series_tracker_resume_at">Halda áfram á %s</string>
+  <string name="morphe_series_tracker_reverse_order"> Öfug röð spilunarlista </string>
+  <string name="morphe_series_tracker_saved_position">Vistað myndband · %s</string>
+  <string name="morphe_series_tracker_search_series">Leita í þáttaröðum</string>
+  <string name="morphe_series_tracker_show_button_title">Sýna hnapp fyrir þáttaraðarakningu</string>
+  <string name="morphe_series_tracker_show_button_summary">Bætir spilarahnappi við til að fylgjast með eða opna þáttaröð núverandi myndskeiðs</string>
+  <string name="morphe_series_tracker_show_navigation_button_title">Sýna þáttaröð í leiðsögustiku</string>
+  <string name="morphe_series_tracker_start_here"> Byrja hér </string>
+  <string name="morphe_series_tracker_start_saved">Upphafspunktur vistaður</string>
+  <string name="morphe_series_tracker_sync_checking">Athuga framvindu YouTube…</string>
+  <string name="morphe_series_tracker_sync_consent">Lesa stöðu áhorfs og áframhaldsstöður fyrir þáttaraðirnar sem þú fylgist með úr núverandi YouTube-reikningi. Aðeins samsvarandi þættir eru vistaðir í þessum síma. Athuganir keyra meðan safnið er opið og áður en Halda áfram er valið. Ferill YouTube verður að vera virkur á hinu tækinu þínu</string>
+  <string name="morphe_series_tracker_sync_failed">Framvinda YouTube er ekki tiltæk. Notast er við vistaða framvindu</string>
+  <string name="morphe_series_tracker_sync_partial">Hluti framvindu YouTube er ekki tiltækur. Vistaðar staðsetningar eru varðveittar</string>
+  <string name="morphe_series_tracker_tracking_paused">Skráning framvindu er slökkt</string>
+  <string name="morphe_series_tracker_ui_all_series">Allar þáttaraðir</string>
+  <string name="morphe_series_tracker_ui_clear_all_local_progress">Hreinsa alla staðbundna framvindu</string>
+  <string name="morphe_series_tracker_ui_clear_history">Hreinsa feril</string>
+  <string name="morphe_series_tracker_ui_library_options">Valkostir safns</string>
+  <string name="morphe_series_tracker_ui_loading_episodes">Hleð þáttum…</string>
+  <string name="morphe_series_tracker_ui_loading_saved_series">Hleð vistuðum þáttaröðum…</string>
+  <string name="morphe_series_tracker_ui_local_progress_cleared">Staðbundin framvinda hreinsuð</string>
+  <string name="morphe_series_tracker_ui_mark_unwatched">Merkja sem óskoðað</string>
+  <string name="morphe_series_tracker_ui_mark_watched">Merkja sem skoðað</string>
+  <string name="morphe_series_tracker_ui_more_options">Fleiri valkostir</string>
+  <string name="morphe_series_tracker_ui_next_100">Næstu 100</string>
+  <string name="morphe_series_tracker_ui_open_history_from_you_to_view_your_series">Opnaðu Feril undir Þú til að sjá þáttaraðirnar þínar</string>
+  <string name="morphe_series_tracker_ui_open_playlist_in_youtube">Opna spilunarlista í YouTube</string>
+  <string name="morphe_series_tracker_ui_open_saved_video">Opna vistað myndskeið</string>
+  <string name="morphe_series_tracker_ui_play_again_from_0_00">Spila aftur frá 0:00</string>
+  <string name="morphe_series_tracker_ui_playlist_bookmark">Bókamerki spilunarlista</string>
+  <string name="morphe_series_tracker_ui_playlist_link_or_id">Hlekkur eða auðkenni spilunarlista</string>
+  <string name="morphe_series_tracker_ui_previous_100">Fyrri 100</string>
+  <string name="morphe_series_tracker_ui_refresh_episodes">Endurhlaða þáttum</string>
+  <string name="morphe_series_tracker_ui_refreshing_episodes">Endurhleð þáttum…</string>
+  <string name="morphe_series_tracker_ui_remove_from_library">Fjarlægja úr safni</string>
+  <string name="morphe_series_tracker_ui_restart_from_0_00">Byrja upp á nýtt við 0:00</string>
+  <string name="morphe_series_tracker_ui_retry_saving">Reyna að vista aftur</string>
+  <string name="morphe_series_tracker_ui_save_bookmark">Vista bókamerki</string>
+  <string name="morphe_series_tracker_ui_series">Þáttaraðir</string>
+  <string name="morphe_series_tracker_ui_series_name">Heiti þáttaraðar</string>
+  <string name="morphe_series_tracker_ui_series_options">Valkostir þáttaraðar</string>
+  <string name="morphe_series_tracker_ui_status_saved">Staða vistuð</string>
+  <string name="morphe_series_tracker_ui_use_automatic_status">Nota sjálfvirka stöðu</string>
+  <string name="morphe_series_tracker_ui_watch_history">Áhorfsferill</string>
+  <string name="morphe_series_tracker_unavailable_episode">Þáttur ekki tiltækur</string>
+  <string name="morphe_series_tracker_undo">Afturkalla</string>
+  <string name="morphe_series_tracker_untitled_episode">Þáttur án titils</string>
+  <string name="morphe_series_tracker_video_not_in_playlist">Þetta myndskeið er ekki á þessum spilunarlista</string>
+  <string name="morphe_series_tracker_view_count">%s skoðanir</string>
+  <string name="morphe_series_tracker_view_count_one">%s skoðun</string>
+  <string name="morphe_series_tracker_view_series">Skoða þáttaröð</string>
+  <string name="morphe_series_tracker_watch_previous">Merkja fyrri þætti sem skoðaða</string>
+  <string name="morphe_series_tracker_watched">Skoðað</string>
+  <string name="morphe_series_tracker_watched_count">%1$s / %2$s þættir hafa verið skoðaðir</string>
+  <string name="morphe_series_tracker_watched_on_advance">Merkja sem séð þegar farið er í næsta þátt</string>
+  <string name="morphe_series_tracker_watched_to_here">Skoðað fram að hér</string>
+  <string name="morphe_series_tracker_youtube_progress_title">Nota framvindu YouTube</string>
+  <string name="morphe_series_tracker_youtube_progress_summary">Halda áfram fylgdum þáttaröðum eftir áhorf á öðru tæki</string>
+  <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
+  <string name="morphe_vot_screen_title">Raddsetning þýðinga</string>
+  <string name="morphe_vot_screen_ai_hint">Þýðið erlend myndbönd með því að lesa þýddar undirtexta hátt með TTS</string>
+  <string name="morphe_vot_screen_summary">Lesa upp texta myndskeiðsins með texta-í-tal á tækinu, samstilltan við spilun</string>
+  <string name="morphe_vot_enabled_summary">Sýnir yfirlagshnapp í myndspilaranum. Ýttu til að kveikja eða slökkva á þýðingu, ýttu og haltu fyrir flýtistillingar</string>
+  <string name="morphe_vot_tts_voice_type">Rödd</string>
+  <string name="morphe_shorts_title">Shorts</string>
+</resources>
