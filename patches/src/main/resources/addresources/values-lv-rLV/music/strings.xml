@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Sārudze</string>
   <string name="morphe_advanced_screen_title">Papildu iestatījumi</string>
   <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Atcerēties atkārtošanas stāvokli</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Mainīt miniatskaņotāja stilu, pogas un žestus</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Rāda dziesmu, kuru klausāties, jūsu Discord lietotāja profila statusā</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Maksimālā pastärkums</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automātiski samazināt kropļojumu</string>

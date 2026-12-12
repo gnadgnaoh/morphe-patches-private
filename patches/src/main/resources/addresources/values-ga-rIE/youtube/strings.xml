@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Taispeánann sé an físeán atá á fheiceáil agat ar stádas do phróifíl úsáideora Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Cumasaigh cnaipe saincheaptha ar an mbarra cuardaigh</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Cuir íomhá shaincheaptha nó GIF beoite in áit an chnaipe ar an mbarra cuardaigh</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Íomhá mhionsamhlacháin</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Roghnaigh íomhá nó GIF beoite ó stór an ghléis</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Ní íomhá a fhaigheann tacaíocht é an comhad roghnaithe</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Níor aimsíodh íomhá shaincheaptha do mharcóir an bharra cuardaigh</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Méid ordóige</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Feistigh an barra cuardaigh</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Méid bunaidh</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Ord cnaipí an bharra uirlisí</string>
   <string name="morphe_toolbar_buttons_order_summary">Tarraing na cnaipí chun a n-ord sa bharra uirlisí a athrú</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Fotheidil</string>
   <string name="morphe_captions_advanced_title">Ardleibhéil</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Folaigh an barra sneaiceanna</string>
-  <string name="morphe_hide_snackbar_ai_hint">An barra teachtaireachta beag a thagann aníos ag an mbun, mar shampla \'Sábháilte chuig Féach níos déanaí\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Má d\'athraigh tú sonraí logála isteach do chuntais le déanaí, díshuiteáil agus athshuiteáil MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Taispeáin teachtaireachtaí i mbarra fógraí YouTube</string>
-  <string name="morphe_native_snackbar_summary">Taispeántar teachtaireachtaí Morphe, ar nós deimhniú cnaipe imreora, sa snackbar ar YouTube seachas i bhfuinneog aníos.</string>
   <string name="morphe_restore_old_settings_menus_title">Athchóirigh an scáileán socruithe YouTube sean</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Barra Cuardaigh</string>
-  <string name="morphe_seekbar_screen_summary">Saincheap cuma agus iompar an bharra dul chun cinn físeáin</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Rialuithe Svaidhpeála</string>
-  <string name="morphe_swipe_controls_screen_summary">Svaidhpeáil ar an seinnteoir físe chun an gile, an toirt agus an luas a athrú, nó chun cuardach a dhéanamh</string>
-  <string name="morphe_gestures_screen_title">Gothaí</string>
-  <string name="morphe_video_speed_category_title">Luas athsheinm</string>
-  <string name="morphe_player_fullscreen_category_title">Lánscáileán</string>
-  <string name="morphe_player_autoplay_category_title">Seinm uathoibríoch agus lúbadh</string>
-  <string name="morphe_player_background_category_title">Seinm sa chúlra</string>
-  <string name="morphe_player_end_screen_category_title">Scáileán deiridh</string>
-  <string name="morphe_player_components_category_title">Comhpháirteanna imreora</string>
-  <string name="morphe_feed_thumbnails_category_title">Mionsamhla</string>
-  <string name="morphe_feed_video_menu_category_title">Roghchlár físe</string>
-  <string name="morphe_feed_posts_category_title">Postálacha</string>
-  <string name="morphe_feed_playlists_category_title">Liostaí seinm</string>
-  <string name="morphe_shorts_player_screen_title">Shorts seinnteoir</string>
-  <string name="morphe_shorts_player_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeánfar sa seinnteoir Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Athchóirigh iompar fotheidil d\'aois</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Athchóirigh an sean-shábháil chuig an seinmliosta</string>
@@ -269,5 +231,4 @@ Stopann an taifeadadh uathoibríoch i mód incognito, nuair nach bhfuil sonraí 
   <string name="morphe_vot_screen_summary">Léigh fotheidil físe os ard ag baint úsáide as téacs-go-hurlabhra ar an ngléas, sioncrónaithe le hathsheinm</string>
   <string name="morphe_vot_enabled_summary">Taispeánann sé cnaipe forleagan san imreoir físeáin. Tapáil chun an t-aistriúchán a scoránaigh, tapáil agus coinnigh le haghaidh socruithe tapa</string>
   <string name="morphe_vot_tts_voice_type">Guth</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

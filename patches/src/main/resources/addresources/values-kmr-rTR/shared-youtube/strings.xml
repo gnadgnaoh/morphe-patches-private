@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Dest pê bike ku sazkirinê temam bike</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Daxizandin</string>
   <string name="morphe_download_mode_title">Moda daxizandinê</string>
   <string name="morphe_download_mode_entry_default">Bixweber</string>
   <string name="morphe_download_mode_entry_in_app">Di hundurê appê de download bike</string>
@@ -201,37 +199,10 @@ Heke piştre were guhertin, ji bo rêkxistina UI pêşniyar tê kirin ku daneyê
   <string name="morphe_app_refresh_rate_type_entry_2">Lîstana portreyê</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Lîstana ekrana tam</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Lîstana portre û tam-ekran</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Font</string>
-  <string name="morphe_custom_font_type_entry_default">Bixweber</string>
-  <string name="morphe_custom_font_type_entry_system">Fontê sîstema amûrê</string>
-  <string name="morphe_custom_font_file_title">Dosyaya fonta taybet</string>
-  <string name="morphe_custom_font_file_summary">Dosyaye fonteke TTF an OTF hilbijêre</string>
-  <string name="morphe_custom_font_file_invalid">Dosyaya hatî hilbijartin fonteke TTF an OTF nîne</string>
-  <string name="morphe_custom_font_failed_to_load">Fonta taybet nehat barkirin û hat guhertinye girtî</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Toolbar</string>
   <string name="morphe_toolbar_screen_summary">Hilbijêre kîjan pêkhate di toolbarê de xuya bibin</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Naverok</string>
-  <string name="morphe_settings_group_playback_title">Dudan</string>
   <string name="morphe_settings_group_integrations_title">Entegraksyon</string>
-  <string name="morphe_settings_group_app_title">App</string>
-  <string name="morphe_comments_screen_title">Şîrove</string>
-  <string name="morphe_feed_screen_title">Fîd</string>
-  <string name="morphe_player_screen_title">Yarîker</string>
   <string name="morphe_video_screen_title">Vîdyo</string>
-  <string name="morphe_general_title">Giştî</string>
-  <string name="morphe_navigation_screen_title">Navîgasyon</string>
-  <string name="morphe_privacy_screen_title">Parastin &amp; girêdan</string>
-  <string name="morphe_morphe_settings_screen_title">Sazkirin &amp; backup</string>
-  <string name="morphe_video_quality_category_title">Kalîte</string>
-  <string name="morphe_video_audio_category_title">Deng</string>
-  <string name="morphe_video_picture_category_title">Wêne</string>
-  <string name="morphe_miniplayer_screen_title">Minilîstik</string>
-  <string name="morphe_appearance_title">Xuyanî</string>
-  <string name="morphe_comments_screen_summary">Hilbijêre kîjan pêkhate di beşa şîroveyan de xuya bibin</string>
   <string name="morphe_do_not_show_again">Dîsa nîşan nede</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

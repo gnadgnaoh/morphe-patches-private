@@ -19,18 +19,6 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலைக்கு நீங்கள் பார்த்துக் கொண்டிருக்கும் வீடியோவைக் காட்டுகிறது</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">தனிப்பயன் சீக் பார் தம்ப்பை இயக்கு</string>
-  <string name="morphe_custom_seekbar_thumb_summary">சீக் பார் தம்ப்பை ஒரு தனிப்பயன் படம் அல்லது அனிமேட்டட் GIF கொண்டு மாற்றவும்</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">தம்ப் படம்</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">சாதன சேமிப்பகத்திலிருந்து ஒரு படம் அல்லது அனிமேட்டட் GIF-ஐத் தேர்ந்தெடுக்கவும்</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">தேர்ந்தெடுக்கப்பட்ட கோப்பு ஆதரவு பெற்ற படம் அல்ல</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">தனிப்பயன் seekbar thumb படம் காணப்படவில்லை</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb அளவு</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-க்கு பொருத்தமாக மாற்றவும்</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">அசல் அளவு</string>
   <!-- 'Ask' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears if the user IP is from a specific region such as the USA or EU. -->
   <!-- 'Hype' should be translated using the same localized wording YouTube displays for the button.
@@ -42,8 +30,6 @@
   <string name="morphe_toolbar_buttons_order_summary">கருவிப்பட்டையில் பொத்தான்களின் வரிசையை மாற்ற அவற்றை இழுக்கவும்</string>
   <!-- layout.captions.captionsPatch -->
   <string name="morphe_captions_advanced_title">மேம்பட்டவை</string>
-  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
   <!-- 'Latest videos' should be translated using the same localized wording YouTube displays for the button.
@@ -54,24 +40,6 @@
           These hints appear in the video player while dragging the seekbar or holding to speed up playback. -->
   <!-- 'Spoof video streams' should match the language used in 'morphe_spoof_video_streams_screen_title'.
          'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
-  <!-- layout.shortsplayer.openShortsInRegularPlayerPatch -->
-  <string name="morphe_hide_snackbar_ai_hint">\'பின்னாளாகப் பார்க்க சேமிக்கப்பட்டது\' என்பது போன்ற திரையின் கீழ் பகுதியில் தோன்றும் சிறிய செய்திப் பட்டை</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">YouTube snackbar-இல் செய்திகளைக் காட்டு</string>
-  <string name="morphe_native_snackbar_summary">பிளேயர் பொத்தானின் உறுதிப்படுத்தல் போன்ற Morphe செய்திகள், பாப்-அப்-க்கு பதிலாக YouTube snackbar-இல் காட்டப்படும்</string>
-  <string name="morphe_seekbar_screen_summary">வீடியோ முன்னேற்றப் பட்டையின் தோற்றம் மற்றும் செயல்பாட்டைத் தனிப்பயனாக்கவும்</string>
-  <string name="morphe_swipe_controls_screen_summary">பிரகாசம், சத்தம் மற்றும் வேகத்தை மாற்ற அல்லது தேட வீடியோ பிளேயரில் ஸ்வைப் செய்யவும்</string>
-  <string name="morphe_gestures_screen_title">சைகைகள்</string>
-  <string name="morphe_video_speed_category_title">இயக்க வேகம்</string>
-  <string name="morphe_player_fullscreen_category_title">முழுத்திரை</string>
-  <string name="morphe_player_autoplay_category_title">தானாக இயக்குதல் மற்றும் லூப்</string>
-  <string name="morphe_player_background_category_title">பின்னணி இயக்கம்</string>
-  <string name="morphe_player_end_screen_category_title">முடிவுத் திரை</string>
-  <string name="morphe_player_components_category_title">பிளேயர் கூறுகள்</string>
-  <string name="morphe_feed_thumbnails_category_title">தம்பினைல்கள்</string>
-  <string name="morphe_feed_video_menu_category_title">வீடியோ மெனு</string>
-  <string name="morphe_feed_posts_category_title">பதிவுகள்</string>
-  <string name="morphe_feed_playlists_category_title">பிளேலிஸ்ட்கள்</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView முடக்கப்பட்டுள்ளது அல்லது நிறுவப்படவில்லை. அதை ஆன் செய்து அப்டேட் செய்யவும், இல்லையெனில் பிளேபேக் தோல்வியடையக்கூடும்</string>
   <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView பழைய பதிப்பாக உள்ளது. அதை அப்டேட் செய்யவும், இல்லையெனில் பிளேபேக் தோல்வியடையக்கூடும்</string>
@@ -94,5 +62,4 @@
   <string name="morphe_series_tracker_watched_on_advance">அடுத்த பகுதிக்கு நகரும்போது பார்த்ததாகக் குறிக்கவும்</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_ai_hint">TTS மூலம் மொழிபெயர்க்கப்பட்ட துணைத்தலைப்புகளை சத்தமாகப் பேசி வெளிநாட்டு வீடியோக்களை டப் செய்யுங்கள்</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

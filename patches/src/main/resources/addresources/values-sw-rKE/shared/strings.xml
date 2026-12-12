@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Hifadhi</string>
   <string name="morphe_settings_reset">Weka upya</string>
   <string name="morphe_settings_reset_color">Weka upya rangi</string>
-  <string name="morphe_settings_color_invalid">Rangi batili</string>
   <string name="morphe_settings_restart_title">Kuanzisha upya kunahitajika</string>
   <string name="morphe_settings_restart_dialog_message">Anzisha upya programu ili mabadiliko haya yaweze kufanya kazi</string>
   <string name="morphe_settings_restart">Anzisha upya</string>
   <string name="morphe_settings_navigate_up">Nenda juu</string>
-  <string name="morphe_settings_search_hint">Tafuta mipangilio</string>
-  <string name="morphe_settings_search_bar_hint">Tafuta %s</string>
-  <string name="morphe_settings_search_idle_description">Tafuta mipangilio ya Morphe</string>
   <string name="morphe_settings_screen_info_title">Kuhusu</string>
-  <string name="morphe_settings_search_no_results_title">Hakuna matokeo yaliyopatikana kwa \'%s\'</string>
-  <string name="morphe_settings_search_no_results_summary">Jaribu neno lingine la utafutaji</string>
-  <string name="morphe_settings_search_recent_searches">Utafutaji wa hivi karibuni</string>
-  <string name="morphe_settings_search_more_results">Matokeo zaidi</string>
-  <string name="morphe_settings_search_remove_message">Ondoa kwenye historia ya utafutaji?</string>
-  <string name="morphe_settings_search_remove">Ondoa kwenye historia ya utafutaji</string>
-  <string name="morphe_settings_search_clear_history">Futa historia ya utafutaji</string>
-  <string name="morphe_settings_search_clear_history_message">Je, una uhakika unataka kufuta historia yote ya utafutaji?</string>
-  <string name="morphe_settings_search_tips_title">Vidokezo vya Utafutaji</string>
-  <string name="morphe_settings_search_tips_summary">"• Gusa njia ili kuielekea
-• Bonyeza na ushikilie mpangilio ili kuuelekea
-• Bonyeza Enter ili kuhifadhi ombi la utafutaji kwenye historia
-• Utafutaji hautofautishi herufi kubwa na ndogo au alama za uakifishaji
-• Mipangilio mikuu huonekana juu ya mipangilio midogo isiyofanya kazi"</string>
-  <string name="morphe_settings_search_empty_history_title">Historia ya utafutaji haina kitu</string>
-  <string name="morphe_settings_search_empty_history_summary">Ili kuhifadhi historia ya utafutaji, andika ombi la utafutaji na ubonyeze Enter</string>
-  <string name="morphe_settings_search_history_title">Onyesha historia ya utafutaji wa mipangilio</string>
-  <string name="morphe_settings_search_bar_title">Onyesha upau wa utafutaji katika mipangilio</string>
-  <string name="morphe_settings_search_bar_summary">Kioo cha mipangilio kinaonyesha upau wa utafutaji wenye vitufe vya Lugha na Kuhusu, badala ya jina la mipangilio na kitufe cha utafutaji</string>
   <string name="morphe_settings_name_title">Jina la mipangilio ya Morphe</string>
   <string name="morphe_settings_name_default_item">Chaguo-msingi</string>
   <string name="morphe_settings_name_entry_2">Ziada</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Kibinafsi</string>
   <string name="morphe_settings_name_custom_item_hint">Ingiza jina</string>
   <string name="morphe_settings_name_empty_warning">Jina haliwezi kuwa tupu</string>
-  <string name="morphe_settings_new_indicator_days_title">Angazia mipangilio mipya</string>
-  <string name="morphe_settings_new_indicator_days_summary">Idadi ya siku ambazo nukta inaonyeshwa kando ya mipangilio na chaguzi zilizoongezwa na sasisho</string>
-  <string name="morphe_settings_new_indicator_days_off">Zima</string>
   <string name="morphe_show_menu_icons_title">Onyesha aikoni za mipangilio ya Morphe</string>
   <string name="morphe_settings_menu_copy_path">Imenakiliwa: %s</string>
-  <string name="morphe_language_title">Lugha ya Morphe</string>
   <string name="morphe_pref_import_export_title">Agiza / Toa</string>
   <string name="morphe_settings_import_file">Import kutoka kwenye faili</string>
   <string name="morphe_settings_import_file_success">Mipangilio imeingizwa kwa mafanikio, gusa Hifadhi ili kutumia</string>
@@ -80,44 +53,6 @@ Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mi
   <string name="morphe_settings_copy_without_large">Nakili bila kubwa zaidi</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Mipangilio imenakiliwa, isipokuwa: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Patch</string>
-  <string name="morphe_settings_about_version">Toleo</string>
-  <string name="morphe_settings_about_prerelease">Toleo la awali</string>
-  <string name="morphe_settings_about_update_available">Sasisho linapatikana: %s</string>
-  <string name="morphe_settings_about_update_hint">Ili kusasisha patch zako, tumia Morphe kupatch programu hii tena</string>
-  <string name="morphe_settings_about_links_header">Viungo rasmi</string>
-  <string name="morphe_settings_about_links_website">Tovuti</string>
-  <string name="morphe_settings_about_links_donate">Changia</string>
-  <string name="morphe_settings_about_links_translations">Tafsiri</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Imesasishwa</string>
-  <string name="morphe_settings_about_contributors">Wachangia</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Muda wote</string>
-  <string name="morphe_settings_about_contributors_6_months">miezi 6</string>
-  <string name="morphe_settings_about_contributors_3_months">miezi 3</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Kipindi cha muda</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">watumiaji %s</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commit</string>
-  <string name="morphe_settings_about_contributor_profile">Wasifu wa GitHub</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Wafuasi</string>
-  <string name="morphe_settings_about_supporters_summary">Wafadhili kwenye Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Kuwa mfuasi</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Na %s zaidi</string>
-  <string name="morphe_settings_about_people_unavailable">Hakuwezekana kupakia orodha</string>
-  <string name="morphe_settings_about_contributors_current">Maendeleo ya sasa</string>
-  <string name="morphe_settings_about_contributors_prior">Maendeleo ya awali</string>
-  <string name="morphe_settings_about_links_morphe">Maendeleo yanayoendelea</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Ilani za leseni</string>
   <string name="morphe_debug_export_logs_title">Hamisha logi za debug</string>
   <string name="morphe_debug_export_logs_success">Kumbukumbu za debug zimehamishwa kikamilifu</string>
   <string name="morphe_debug_export_logs_failed">Imeshindwa kuhamisha kumbukumbu za debug</string>
@@ -165,9 +100,6 @@ Ikiwa uboreshaji wa betri hautabadilishwa basi unaweza kupata:
   <string name="morphe_gms_core_remote_auth_title">Ingia kwenye programu za Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Inaruhusu kuingia kwenye programu nyingine za Google kupitia MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">Inahitaji kusasisha hadi MicroG-RE ya hivi punde</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Fungua karatasi ya kushiriki ya mfumo</string>
-  <string name="morphe_open_system_share_sheet_summary">Hufungua ukurasa wa kushiriki wa mfumo badala ya ule wa ndani ya programu wakati wa kushiriki maudhui</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Usimamizi wa viunganishi vya programu</string>
   <string name="morphe_link_handling_summary">Sanidi viungo vifunguliwe katika programu hii</string>
@@ -176,29 +108,9 @@ Ikiwa uboreshaji wa betri hautabadilishwa basi unaweza kupata:
   <string name="morphe_link_handling_step2_title">Hatua ya 2: Washa viunganishi vya programu iliyorekebishwa</string>
   <string name="morphe_link_handling_step2_message">Fungua mipangilio ya programu iliyorekebishwa na uwashe viunganishi vyote vya kikoa</string>
   <string name="morphe_link_handling_open">Fungua mipangilio</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Onyesha taarifa ya ndani ya programu kwa sasisho za patch</string>
-  <string name="morphe_patches_update_notice_entry_off">Zima</string>
-  <string name="morphe_patches_update_notice_entry_stable">Toleo thabiti</string>
-  <string name="morphe_patches_update_notice_entry_dev">Toleo thabiti na la dev</string>
-  <string name="morphe_patches_update_notice_dialog_title">Patch mpya zinapatikana</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (ya sasa: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Vipengele vipya</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Marekebisho ya hitilafu</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Mabadiliko mengine</string>
-  <string name="morphe_patches_update_notice_dialog_more">…na zingine %s</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Futa</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Kuhusu Morphe</string>
-  <string name="morphe_ads_screen_title">Matangazo</string>
   <string name="morphe_misc_screen_title">Mambo mbalimbali</string>
   <string name="morphe_settings_clear">Futa</string>
-  <string name="morphe_settings_close">Funga</string>
   <string name="morphe_settings_continue">Endelea</string>
   <string name="morphe_settings_copy">Nakili</string>
   <string name="morphe_settings_update">Sasisha</string>
-  <string name="morphe_settings_ai_search_type_title">Utafutaji wa AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Utafutaji usio wa AI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

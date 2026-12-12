@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">सेटअप पूर्ण करण्यासाठी रीस्टार्ट करा</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">डाउनलोड्स</string>
   <string name="morphe_download_mode_title">डाउनलोड मोड</string>
   <string name="morphe_download_mode_entry_default">डिफॉल्ट</string>
   <string name="morphe_download_mode_entry_in_app">इन-ॲप डाउनलोड करा</string>
@@ -201,37 +199,10 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_app_refresh_rate_type_entry_2">प्लेबॅक पोर्ट्रेट</string>
   <string name="morphe_app_refresh_rate_type_entry_3">प्लेबॅक फुलस्क्रीन</string>
   <string name="morphe_app_refresh_rate_type_entry_4">प्लेबॅक पोर्ट्रेट आणि फुलस्क्रीन</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">फॉन्ट</string>
-  <string name="morphe_custom_font_type_entry_default">डिफॉल्ट</string>
-  <string name="morphe_custom_font_type_entry_system">डिव्हाइस सिस्टम फॉन्ट</string>
-  <string name="morphe_custom_font_file_title">कस्टम फॉन्ट फाईल</string>
-  <string name="morphe_custom_font_file_summary">TTF किंवा OTF फॉन्ट फाईल निवडा</string>
-  <string name="morphe_custom_font_file_invalid">निवडलेली फाईल TTF किंवा OTF फॉन्ट नाही</string>
-  <string name="morphe_custom_font_failed_to_load">कस्टम फॉन्ट लोड होऊ शकला नाही आणि तो बंद करण्यात आला आहे</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">टूलबार</string>
   <string name="morphe_toolbar_screen_summary">टूलबारमध्ये कोणते घटक दिसावेत ते निवडा</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">सामग्री</string>
-  <string name="morphe_settings_group_playback_title">प्लेबॅक</string>
   <string name="morphe_settings_group_integrations_title">इंटिग्रेशन्स</string>
-  <string name="morphe_settings_group_app_title">ॲप</string>
-  <string name="morphe_comments_screen_title">कमेंट्स</string>
-  <string name="morphe_feed_screen_title">फीड</string>
-  <string name="morphe_player_screen_title">प्लेयर</string>
   <string name="morphe_video_screen_title">व्हिडिओ</string>
-  <string name="morphe_general_title">सामान्य</string>
-  <string name="morphe_navigation_screen_title">नेव्हिगेशन</string>
-  <string name="morphe_privacy_screen_title">गोपनीयता &amp; लिंक्स</string>
-  <string name="morphe_morphe_settings_screen_title">सेटिंग्ज &amp; बॅकअप</string>
-  <string name="morphe_video_quality_category_title">गुणवत्ता</string>
-  <string name="morphe_video_audio_category_title">ऑडिओ</string>
-  <string name="morphe_video_picture_category_title">चित्र</string>
-  <string name="morphe_miniplayer_screen_title">मिनीप्लेअर</string>
-  <string name="morphe_appearance_title">दिसणे</string>
-  <string name="morphe_comments_screen_summary">कमेंट सेक्शनमध्ये कोणते घटक दिसतील ते निवडा</string>
   <string name="morphe_do_not_show_again">पुन्हा दाखवू नका</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Uruchom ponownie, aby dokończyć konfigurację</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Pobrane</string>
   <string name="morphe_download_mode_title">Tryb pobierania</string>
   <string name="morphe_download_mode_entry_default">Domyślny</string>
   <string name="morphe_download_mode_entry_in_app">W aplikacji</string>
@@ -201,37 +199,10 @@ Zmieni to wygląd i dostępne funkcje aplikacji, ale mogą wystąpić nieprzewid
   <string name="morphe_app_refresh_rate_type_entry_2">Odtwarzanie w pionie</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Odtwarzanie na pełnym ekranie</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Odtwarzanie w pionie i na pełnym ekranie</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Czcionka</string>
-  <string name="morphe_custom_font_type_entry_default">Domyślna</string>
-  <string name="morphe_custom_font_type_entry_system">Czcionka systemowa urządzenia</string>
-  <string name="morphe_custom_font_file_title">Plik własnej czcionki</string>
-  <string name="morphe_custom_font_file_summary">Wybierz plik czcionki TTF lub OTF</string>
-  <string name="morphe_custom_font_file_invalid">Wybrany plik nie jest czcionką TTF ani OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Nie udało się wczytać własnej czcionki i została ona wyłączona</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Pasek narzędzi</string>
   <string name="morphe_toolbar_screen_summary">Zdecyduj, które elementy będą wyświetlane na pasku narzędzi</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Treści</string>
-  <string name="morphe_settings_group_playback_title">Odtwarzanie</string>
   <string name="morphe_settings_group_integrations_title">Integracje</string>
-  <string name="morphe_settings_group_app_title">Aplikacja</string>
-  <string name="morphe_comments_screen_title">Komentarze</string>
-  <string name="morphe_feed_screen_title">Strona główna</string>
-  <string name="morphe_player_screen_title">Odtwarzacz</string>
   <string name="morphe_video_screen_title">Film</string>
-  <string name="morphe_general_title">Ogólne</string>
-  <string name="morphe_navigation_screen_title">Nawigacja</string>
-  <string name="morphe_privacy_screen_title">Prywatność i linki</string>
-  <string name="morphe_morphe_settings_screen_title">Ustawienia i kopia zapasowa</string>
-  <string name="morphe_video_quality_category_title">Jakość</string>
-  <string name="morphe_video_audio_category_title">Dźwięk</string>
-  <string name="morphe_video_picture_category_title">Obraz</string>
-  <string name="morphe_miniplayer_screen_title">Miniodtwarzacz</string>
-  <string name="morphe_appearance_title">Wygląd</string>
-  <string name="morphe_comments_screen_summary">Zdecyduj, które elementy będą wyświetlane w sekcji komentarzy</string>
   <string name="morphe_do_not_show_again">Nie pokazuj ponownie</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

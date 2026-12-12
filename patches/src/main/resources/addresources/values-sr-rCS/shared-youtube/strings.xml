@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Ponovo pokrenite da biste završili postavljanje</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Preuzimanja</string>
   <string name="morphe_download_mode_title">Režim preuzimanja</string>
   <string name="morphe_download_mode_entry_default">Podrazumevan</string>
   <string name="morphe_download_mode_entry_in_app">Preuzmi unutar aplikacije</string>
@@ -200,37 +198,10 @@ Ako se kasnije isključi, preporučuje se brisanje podataka aplikacije kako bi s
   <string name="morphe_app_refresh_rate_type_entry_2">Reprodukcija u portretu</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Reprodukcija preko celog ekrana</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Reprodukcija u portretu i preko celog ekrana</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Tip fonta</string>
-  <string name="morphe_custom_font_type_entry_default">Podrazumevan</string>
-  <string name="morphe_custom_font_type_entry_system">Sistemski font uređaja</string>
-  <string name="morphe_custom_font_file_title">Datoteka prilagođenog fonta</string>
-  <string name="morphe_custom_font_file_summary">Izaberite TTF ili OTF font datoteku</string>
-  <string name="morphe_custom_font_file_invalid">Izabrana datoteka nije TTF ili OTF font</string>
-  <string name="morphe_custom_font_failed_to_load">Prilagođeni font nije mogao biti učitan i isključen je</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Alatna traka</string>
   <string name="morphe_toolbar_screen_summary">Izaberite koje komponente se pojavljuju u traci sa alatkama</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Sadržaj</string>
-  <string name="morphe_settings_group_playback_title">Reprodukcija</string>
   <string name="morphe_settings_group_integrations_title">Integracije</string>
-  <string name="morphe_settings_group_app_title">Aplikacija</string>
-  <string name="morphe_comments_screen_title">Komentari</string>
-  <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_player_screen_title">Plejer</string>
   <string name="morphe_video_screen_title">Video snimci</string>
-  <string name="morphe_general_title">Opšte</string>
-  <string name="morphe_navigation_screen_title">Navigacija</string>
-  <string name="morphe_privacy_screen_title">Privatnost &amp; linkovi</string>
-  <string name="morphe_morphe_settings_screen_title">Podešavanja &amp; rezervna kopija</string>
-  <string name="morphe_video_quality_category_title">Kvalitet</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Slika</string>
-  <string name="morphe_miniplayer_screen_title">Mini-plejer</string>
-  <string name="morphe_appearance_title">Izgled</string>
-  <string name="morphe_comments_screen_summary">Izaberite koje komponente se pojavljuju u odeljku sa komentarima</string>
   <string name="morphe_do_not_show_again">Ne prikazuj ponovo</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

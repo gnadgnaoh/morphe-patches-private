@@ -18,10 +18,6 @@
 
 -->
 <resources>
-    <!-- misc.settings.settingsPatch -->
-
-    <string name="morphe_settings_music_screen_04_lyrics_title">Lyrics</string>
-    <string name="morphe_scrobbling_screen_title" translatable="false">Scrobbling</string>
     <string name="morphe_advanced_screen_title">Advanced</string>
 
     <string name="morphe_music_hide_repeat_button_title">Hide Repeat button</string>
@@ -29,11 +25,7 @@
     <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
     <string name="morphe_music_remember_repeat_state_title">Remember repeat state</string>
 
-    <!-- layout.buttons.navigation.navigationBarPatch -->
-    <string name="morphe_music_miniplayer_screen_summary">Change the style, the buttons and the gestures of the miniplayer</string>
 
-    <!-- interaction.discordrpc.discordRpcPatch -->
-    <string name="morphe_discord_rpc_screen_ai_hint">Shows the song you are listening to on your Discord user profile status</string>
 
     <!-- misc.musiclinks.openMusicLinksPatch -->
 

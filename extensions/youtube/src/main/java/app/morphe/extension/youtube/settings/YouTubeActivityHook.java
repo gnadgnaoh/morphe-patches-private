@@ -34,7 +34,6 @@ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragmen
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
-import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
  * Hooks {@link GoogleApiActivity} to inject a custom {@link YouTubePreferenceFragment}
@@ -63,7 +62,6 @@ public class YouTubeActivityHook extends BaseActivityHook {
      * Controller for managing search view components in the toolbar.
      */
     @SuppressLint("StaticFieldLeak")
-    public static YouTubeSearchViewController searchViewController;
 
     /**
      * Injection point.
@@ -138,28 +136,7 @@ public class YouTubeActivityHook extends BaseActivityHook {
      */
     @Override
     protected View.OnClickListener getNavigationClickListener(Activity activity) {
-        return view -> {
-            if (searchViewController != null && searchViewController.isSearchActive()) {
-                searchViewController.handleBackPress();
-            } else {
-                closeSettings(activity);
-            }
-        };
-    }
-
-    /**
-     * Adds search view components to the toolbar for {@link YouTubePreferenceFragment}.
-     *
-     * @param activity The activity hosting the toolbar.
-     * @param toolbar  The configured toolbar.
-     * @param fragment The PreferenceFragment associated with the activity.
-     */
-    @Override
-    protected void onPostToolbarSetup(Activity activity, Toolbar toolbar, PreferenceFragment fragment) {
-        if (fragment instanceof YouTubePreferenceFragment) {
-            searchViewController = YouTubeSearchViewController.addSearchViewComponents(
-                    activity, toolbar, (YouTubePreferenceFragment) fragment);
-        }
+        return view -> closeSettings(activity);
     }
 
     /**
@@ -221,9 +198,6 @@ public class YouTubeActivityHook extends BaseActivityHook {
      */
     @SuppressWarnings("unused")
     public static boolean handleBackPress(Activity activity) {
-        if (searchViewController != null && searchViewController.isSearchActive()) {
-            return searchViewController.handleBackPress();
-        }
         return AbstractPreferenceFragment.showRestartDialogIfNeeded(activity);
     }
 

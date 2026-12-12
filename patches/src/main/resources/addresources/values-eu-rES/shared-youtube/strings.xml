@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Berrabiarazi konfigurazioa amaitzeko</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Deskargak</string>
   <string name="morphe_download_mode_title">Deskarga modu</string>
   <string name="morphe_download_mode_entry_default">Lehenetsia</string>
   <string name="morphe_download_mode_entry_in_app">Deskargatu aplikazioan</string>
@@ -201,37 +199,10 @@ Gero desaktibatuz gero, UI akatsak saihesteko aplikazioaren datuak garbitzea gom
   <string name="morphe_app_refresh_rate_type_entry_2">Erreprodukzioa zutik</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Erregengatzea pantaila osoan</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Erreprodukzioa zutik eta pantaila osoan</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Letra-tipoa</string>
-  <string name="morphe_custom_font_type_entry_default">Lehenetsia</string>
-  <string name="morphe_custom_font_type_entry_system">Gailuaren sistemako letra-tipoa</string>
-  <string name="morphe_custom_font_file_title">Letra-tipo fitxategi pertsonalizatua</string>
-  <string name="morphe_custom_font_file_summary">Hautatu TTF edo OTF letra-tipo fitxategi bat</string>
-  <string name="morphe_custom_font_file_invalid">Hautatutako fitxategia ez da TTF edo OTF letra-tipo bat</string>
-  <string name="morphe_custom_font_failed_to_load">Letra pertsonalizatua ezin izan da kargatu eta desaktibatu da</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Tresna-barra</string>
   <string name="morphe_toolbar_screen_summary">Aukeratu zein osagai agertzen diren tresna-barran</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Edukia</string>
-  <string name="morphe_settings_group_playback_title">Erregengatzea</string>
   <string name="morphe_settings_group_integrations_title">Integrazioak</string>
-  <string name="morphe_settings_group_app_title">Aplikazioa</string>
-  <string name="morphe_comments_screen_title">Komentarioak</string>
-  <string name="morphe_feed_screen_title">Feed-a</string>
-  <string name="morphe_player_screen_title">Erreprodukzioa</string>
   <string name="morphe_video_screen_title">Bideoa</string>
-  <string name="morphe_general_title">Orokorra</string>
-  <string name="morphe_navigation_screen_title">Nabigazioa</string>
-  <string name="morphe_privacy_screen_title">Pribatutasuna &amp; estekak</string>
-  <string name="morphe_morphe_settings_screen_title">Konfigurazioa &amp; kopia</string>
-  <string name="morphe_video_quality_category_title">Kalitatea</string>
-  <string name="morphe_video_audio_category_title">Audikoa</string>
-  <string name="morphe_video_picture_category_title">Irudia</string>
-  <string name="morphe_miniplayer_screen_title">Miniplayer-a</string>
-  <string name="morphe_appearance_title">Itxura</string>
-  <string name="morphe_comments_screen_summary">Aukeratu zein osagai agertu behar diren iruzkinen atalean</string>
   <string name="morphe_do_not_show_again">Ez erakutsi berriz</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

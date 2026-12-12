@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Endurræstu til að ljúka uppsetningunni</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Niðurhal</string>
   <string name="morphe_download_mode_title">Niðurhalsstilling</string>
   <string name="morphe_download_mode_entry_default">Sjálfgefið</string>
   <string name="morphe_download_mode_entry_in_app">Niðurhal í forriti</string>
@@ -201,37 +199,10 @@ Verði þessu síðar slökkt er mælt með að hreinsa gögn forritsins til að
   <string name="morphe_app_refresh_rate_type_entry_2">Spilun í lóðréttri stöðu</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Spilun í fullskjá</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Spilun í lóðréttri stöðu og fullskjá</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Letur</string>
-  <string name="morphe_custom_font_type_entry_default">Sjálfgefið</string>
-  <string name="morphe_custom_font_type_entry_system">Kerfisletur tækisins</string>
-  <string name="morphe_custom_font_file_title">Sérsniðin leturskrá</string>
-  <string name="morphe_custom_font_file_summary">Veldu TTF- eða OTF-leturskrá</string>
-  <string name="morphe_custom_font_file_invalid">Valda skráin er ekki TTF- eða OTF-letur</string>
-  <string name="morphe_custom_font_failed_to_load">Ekki tókst að hlaða sérsniðna letrið og það er því óvirkt</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Tækjastika</string>
   <string name="morphe_toolbar_screen_summary">Veldu hvaða hlutar birtast á tækjastikunni</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Efni</string>
-  <string name="morphe_settings_group_playback_title">Endurtalning</string>
   <string name="morphe_settings_group_integrations_title">Samþættingar</string>
-  <string name="morphe_settings_group_app_title">Öpp</string>
-  <string name="morphe_comments_screen_title">Athugasemdir</string>
-  <string name="morphe_feed_screen_title">Straumur</string>
-  <string name="morphe_player_screen_title">Spilari</string>
   <string name="morphe_video_screen_title">Myndband</string>
-  <string name="morphe_general_title">Almennt</string>
-  <string name="morphe_navigation_screen_title">Leiðsögn</string>
-  <string name="morphe_privacy_screen_title">Persónuvernd &amp; tenglar</string>
-  <string name="morphe_morphe_settings_screen_title">Stillingar &amp; öryggisafrit</string>
-  <string name="morphe_video_quality_category_title">Gæði</string>
-  <string name="morphe_video_audio_category_title">Hljóð</string>
-  <string name="morphe_video_picture_category_title">Mynd</string>
-  <string name="morphe_miniplayer_screen_title">Smáspilari</string>
-  <string name="morphe_appearance_title">Útlit</string>
-  <string name="morphe_comments_screen_summary">Veldu hvaða hlutar birtast í athugasemdahlutanum</string>
   <string name="morphe_do_not_show_again">Ekki sýna aftur</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

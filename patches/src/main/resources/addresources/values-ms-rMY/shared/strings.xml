@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Simpan</string>
   <string name="morphe_settings_reset">Set semula</string>
   <string name="morphe_settings_reset_color">Set semula warna</string>
-  <string name="morphe_settings_color_invalid">Warna tidak sah</string>
   <string name="morphe_settings_restart_title">Mula semula diperlukan</string>
   <string name="morphe_settings_restart_dialog_message">Mulakan semula apl untuk perubahan ini berkuat kuasa</string>
   <string name="morphe_settings_restart">Mula semula</string>
   <string name="morphe_settings_navigate_up">Navigasi ke atas</string>
-  <string name="morphe_settings_search_hint">Cari tetapan</string>
-  <string name="morphe_settings_search_bar_hint">Carian %s</string>
-  <string name="morphe_settings_search_idle_description">Cari tetapan Morphe</string>
   <string name="morphe_settings_screen_info_title">Mengenai</string>
-  <string name="morphe_settings_search_no_results_title">Tiada keputusan ditemui untuk \'%s\'</string>
-  <string name="morphe_settings_search_no_results_summary">Cuba kata kunci lain</string>
-  <string name="morphe_settings_search_recent_searches">Carian terbaru</string>
-  <string name="morphe_settings_search_more_results">Lebih banyak keputusan</string>
-  <string name="morphe_settings_search_remove_message">Alih keluar daripada sejarah carian?</string>
-  <string name="morphe_settings_search_remove">Alih keluar daripada sejarah carian</string>
-  <string name="morphe_settings_search_clear_history">Kosongkan sejarah carian</string>
-  <string name="morphe_settings_search_clear_history_message">Adakah anda pasti ingin mengosongkan semua sejarah carian?</string>
-  <string name="morphe_settings_search_tips_title">Petua Carian</string>
-  <string name="morphe_settings_search_tips_summary">"• Ketik laluan untuk menavigasi ke sana
-• Tekan lama tetapan untuk menavigasi ke sana
-• Tekan Enter untuk menyimpan kueri carian ke sejarah
-• Carian mengabaikan huruf besar/kecil dan tanda baca
-• Tetapan induk muncul di atas tetapan anak yang dinyahaktifkan"</string>
-  <string name="morphe_settings_search_empty_history_title">Sejarah carian adalah kosong</string>
-  <string name="morphe_settings_search_empty_history_summary">Untuk menyimpan sejarah carian, taip kueri carian dan tekan Enter</string>
-  <string name="morphe_settings_search_history_title">Tunjukkan sejarah carian tetapan</string>
-  <string name="morphe_settings_search_bar_title">Tunjukkan bar carian dalam tetapan</string>
-  <string name="morphe_settings_search_bar_summary">Skrin Tetapan memaparkan bar carian dengan butang Bahasa dan Mengenai, menggantikan nama tetapan dan butang carian</string>
   <string name="morphe_settings_name_title">Nama tetapan Morphe</string>
   <string name="morphe_settings_name_default_item">Lalai</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Tersuai</string>
   <string name="morphe_settings_name_custom_item_hint">Masukkan nama</string>
   <string name="morphe_settings_name_empty_warning">Nama tidak boleh kosong</string>
-  <string name="morphe_settings_new_indicator_days_title">Serlahkan tetapan baharu</string>
-  <string name="morphe_settings_new_indicator_days_summary">Bilangan hari titik dipaparkan bersebelahan tetapan dan pilihan yang ditambah oleh kemas kini</string>
-  <string name="morphe_settings_new_indicator_days_off">Matikan</string>
   <string name="morphe_show_menu_icons_title">Tunjukkan ikon tetapan Morphe</string>
   <string name="morphe_settings_menu_copy_path">Disalin: %s</string>
-  <string name="morphe_language_title">Bahasa Morphe</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
   <string name="morphe_settings_import_file">Import daripada fail</string>
   <string name="morphe_settings_import_file_success">Tetapan telah diimport dengan jayanya, ketik Simpan untuk apply</string>
@@ -80,44 +53,6 @@ Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang 
   <string name="morphe_settings_copy_without_large">Salin tanpa yang terbesar</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Tetapan disalin, tidak termasuk: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Tampalan</string>
-  <string name="morphe_settings_about_version">Versi</string>
-  <string name="morphe_settings_about_prerelease">Pra-siaran</string>
-  <string name="morphe_settings_about_update_available">Kemas kini tersedia: %s</string>
-  <string name="morphe_settings_about_update_hint">Untuk mengemas kini tampalan anda, gunakan Morphe untuk menampal semula aplikasi ini</string>
-  <string name="morphe_settings_about_links_header">Pautan rasmi</string>
-  <string name="morphe_settings_about_links_website">Laman web</string>
-  <string name="morphe_settings_about_links_donate">Derma</string>
-  <string name="morphe_settings_about_links_translations">Terjemahan</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Kemas kini</string>
-  <string name="morphe_settings_about_contributors">Penyumbang</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Sepanjang masa</string>
-  <string name="morphe_settings_about_contributors_6_months">6 bulan</string>
-  <string name="morphe_settings_about_contributors_3_months">3 bulan</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Tempoh masa</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s pengguna</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s komit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s komit</string>
-  <string name="morphe_settings_about_contributor_profile">Profil GitHub</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Penyokong</string>
-  <string name="morphe_settings_about_supporters_summary">Penyokong di Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Jadi penyokong</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Dan %s lagi</string>
-  <string name="morphe_settings_about_people_unavailable">Tidak dapat memuatkan senarai</string>
-  <string name="morphe_settings_about_contributors_current">Pembangunan semasa</string>
-  <string name="morphe_settings_about_contributors_prior">Pembangunan terdahulu</string>
-  <string name="morphe_settings_about_links_morphe">Pembangunan aktif</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Notis lesen</string>
   <string name="morphe_debug_export_logs_title">Bawa keluar log debug</string>
   <string name="morphe_debug_export_logs_success">Log debug berjaya dibawa keluar</string>
   <string name="morphe_debug_export_logs_failed">Gagal untuk mengeksport log debug</string>
@@ -165,9 +100,6 @@ Jika pengoptimuman bateri tidak diubah, anda mungkin mengalami:
   <string name="morphe_gms_core_remote_auth_title">Log masuk ke aplikasi Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Membenarkan log masuk ke aplikasi Google lain melalui MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">Memerlukan kemas kini kepada MicroG-RE terbaharu</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Buka helaian kongsi sistem</string>
-  <string name="morphe_open_system_share_sheet_summary">Membuka helaian kongsi sistem dan bukannya helaian dalam aplikasi apabila berkongsi kandungan</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Pengendalian pautan aplikasi</string>
   <string name="morphe_link_handling_summary">Konfigurasikan pautan untuk dibuka dalam aplikasi ini</string>
@@ -176,29 +108,9 @@ Jika pengoptimuman bateri tidak diubah, anda mungkin mengalami:
   <string name="morphe_link_handling_step2_title">Langkah 2: Dayakan pautan aplikasi yang telah ditampal</string>
   <string name="morphe_link_handling_step2_message">Buka tetapan aplikasi yang telah ditampal dan dayakan semua pautan domain</string>
   <string name="morphe_link_handling_open">Buka tetapan</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Tunjukkan pemberitahuan dalam aplikasi untuk mengemas kini tampalan</string>
-  <string name="morphe_patches_update_notice_entry_off">Matikan</string>
-  <string name="morphe_patches_update_notice_entry_stable">Keluaran stabil</string>
-  <string name="morphe_patches_update_notice_entry_dev">Keluaran stabil dan dev</string>
-  <string name="morphe_patches_update_notice_dialog_title">Tampalan baharu tersedia</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (semasa: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Ciri baharu</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Pembetulan pepijat</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Perubahan lain</string>
-  <string name="morphe_patches_update_notice_dialog_more">…dan %s lagi</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Keluarkan</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Mengenai</string>
-  <string name="morphe_ads_screen_title">Iklan</string>
   <string name="morphe_misc_screen_title">Lain-lain</string>
   <string name="morphe_settings_clear">Kosongkan</string>
-  <string name="morphe_settings_close">Tutup</string>
   <string name="morphe_settings_continue">Teruskan</string>
   <string name="morphe_settings_copy">Salin</string>
   <string name="morphe_settings_update">Kemas kini</string>
-  <string name="morphe_settings_ai_search_type_title">Carian AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Carian Bukan AI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

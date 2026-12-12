@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Letras</string>
   <string name="morphe_advanced_screen_title">Avançado</string>
   <string name="morphe_music_hide_repeat_button_title">Ocultar botão Repetir</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Lembrar estado de repetição</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Alterar o estilo, os botões e os gestos do miniplayer</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Mostra a música que você está ouvindo no status do seu perfil de usuário do Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Aumento máximo</string>
   <string name="morphe_music_smart_loudness_auto_limit">Reduzir distorção automaticamente</string>

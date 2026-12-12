@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Genstart for at færdiggøre opsætningen</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Downloads</string>
   <string name="morphe_download_mode_title">Downloadtilstand</string>
   <string name="morphe_download_mode_entry_default">Standard</string>
   <string name="morphe_download_mode_entry_in_app">Download i app</string>
@@ -201,37 +199,10 @@ Hvis det senere slås fra, anbefales det at rydde app-data for at forhindre UI-f
   <string name="morphe_app_refresh_rate_type_entry_2">Portrætafspilning</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Fuldskærmsafspilning</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Portræt- og fuldskærmsafspilning</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Skrifttype</string>
-  <string name="morphe_custom_font_type_entry_default">Standard</string>
-  <string name="morphe_custom_font_type_entry_system">Enhedens systemskrifttype</string>
-  <string name="morphe_custom_font_file_title">Brugerdefineret skrifttypefil</string>
-  <string name="morphe_custom_font_file_summary">Vælg en TTF- eller OTF-skrifttypefil</string>
-  <string name="morphe_custom_font_file_invalid">Den valgte fil er ikke en TTF- eller OTF-skrifttype</string>
-  <string name="morphe_custom_font_failed_to_load">Den brugerdefinerede skrifttype kunne ikke indlæses og er slået fra</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Værktøjslinje</string>
   <string name="morphe_toolbar_screen_summary">Vælg hvilke komponenter der vises i værktøjslinjen</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Indhold</string>
-  <string name="morphe_settings_group_playback_title">Afspilning</string>
   <string name="morphe_settings_group_integrations_title">Integrationer</string>
-  <string name="morphe_settings_group_app_title">App</string>
-  <string name="morphe_comments_screen_title">Kommentarer</string>
-  <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_player_screen_title">Afspiller</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Generelt</string>
-  <string name="morphe_navigation_screen_title">Navigation</string>
-  <string name="morphe_privacy_screen_title">Privatliv &amp; links</string>
-  <string name="morphe_morphe_settings_screen_title">Indstillinger &amp; backup</string>
-  <string name="morphe_video_quality_category_title">Kvalitet</string>
-  <string name="morphe_video_audio_category_title">Lyd</string>
-  <string name="morphe_video_picture_category_title">Billede</string>
-  <string name="morphe_miniplayer_screen_title">Mini-afspiller</string>
-  <string name="morphe_appearance_title">Udseende</string>
-  <string name="morphe_comments_screen_summary">Vælg hvilke komponenter der vises i kommentarsektionen</string>
   <string name="morphe_do_not_show_again">Vis ikke igen</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

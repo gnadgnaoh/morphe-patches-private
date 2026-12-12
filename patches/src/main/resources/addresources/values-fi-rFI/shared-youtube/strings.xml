@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Käynnistä uudelleen asennuksen viimeistelemiseksi</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Lataukset</string>
   <string name="morphe_download_mode_title">Lataustila</string>
   <string name="morphe_download_mode_entry_default">Oletus</string>
   <string name="morphe_download_mode_entry_in_app">Sovelluksen sisäinen lataus</string>
@@ -201,37 +199,10 @@ Jos myöhemmin poistetaan käytöstä, on suositeltavaa tyhjentää sovelluksen 
   <string name="morphe_app_refresh_rate_type_entry_2">Toisto pystyasennossa</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Toisto koko näytössä</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Toisto pystyasennossa ja koko näytössä</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Fontti</string>
-  <string name="morphe_custom_font_type_entry_default">Oletus</string>
-  <string name="morphe_custom_font_type_entry_system">Laitteen järjestelmäfontti</string>
-  <string name="morphe_custom_font_file_title">Mukautettu fonttitiedosto</string>
-  <string name="morphe_custom_font_file_summary">Valitse TTF- tai OTF-fonttitiedosto</string>
-  <string name="morphe_custom_font_file_invalid">Valittu tiedosto ei ole TTF- eikä OTF-fontti</string>
-  <string name="morphe_custom_font_failed_to_load">Mukautettua fonttia ei voitu ladata, ja se on poistettu käytöstä</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Työkalupalkki</string>
   <string name="morphe_toolbar_screen_summary">Valitse, mitkä komponentit näkyvät työkalupalkissa</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Sisältö</string>
-  <string name="morphe_settings_group_playback_title">Toisto</string>
   <string name="morphe_settings_group_integrations_title">Integraatiot</string>
-  <string name="morphe_settings_group_app_title">Sovellus</string>
-  <string name="morphe_comments_screen_title">Kommentit</string>
-  <string name="morphe_feed_screen_title">Syöte</string>
-  <string name="morphe_player_screen_title">Soitin</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Yleiset</string>
-  <string name="morphe_navigation_screen_title">Navigointi</string>
-  <string name="morphe_privacy_screen_title">Tietosuoja &amp; linkit</string>
-  <string name="morphe_morphe_settings_screen_title">Asetukset &amp; varmuuskopiointi</string>
-  <string name="morphe_video_quality_category_title">Laatu</string>
-  <string name="morphe_video_audio_category_title">Ääni</string>
-  <string name="morphe_video_picture_category_title">Kuva</string>
-  <string name="morphe_miniplayer_screen_title">Minisoitin</string>
-  <string name="morphe_appearance_title">Ulkoasu</string>
-  <string name="morphe_comments_screen_summary">Valitse, mitkä komponentit näkyvät kommenttiosiossa</string>
   <string name="morphe_do_not_show_again">Älä näytä uudelleen</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

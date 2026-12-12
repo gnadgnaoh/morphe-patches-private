@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">አስቀምጥ</string>
   <string name="morphe_settings_reset">ዳግም አስጀምር</string>
   <string name="morphe_settings_reset_color">ቀለሙን ዳግም አስጀምር</string>
-  <string name="morphe_settings_color_invalid">ልክ ያልሆነ ቀለም</string>
   <string name="morphe_settings_restart_title">እንደገና ማስጀመር ያስፈልጋል</string>
   <string name="morphe_settings_restart_dialog_message">ይህ ለውጥ ተፈጻሚ እንዲሆን መተግበሪያውን እንደገና ያስጀምሩ</string>
   <string name="morphe_settings_restart">እንደገና አስጀምር</string>
   <string name="morphe_settings_navigate_up">ወደ ላይ ተመለስ</string>
-  <string name="morphe_settings_search_hint">ቅንብሮችን ፈልግ</string>
-  <string name="morphe_settings_search_bar_hint">%s ፈልግ</string>
-  <string name="morphe_settings_search_idle_description">የMorphe ቅንብሮችን ፈልግ</string>
   <string name="morphe_settings_screen_info_title">ስለ እኛ</string>
-  <string name="morphe_settings_search_no_results_title">ለ \'%s\' ምንም ውጤት አልተገኘም</string>
-  <string name="morphe_settings_search_no_results_summary">ሌላ ቁልፍ ቃል ይሞክሩ</string>
-  <string name="morphe_settings_search_recent_searches">የቅርብ ጊዜ ፍለጋዎች</string>
-  <string name="morphe_settings_search_more_results">ተጨማሪ ውጤቶች</string>
-  <string name="morphe_settings_search_remove_message">ከፍለጋ ታሪክ ይወገድ?</string>
-  <string name="morphe_settings_search_remove">ከፍለጋ ታሪክ ውስጥ አስወግድ</string>
-  <string name="morphe_settings_search_clear_history">የፍለጋ ታሪክን አጽዳ</string>
-  <string name="morphe_settings_search_clear_history_message">ሁሉንም የፍለጋ ታሪኮች ማጽዳት እንደሚፈልጉ እርግጠኛ ነዎት?</string>
-  <string name="morphe_settings_search_tips_title">የፍለጋ ምክሮች</string>
-  <string name="morphe_settings_search_tips_summary">"• ወደ ቦታው ለመሄድ የፍለጋ መንገዱን ይጫኑ
-• ወደ ቅንብሩ ለመሄድ ቅንብሩን ተጭነው ይያዙ
-• የፍለጋ ጥያቄውን በታሪክ ውስጥ ለመመዝገብ Enterን ይጫኑ
-• ፍለጋው የፊደላትን ትልቅ እና ትንሽነት እንዲሁም ሥርዓተ ነጥቦችን ግምት ውስጥ አያስገባም
-• ዋና ዋና ቅንብሮች ከተጠፉ ንዑስ ቅንብሮች በላይ ይታያሉ"</string>
-  <string name="morphe_settings_search_empty_history_title">የፍለጋ ታሪክ ባዶ ነው</string>
-  <string name="morphe_settings_search_empty_history_summary">የፍለጋ ታሪክን ለማስቀመጥ፣ የፍለጋ ቃላትን ይጻፉ እና Enterን ይጫኑ</string>
-  <string name="morphe_settings_search_history_title">የቅንብሮች ፍለጋ ታሪክን አሳይ</string>
-  <string name="morphe_settings_search_bar_title">የፍለጋ አሞሌን በቅንብሮች ውስጥ አሳይ</string>
-  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮች ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎችን የያዘ የፍለጋ አሞላል ያሳያል</string>
   <string name="morphe_settings_name_title">የMorphe ቅንብሮች ስም</string>
   <string name="morphe_settings_name_default_item">መደበኛ</string>
   <string name="morphe_settings_name_entry_2">ተጨማሪዎች</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">ብጁ</string>
   <string name="morphe_settings_name_custom_item_hint">ስም ያስገቡ</string>
   <string name="morphe_settings_name_empty_warning">ስም ባዶ ሊሆን አይችልም</string>
-  <string name="morphe_settings_new_indicator_days_title">አዳዲስ ቅንብሮችን አጉል አድርጎ አሳይ</string>
-  <string name="morphe_settings_new_indicator_days_summary">በማሻሻያ የተጨመሩ ቅንብሮች እና አማራጮች አጠገብ ነጥብ የሚታይባቸው ቀናት ብዛት</string>
-  <string name="morphe_settings_new_indicator_days_off">ጠፍቷል</string>
   <string name="morphe_show_menu_icons_title">የMorphe የቅንብር አዶዎችን አሳይ</string>
   <string name="morphe_settings_menu_copy_path">ተቀድቷል: %s</string>
-  <string name="morphe_language_title">የMorphe ቋንቋ</string>
   <string name="morphe_pref_import_export_title">አስገባ / ላክ</string>
   <string name="morphe_settings_import_file">ከፋይል ወደ ውስጥ አስገባ</string>
   <string name="morphe_settings_import_file_success">ቅንብሮች በተሳካ ሁኔታ ወደ ውስጥ ገብተዋል፣ ለመተግበር \'አስቀምጥ\' የሚለውን ይጫኑ</string>
@@ -80,44 +53,6 @@
   <string name="morphe_settings_copy_without_large">ትልቁን ትቶ ቅዳ</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት ስል በይፋ አልተካተቱም፡ %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">ፓቾች</string>
-  <string name="morphe_settings_about_version">ትዕይንት</string>
-  <string name="morphe_settings_about_prerelease">ቅድመ-ልቀት</string>
-  <string name="morphe_settings_about_update_available">ማዘመኛ ይገኛል: %s</string>
-  <string name="morphe_settings_about_update_hint">ፓቾችዎን ለማዘመን፣ ይህንን መተግበሪያ እንደገና ለመፓች Morpheን ይጠቀሙ</string>
-  <string name="morphe_settings_about_links_header">ይፋዊ ሊንኮች</string>
-  <string name="morphe_settings_about_links_website">ድረ-ገጽ</string>
-  <string name="morphe_settings_about_links_donate">ልገሳ ያድርጉ</string>
-  <string name="morphe_settings_about_links_translations">ትርጉሞች</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">ወቅታዊ ነው</string>
-  <string name="morphe_settings_about_contributors">አስተዋጽኦ አድራጊዎች</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">ሁልጊዜ</string>
-  <string name="morphe_settings_about_contributors_6_months">6 ወራት</string>
-  <string name="morphe_settings_about_contributors_3_months">3 ወራት</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">የጊዜ ገደብ</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s ተጠቃሚዎች</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s ኮሚት</string>
-  <string name="morphe_settings_about_contributor_commits">+%s ኮሚቶች</string>
-  <string name="morphe_settings_about_contributor_profile">የGitHub ፕሮፋይል</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">ደጋፊዎች</string>
-  <string name="morphe_settings_about_supporters_summary">በ Open Collective ላይ ደጋፊዎች</string>
-  <string name="morphe_settings_about_supporters_become">ደጋፊ ይሁኑ</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">እና %s ተጨማሪ</string>
-  <string name="morphe_settings_about_people_unavailable">ዝርዝሩን መጫን አልተቻለም</string>
-  <string name="morphe_settings_about_contributors_current">የአሁኑ ልማት</string>
-  <string name="morphe_settings_about_contributors_prior">የቀድሞ ልማት</string>
-  <string name="morphe_settings_about_links_morphe">ንቁ ልማት</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">የላይሰንስ ማሳሰቢያዎች</string>
   <string name="morphe_debug_export_logs_title">የዲባግ ሎጎችን ላክ</string>
   <string name="morphe_debug_export_logs_success">የዲባግ ሎጎች በተሳካ ሁኔታ ወደ ውጭ ተላኩ</string>
   <string name="morphe_debug_export_logs_failed">የዲባግ ሎጎችን ወደ ውጭ ለመላክ አልተቻለም</string>
@@ -165,9 +100,6 @@
   <string name="morphe_gms_core_remote_auth_title">ወደ Google መተግበሪያዎች ይግቡ</string>
   <string name="morphe_gms_core_remote_auth_summary">በMicroG በኩል ወደ ሌሎች የGoogle መተግበሪያዎች ለመግባት ያስችላል</string>
   <string name="morphe_gms_core_remote_auth_not_available">ወደ አዲሱ MicroG-RE ማዘመን ያስፈልጋል</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">የስርዓቱን የမျှራ ሉህ ክፈት</string>
-  <string name="morphe_open_system_share_sheet_summary">ይዘቶችን ሲያጋሩ ከመተግበሪያው ውስጠኛ ማጋሪያ ይልቅ በምትኩ የሲስተም ማጋሪያ ገጹን ይከፍታል</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">የመተግበሪያ ሊንክ አያያዝ</string>
   <string name="morphe_link_handling_summary">ሊንኮች በዚህ መተግበሪያ ውስጥ እንዲከፈቱ ያዋቅሩ</string>
@@ -176,29 +108,9 @@
   <string name="morphe_link_handling_step2_title">ደረጃ 2፡ የተስተካከሉ የመተግበሪያ ሊንኮችን አግብር</string>
   <string name="morphe_link_handling_step2_message">የተስተካከለውን መተግበሪያ ቅንብሮች ይክፈቱ እና ሁሉንም የዶሜይን ሊንኮች አግብሩ</string>
   <string name="morphe_link_handling_open">ቅንብሮችን ክፈት</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">ለፓች ማሻሻያዎች በ应用程序 ውስጥ ማሳወቂያ አሳይ</string>
-  <string name="morphe_patches_update_notice_entry_off">ጠፍቷል</string>
-  <string name="morphe_patches_update_notice_entry_stable">የተረጋጉ ስሪቶች</string>
-  <string name="morphe_patches_update_notice_entry_dev">የተረጋጉ እና የልማት ስሪቶች</string>
-  <string name="morphe_patches_update_notice_dialog_title">አዳዲስ ፓቾች ይገኛሉ</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe ፓቾች &lt;b&gt;%1$s&lt;/b&gt; (አሁን ያለው: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ አዳዲስ ባህሪያት</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 የባግ ጥገናዎች</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 ሌሎች ለውጦች</string>
-  <string name="morphe_patches_update_notice_dialog_more">…እና %s ተጨማሪ</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">ዝጋ</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">ስለ Morphe</string>
-  <string name="morphe_ads_screen_title">ማስታወቂያዎች</string>
   <string name="morphe_misc_screen_title">ልዩ ልዩ</string>
   <string name="morphe_settings_clear">አጽዳ</string>
-  <string name="morphe_settings_close">ዝጋ</string>
   <string name="morphe_settings_continue">ቀጥል</string>
   <string name="morphe_settings_copy">ቅዳ</string>
   <string name="morphe_settings_update">አዘምን</string>
-  <string name="morphe_settings_ai_search_type_title">የAI ፍለጋ</string>
-  <string name="morphe_settings_ai_search_type_entry_none">AI ያልሆነ ፍለጋ</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

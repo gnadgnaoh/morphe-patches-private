@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Тэксты песень</string>
   <string name="morphe_advanced_screen_title">Пашыраныя</string>
   <string name="morphe_music_hide_repeat_button_title">Схаваць кнопку \"Паўтор\"</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Запамятаць стан паўтору</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Змяніце стыль, кнопкі і жэсты мініплэера</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Паказвае песню, якую вы слухаеце, у статусе вашага профілю карыстальніка Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Максимальна ўзмацняльнiк</string>
   <string name="morphe_music_smart_loudness_auto_limit">Зменшваць іскажэнні аўтаматычна</string>

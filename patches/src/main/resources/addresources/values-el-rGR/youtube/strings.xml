@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Εμφανίζει το βίντεο που παρακολουθείτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Ενεργοποίηση προσαρμοσμένου δείκτη γραμμής προόδου</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Αντικατάσταση του δείκτη της γραμμής προόδου με μια προσαρμοσμένη εικόνα ή ένα κινούμενο GIF</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Εικόνα δείκτη</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Επιλέξτε μια εικόνα ή ένα κινούμενο GIF από την αποθήκη της συσκευής</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Το επιλεγμένο αρχείο δεν είναι υποστηριζόμενη εικόνα</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Η προσαρμοσμένη εικόνα του δείκτη της γραμμής προόδου δεν βρέθηκε</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Μέγεθος δείκτη</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Προσαρμογή στη γραμμή προόδου</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Πρωτότυπο μέγεθος</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Σειρά κουμπιών γραμμής εργαλείων</string>
   <string name="morphe_toolbar_buttons_order_summary">Σύρετε τα κουμπιά για να αλλάξετε τη σειρά τους στη γραμμή εργαλείων</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Υπότιτλοι</string>
   <string name="morphe_captions_advanced_title">Προχωρημένα</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Απόκρυψη γραμμής γρήγορης ενέργειας</string>
-  <string name="morphe_hide_snackbar_ai_hint">Η μικρή γραμμή μηνύματος που εμφανίζεται στο κάτω μέρος, όπως το \"Αποθηκεύτηκε στα Παρακολουθήστε αργότερα\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Εάν αλλάξατε πρόσφατα τα στοιχεία σύνδεσης του λογαριασμού σας, απεγκαταστήστε και εγκαταστήστε ξανά το MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Εμφάνιση μηνυμάτων στο snackbar του YouTube</string>
-  <string name="morphe_native_snackbar_summary">Τα μηνύματα του Morphe, όπως η επιβεβαίωση ενός κουμπιού αναπαραγωγής, εμφανίζονται στο snackbar του YouTube αντί για παράθυρο διαλόγου</string>
   <string name="morphe_restore_old_settings_menus_title">Επαναφορά του παλιού μενού ρυθμίσεων YouTube</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Γραμμή προόδου</string>
-  <string name="morphe_seekbar_screen_summary">Προσαρμόστε την εμφάνιση και τη συμπεριφορά της γραμμής προόδου του βίντεο</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Έλεγχος με σάρωση οθόνης</string>
-  <string name="morphe_swipe_controls_screen_summary">Σύρετε στον αναπαραγωγέα βίντεο για να αλλάξετε τη φωτεινότητα, την ένταση του ήχου και την ταχύτητα ή για να μεταβείτε σε άλλο σημείο</string>
-  <string name="morphe_gestures_screen_title">Χειρονομίες</string>
-  <string name="morphe_video_speed_category_title">Ταχύτητα αναπαραγωγής</string>
-  <string name="morphe_player_fullscreen_category_title">Πλήρης οθόνη</string>
-  <string name="morphe_player_autoplay_category_title">Αυτόματη αναπαραγωγή και επανάληψη</string>
-  <string name="morphe_player_background_category_title">Αναπαραγωγή στο υπόβαθρο</string>
-  <string name="morphe_player_end_screen_category_title">Τελική οθόνη</string>
-  <string name="morphe_player_components_category_title">Συστατικά προγράμματος αναπαραγωγής</string>
-  <string name="morphe_feed_thumbnails_category_title">Μικρογραφίες</string>
-  <string name="morphe_feed_video_menu_category_title">Μενού βίντεο</string>
-  <string name="morphe_feed_posts_category_title">Αναρτήσεις</string>
-  <string name="morphe_feed_playlists_category_title">Λίστες αναπαραγωγής</string>
-  <string name="morphe_shorts_player_screen_title">Οθόνη αναπαραγωγής Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στον προβολέα Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Επαναφορά παλιάς συμπεριφοράς λεζάντων</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Επαναφορά παλιάς αποθήκευσης σε λίστα αναπαραγωγής</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">Διαβάστε τις λεζάντες του βίντεο δυνατά χρησιμοποιώντας το text-to-speech της συσκευής, συγχρονισμένα με την αναπαραγωγή</string>
   <string name="morphe_vot_enabled_summary">Εμφανίζει ένα επικαλυπτόμενο κουμπί στο πρόγραμμα αναπαραγωγής βίντεο. Πατήστε για εναλλαγή μετάφρασης, πατήστε παρατεταμένα για γρήγορες ρυθμίσεις</string>
   <string name="morphe_vot_tts_voice_type">Φωνή</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

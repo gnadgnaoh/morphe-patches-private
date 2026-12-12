@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Mulai ulang untuk menyelesaikan penyiapan</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Unduhan</string>
   <string name="morphe_download_mode_title">Mode unduh</string>
   <string name="morphe_download_mode_entry_default">Bawaan</string>
   <string name="morphe_download_mode_entry_in_app">Unduh dalam aplikasi</string>
@@ -201,37 +199,10 @@ Jika kemudian dimatikan, disarankan untuk menghapus data aplikasi untuk mencegah
   <string name="morphe_app_refresh_rate_type_entry_2">Pemutaran potret</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Pemutaran layar penuh</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Pemutaran potret dan layar penuh</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Jenis huruf</string>
-  <string name="morphe_custom_font_type_entry_default">Bawaan</string>
-  <string name="morphe_custom_font_type_entry_system">Font sistem perangkat</string>
-  <string name="morphe_custom_font_file_title">File font kustom</string>
-  <string name="morphe_custom_font_file_summary">Pilih file font TTF atau OTF</string>
-  <string name="morphe_custom_font_file_invalid">File yang dipilih bukan font TTF atau OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Font kustom tidak dapat dimuat dan dinonaktifkan</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Bilah alat</string>
   <string name="morphe_toolbar_screen_summary">Pilih komponen mana yang akan ditampilkan di toolbar</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Konten</string>
-  <string name="morphe_settings_group_playback_title">Pemutaran</string>
   <string name="morphe_settings_group_integrations_title">Integrasi</string>
-  <string name="morphe_settings_group_app_title">Aplikasi</string>
-  <string name="morphe_comments_screen_title">Komentar</string>
-  <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_player_screen_title">Pemutar</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Umum</string>
-  <string name="morphe_navigation_screen_title">Navigasi</string>
-  <string name="morphe_privacy_screen_title">Privasi &amp; tautan</string>
-  <string name="morphe_morphe_settings_screen_title">Setelan &amp; cadangan</string>
-  <string name="morphe_video_quality_category_title">Kualitas</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Gambar</string>
-  <string name="morphe_miniplayer_screen_title">Pemutar mini</string>
-  <string name="morphe_appearance_title">Tampilan</string>
-  <string name="morphe_comments_screen_summary">Pilih komponen mana yang akan ditampilkan di bagian komentar</string>
   <string name="morphe_do_not_show_again">Jangan tampilkan lagi</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

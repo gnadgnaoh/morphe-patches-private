@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">গীতৰ কথা</string>
   <string name="morphe_advanced_screen_title">উন্নত</string>
   <string name="morphe_music_hide_repeat_button_title">ৰিপিট বুটামটো লুকুৱাওক</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">ৰিপিট অৱস্থাটো মনত ৰাখক</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">মিনিপ্লেয়াৰৰ শৈলী, বুটাম আৰু জেচ্চাৰবোৰ সলনি কৰক</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">আপুনি যিটো গান শুনিছে সেয়া আপোনাৰ Discord ইউজাৰ প্ৰফাইল ষ্টেটাছত দেখুৱাব</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">সৰ্বোচ্চ বুষ্ট</string>
   <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাৱে বিকৃতি হ্ৰাস কৰক</string>

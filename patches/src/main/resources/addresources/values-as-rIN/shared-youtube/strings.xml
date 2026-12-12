@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">ছেটআপ সম্পূৰ্ণ কৰিবলৈ পুনৰ আৰম্ভ কৰক</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">ডাউনলোডসমূহ</string>
   <string name="morphe_download_mode_title">ডাউনলোড মোড</string>
   <string name="morphe_download_mode_entry_default">ডিফল্ট</string>
   <string name="morphe_download_mode_entry_in_app">ইন-এপ ডাউনলোড</string>
@@ -201,37 +199,10 @@ PotHelper ডাউনলোড কৰিবলৈ ইয়াত টিপক"</s
   <string name="morphe_app_refresh_rate_type_entry_2">প্লেবেক পৰ্ট্ৰেইট</string>
   <string name="morphe_app_refresh_rate_type_entry_3">প্লেবেক ফুলস্ক্ৰীন</string>
   <string name="morphe_app_refresh_rate_type_entry_4">প্লেবেক পৰ্ট্ৰেইট আৰু ফুলস্ক্ৰীন</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">ফণ্ট</string>
-  <string name="morphe_custom_font_type_entry_default">ডিফল্ট</string>
-  <string name="morphe_custom_font_type_entry_system">ডিভাইচ চিস্টেম ফণ্ট</string>
-  <string name="morphe_custom_font_file_title">কাষ্টম ফণ্ট ফাইল</string>
-  <string name="morphe_custom_font_file_summary">এটা TTF বা OTF ফণ্ট ফাইল বাছনি কৰক</string>
-  <string name="morphe_custom_font_file_invalid">পছন্দ কৰা ফাইলটো TTF বা OTF ফন্ট নহয়</string>
-  <string name="morphe_custom_font_failed_to_load">কাষ্টম ফন্টটো লোড কৰিব পৰা নগ’ল আৰু ই বন্ধ হৈ আছে</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">টুলবাৰ</string>
   <string name="morphe_toolbar_screen_summary">টুলবাৰত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">বিষয়বস্তু</string>
-  <string name="morphe_settings_group_playback_title">প্লেবে এক্স</string>
   <string name="morphe_settings_group_integrations_title">সংীকৰণ</string>
-  <string name="morphe_settings_group_app_title">এপ</string>
-  <string name="morphe_comments_screen_title">মন্তব্যসমূহ</string>
-  <string name="morphe_feed_screen_title">ফীড</string>
-  <string name="morphe_player_screen_title">প্লেয়াৰ</string>
   <string name="morphe_video_screen_title">ভিডিঅ’</string>
-  <string name="morphe_general_title">সাধাৰণ</string>
-  <string name="morphe_navigation_screen_title">নেভিগেচন</string>
-  <string name="morphe_privacy_screen_title">গোপনীয়তা আৰু লিংকসমূহ</string>
-  <string name="morphe_morphe_settings_screen_title">ছেটিংছ আৰু বেকআপ</string>
-  <string name="morphe_video_quality_category_title">গুণমান</string>
-  <string name="morphe_video_audio_category_title">অডিও</string>
-  <string name="morphe_video_picture_category_title">চিত্ৰ</string>
-  <string name="morphe_miniplayer_screen_title">মিনিপ্লেয়াৰ</string>
-  <string name="morphe_appearance_title">ৰূপ</string>
-  <string name="morphe_comments_screen_summary">মন্তব্য অংশত কোনবোৰ উপাদান দেখা যাব বাছনি কৰক</string>
   <string name="morphe_do_not_show_again">পুনৰ দেখুৱাব নালাগে</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

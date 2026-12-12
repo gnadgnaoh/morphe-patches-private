@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">설정을 완료하려면 다시 시작하세요</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">다운로드</string>
   <string name="morphe_download_mode_title">오프라인 저장 모드</string>
   <string name="morphe_download_mode_entry_default">기본값</string>
   <string name="morphe_download_mode_entry_in_app">내부 다운로드</string>
@@ -201,37 +199,10 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_app_refresh_rate_type_entry_2">세로 모드 재생</string>
   <string name="morphe_app_refresh_rate_type_entry_3">전체 화면 재생</string>
   <string name="morphe_app_refresh_rate_type_entry_4">세로 모드 및 전체 화면 재생</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">글꼴</string>
-  <string name="morphe_custom_font_type_entry_default">기본값</string>
-  <string name="morphe_custom_font_type_entry_system">기기 시스템 글꼴</string>
-  <string name="morphe_custom_font_file_title">사용자 정의 글꼴 파일</string>
-  <string name="morphe_custom_font_file_summary">TTF 또는 OTF 글꼴 파일을 선택할 수 있습니다</string>
-  <string name="morphe_custom_font_file_invalid">선택한 파일은 TTF 또는 OTF 글꼴이 아닙니다</string>
-  <string name="morphe_custom_font_failed_to_load">사용자 정의 글꼴을 불러올 수 없어 사용 중지되었습니다</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">툴바</string>
   <string name="morphe_toolbar_screen_summary">툴바에 표시할 구성 요소를 설정할 수 있습니다</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">콘텐츠</string>
-  <string name="morphe_settings_group_playback_title">재생</string>
   <string name="morphe_settings_group_integrations_title">연동</string>
-  <string name="morphe_settings_group_app_title">앱</string>
-  <string name="morphe_comments_screen_title">댓글</string>
-  <string name="morphe_feed_screen_title">피드</string>
-  <string name="morphe_player_screen_title">플레이어</string>
   <string name="morphe_video_screen_title">동영상</string>
-  <string name="morphe_general_title">일반</string>
-  <string name="morphe_navigation_screen_title">탐색</string>
-  <string name="morphe_privacy_screen_title">개인정보 보호 &amp; 링크</string>
-  <string name="morphe_morphe_settings_screen_title">설정 &amp; 백업</string>
-  <string name="morphe_video_quality_category_title">화질</string>
-  <string name="morphe_video_audio_category_title">오디오</string>
-  <string name="morphe_video_picture_category_title">화면</string>
-  <string name="morphe_miniplayer_screen_title">미니 플레이어</string>
-  <string name="morphe_appearance_title">디자인</string>
-  <string name="morphe_comments_screen_summary">댓글 섹션에 표시할 구성 요소를 설정할 수 있습니다</string>
   <string name="morphe_do_not_show_again">다시 보지 않기</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

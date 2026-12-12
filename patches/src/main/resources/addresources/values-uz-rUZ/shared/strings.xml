@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Saqlash</string>
   <string name="morphe_settings_reset">Tiklash</string>
   <string name="morphe_settings_reset_color">Rangni tiklash</string>
-  <string name="morphe_settings_color_invalid">Noto\'g\'ri rang</string>
   <string name="morphe_settings_restart_title">Qayta ishga tushirish talab qilinadi</string>
   <string name="morphe_settings_restart_dialog_message">Ushbu o\'zgarish kuchga kirishi uchun ilovani qayta ishga tushiring</string>
   <string name="morphe_settings_restart">Qayta ishga tushirish</string>
   <string name="morphe_settings_navigate_up">Yuqoriga qaytish</string>
-  <string name="morphe_settings_search_hint">Sozlamalarni qidirish</string>
-  <string name="morphe_settings_search_bar_hint">%s Qidiruv</string>
-  <string name="morphe_settings_search_idle_description">Morphe sozlamalarini qidirish</string>
   <string name="morphe_settings_screen_info_title">Biz haqimizda</string>
-  <string name="morphe_settings_search_no_results_title">\'%s\' uchun natijalar topilmadi</string>
-  <string name="morphe_settings_search_no_results_summary">Boshqa kalit so\'zni sinab ko\'ring</string>
-  <string name="morphe_settings_search_recent_searches">Yaqinda qidirilganlar</string>
-  <string name="morphe_settings_search_more_results">Yana ko\'proq natijalar</string>
-  <string name="morphe_settings_search_remove_message">Qidiruv tarixidan o\'chirilsinmi?</string>
-  <string name="morphe_settings_search_remove">Qidiruv tarixidan o\'chirish</string>
-  <string name="morphe_settings_search_clear_history">Qidiruv tarixini tozalash</string>
-  <string name="morphe_settings_search_clear_history_message">Barcha qidiruv tarixini tozalashga ishonasizmi?</string>
-  <string name="morphe_settings_search_tips_title">Qidiruv maslahatlari</string>
-  <string name="morphe_settings_search_tips_summary">"• Yo'lni bosish orqali unga o'tish
-• Sozlamani uzoq bosib ushlab unga o'tish
-• Qidiruv so'rovini tarixga saqlash uchun Enter tugmasini bosish
-• Qidiruvda katta-kichik harflar va tinish belgilari hisobga olinmaydi
-• Asosiy sozlamalar o'chirilgan yordamchi sozlamalardan yuqorida ko'rinadi"</string>
-  <string name="morphe_settings_search_empty_history_title">Qidiruv tarixi bo\'sh</string>
-  <string name="morphe_settings_search_empty_history_summary">Qidiruv tarixini saqlash uchun qidiruv so\'rovini yozing va Enter tugmasini bosing</string>
-  <string name="morphe_settings_search_history_title">Sozlamalar qidiruv tarixini ko\'rsatish</string>
-  <string name="morphe_settings_search_bar_title">Sozlamalarda qidiruv satrini ko\'rsatish</string>
-  <string name="morphe_settings_search_bar_summary">Sozlamalar ekrani sozlamalar nomi va qidiruv tugmasi o\'rniga Til va Haqida tugmalari bilan qidiruv satrini ko\'rsatmoqda</string>
   <string name="morphe_settings_name_title">Morphe sozlamalari nomi</string>
   <string name="morphe_settings_name_default_item">Standart</string>
   <string name="morphe_settings_name_entry_2">Qo\'shimchalar</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Maxsus</string>
   <string name="morphe_settings_name_custom_item_hint">Nom kiriting</string>
   <string name="morphe_settings_name_empty_warning">Nom bo\'sh bo\'lishi mumkin emas</string>
-  <string name="morphe_settings_new_indicator_days_title">Yangi sozlamalarni belgilash</string>
-  <string name="morphe_settings_new_indicator_days_summary">Yangilanish orqali qo\'shilgan sozlamalar va opsiyalar yonida nuqta ko\'rsatilish kunlari soni</string>
-  <string name="morphe_settings_new_indicator_days_off">O\'chiq</string>
   <string name="morphe_show_menu_icons_title">Morphe sozlamalari belgilarini ko\'rsatish</string>
   <string name="morphe_settings_menu_copy_path">Nusxalandi: %s</string>
-  <string name="morphe_language_title">Morphe tili</string>
   <string name="morphe_pref_import_export_title">Import / Eksport</string>
   <string name="morphe_settings_import_file">Fayldan import qilish</string>
   <string name="morphe_settings_import_file_success">Sozlamalar muvaffaqiyatli import qilindi, tatbiq qilish uchun Saqlashni bosing</string>
@@ -80,44 +53,6 @@ Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta so
   <string name="morphe_settings_copy_without_large">Eng kattalarisiz nusxalash</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Sozlamalar nusxalandi, quyidagilar mustasno: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Patchlar</string>
-  <string name="morphe_settings_about_version">Versiya</string>
-  <string name="morphe_settings_about_prerelease">Pre-reliz</string>
-  <string name="morphe_settings_about_update_available">Yangilanish mavjud: %s</string>
-  <string name="morphe_settings_about_update_hint">Patchlaringizni yangilash uchun Morphe yordamida ushbu ilovani qayta patchlang</string>
-  <string name="morphe_settings_about_links_header">Rasmiy havolalar</string>
-  <string name="morphe_settings_about_links_website">Veb-sayt</string>
-  <string name="morphe_settings_about_links_donate">Homiylik qilish</string>
-  <string name="morphe_settings_about_links_translations">Tarjimalar</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Oxirgi versiya</string>
-  <string name="morphe_settings_about_contributors">Hissa qo\'shganlar</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Barcha vaqtlar uchun</string>
-  <string name="morphe_settings_about_contributors_6_months">6 oy</string>
-  <string name="morphe_settings_about_contributors_3_months">3 oy</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Vaqt oralig\'i</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s foydalanuvchi</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commitlar</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub profili</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Homiylar</string>
-  <string name="morphe_settings_about_supporters_summary">Open Collective platformasidagi homiylar</string>
-  <string name="morphe_settings_about_supporters_become">Homiylikka qo\'shiling</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Va yana %s ta</string>
-  <string name="morphe_settings_about_people_unavailable">Ro\'yxatni yuklab bo\'lmadi</string>
-  <string name="morphe_settings_about_contributors_current">Joriy ishlab chiqish</string>
-  <string name="morphe_settings_about_contributors_prior">Avvalgi ishlab chiqish</string>
-  <string name="morphe_settings_about_links_morphe">Faol ishlab chiqish</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Litsenziya bildirishnomalari</string>
   <string name="morphe_debug_export_logs_title">Debug loglarini eksport qilish</string>
   <string name="morphe_debug_export_logs_success">Debug loglari muvaffaqiyatli eksport qilindi</string>
   <string name="morphe_debug_export_logs_failed">Debug loglarini eksport qilishda xato yuz berdi</string>
@@ -165,9 +100,6 @@ Agar batareya optimallashtiruvlari o'zgartirilmasa, quyidagilar yuz berishi mumk
   <string name="morphe_gms_core_remote_auth_title">Google ilovalariga kirish</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG orqali boshqa Google ilovalariga kirishga imkon beradi</string>
   <string name="morphe_gms_core_remote_auth_not_available">Oxirgi MicroG-RE versiyasiga yangilash talab qilinadi</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Tizim ulashish oynasini ochish</string>
-  <string name="morphe_open_system_share_sheet_summary">Ulashishda ilova ichidagi o\'rniga tizim ulashish varag\'ini ochadi</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Ilova havolalarini boshqarish</string>
   <string name="morphe_link_handling_summary">Havolalarni ushbu ilovada ochishni sozlash</string>
@@ -176,29 +108,9 @@ Agar batareya optimallashtiruvlari o'zgartirilmasa, quyidagilar yuz berishi mumk
   <string name="morphe_link_handling_step2_title">2-qadam: Patch qilingan ilova havolalarini yoqish</string>
   <string name="morphe_link_handling_step2_message">Patch qilingan ilovaning sozlamalarini oching va barcha domen havolalarini yoqing</string>
   <string name="morphe_link_handling_open">Sozlamalarni ochish</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Patch yangilanishlari uchun ilova ichida bildirishnomani ko\'rsatish</string>
-  <string name="morphe_patches_update_notice_entry_off">O\'chiq</string>
-  <string name="morphe_patches_update_notice_entry_stable">Barqaror versiyalar</string>
-  <string name="morphe_patches_update_notice_entry_dev">Barqaror va ishchi versiyalar</string>
-  <string name="morphe_patches_update_notice_dialog_title">Yangi patchlar mavjud</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (hozirgi: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Yangi imkoniyatlar</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Xatoliklar tuzatildi</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Boshqa o\'zgarishlar</string>
-  <string name="morphe_patches_update_notice_dialog_more">…yana %s ta</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Yopish</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Biz haqimizda</string>
-  <string name="morphe_ads_screen_title">Reklama</string>
   <string name="morphe_misc_screen_title">Qo‘shimcha</string>
   <string name="morphe_settings_clear">Tozalash</string>
-  <string name="morphe_settings_close">Yopish</string>
   <string name="morphe_settings_continue">Davom etish</string>
   <string name="morphe_settings_copy">Nusxa olish</string>
   <string name="morphe_settings_update">Yangilash</string>
-  <string name="morphe_settings_ai_search_type_title">AI qidiruvi</string>
-  <string name="morphe_settings_ai_search_type_entry_none">AI-siz qidiruv</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

@@ -123,26 +123,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_toolbar_screen_title">டூல்பார்</string>
   <string name="morphe_toolbar_screen_summary">டூல்பாரில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">உள்ளடக்கம்</string>
-  <string name="morphe_settings_group_playback_title">இயக்கமுறை</string>
   <string name="morphe_settings_group_integrations_title">ஒருங்கிணைப்புகள்</string>
-  <string name="morphe_settings_group_app_title">செயலி</string>
-  <string name="morphe_comments_screen_title">கருத்துகள்</string>
-  <string name="morphe_feed_screen_title">ஃபீடு</string>
-  <string name="morphe_player_screen_title">பிளேயர்</string>
   <string name="morphe_video_screen_title">வீடியோ</string>
-  <string name="morphe_general_title">பொதுவானவை</string>
-  <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
-  <string name="morphe_privacy_screen_title">தனியுரிமை &amp; இணைப்புகள்</string>
-  <string name="morphe_morphe_settings_screen_title">அமைப்புகள் &amp; காப்புப்பிரதி</string>
-  <string name="morphe_video_quality_category_title">தரம்</string>
-  <string name="morphe_video_audio_category_title">ஆடியோ</string>
-  <string name="morphe_video_picture_category_title">படம்</string>
-  <string name="morphe_miniplayer_screen_title">மினிப்ளேயர்</string>
-  <string name="morphe_appearance_title">தோற்றம்</string>
-  <string name="morphe_comments_screen_summary">கருத்துக்கள் பகுதியில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_do_not_show_again">மீண்டும் காட்ட வேண்டாம்</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

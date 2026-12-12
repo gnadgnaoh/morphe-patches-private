@@ -5,10 +5,6 @@ import java.io.Closeable
 
 private const val SCREEN_ICON_PREFIX = "@drawable/morphe_settings_screen_"
 
-// Info icons of the app, found in both YouTube and YouTube Music.
-private const val APP_INFO_ICON = "@drawable/yt_outline_info_circle_vd_theme_24"
-private const val APP_INFO_ICON_BOLD = "@drawable/yt_outline_experimental_info_circle_vd_theme_24"
-
 abstract class BasePreferenceScreen(
     // Layout of the screens of the root screen, which show an icon.
     private val rootScreenLayout: String,
@@ -105,25 +101,6 @@ abstract class BasePreferenceScreen(
                     else -> normalIcon
                 }
         }
-    }
-
-    /**
-     * Adds the About dialog to the end of a group, shown with an icon like the screens of the root screen.
-     * The extension removes it if the settings show the About button in the toolbar.
-     */
-    fun addAboutPreference(group: Group) {
-        group.addPreferences(
-            NonInteractivePreference(
-                key = "morphe_about",
-                titleKey = "morphe_about_screen_title",
-                summaryKey = null,
-                icon = APP_INFO_ICON,
-                iconBold = if (hasAppBoldIcons()) APP_INFO_ICON_BOLD else APP_INFO_ICON,
-                layout = rootScreenLayout,
-                tag = "app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference",
-                selectable = true
-            )
-        )
     }
 
     /**

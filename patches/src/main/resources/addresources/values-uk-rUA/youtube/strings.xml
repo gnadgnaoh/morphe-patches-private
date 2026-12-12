@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Показує відео, яке ви дивитеся, у статусі профілю користувача Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Увімкнути власний бігунок смуги відтворення</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Замінює бігунок смуги відтворення власним зображенням або анімованим GIF</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Зображення бігунка</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Виберіть зображення або анімований GIF у сховищі пристрою</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Вибраний файл не є підтримуваним зображенням</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Зображення власного бігунка смуги відтворення не знайдено</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Розмір бігунка</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Підігнати під смугу відтворення</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Початковий розмір</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Порядок кнопок панелі інструментів</string>
   <string name="morphe_toolbar_buttons_order_summary">Перетягуйте кнопки, щоб змінити їхній порядок на панелі інструментів</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Субтитри</string>
   <string name="morphe_captions_advanced_title">Розширені</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Приховати спливаюче повідомлення</string>
-  <string name="morphe_hide_snackbar_ai_hint">Маленька панель повідомлень, що з\'являється знизу, наприклад: \"Збережено в \"Дивитися пізніше\"\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Якщо ви нещодавно змінили дані для входу у свій обліковий запис, видаліть і повторно встановіть MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Показувати повідомлення у спливаючому повідомленні YouTube</string>
-  <string name="morphe_native_snackbar_summary">Повідомлення Morphe, як-от підтвердження дії кнопки плеєра, показуються у спливаючому повідомленні YouTube замість звичайного</string>
   <string name="morphe_restore_old_settings_menus_title">Відновити старий екран налаштувань YouTube</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Смуга відтворення</string>
-  <string name="morphe_seekbar_screen_summary">Налаштуйте вигляд і поведінку смуги прогресу відео</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Керування жестами</string>
-  <string name="morphe_swipe_controls_screen_summary">Проведіть по відеоплеєру, щоб змінити яскравість, гучність і швидкість або щоб перемотати</string>
-  <string name="morphe_gestures_screen_title">Жести</string>
-  <string name="morphe_video_speed_category_title">Швидкість відтворення</string>
-  <string name="morphe_player_fullscreen_category_title">Повноекранний режим</string>
-  <string name="morphe_player_autoplay_category_title">Автовідтворення та повтор</string>
-  <string name="morphe_player_background_category_title">Фонове відтворення</string>
-  <string name="morphe_player_end_screen_category_title">Кінцевий екран</string>
-  <string name="morphe_player_components_category_title">Компоненти плеєра</string>
-  <string name="morphe_feed_thumbnails_category_title">Мініатюри</string>
-  <string name="morphe_feed_video_menu_category_title">Меню відео</string>
-  <string name="morphe_feed_posts_category_title">Дописи</string>
-  <string name="morphe_feed_playlists_category_title">Списки відтворення</string>
-  <string name="morphe_shorts_player_screen_title">Плеєр Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">Виберіть, які компоненти будуть показуватися у плеєрі Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Відновити стару поведінку субтитрів</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Відновити старе збереження до списку відтворення</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">Зачитує субтитри відео вголос за допомогою локального синтезу мовлення, синхронізованого з відтворенням</string>
   <string name="morphe_vot_enabled_summary">Показує кнопку у відеоплеєрі. Натисніть, щоб перемкнути переклад, натисніть і утримуйте для швидких налаштувань</string>
   <string name="morphe_vot_tts_voice_type">Голос</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

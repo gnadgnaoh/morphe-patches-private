@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">แสดงวิดีโอที่คุณกำลังรับชมบนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">เปิดใช้งานปุ่มเลื่อน seekbar แบบกำหนดเอง</string>
-  <string name="morphe_custom_seekbar_thumb_summary">แทนที่ปุ่มเลื่อน seekbar ด้วยรูปภาพแบบกำหนดเองหรือ GIF เคลื่อนไหว</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">รูปภาพปุ่มเลื่อน</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">เลือกรูปภาพหรือ GIF เคลื่อนไหวจากที่เก็บข้อมูลในอุปกรณ์</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">ไฟล์ที่เลือกไม่ใช่รูปภาพที่รองรับ</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">ไม่พบรูปภาพปุ่มเลื่อน seekbar แบบกำหนดเอง</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">ขนาดปุ่มเลื่อน</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">ปรับให้พอดีกับ seekbar</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ขนาดต้นฉบับ</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">ลำดับปุ่มแถบเครื่องมือ</string>
   <string name="morphe_toolbar_buttons_order_summary">ลากปุ่มเพื่อเปลี่ยนลำดับในแถบเครื่องมือ</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">คำบรรยาย</string>
   <string name="morphe_captions_advanced_title">ขั้นสูง</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">ซ่อนแถบแจ้งเตือนชั่วคราว</string>
-  <string name="morphe_hide_snackbar_ai_hint">แถบข้อความขนาดเล็กที่ปรากฏขึ้นที่ด้านล่าง เช่น \'บันทึกไว้ในดูภายหลัง\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">หากคุณเพิ่งเปลี่ยนรายละเอียดการเข้าสู่ระบบบัญชีของคุณ ให้ถอนการติดตั้งและติดตั้ง MicroG ใหม่อีกครั้ง</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">แสดงข้อความในแถบแจ้งเตือนชั่วคราวของ YouTube</string>
-  <string name="morphe_native_snackbar_summary">ข้อความของ Morphe เช่นการยืนยันปุ่มเครื่องเล่น จะแสดงในแถบแจ้งเตือนชั่วคราวของ YouTube แทนป๊อปอัป</string>
   <string name="morphe_restore_old_settings_menus_title">กู้คืนเมนูการตั้งค่าแบบเก่า</string>
-  <string name="morphe_settings_screen_07_seekbar_title">แถบเลื่อน</string>
-  <string name="morphe_seekbar_screen_summary">ปรับแต่งรูปลักษณ์และพฤติกรรมของแถบความคืบหน้าของวิดีโอ</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">ตัวปัดควบคุม</string>
-  <string name="morphe_swipe_controls_screen_summary">ปัดบนเครื่องเล่นวิดีโอเพื่อเปลี่ยนความสว่าง ระดับเสียง และความเร็ว หรือเพื่อเลื่อนไปยังตำแหน่งที่ต้องการ</string>
-  <string name="morphe_gestures_screen_title">ท่าทางสัมผัส</string>
-  <string name="morphe_video_speed_category_title">ความเร็วในการเล่น</string>
-  <string name="morphe_player_fullscreen_category_title">เต็มจอ</string>
-  <string name="morphe_player_autoplay_category_title">เล่นอัตโนมัติและวนซ้ำ</string>
-  <string name="morphe_player_background_category_title">การเล่นเบื้องหลัง</string>
-  <string name="morphe_player_end_screen_category_title">หน้าจอตอนท้าย</string>
-  <string name="morphe_player_components_category_title">ส่วนประกอบของเครื่องเล่น</string>
-  <string name="morphe_feed_thumbnails_category_title">รูปภาพตัวอย่าง</string>
-  <string name="morphe_feed_video_menu_category_title">เมนูวิดีโอ</string>
-  <string name="morphe_feed_posts_category_title">โพสต์</string>
-  <string name="morphe_feed_playlists_category_title">เพลย์ลิสต์</string>
-  <string name="morphe_shorts_player_screen_title">เครื่องเล่น Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">เลือกส่วนประกอบที่จะแสดงในเครื่องเล่น Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - กู้คืนพฤติกรรมคำบรรยายแบบเดิม</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - คืนค่าการบันทึกลงเพลย์ลิสต์แบบเก่า</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">อ่านคำบรรยายวิดีโอออกเสียงด้วยระบบแปลงข้อความเป็นเสียงบนอุปกรณ์ โดยซิงโครไนซ์กับการเล่น</string>
   <string name="morphe_vot_enabled_summary">แสดงปุ่มซ้อนทับในเครื่องเล่นวิดีโอ แตะเพื่อสลับการแปล แตะค้างเพื่อเปิดการตั้งค่าด่วน</string>
   <string name="morphe_vot_tts_voice_type">เสียง</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

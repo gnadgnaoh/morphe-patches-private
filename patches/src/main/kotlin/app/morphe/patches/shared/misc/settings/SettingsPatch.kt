@@ -42,34 +42,13 @@ fun overrideThemeColors(lightThemeColorString: String?, darkThemeColorString: St
 }
 
 /**
- * Resources of the settings search and the settings toolbar, in the "settings" resource directory.
+ * Resources of the list dialog search bar, in the "settings" resource directory.
  */
 internal val settingsSearchResources = arrayOf(
     ResourceGroup("drawable",
-        "morphe_settings_arrow_time.xml",
-        "morphe_settings_arrow_time_bold.xml",
-        "morphe_settings_language.xml",
-        "morphe_settings_language_bold.xml",
-        // Loading indicator of the About dialog.
-        "morphe_settings_logo.xml",
-        "morphe_settings_reset.xml",
-        "morphe_settings_reset_bold.xml",
-        "morphe_settings_search_icon.xml",
+        // Search bar of the list preference dialogs.
         "morphe_settings_search_icon_bold.xml",
-        "morphe_settings_search_remove.xml",
         "morphe_settings_search_remove_bold.xml",
-    ),
-    ResourceGroup("layout",
-        // Also used by the color picker.
-        "morphe_color_dot_widget.xml",
-        "morphe_preference_search_history_item.xml",
-        "morphe_preference_search_history_screen.xml",
-        "morphe_preference_search_no_result.xml",
-        "morphe_preference_search_result_color.xml",
-        "morphe_preference_search_result_list.xml",
-        "morphe_preference_search_result_regular.xml",
-        "morphe_preference_search_result_switch.xml",
-        "morphe_settings_search_bar.xml",
     ),
 )
 
@@ -109,7 +88,6 @@ fun settingsPatch (
             ),
             ResourceGroup("drawable",
                 // CustomListPreference resources.
-                "morphe_ic_dialog_alert.xml",
                 "morphe_settings_custom_checkmark.xml",
                 "morphe_settings_custom_checkmark_bold.xml",
                 "morphe_settings_toolbar_arrow_left.xml",

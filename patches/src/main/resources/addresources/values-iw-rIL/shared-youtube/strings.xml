@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">הפעל מחדש כדי לסיים את ההגדרות</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">הורדות</string>
   <string name="morphe_download_mode_title">מצב הורדה</string>
   <string name="morphe_download_mode_entry_default">ברירת מחדל</string>
   <string name="morphe_download_mode_entry_in_app">הורדה בתוך האפליקציה</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">נגינה בפורטרט</string>
   <string name="morphe_app_refresh_rate_type_entry_3">נגינה במסך מלא</string>
   <string name="morphe_app_refresh_rate_type_entry_4">נגינה בפורטרט ומסך מלא</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">גופן</string>
-  <string name="morphe_custom_font_type_entry_default">ברירת מחדל</string>
-  <string name="morphe_custom_font_type_entry_system">גופן מערכת המכשיר</string>
-  <string name="morphe_custom_font_file_title">קובץ גופן מותאם אישית</string>
-  <string name="morphe_custom_font_file_summary">בחר קובץ גופן TTF או OTF</string>
-  <string name="morphe_custom_font_file_invalid">הקובץ שנבחר אינו גופן TTF או OTF</string>
-  <string name="morphe_custom_font_failed_to_load">לא ניתן היה לטעון את הגופן המותאם אישית ולכן הוא כבוי</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">סרגל כלים</string>
   <string name="morphe_toolbar_screen_summary">בחר אילו רכיבים יופיעו בסרגל הכלים</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">תוכן</string>
-  <string name="morphe_settings_group_playback_title">השמעה</string>
   <string name="morphe_settings_group_integrations_title">אינטגרציות</string>
-  <string name="morphe_settings_group_app_title">אפליקציה</string>
-  <string name="morphe_comments_screen_title">תגובות</string>
-  <string name="morphe_feed_screen_title">פיד</string>
-  <string name="morphe_player_screen_title">נגן</string>
   <string name="morphe_video_screen_title">סרטון</string>
-  <string name="morphe_general_title">כללי</string>
-  <string name="morphe_navigation_screen_title">ניווט</string>
-  <string name="morphe_privacy_screen_title">פרטיות &amp; קישורים</string>
-  <string name="morphe_morphe_settings_screen_title">הגדרות &amp; גיבוי</string>
-  <string name="morphe_video_quality_category_title">איכות</string>
-  <string name="morphe_video_audio_category_title">שמע</string>
-  <string name="morphe_video_picture_category_title">תמונה</string>
-  <string name="morphe_miniplayer_screen_title">מיני-נגן</string>
-  <string name="morphe_appearance_title">מראה</string>
-  <string name="morphe_comments_screen_summary">בחר אילו רכיבים יופיעו בסעיף התגובות</string>
   <string name="morphe_do_not_show_again">אל תציג שוב</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

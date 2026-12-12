@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Reporniți pentru a finaliza configurarea</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Descărcări</string>
   <string name="morphe_download_mode_title">Modul de descărcare</string>
   <string name="morphe_download_mode_entry_default">Implicit</string>
   <string name="morphe_download_mode_entry_in_app">Descărcare în aplicație</string>
@@ -201,37 +199,10 @@ Dacă opțiunea este dezactivată ulterior, se recomandă ștergerea datelor apl
   <string name="morphe_app_refresh_rate_type_entry_2">Redare în portret</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Redare pe ecran complet</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Redare în portret și pe ecran complet</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Tip de font</string>
-  <string name="morphe_custom_font_type_entry_default">Implicit</string>
-  <string name="morphe_custom_font_type_entry_system">Fontul de sistem al dispozitivului</string>
-  <string name="morphe_custom_font_file_title">Fișier font personalizat</string>
-  <string name="morphe_custom_font_file_summary">Alegeți un fișier font TTF sau OTF</string>
-  <string name="morphe_custom_font_file_invalid">Fișierul selectat nu este un font TTF sau OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Fontul personalizat nu a putut fi încărcat și este dezactivat</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Bară de instrumente</string>
   <string name="morphe_toolbar_screen_summary">Alegeți ce componente apar în bara de instrumente</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Conținut</string>
-  <string name="morphe_settings_group_playback_title">Redare</string>
   <string name="morphe_settings_group_integrations_title">Integrări</string>
-  <string name="morphe_settings_group_app_title">Aplicație</string>
-  <string name="morphe_comments_screen_title">Comentarii</string>
-  <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_player_screen_title">Player</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Generalități</string>
-  <string name="morphe_navigation_screen_title">Navigare</string>
-  <string name="morphe_privacy_screen_title">Confidențialitate &amp; linkuri</string>
-  <string name="morphe_morphe_settings_screen_title">Setări &amp; backup</string>
-  <string name="morphe_video_quality_category_title">Calitate</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Imagine</string>
-  <string name="morphe_miniplayer_screen_title">Minijucător</string>
-  <string name="morphe_appearance_title">Aspect</string>
-  <string name="morphe_comments_screen_summary">Alegeți ce componente apar în secțiunea de comentarii</string>
   <string name="morphe_do_not_show_again">Nu mai afișa</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

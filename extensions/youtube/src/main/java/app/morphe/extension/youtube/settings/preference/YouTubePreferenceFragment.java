@@ -17,13 +17,9 @@ import android.preference.PreferenceScreen;
 import android.widget.Toolbar;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
-import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -47,13 +43,6 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             sortPreferenceGroups(preferenceScreen);
             setPreferenceScreenToolbar(preferenceScreen);
 
-
-            // The search bar of the main screen has an About button instead.
-            if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
-                removePreferences("morphe_about");
-            }
-
-            NewSettingsIndicator.markNewPreferences(preferenceScreen);
 
             Activity activity = getActivity();
             Intent intent = activity.getIntent();
@@ -84,15 +73,6 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     @Override
     public void onStart() {
         super.onStart();
-        try {
-            // Initialize search controller if needed.
-            if (YouTubeActivityHook.searchViewController != null) {
-                // Trigger search data collection after fragment is ready.
-                YouTubeActivityHook.searchViewController.initializeSearchData();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onStart failure", ex);
-        }
     }
 
     /**
@@ -108,30 +88,5 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
      */
     @Override
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
-        if (YouTubeActivityHook.searchViewController != null
-                && YouTubeActivityHook.searchViewController.isSearchActive()) {
-            toolbar.post(() -> YouTubeActivityHook.searchViewController.closeSearch());
-        }
-    }
-
-    @Override
-    protected BaseSearchViewController createSubPageSearchController(
-            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
-        return new YouTubeSearchViewController(activity, toolbar, subPage, this);
-    }
-
-    /**
-     * Returns the preference screen for external access by SearchViewController.
-     */
-    public PreferenceScreen getPreferenceScreenForSearch() {
-        return preferenceScreen;
-    }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == CustomSeekbarThumbPreference.PICK_THUMB_REQUEST_CODE) {
-            CustomSeekbarThumbPreference.handleActivityResult(getContext(), resultCode, data);
-        }
     }
 }

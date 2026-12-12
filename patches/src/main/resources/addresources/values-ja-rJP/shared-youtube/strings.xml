@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">設定を完了するには再起動してください</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">ダウンロード一覧</string>
   <string name="morphe_download_mode_title">ダウンロードモード</string>
   <string name="morphe_download_mode_entry_default">デフォルト</string>
   <string name="morphe_download_mode_entry_in_app">アプリ内ダウンロード</string>
@@ -201,37 +199,10 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_app_refresh_rate_type_entry_2">縦画面再生時に適用</string>
   <string name="morphe_app_refresh_rate_type_entry_3">全画面再生時に適用</string>
   <string name="morphe_app_refresh_rate_type_entry_4">縦画面 &amp; 全画面再生時に適用</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">フォント</string>
-  <string name="morphe_custom_font_type_entry_default">デフォルト</string>
-  <string name="morphe_custom_font_type_entry_system">端末のシステム フォント</string>
-  <string name="morphe_custom_font_file_title">カスタム フォント ファイル</string>
-  <string name="morphe_custom_font_file_summary">TTF または OTF フォント ファイルを選択してください</string>
-  <string name="morphe_custom_font_file_invalid">選択されたファイルは TTF または OTF フォントではありません</string>
-  <string name="morphe_custom_font_failed_to_load">カスタム フォントを読み込めなかったため、無効になっています</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">ツールバー</string>
   <string name="morphe_toolbar_screen_summary">ツールバーに表示するコンポーネントを設定します</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">コンテンツ</string>
-  <string name="morphe_settings_group_playback_title">再生</string>
   <string name="morphe_settings_group_integrations_title">連携</string>
-  <string name="morphe_settings_group_app_title">アプリ</string>
-  <string name="morphe_comments_screen_title">コメント</string>
-  <string name="morphe_feed_screen_title">フィード</string>
-  <string name="morphe_player_screen_title">プレーヤー</string>
   <string name="morphe_video_screen_title">動画</string>
-  <string name="morphe_general_title">その他</string>
-  <string name="morphe_navigation_screen_title">ナビゲーション</string>
-  <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
-  <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
-  <string name="morphe_video_quality_category_title">画質</string>
-  <string name="morphe_video_audio_category_title">オーディオ</string>
-  <string name="morphe_video_picture_category_title">写真</string>
-  <string name="morphe_miniplayer_screen_title">ミニプレーヤー</string>
-  <string name="morphe_appearance_title">外観</string>
-  <string name="morphe_comments_screen_summary">コメント セクションに表示するコンポーネントを設定します</string>
   <string name="morphe_do_not_show_again">今後表示しない</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

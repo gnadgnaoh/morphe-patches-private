@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Sozlashni tugatish uchun qayta ishga tushirish</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Yuklab olishlar</string>
   <string name="morphe_download_mode_title">Yuklab olish rejimi</string>
   <string name="morphe_download_mode_entry_default">Standart</string>
   <string name="morphe_download_mode_entry_in_app">Ilova ichida yuklab olish</string>
@@ -201,37 +199,10 @@ Keyinchalik o'chirilsa, UI xatolarining oldini olish uchun ilova ma'lumotlarini 
   <string name="morphe_app_refresh_rate_type_entry_2">Portret rejimidagi ijro</string>
   <string name="morphe_app_refresh_rate_type_entry_3">To\'liq ekran rejimidagi ijro</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Portret va to\'liq ekran rejimidagi ijro</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Shrift</string>
-  <string name="morphe_custom_font_type_entry_default">Standart</string>
-  <string name="morphe_custom_font_type_entry_system">Qurilma tizim shrifti</string>
-  <string name="morphe_custom_font_file_title">Maxsus shrift fayli</string>
-  <string name="morphe_custom_font_file_summary">TTF yoki OTF shrift faylini tanlang</string>
-  <string name="morphe_custom_font_file_invalid">Tanlangan fayl TTF yoki OTF shrifti emas</string>
-  <string name="morphe_custom_font_failed_to_load">Maxsus shrift yuklanmadi va o\'chirildi</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Asboblar paneli</string>
   <string name="morphe_toolbar_screen_summary">Asboblar panelida qaysi komponentlar ko\'rinishini tanlang</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Kontent</string>
-  <string name="morphe_settings_group_playback_title">Ijro</string>
   <string name="morphe_settings_group_integrations_title">Integratsiyalar</string>
-  <string name="morphe_settings_group_app_title">Ilova</string>
-  <string name="morphe_comments_screen_title">Izohlar</string>
-  <string name="morphe_feed_screen_title">Lenta</string>
-  <string name="morphe_player_screen_title">Player</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Umumiy</string>
-  <string name="morphe_navigation_screen_title">Navigatsiya</string>
-  <string name="morphe_privacy_screen_title">Maxfiylik &amp; havolalar</string>
-  <string name="morphe_morphe_settings_screen_title">Sozlamalar &amp; zaxira nusxalash</string>
-  <string name="morphe_video_quality_category_title">Sifat</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Tasvir</string>
-  <string name="morphe_miniplayer_screen_title">Mini-pleer</string>
-  <string name="morphe_appearance_title">Tashqi ko\'rinish</string>
-  <string name="morphe_comments_screen_summary">Izohlar bo\'limida qaysi komponentlar ko\'rinishini tanlang</string>
   <string name="morphe_do_not_show_again">Yana ko\'rsatmaslik</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

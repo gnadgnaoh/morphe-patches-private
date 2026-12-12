@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Restartējiet, lai pabeigtu konfigurēšanu</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Lejupielādes</string>
   <string name="morphe_download_mode_title">Lejupielādes režīms</string>
   <string name="morphe_download_mode_entry_default">Noklusējums</string>
   <string name="morphe_download_mode_entry_in_app">Lejupielādēt lietotnē</string>
@@ -201,37 +199,10 @@ Ja vēlāk šī funkcija tiek izslēgta, ieteicams izdzēst lietotnes datus, lai
   <string name="morphe_app_refresh_rate_type_entry_2">Atskaņošana portreta režīmā</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Atskaņošana pilnekrāna režīmā</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Atskaņošana portreta režīmā un pilnā ekrāna režīmā</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Fonts</string>
-  <string name="morphe_custom_font_type_entry_default">Noklusējums</string>
-  <string name="morphe_custom_font_type_entry_system">Ierīces sistēmas fonts</string>
-  <string name="morphe_custom_font_file_title">Pielāgots fonta fails</string>
-  <string name="morphe_custom_font_file_summary">Izvēlieties TTF vai OTF fonta failu</string>
-  <string name="morphe_custom_font_file_invalid">Izvēlētais fails nav TTF vai OTF fonts</string>
-  <string name="morphe_custom_font_failed_to_load">Pielāgotu fontu neizdevās ielādēt, tāpēc tas ir izslēgts</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Rīkjosla</string>
   <string name="morphe_toolbar_screen_summary">Izvēlieties, kuras komponentes parādās rīkjoslā</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Satura</string>
-  <string name="morphe_settings_group_playback_title">Atgrozīšana</string>
   <string name="morphe_settings_group_integrations_title">Integrācijas</string>
-  <string name="morphe_settings_group_app_title">Lietotne</string>
-  <string name="morphe_comments_screen_title">Komentāri</string>
-  <string name="morphe_feed_screen_title">Plūsma</string>
-  <string name="morphe_player_screen_title">Atskaņotājs</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Vispārīgi</string>
-  <string name="morphe_navigation_screen_title">Navigācija</string>
-  <string name="morphe_privacy_screen_title">Privātums &amp; saites</string>
-  <string name="morphe_morphe_settings_screen_title">Iestatījumi &amp; rezervkopija</string>
-  <string name="morphe_video_quality_category_title">Kvalitāte</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Attēls</string>
-  <string name="morphe_miniplayer_screen_title">Miniatūrais atskaņotājs</string>
-  <string name="morphe_appearance_title">Izskats</string>
-  <string name="morphe_comments_screen_summary">Izvēlieties, kuras komponentes parādās komentāru sadaļā</string>
   <string name="morphe_do_not_show_again">Nerādīt vairs</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

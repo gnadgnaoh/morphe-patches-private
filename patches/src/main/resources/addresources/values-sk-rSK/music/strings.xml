@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Texty piesní</string>
   <string name="morphe_advanced_screen_title">Pokročilé</string>
   <string name="morphe_music_hide_repeat_button_title">Skryť tlačidlo Opakovať</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Zapamätať si stav opakovania</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Zmeňte štýl, tlačidlá a gestá miniprehrávača</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Zobrazuje pieseň, ktorú počúvate, vo stave vášho používateľského profilu na Discorde</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Maximálny zosilňací faktor</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automaticky znižovať skreslenie</string>

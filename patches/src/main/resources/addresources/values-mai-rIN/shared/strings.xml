@@ -19,6 +19,4 @@
 
 -->
 <resources>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">के बारे में</string>
 </resources>

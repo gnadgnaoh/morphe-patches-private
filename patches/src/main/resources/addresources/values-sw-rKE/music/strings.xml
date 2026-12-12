@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Mashairi</string>
   <string name="morphe_advanced_screen_title">Ya kina</string>
   <string name="morphe_music_hide_repeat_button_title">Ficha kitufe cha Kurudia</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Kumbuka hali ya kurudia</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Badilisha mtindo, vitufe na ishara za kicheza-mini</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Inaonyesha wimbo unaosikiliza kwenye hali ya wasifu wako wa mtumiaji wa Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Kuongeza kiwango cha juu</string>
   <string name="morphe_music_smart_loudness_auto_limit">Punguza mshindo kiotomatiki</string>

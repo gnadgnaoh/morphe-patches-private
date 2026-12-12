@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Salvați</string>
   <string name="morphe_settings_reset">Resetare</string>
   <string name="morphe_settings_reset_color">Resetează culoarea</string>
-  <string name="morphe_settings_color_invalid">Culoare nevalidă</string>
   <string name="morphe_settings_restart_title">Repornire necesară</string>
   <string name="morphe_settings_restart_dialog_message">Reporniți aplicația pentru ca această modificare să aibă efect</string>
   <string name="morphe_settings_restart">Repornire</string>
   <string name="morphe_settings_navigate_up">Navigare în sus</string>
-  <string name="morphe_settings_search_hint">Caută în setări</string>
-  <string name="morphe_settings_search_bar_hint">Căutare %s</string>
-  <string name="morphe_settings_search_idle_description">Caută în setările Morphe</string>
   <string name="morphe_settings_screen_info_title">Despre</string>
-  <string name="morphe_settings_search_no_results_title">Nu s-au găsit rezultate pentru „%s”</string>
-  <string name="morphe_settings_search_no_results_summary">Încearcă un alt cuvânt-cheie</string>
-  <string name="morphe_settings_search_recent_searches">Căutări recente</string>
-  <string name="morphe_settings_search_more_results">Mai multe rezultate</string>
-  <string name="morphe_settings_search_remove_message">Eliminați din istoricul căutărilor?</string>
-  <string name="morphe_settings_search_remove">Eliminați din istoricul căutărilor</string>
-  <string name="morphe_settings_search_clear_history">Șterge istoricul căutărilor</string>
-  <string name="morphe_settings_search_clear_history_message">Sigur doriți să ștergeți tot istoricul căutărilor?</string>
-  <string name="morphe_settings_search_tips_title">Sfaturi de căutare</string>
-  <string name="morphe_settings_search_tips_summary">"• Atingeți o cale pentru a naviga la ea
-• Apăsați lung pe o setare pentru a naviga la ea
-• Apăsați Enter pentru a salva o interogare de căutare în istoric
-• Căutarea ignoră majusculele/minusculele și punctuația
-• Setările părinte apar deasupra setărilor copil dezactivate"</string>
-  <string name="morphe_settings_search_empty_history_title">Istoricul căutărilor este gol</string>
-  <string name="morphe_settings_search_empty_history_summary">Pentru a salva istoricul căutărilor, introduceți o interogare de căutare și apăsați Enter</string>
-  <string name="morphe_settings_search_history_title">Afișează istoricul căutărilor în setări</string>
-  <string name="morphe_settings_search_bar_title">Afișează bara de căutare în setări</string>
-  <string name="morphe_settings_search_bar_summary">Ecranul de setări afișează o bară de căutare cu butoanele Limbă și Despre, în locul numelui setărilor și al unui buton de căutare</string>
   <string name="morphe_settings_name_title">Nume setări Morphe</string>
   <string name="morphe_settings_name_default_item">Implicit</string>
   <string name="morphe_settings_name_entry_2">Suplimentar</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Personalizat</string>
   <string name="morphe_settings_name_custom_item_hint">Introduceți un nume</string>
   <string name="morphe_settings_name_empty_warning">Numele nu poate fi gol</string>
-  <string name="morphe_settings_new_indicator_days_title">Evidențiază setările noi</string>
-  <string name="morphe_settings_new_indicator_days_summary">Numărul de zile în care un punct este afișat lângă setările și opțiunile adăugate printr-o actualizare</string>
-  <string name="morphe_settings_new_indicator_days_off">Oprit</string>
   <string name="morphe_show_menu_icons_title">Afișați pictogramele de setări Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiat: %s</string>
-  <string name="morphe_language_title">Limba Morphe</string>
   <string name="morphe_pref_import_export_title">Importă / Exportă</string>
   <string name="morphe_settings_import_file">Importare din fișier</string>
   <string name="morphe_settings_import_file_success">Setările au fost importate cu succes, atinge Salvează pentru a aplica</string>
@@ -80,44 +53,6 @@ Exportă setările într-un fișier pentru a le salva pe toate sau copiază făr
   <string name="morphe_settings_copy_without_large">Copiază fără cele mai mari</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Setările au fost copiate, cu excepția: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Patch-uri</string>
-  <string name="morphe_settings_about_version">Versiune</string>
-  <string name="morphe_settings_about_prerelease">Pre-lansare</string>
-  <string name="morphe_settings_about_update_available">Există actualizări disponibile: %s</string>
-  <string name="morphe_settings_about_update_hint">Pentru a actualiza patch-urile, folosește Morphe pentru a repatch-ui această aplicație</string>
-  <string name="morphe_settings_about_links_header">Link-uri oficiale</string>
-  <string name="morphe_settings_about_links_website">Site web</string>
-  <string name="morphe_settings_about_links_donate">Donează</string>
-  <string name="morphe_settings_about_links_translations">Traduceri</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Actualizat</string>
-  <string name="morphe_settings_about_contributors">Contribuitori</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Tot timpul</string>
-  <string name="morphe_settings_about_contributors_6_months">6 luni</string>
-  <string name="morphe_settings_about_contributors_3_months">3 luni</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Interval de timp</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s utilizatori</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commituri</string>
-  <string name="morphe_settings_about_contributor_profile">Profil GitHub</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Susținători</string>
-  <string name="morphe_settings_about_supporters_summary">Susținători pe Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Devino un susținător</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Și încă %s</string>
-  <string name="morphe_settings_about_people_unavailable">Lista nu a putut fi încărcată</string>
-  <string name="morphe_settings_about_contributors_current">Dezvoltare curentă</string>
-  <string name="morphe_settings_about_contributors_prior">Dezvoltare anterioară</string>
-  <string name="morphe_settings_about_links_morphe">Dezvoltare activă</string>
-  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
-  <string name="morphe_settings_about_links_licenses">Notificări de licență</string>
   <string name="morphe_debug_export_logs_title">Exportare jurnale de depanare</string>
   <string name="morphe_debug_export_logs_success">Jurnalele de depanare au fost exportate cu succes</string>
   <string name="morphe_debug_export_logs_failed">Eșec la exportarea jurnalelor de depanare</string>
@@ -165,9 +100,6 @@ Dacă optimizările bateriei nu sunt modificate, este posibil să aveți următo
   <string name="morphe_gms_core_remote_auth_title">Autentificare în aplicațiile Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Permite autentificarea în alte aplicații Google prin MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">Necesită actualizarea la cea mai recentă versiune de MicroG-RE</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Deschide panoul de partajare al sistemului</string>
-  <string name="morphe_open_system_share_sheet_summary">Deschide foaia de partajare a sistemului în loc de cea din aplicație când partajați conținut</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Gestionarea link-urilor aplicației</string>
   <string name="morphe_link_handling_summary">Configurează legăturile pentru a se deschide în această aplicaţie</string>
@@ -176,29 +108,9 @@ Dacă optimizările bateriei nu sunt modificate, este posibil să aveți următo
   <string name="morphe_link_handling_step2_title">Pasul 2: Activați link-urile aplicației modificate</string>
   <string name="morphe_link_handling_step2_message">Deschideți setările aplicației modificate și activați toate link-urile de domeniu</string>
   <string name="morphe_link_handling_open">Deschide setările</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Afișează notificări în aplicație pentru actualizările de patch-uri</string>
-  <string name="morphe_patches_update_notice_entry_off">Oprit</string>
-  <string name="morphe_patches_update_notice_entry_stable">Versiuni stabile</string>
-  <string name="morphe_patches_update_notice_entry_dev">Versiuni stable și dev</string>
-  <string name="morphe_patches_update_notice_dialog_title">Patch-uri noi disponibile</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (actual: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Funcții noi</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Corectări de bug-uri</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Alte modificări</string>
-  <string name="morphe_patches_update_notice_dialog_more">…și încă %s</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Anulare</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Despre</string>
-  <string name="morphe_ads_screen_title">Reclame</string>
   <string name="morphe_misc_screen_title">Diverse</string>
   <string name="morphe_settings_clear">Golește</string>
-  <string name="morphe_settings_close">Închide</string>
   <string name="morphe_settings_continue">Continuă</string>
   <string name="morphe_settings_copy">Copiere</string>
   <string name="morphe_settings_update">Actualizează</string>
-  <string name="morphe_settings_ai_search_type_title">Căutare AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Căutare non-AI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

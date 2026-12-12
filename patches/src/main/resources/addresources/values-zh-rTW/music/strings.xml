@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">歌詞</string>
   <string name="morphe_advanced_screen_title">進階</string>
   <string name="morphe_music_hide_repeat_button_title">隱藏重複按鈕</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">記住重複狀態</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">更改迷你播放器的樣式、按鈕和手勢</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用戶設定狀態中顯示您正在收聽的歌曲</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">最大增益</string>
   <string name="morphe_music_smart_loudness_auto_limit">自動減少失真</string>

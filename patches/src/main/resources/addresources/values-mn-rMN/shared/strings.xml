@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Хадгалах</string>
   <string name="morphe_settings_reset">Сэргээх</string>
   <string name="morphe_settings_reset_color">Өнгийг сэргээх</string>
-  <string name="morphe_settings_color_invalid">Буруу өнгө</string>
   <string name="morphe_settings_restart_title">Дахин ачаалах шаардлагатай</string>
   <string name="morphe_settings_restart_dialog_message">Энэхүү өөрчлөлтийг хэрэгжүүлэхийн тулд аппликейшныг дахин ачааллана уу</string>
   <string name="morphe_settings_restart">Дахин ачаалах</string>
   <string name="morphe_settings_navigate_up">Дээшээ шилжих</string>
-  <string name="morphe_settings_search_hint">Тохиргоо хайх</string>
-  <string name="morphe_settings_search_bar_hint">%s хайлт</string>
-  <string name="morphe_settings_search_idle_description">Morphe тохиргооноос хайх</string>
   <string name="morphe_settings_screen_info_title">Тухай</string>
-  <string name="morphe_settings_search_no_results_title">\'%s\' гэсэн үр дүн олдсонгүй</string>
-  <string name="morphe_settings_search_no_results_summary">Өөр түлхүүр үг туршаад үзнэ үү</string>
-  <string name="morphe_settings_search_recent_searches">Сүүлийн хайлтууд</string>
-  <string name="morphe_settings_search_more_results">Илүү олон үр дүн</string>
-  <string name="morphe_settings_search_remove_message">Хайлтын түүхээс устгах уу?</string>
-  <string name="morphe_settings_search_remove">Хайлтын түүхээс устгах</string>
-  <string name="morphe_settings_search_clear_history">Хайлтын түүхийг цэвэрлэх</string>
-  <string name="morphe_settings_search_clear_history_message">Хайлтын бүх түүхийг цэвэрлэх гэж байгаадаа итгэлтэй байна уу?</string>
-  <string name="morphe_settings_search_tips_title">Хайлтын зөвлөмж</string>
-  <string name="morphe_settings_search_tips_summary">"• Зам дээр дарж очих
-• Тохиргоог удаан дарж очих
-• Enter дарж хайлтын хүсэлтээ түүхэнд хадгалах
-• Хайлт нь том жижиг үсэг болон цэг тэмдэгт харгалзахгүй
-• Эх тохиргоо нь идэвхгүй дотоод тохиргоонуудын дээр гарч ирнэ"</string>
-  <string name="morphe_settings_search_empty_history_title">Хайлтын түүх хоосон байна</string>
-  <string name="morphe_settings_search_empty_history_summary">Хайлтын түүхийг хадгалахын тулд хайлтын хүсэлтээ бичиж Enter дарна уу</string>
-  <string name="morphe_settings_search_history_title">Тохиргооны хайлтын түүхийг харуулах</string>
-  <string name="morphe_settings_search_bar_title">Тохиргооны хайлтын хэсгийг näyttэх</string>
-  <string name="morphe_settings_search_bar_summary">Тохиргооны дэлгэц дээр тохиргооны нэр болон хайлтын товчлуурын оронд Хэл болон Тухай гэсэн товчлууруудтай хайлтын мөр харагдана</string>
   <string name="morphe_settings_name_title">Morphe тохиргооны нэр</string>
   <string name="morphe_settings_name_default_item">Анхны</string>
   <string name="morphe_settings_name_entry_2">Нэмэлт</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Өөрийн гэсэн</string>
   <string name="morphe_settings_name_custom_item_hint">Нэрээ оруулна уу</string>
   <string name="morphe_settings_name_empty_warning">Нэрийг хоосон орхиж болохгүй</string>
-  <string name="morphe_settings_new_indicator_days_title">Шинэ тохиргоог тодруулах</string>
-  <string name="morphe_settings_new_indicator_days_summary">Шинэчлэлтээр нэмэгдсэн тохиргоо болон сонголтуудын хажууд цэг харуулах хоног</string>
-  <string name="morphe_settings_new_indicator_days_off">Унтраах</string>
   <string name="morphe_show_menu_icons_title">Morphe тохиргооны дүржлэгүүдийг харуулах</string>
   <string name="morphe_settings_menu_copy_path">Хууллагдлаа: %s</string>
-  <string name="morphe_language_title">Morphe хэл</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
   <string name="morphe_settings_import_file">Файлаас импортлох</string>
   <string name="morphe_settings_import_file_success">Тохиргоог амжилттай импортлолоо, хэрэгжүүлэхийн тулд Хадгалах товчийг дарна уу</string>
@@ -80,44 +53,6 @@
   <string name="morphe_settings_copy_without_large">Хамгийн том тохиргоогүйгээр хуулах</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Тохиргоог хууллаа, дараах тохиргоог хассан: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Патчууд</string>
-  <string name="morphe_settings_about_version">Хувилбар</string>
-  <string name="morphe_settings_about_prerelease">Туршилтын хувилбар</string>
-  <string name="morphe_settings_about_update_available">Шинэчлэл боломжтой: %s</string>
-  <string name="morphe_settings_about_update_hint">Патчуудаа шинэчлэхийн тулд Morphe-г ашиглан энэ аппликейшнийг дахин патчлах хэрэгтэй</string>
-  <string name="morphe_settings_about_links_header">Албан ёсны холбоосууд</string>
-  <string name="morphe_settings_about_links_website">Вэбсайт</string>
-  <string name="morphe_settings_about_links_donate">Хандивлах</string>
-  <string name="morphe_settings_about_links_translations">Орчуулга</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Шинэчлэгдсэн</string>
-  <string name="morphe_settings_about_contributors">Зу অবদানчид</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Бүх цаг хугацаанд</string>
-  <string name="morphe_settings_about_contributors_6_months">6 сар</string>
-  <string name="morphe_settings_about_contributors_3_months">3 сар</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Хугацаа</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s хэрэглэгч</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s коммит</string>
-  <string name="morphe_settings_about_contributor_commits">+%s коммит</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub профиль</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Дэмжигчид</string>
-  <string name="morphe_settings_about_supporters_summary">Open Collective-ийн дэмжигчид</string>
-  <string name="morphe_settings_about_supporters_become">Дэмжигч болох</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Бас %s хүн</string>
-  <string name="morphe_settings_about_people_unavailable">Жагсаалтыг ачаалж чадсангүй</string>
-  <string name="morphe_settings_about_contributors_current">Одоогийн хөгжүүлэлт</string>
-  <string name="morphe_settings_about_contributors_prior">Өмнөх хөгжүүлэлт</string>
-  <string name="morphe_settings_about_links_morphe">Идэвхтэй хөгжүүлэлт</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Лицензийн мэдэгдэл</string>
   <string name="morphe_debug_export_logs_title">Debug логуудыг экспортлох</string>
   <string name="morphe_debug_export_logs_success">Алдааг засах логуудыг амжилттай экспортлолоо</string>
   <string name="morphe_debug_export_logs_failed">Алдааг засах логуудыг экспортлоход алдаа гарлаа</string>
@@ -165,9 +100,6 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_gms_core_remote_auth_title">Google аппликейшн-уудад нэвтрэх</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG-ээр дамжуулан бусад Google аппликейшн-уудад нэвтрэх боломжийг олгоно</string>
   <string name="morphe_gms_core_remote_auth_not_available">Хамгийн сүүлийн MicroG-RE хувилбар руу шинэчлэх шаардлагатай</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Системийн хуваалцах цонхыг нээх</string>
-  <string name="morphe_open_system_share_sheet_summary">Агуулгыг хуваалцах үед апп-ны хуваалцах цэсний оронд системийн хуваалцах цэсийг нээнэ</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Апп-ын холбоосын удирдлага</string>
   <string name="morphe_link_handling_summary">Холбоосыг энэ апп-д нээх тохиргоо</string>
@@ -176,29 +108,9 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_link_handling_step2_title">Алхам 2: Патч хийсэн апп-ын холбоосыг идэвхжүүлэх</string>
   <string name="morphe_link_handling_step2_message">Патч хийсэн апп-ын тохиргоог нээгээд бүх домэйн холбоосыг идэвхжүүлнэ үү</string>
   <string name="morphe_link_handling_open">Тохиргоог нээх</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Нэвчүүлгийн шинэчлэлтийн мэдэгдлийг апп дотор харуулах</string>
-  <string name="morphe_patches_update_notice_entry_off">Унтраах</string>
-  <string name="morphe_patches_update_notice_entry_stable">Тогтвортой хувилбарууд</string>
-  <string name="morphe_patches_update_notice_entry_dev">Тогтвортой болон хөгжүүлэлтийн хувилбарууд</string>
-  <string name="morphe_patches_update_notice_dialog_title">Шинэ патчууд бэлэн боллоо</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (одоогийн: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Шинэ боломжууд</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Алдааны засварууд</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Бусад өөрчлөлтүүд</string>
-  <string name="morphe_patches_update_notice_dialog_more">…ба өдөр %s нэмэгдэх</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Хаах</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Morphe-ийн тухай</string>
-  <string name="morphe_ads_screen_title">Зар</string>
   <string name="morphe_misc_screen_title">Бусад</string>
   <string name="morphe_settings_clear">Цэвэрлэх</string>
-  <string name="morphe_settings_close">Хаах</string>
   <string name="morphe_settings_continue">Үргэлжлүүлэх</string>
   <string name="morphe_settings_copy">Хуулах</string>
   <string name="morphe_settings_update">Шинэчлэх</string>
-  <string name="morphe_settings_ai_search_type_title">AI хайлт</string>
-  <string name="morphe_settings_ai_search_type_entry_none">AI-гүй хайлт</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

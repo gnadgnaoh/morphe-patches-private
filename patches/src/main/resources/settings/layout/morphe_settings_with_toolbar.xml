@@ -9,7 +9,7 @@
             android:orientation="vertical"
             android:transitionGroup="true">
 
-        <!-- Parent container for Toolbar and SearchView -->
+        <!-- Parent container for Toolbar -->
         <FrameLayout
                 android:id="@+id/morphe_toolbar_parent"
                 android:layout_width="match_parent"
@@ -25,9 +25,6 @@
                     android:background="@android:color/white"
                     app:navigationIcon="@drawable/morphe_settings_toolbar_arrow_left"
                     app:title="@string/morphe_settings_title" />
-
-            <!-- Container for SearchView -->
-            <include layout="@layout/morphe_settings_search_bar" />
 
         </FrameLayout>
 

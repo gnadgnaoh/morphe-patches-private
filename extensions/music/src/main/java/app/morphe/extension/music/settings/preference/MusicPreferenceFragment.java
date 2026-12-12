@@ -19,12 +19,8 @@ import android.widget.Toolbar;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
-import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -55,13 +51,6 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
             sortPreferenceGroups(preferenceScreen);
             setPreferenceScreenToolbar(preferenceScreen);
 
-
-            // The search bar of the main screen has an About button instead.
-            if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
-                removePreferences("morphe_about");
-            }
-
-            NewSettingsIndicator.markNewPreferences(preferenceScreen);
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -73,15 +62,6 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     @Override
     public void onStart() {
         super.onStart();
-        try {
-            // Initialize search controller if needed
-            if (MusicActivityHook.searchViewController != null) {
-                // Trigger search data collection after fragment is ready.
-                MusicActivityHook.searchViewController.initializeSearchData();
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onStart failure", ex);
-        }
         schedulePendingPreferenceNavigation();
     }
 
@@ -95,8 +75,11 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     private void navigateToPreference(String preferenceKey) {
-        if (MusicActivityHook.searchViewController != null) {
-            MusicActivityHook.searchViewController.navigateAndScrollToPreferenceByKey(preferenceKey);
+        Preference preference = findPreference(preferenceKey);
+        if (preference == null) return;
+        Preference parent = preference.getParent();
+        if (parent instanceof PreferenceScreen screen && screen != getPreferenceScreen()) {
+            Utils.clickPreference(screen);
         }
     }
 
@@ -113,22 +96,5 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
      */
     @Override
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {
-        if (MusicActivityHook.searchViewController != null
-                && MusicActivityHook.searchViewController.isSearchActive()) {
-            toolbar.post(() -> MusicActivityHook.searchViewController.closeSearch());
-        }
-    }
-
-    @Override
-    protected BaseSearchViewController createSubPageSearchController(
-            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
-        return new MusicSearchViewController(activity, toolbar, subPage, this);
-    }
-
-    /**
-     * Returns the preference screen for external access by SearchViewController.
-     */
-    public PreferenceScreen getPreferenceScreenForSearch() {
-        return preferenceScreen;
     }
 }

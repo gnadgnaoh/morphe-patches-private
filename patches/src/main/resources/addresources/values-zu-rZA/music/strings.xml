@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Amazwi engoma</string>
   <string name="morphe_advanced_screen_title">Okuthuthukile</string>
   <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Khumbula isimo sokuphinda</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Shintsha isitayela, izinkinobho nemigesto ze-miniplayer</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Ikhombisa iculo olulalelayo esimo sephrofayili yakho yomsebenzisi we-Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Ukuphakama okukhulu</string>
   <string name="morphe_music_smart_loudness_auto_limit">Nciphisa umsindo ongahlelekile ngokuzenzakalelayo</string>

@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Restartovat pro dokončení nastavení</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Stahování</string>
   <string name="morphe_download_mode_title">Režim stahování</string>
   <string name="morphe_download_mode_entry_default">Výchozí</string>
   <string name="morphe_download_mode_entry_in_app">Stahovat v aplikaci</string>
@@ -201,37 +199,10 @@ Pokud bude později vypnuto, doporučujeme vymazat data aplikace, aby se zabrán
   <string name="morphe_app_refresh_rate_type_entry_2">Přehrávání na výšku</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Přehrávání na celou obrazovku</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Přehrávání na výšku a na celou obrazovku</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Písmo</string>
-  <string name="morphe_custom_font_type_entry_default">Výchozí</string>
-  <string name="morphe_custom_font_type_entry_system">Systémové písmo zařízení</string>
-  <string name="morphe_custom_font_file_title">Soubor vlastního písma</string>
-  <string name="morphe_custom_font_file_summary">Vyberte soubor písma TTF nebo OTF</string>
-  <string name="morphe_custom_font_file_invalid">Vybraný soubor není písmo TTF nebo OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Vlastní písmo se nepodařilo načíst a je vypnuto</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Nástrojová lišta</string>
   <string name="morphe_toolbar_screen_summary">Vyberte, které prvky se zobrazí v nástrojové liště</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Obsah</string>
-  <string name="morphe_settings_group_playback_title">Přehrávání</string>
   <string name="morphe_settings_group_integrations_title">Integrace</string>
-  <string name="morphe_settings_group_app_title">Aplikace</string>
-  <string name="morphe_comments_screen_title">Komentáře</string>
-  <string name="morphe_feed_screen_title">Domovská stránka</string>
-  <string name="morphe_player_screen_title">Přehrávač</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Obecné</string>
-  <string name="morphe_navigation_screen_title">Navigace</string>
-  <string name="morphe_privacy_screen_title">Soukromí &amp; odkazy</string>
-  <string name="morphe_morphe_settings_screen_title">Nastavení &amp; zálohování</string>
-  <string name="morphe_video_quality_category_title">Kvalita</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Obraz</string>
-  <string name="morphe_miniplayer_screen_title">Mini přehrávač</string>
-  <string name="morphe_appearance_title">Vzhled</string>
-  <string name="morphe_comments_screen_summary">Vyberte, které prvky se mají zobrazovat v sekci komentářů</string>
   <string name="morphe_do_not_show_again">Nezobrazovat znovu</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

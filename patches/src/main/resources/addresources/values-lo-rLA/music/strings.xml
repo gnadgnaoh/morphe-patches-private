@@ -19,14 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">ເນື້ອເພງ</string>
   <string name="morphe_advanced_screen_title">ຂັ້ນສູງ</string>
   <string name="morphe_music_hide_repeat_button_title">ເຊື່ອງປຸ່ມຫຼິ້ນຊ້ຳ</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">ຈົດຈຳສະຖານະການຫຼິ້ນຊ້ຳ</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">ປ່ຽນຮູບແບບ, ປຸ່ມ ແລະ ທ່າທາງຂອງມິນິເພລເຍີ</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">ການເພີ່ມສຽງສູງສຸດ</string>
   <string name="morphe_music_smart_loudness_auto_limit">ຫຼຸດຜ່ອນການຜິດພ້ຽນຂອງສຽງໂດຍອັດຕະໂນມັດ</string>

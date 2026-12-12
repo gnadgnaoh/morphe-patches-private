@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">সংৰক্ষণ কৰক</string>
   <string name="morphe_settings_reset">ৰিছেট</string>
   <string name="morphe_settings_reset_color">ৰং ৰিছেট কৰক</string>
-  <string name="morphe_settings_color_invalid">অবৈধ ৰং</string>
   <string name="morphe_settings_restart_title">পুনৰ আৰম্ভ কৰা প্ৰয়োজনীয়</string>
   <string name="morphe_settings_restart_dialog_message">এই পৰিৱৰ্তনটো কাৰ্যকৰী কৰিবলৈ এপটো পুনৰ আৰম্ভ কৰক</string>
   <string name="morphe_settings_restart">পুনৰ আৰম্ভ কৰক</string>
   <string name="morphe_settings_navigate_up">ওপৰলৈ নেভিগেট কৰক</string>
-  <string name="morphe_settings_search_hint">ছেটিংছ সন্ধান কৰক</string>
-  <string name="morphe_settings_search_bar_hint">%s সন্ধান কৰক</string>
-  <string name="morphe_settings_search_idle_description">Morphe ছেটিংছৰ বাবে সন্ধান কৰক</string>
   <string name="morphe_settings_screen_info_title">বিষয়ে</string>
-  <string name="morphe_settings_search_no_results_title">\'%s\' ৰ বাবে কোনো ফলাফল পোৱা নগ\'ল</string>
-  <string name="morphe_settings_search_no_results_summary">অন্য এটা কীৱৰ্ড চেষ্টা কৰক</string>
-  <string name="morphe_settings_search_recent_searches">শেহতীয়া সন্ধানসমূহ</string>
-  <string name="morphe_settings_search_more_results">আৰু অধিক ফলাফল</string>
-  <string name="morphe_settings_search_remove_message">সন্ধানৰ ইতিহাসৰ পৰা আঁতৰ কৰিব নেকি?</string>
-  <string name="morphe_settings_search_remove">অনুসন্ধান ইতিহাসৰ পৰা আঁতৰ কৰক</string>
-  <string name="morphe_settings_search_clear_history">সন্ধানৰ ইতিহাস পৰিষ্কাৰ কৰক</string>
-  <string name="morphe_settings_search_clear_history_message">আপুনি নিশ্চিত নেকি যে আপুনি সকলো সন্ধানৰ ইতিহাস পৰিষ্কাৰ কৰিব বিচাৰে?</string>
-  <string name="morphe_settings_search_tips_title">সন্ধানৰ পৰামৰ্শ</string>
-  <string name="morphe_settings_search_tips_summary">"• তাত যাবলৈ এটা পথত টেপ কৰক
-• তাত যাবলৈ এটা ছেটিংছত লং-প্ৰেছ কৰক
-• সন্ধানৰ শব্দটো ইতিহাসত সংৰক্ষণ কৰিবলৈ Enter চাপক
-• সন্ধান কৰোঁতে ডাঙৰ-সৰু আখৰ আৰু বিৰাম চিহ্ন আওকাণ কৰা হয়
-• নিষ্ক্ৰীয় চাইল্ড ছেটিংছৰ ওপৰত পেৰেন্ট ছেটিংছ দেখা যায়"</string>
-  <string name="morphe_settings_search_empty_history_title">সন্ধানৰ ইতিহাস খালী আছে</string>
-  <string name="morphe_settings_search_empty_history_summary">সন্ধানৰ ইতিহাস সংৰক্ষণ কৰিবলৈ, এটা সন্ধান কুৱেৰী টাইপ কৰক আৰু Enter চাপক</string>
-  <string name="morphe_settings_search_history_title">ছেটিংছৰ সন্ধান ইতিহাস দেখুৱাওক</string>
-  <string name="morphe_settings_search_bar_title">ছেটিংছত চাৰ্চ বাৰ দেখুৱাওক</string>
-  <string name="morphe_settings_search_bar_summary">ছেটিংচ স্ক্ৰীনে ছেটিংচৰ নাম আৰু এটা চাৰ্চ বুটামৰ পৰিৱৰ্তে ভাষা আৰুৰ বিষয়ে বুটামৰ সৈতে এটা চাৰ্চ বাৰ দেখুৱাইছে</string>
   <string name="morphe_settings_name_title">Morphe ছেটিংছৰ নাম</string>
   <string name="morphe_settings_name_default_item">ডিফল্ট</string>
   <string name="morphe_settings_name_entry_2">অতিৰিক্ত</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">কষ্টম</string>
   <string name="morphe_settings_name_custom_item_hint">এটা নাম লিখক</string>
   <string name="morphe_settings_name_empty_warning">নাম খালী হ\'ব নোৱাৰে</string>
-  <string name="morphe_settings_new_indicator_days_title">নতুন ছেটিংসমূহ হাইলাইট কৰক</string>
-  <string name="morphe_settings_new_indicator_days_summary">আপডেটৰ দ্বাৰা যোগ কৰা ছেটিংছ আৰু অপচনবোৰৰ কাষত কেইদিনলৈকে এটা ডট দেখুওৱা হ\'ব</string>
-  <string name="morphe_settings_new_indicator_days_off">বন্ধ</string>
   <string name="morphe_show_menu_icons_title">Morphe ছেটিংছ আইকনবোৰ দেখুৱাওক</string>
   <string name="morphe_settings_menu_copy_path">কপি কৰা হৈছে: %s</string>
-  <string name="morphe_language_title">Morphe ভাষা</string>
   <string name="morphe_pref_import_export_title">আমদানি / ৰপ্তানি</string>
   <string name="morphe_settings_import_file">ফাইলৰ পৰা আমদানি কৰক</string>
   <string name="morphe_settings_import_file_success">ছেটিংছবোৰ সফলতাৰে আমদানি কৰা হৈছে, প্ৰয়োগ কৰিবলৈ Save ত টেপ কৰক</string>
@@ -80,44 +53,6 @@
   <string name="morphe_settings_copy_without_large">আটাইতকৈ ডাঙৰবোৰ বাদ দি কপি কৰক</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ছেটিঙসমূহ কপি কৰা হ’ল, বাদ দিয়া হ’ল: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">পেচসমূহ</string>
-  <string name="morphe_settings_about_version">সংস্কৰণ</string>
-  <string name="morphe_settings_about_prerelease">প্ৰি-ৰিলিজ</string>
-  <string name="morphe_settings_about_update_available">আপডেট উপলব্ধ: %s</string>
-  <string name="morphe_settings_about_update_hint">আপোনাৰ পেচবোৰ আপডেট কৰিবলৈ, এই এপটো পুনৰ পেচ কৰিবলৈ Morphe ব্যৱহাৰ কৰক</string>
-  <string name="morphe_settings_about_links_header">আধিকাৰিক লিংকসমূহ</string>
-  <string name="morphe_settings_about_links_website">ৱেবছাইট</string>
-  <string name="morphe_settings_about_links_donate">দান কৰক</string>
-  <string name="morphe_settings_about_links_translations">অনুবাদ</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">নৱতম সংস্কৰণ</string>
-  <string name="morphe_settings_about_contributors">অৱদানকাৰীসকল</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">সৰ্বকালৰ</string>
-  <string name="morphe_settings_about_contributors_6_months">৬ মাহ</string>
-  <string name="morphe_settings_about_contributors_3_months">৩ মাহ</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">সময়ৰ পৰ্যায়</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s জন ব্যৱহাৰকাৰী</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s কমিট</string>
-  <string name="morphe_settings_about_contributor_commits">+%s কমিট</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub প্ৰফাইল</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">সমৰ্থকসকল</string>
-  <string name="morphe_settings_about_supporters_summary">Open Collective-ত সহায়কাৰীসকল</string>
-  <string name="morphe_settings_about_supporters_become">এজন সমৰ্থক হওক</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">আৰু %s জন</string>
-  <string name="morphe_settings_about_people_unavailable">তালিকাজাক লোড কৰিব পৰা নগ\'ল</string>
-  <string name="morphe_settings_about_contributors_current">বৰ্তমানৰ উন্নয়ন</string>
-  <string name="morphe_settings_about_contributors_prior">পূৰ্বৰ উন্নয়ন</string>
-  <string name="morphe_settings_about_links_morphe">সক্ৰিয় উন্নয়ন</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">লাইচেন্স জাননী</string>
   <string name="morphe_debug_export_logs_title">ডিবাগ লগ এক্সপোর্ট কৰক</string>
   <string name="morphe_debug_export_logs_success">ডিবাগ লগ সফলভাৱে এক্সপোর্ট কৰা হৈছে</string>
   <string name="morphe_debug_export_logs_failed">ডিবাগ লগ এক্সপোর্ট কৰাত ব্যৰ্থ হৈছে</string>
@@ -165,9 +100,6 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_gms_core_remote_auth_title">Google এপ্লিকেচনहरूত ছাইন ইন কৰক</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG-ৰ জৰিয়তে অন্যান্য Google এপ্লিকেচনहरूত ছাইন ইন কৰিবলৈ অনুমতি দিয়ে</string>
   <string name="morphe_gms_core_remote_auth_not_available">নৱতম MicroG-RE-লৈ আপডেট কৰাৰ প্ৰয়োজন</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">ছিষ্টেম শ্বেয়াৰ শ্বীট খোলক</string>
-  <string name="morphe_open_system_share_sheet_summary">সামগ্ৰী শ্বেয়াৰ কৰাৰ সময়ত ইন-এপৰ পৰিৱৰ্তে ছিষ্টেম শ্বেয়াৰ শ্বীট খোলক</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">এপ লিংক হেণ্ডলিং</string>
   <string name="morphe_link_handling_summary">এই এপ্লিকেচনত লিংকসমূহ খুলিবলৈ কনফিগাৰ কৰক</string>
@@ -176,29 +108,9 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_link_handling_step2_title">ধাপ ২: পেচড এপ লিংকসমূহ সক্ৰিয় কৰক</string>
   <string name="morphe_link_handling_step2_message">পেচড এপটোৰ ছেটিংছ খোলক আৰু সকলো ডোমেইন লিংক সক্ৰিয় কৰক</string>
   <string name="morphe_link_handling_open">ছেটিংছ খোলক</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">পেচ আপডেটৰ বাবে ইন-এপ নোটিফিকেচন দেখুৱাওক</string>
-  <string name="morphe_patches_update_notice_entry_off">বন্ধ</string>
-  <string name="morphe_patches_update_notice_entry_stable">ষ্টেবল ৰিলিজসমূহ</string>
-  <string name="morphe_patches_update_notice_entry_dev">ষ্টেবল আৰু ডেভ ৰিলিজসমূহ</string>
-  <string name="morphe_patches_update_notice_dialog_title">নতুন পেচসমূহ উপলব্ধ</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (বৰ্তমান: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ নতুন বৈশিষ্ট্যসমূহ</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 বাগ ফিক্সসমূহ</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 অন্যান্য পৰিৱৰ্তনসমূহ</string>
-  <string name="morphe_patches_update_notice_dialog_more">…আৰু %s জন</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">বাতিল কৰক</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">সম্পৰ্কে</string>
-  <string name="morphe_ads_screen_title">বিজ্ঞাপন</string>
   <string name="morphe_misc_screen_title">বিবিধ</string>
   <string name="morphe_settings_clear">মচি পেলাওক</string>
-  <string name="morphe_settings_close">বন্ধ কৰক</string>
   <string name="morphe_settings_continue">আগবাঢ়ক</string>
   <string name="morphe_settings_copy">কপি কৰক</string>
   <string name="morphe_settings_update">আপডেট কৰক</string>
-  <string name="morphe_settings_ai_search_type_title">AI সন্ধান</string>
-  <string name="morphe_settings_ai_search_type_entry_none">নন AI সন্ধান</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

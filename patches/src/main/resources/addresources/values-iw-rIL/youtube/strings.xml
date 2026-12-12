@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">מציג את הסרטון שאתה צופה בו בסטטוס פרופיל המשתמש שלך ב-Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">הפעל סמן סרגל דילוג מותאם אישית</string>
-  <string name="morphe_custom_seekbar_thumb_summary">החלף את סמן סרגל הדילוג בתמונה מותאמת אישית או ב-GIF מונפש</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">תמונת סמן</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">בחר תמונה או GIF מונפש מאחסון המכשיר</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">הקובץ שנבחר אינו תמונה נתמכת</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">תמונת סמן סרגל דילוג מותאמת אישית לא נמצאה</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">גודל סמן</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">התאם לסרגל דילוג</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">גודל מקורי</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">סדר לחצני סרגל הכלים</string>
   <string name="morphe_toolbar_buttons_order_summary">גרור את הכפתורים כדי לשנות את הסדר שלהם בסרגל הכלים</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">כתוביות</string>
   <string name="morphe_captions_advanced_title">מתקדם</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">הסתר סנאקבר</string>
-  <string name="morphe_hide_snackbar_ai_hint">שורת ההודעות הקטנה שמופיעה בתחתית, כגון \'נשמר לצפייה מאוחר יותר\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">אם פרטי הכניסה לחשבונך השתנו לאחרונה, אז יש להסיר ולהתקין מחדש את MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">הצג הודעות ב-snackbar של YouTube</string>
-  <string name="morphe_native_snackbar_summary">הודעות Morphe, כמו אישור כפתור נגן, מוצגות ב-snackbar של YouTube במקום חלונית קופצת</string>
   <string name="morphe_restore_old_settings_menus_title">שחזר את מסך הגדרות YouTube הישן</string>
-  <string name="morphe_settings_screen_07_seekbar_title">סרגל ההתקדמות</string>
-  <string name="morphe_seekbar_screen_summary">התאם אישית את המראה וההתנהגות של סרגל ההתקדמות של הסרטון</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">פקדי החלקה</string>
-  <string name="morphe_swipe_controls_screen_summary">החלק על נגן הסרטונים כדי לשנות את הבהירות, עוצמת הקול והמהירות, או כדי להקדים/לאחר</string>
-  <string name="morphe_gestures_screen_title">מחוות</string>
-  <string name="morphe_video_speed_category_title">מהירות הפעלה</string>
-  <string name="morphe_player_fullscreen_category_title">מסך מלא</string>
-  <string name="morphe_player_autoplay_category_title">הפעלה אוטומטית ולולאה</string>
-  <string name="morphe_player_background_category_title">הפעלה ברקע</string>
-  <string name="morphe_player_end_screen_category_title">מסך סיום</string>
-  <string name="morphe_player_components_category_title">רכיבי נגן</string>
-  <string name="morphe_feed_thumbnails_category_title">תמונות תצוגה מקדימה</string>
-  <string name="morphe_feed_video_menu_category_title">תפריט וידאו</string>
-  <string name="morphe_feed_posts_category_title">פוסטים</string>
-  <string name="morphe_feed_playlists_category_title">פלייליסטים</string>
-  <string name="morphe_shorts_player_screen_title">נגן Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">בחר אילו רכיבים יופיעו בנגן Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - שחזור התנהגות הכתוביות הישנה</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - שחזר את התפריט הישן של שמירה לפלייליסט</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">קריאת כתוביות הסרטון בקול רם באמצעות טקסט לדיבור מקומי, בסנכרון עם ההפעלה</string>
   <string name="morphe_vot_enabled_summary">מציג כפתור צף בנגן הווידאו. הקש כדי להפעיל או לכבות את התרגום, הקש והחזק להגדרות מהירות</string>
   <string name="morphe_vot_tts_voice_type">קול</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

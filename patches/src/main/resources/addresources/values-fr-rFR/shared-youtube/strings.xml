@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Redémarrez pour terminer la configuration</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Téléchargements</string>
   <string name="morphe_download_mode_title">Mode de téléchargement</string>
   <string name="morphe_download_mode_entry_default">Par défaut</string>
   <string name="morphe_download_mode_entry_in_app">Téléchargement dans l\'application</string>
@@ -201,37 +199,10 @@ Si cette option est désactivée ultérieurement, il est recommandé d'effacer l
   <string name="morphe_app_refresh_rate_type_entry_2">Lecture en mode portrait</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Lecture en plein écran</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Lecture en mode portrait et en plein écran</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Police</string>
-  <string name="morphe_custom_font_type_entry_default">Par défaut</string>
-  <string name="morphe_custom_font_type_entry_system">Police système de l\'appareil</string>
-  <string name="morphe_custom_font_file_title">Fichier de police personnalisé</string>
-  <string name="morphe_custom_font_file_summary">Choisissez un fichier de police au format TTF ou OTF</string>
-  <string name="morphe_custom_font_file_invalid">Le fichier sélectionné n\'est pas une police au format TTF ou OTF</string>
-  <string name="morphe_custom_font_failed_to_load">La police personnalisée n\'a pas pu être chargée et a été désactivée</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Barre d\'outils</string>
   <string name="morphe_toolbar_screen_summary">Choisissez les composants qui apparaissent dans la barre d\'outils</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Contenu</string>
-  <string name="morphe_settings_group_playback_title">Lecture</string>
   <string name="morphe_settings_group_integrations_title">Intégrations</string>
-  <string name="morphe_settings_group_app_title">Application</string>
-  <string name="morphe_comments_screen_title">Commentaires</string>
-  <string name="morphe_feed_screen_title">Flux</string>
-  <string name="morphe_player_screen_title">Lecteur</string>
   <string name="morphe_video_screen_title">Vidéo</string>
-  <string name="morphe_general_title">Général</string>
-  <string name="morphe_navigation_screen_title">Navigation</string>
-  <string name="morphe_privacy_screen_title">Confidentialité &amp; liens</string>
-  <string name="morphe_morphe_settings_screen_title">Paramètres &amp; sauvegarde</string>
-  <string name="morphe_video_quality_category_title">Qualité</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Image</string>
-  <string name="morphe_miniplayer_screen_title">Mini-lecteur</string>
-  <string name="morphe_appearance_title">Apparence</string>
-  <string name="morphe_comments_screen_summary">Choisissez les composants qui apparaissent dans la section des commentaires</string>
   <string name="morphe_do_not_show_again">Ne plus afficher</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

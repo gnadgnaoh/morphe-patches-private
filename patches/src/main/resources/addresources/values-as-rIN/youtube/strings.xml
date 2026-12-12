@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">আপুনি চাই থকা ভিডিঅ’টো আপোনাৰ Discord ব্যৱহাৰকাৰী প্ৰফাইল স্থিতিৰত দেখুৱাব</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">কাষ্টম seekbar thumb সক্ৰিয় কৰক</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Seekbar thumb টো এটা কাষ্টম ছবি বা এনিমেটেড GIF ৰ সৈতে সলনি কৰক</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Thumb ছবি</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">ডিভাইচ ষ্টোরেজৰ পৰা এটা ছবি বা এনিমেটেড GIF নিৰ্বাচন কৰক</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">নিৰ্বাচিত ফাইলটো এটা সমৰ্থিত ছবি নহয়</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">কষ্টম seekbar thumb ছবিটো বিচাৰিব পৰা নাই</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Thumb আকাৰ</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-ৰ সৈতে মিলাওক</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">আসল আকাৰ</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">টুলবাৰ বুটামৰ ক্ৰম</string>
   <string name="morphe_toolbar_buttons_order_summary">টুলবাৰত বুটামবোৰৰ ক্ৰম সলনি কৰিবলৈ বুটামবোৰ টানি লৈ যাওক</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">ক্যাপচন</string>
   <string name="morphe_captions_advanced_title">উন্নত</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">স্নেকবাৰটো লুকুৱাই থওক</string>
-  <string name="morphe_hide_snackbar_ai_hint">তলত পপ আপ হোৱা সৰু মেছেজ বাৰটো, যেনে \'Saved to Watch later\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">যদি আপুনি শেহতীয়াকৈ আপোনাৰ একাউণ্টৰ লগ-ইন সবিশেষ পৰিৱৰ্তন কৰিছে, তেন্তে MicroG আন-ইনষ্টল কৰি পুনৰ ইনষ্টল কৰক</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">YouTube snackbar-ত বাৰ্তাসমূহ দেখুৱাওক</string>
-  <string name="morphe_native_snackbar_summary">প্লেয়াৰ বুটামৰ নিশ্চিতকৰণৰ দৰে Morphe বাৰ্তাসমূহ পপ-আপৰ পৰিৱৰ্তে YouTube snackbar-ত দেখুৱা হয়</string>
   <string name="morphe_restore_old_settings_menus_title">পুৰণি YouTube ছেটিংছ স্ক্ৰীনটো পুনৰুদ্ধাৰ কৰক</string>
-  <string name="morphe_settings_screen_07_seekbar_title">ছিকবাৰ (Seekbar)</string>
-  <string name="morphe_seekbar_screen_summary">ভিডিঅ\' প্ৰগ্ৰেছ বাৰৰ ৰূপ আৰু ব্যৱহাৰ কাস্টমাইজ কৰক</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">চুইপ নিয়ন্ত্ৰণ</string>
-  <string name="morphe_swipe_controls_screen_summary">brightness, volume আৰু speed সলনি কৰিবলৈ বা seek কৰিবলৈ ভিডিঅ\' প্লেয়াৰত সোয়াইপ কৰক</string>
-  <string name="morphe_gestures_screen_title">জেচ্চাৰ</string>
-  <string name="morphe_video_speed_category_title">প্লেবেকৰ গতি</string>
-  <string name="morphe_player_fullscreen_category_title">ফুলস্ক্ৰীন</string>
-  <string name="morphe_player_autoplay_category_title">অটোপ্লে আৰু লুপ</string>
-  <string name="morphe_player_background_category_title">বেকগ্ৰাউণ্ড প্লেবেক</string>
-  <string name="morphe_player_end_screen_category_title">এণ্ড স্ক্ৰীন</string>
-  <string name="morphe_player_components_category_title">প্লেয়াৰৰ উপাদানসমূহ</string>
-  <string name="morphe_feed_thumbnails_category_title">থাম্বনেইলসমূহ</string>
-  <string name="morphe_feed_video_menu_category_title">ভিডিঅ’ মেনু</string>
-  <string name="morphe_feed_posts_category_title">এই চেনেলৰ কোনো পোষ্ট মিলা নাই</string>
-  <string name="morphe_feed_playlists_category_title">প্লেলিষ্টসমূহ</string>
-  <string name="morphe_shorts_player_screen_title">Shorts প্লেয়াৰ</string>
-  <string name="morphe_shorts_player_screen_summary">Shorts প্লেয়াৰত কোনবোৰ উপাদান দেখা যাব সেইটো বাছনি কৰক</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">২১.১১.৪৮ - পুৰণি কেপচনৰ আচৰণ পুনৰুদ্ধাৰ কৰক</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - প্লেলিষ্টলৈ পুৰণি ছেভ পুনৰুদ্ধাৰ কৰক</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">ডিভাইচৰ টেক্সট-টু-স্পীচ ব্যৱহাৰ কৰি ভিডিঅ\'ৰ কেপচনসমূহ উচ্চস্বৰে পঢ়ক, যিবোৰ প্লেবেকৰ সৈতে সমন্বয় কৰা হৈছে</string>
   <string name="morphe_vot_enabled_summary">ভিডিঅ\' প্লেয়াৰত এটা অভাৰলে বুটাম দেখুৱায়। অনুবাদটো সলনি কৰিবলৈ টেপ কৰক, দ্ৰুত ছেটিংছৰ বাবে টেপ কৰি ধৰি ৰাখক</string>
   <string name="morphe_vot_tts_voice_type">কণ্ঠ</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

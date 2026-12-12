@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Versuri</string>
   <string name="morphe_advanced_screen_title">Avansat</string>
   <string name="morphe_music_hide_repeat_button_title">Ascunde butonul Repetare</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Reține starea de repetare</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Schimbă stilul, butoanele și gesturile miniplayerului</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Afișează melodia pe care o asculți în statusul profilului tău de utilizator Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Boost maxim</string>
   <string name="morphe_music_smart_loudness_auto_limit">Reducerea automată a distorsiunilor</string>

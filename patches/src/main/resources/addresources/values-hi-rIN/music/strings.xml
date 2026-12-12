@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">गीत</string>
   <string name="morphe_advanced_screen_title">अधिक</string>
   <string name="morphe_music_hide_repeat_button_title">दोहराव बटन छुपाएं</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">दोहराने की स्थिति याद रखें</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">मिनीप्लेयर के स्टाइल, बटन और जेस्चर बदलें</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">आपके Discord यूज़र प्रोफ़ाइल स्टेटस पर वह गाना दिखाता है जिसे आप सुन रहे हैं</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">अधिकतम बूस्ट</string>
   <string name="morphe_music_smart_loudness_auto_limit">डिस्टॉर्शन को स्वचालित रूप से कम करें</string>

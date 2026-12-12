@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">I-restart upang tapusin ang pag-setup</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Mga Download</string>
   <string name="morphe_download_mode_title">Mode ng pag-download</string>
   <string name="morphe_download_mode_entry_default">Awtomatiko</string>
   <string name="morphe_download_mode_entry_in_app">Mag-download sa loob ng app</string>
@@ -201,37 +199,10 @@ Kung i-o-off ito sa huli, inirerekomenda ang paglinis ng data ng app upang maiwa
   <string name="morphe_app_refresh_rate_type_entry_2">Pag-playback sa portrait</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Pag-playback sa fullscreen</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Pag-playback sa portrait at fullscreen</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Tipo ng letra</string>
-  <string name="morphe_custom_font_type_entry_default">Awtomatiko</string>
-  <string name="morphe_custom_font_type_entry_system">System font ng device</string>
-  <string name="morphe_custom_font_file_title">Custom na font file</string>
-  <string name="morphe_custom_font_file_summary">Pumili ng TTF o OTF na font file</string>
-  <string name="morphe_custom_font_file_invalid">Ang napiling file ay hindi isang TTF o OTF na font</string>
-  <string name="morphe_custom_font_failed_to_load">Hindi ma-load ang custom na font at naka-off ito</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Toolbar</string>
   <string name="morphe_toolbar_screen_summary">Pumili kung aling mga component ang lilitaw sa toolbar</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Nilalaman</string>
-  <string name="morphe_settings_group_playback_title">Pag-play</string>
   <string name="morphe_settings_group_integrations_title">Mga Integrasyon</string>
-  <string name="morphe_settings_group_app_title">App</string>
-  <string name="morphe_comments_screen_title">Mga Komento</string>
-  <string name="morphe_feed_screen_title">Feed</string>
-  <string name="morphe_player_screen_title">Manlalaro</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Pangkalahatan</string>
-  <string name="morphe_navigation_screen_title">Nabigasyon</string>
-  <string name="morphe_privacy_screen_title">Privacy &amp; mga link</string>
-  <string name="morphe_morphe_settings_screen_title">Mga setting &amp; backup</string>
-  <string name="morphe_video_quality_category_title">Kalidad</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Larawan</string>
-  <string name="morphe_miniplayer_screen_title">Miniplayer</string>
-  <string name="morphe_appearance_title">Hitsura</string>
-  <string name="morphe_comments_screen_summary">Pumili kung aling mga component ang lalabas sa comments section</string>
   <string name="morphe_do_not_show_again">Huwag nang ipakita muli</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

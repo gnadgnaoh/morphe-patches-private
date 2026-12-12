@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Paleiskite iš naujo, kad užbaigtumėte sąranką</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Atsisiuntimai</string>
   <string name="morphe_download_mode_title">Atsisiuntimo režimas</string>
   <string name="morphe_download_mode_entry_default">Numatytasis</string>
   <string name="morphe_download_mode_entry_in_app">Atsisiųsti programėlėje</string>
@@ -201,37 +199,10 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_app_refresh_rate_type_entry_2">Atkūrimas vertikalioje padėtyje</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Atkūrimas per visą ekraną</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Atkūrimas vertikalioje padėtyje ir per visą ekraną</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Šriftas</string>
-  <string name="morphe_custom_font_type_entry_default">Numatytasis</string>
-  <string name="morphe_custom_font_type_entry_system">Įrenginio sistemos šriftas</string>
-  <string name="morphe_custom_font_file_title">Pasirinktinis šrifto failas</string>
-  <string name="morphe_custom_font_file_summary">Pasirinkite TTF arba OTF šrifto failą</string>
-  <string name="morphe_custom_font_file_invalid">Pasirinktas failas nėra TTF arba OTF šriftas</string>
-  <string name="morphe_custom_font_failed_to_load">Nepavyko įkelti pasirinktinio šrifto, todėl jis išjungtas</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Įrankių juosta</string>
   <string name="morphe_toolbar_screen_summary">Pasirinkite, kokie komponentai turėtų būti rodomi įrankių juostoje</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Turinys</string>
-  <string name="morphe_settings_group_playback_title">Atgrojimas</string>
   <string name="morphe_settings_group_integrations_title">Integracijos</string>
-  <string name="morphe_settings_group_app_title">Programėlė</string>
-  <string name="morphe_comments_screen_title">Komentarai</string>
-  <string name="morphe_feed_screen_title">Srautas</string>
-  <string name="morphe_player_screen_title">Grotuvas</string>
   <string name="morphe_video_screen_title">Vaizdo įrašai</string>
-  <string name="morphe_general_title">Bendra</string>
-  <string name="morphe_navigation_screen_title">Naršymas</string>
-  <string name="morphe_privacy_screen_title">Privatumas &amp; nuorodos</string>
-  <string name="morphe_morphe_settings_screen_title">Nustatymai &amp; atsarginės kopijos</string>
-  <string name="morphe_video_quality_category_title">Kokybė</string>
-  <string name="morphe_video_audio_category_title">Garsas</string>
-  <string name="morphe_video_picture_category_title">Vaizdas</string>
-  <string name="morphe_miniplayer_screen_title">Miniplayeris</string>
-  <string name="morphe_appearance_title">Išvaizda</string>
-  <string name="morphe_comments_screen_summary">Pasirinkite, kurie komponentai turėtų būti rodomi komentarų skiltyje</string>
   <string name="morphe_do_not_show_again">Rodyti daugiau nerodyti</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

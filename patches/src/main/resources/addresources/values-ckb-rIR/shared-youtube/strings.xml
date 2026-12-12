@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">دەستپێکردنەوە بۆ تەواوکردنی ئامادەکردن</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">دابەزاندنەکان</string>
   <string name="morphe_download_mode_title">شێوازی دابەزاندن</string>
   <string name="morphe_download_mode_entry_default">بنەڕەت</string>
   <string name="morphe_download_mode_entry_in_app">دابەزاندن لە ناو ئەپەکەدا</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">لێدان لە شێوەی ستوونی</string>
   <string name="morphe_app_refresh_rate_type_entry_3">لێدان لە شێوەی شاشەی تەواو</string>
   <string name="morphe_app_refresh_rate_type_entry_4">لە کاتی لێدان بە شێوەی ستوونی و شاشەی تەواودا</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">فۆنت</string>
-  <string name="morphe_custom_font_type_entry_default">بنەڕەت</string>
-  <string name="morphe_custom_font_type_entry_system">فۆنتی سیستەمی ئامێر</string>
-  <string name="morphe_custom_font_file_title">فایلی فۆنتی تایبەت</string>
-  <string name="morphe_custom_font_file_summary">فایلێکی فۆنتی TTF یان OTF هەڵبژێرە</string>
-  <string name="morphe_custom_font_file_invalid">ئەو فایلەی هەڵبژێردراوە فۆنتی TTF یان OTF نییە</string>
-  <string name="morphe_custom_font_failed_to_load">نەتوانرا فۆنتە تایبەتەکە بار بکرێت و کوژێنرایەوە</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">شریتی ئامرازەکان</string>
   <string name="morphe_toolbar_screen_summary">دیاریکە کام پێکهاتەکان لە تولبارەکەدا دەردەکەون</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">ناوەڕۆک</string>
-  <string name="morphe_settings_group_playback_title">دووبارە لایەن</string>
   <string name="morphe_settings_group_integrations_title">تێکەڵکردنەکان</string>
-  <string name="morphe_settings_group_app_title">ئەپ</string>
-  <string name="morphe_comments_screen_title">کۆمێنتەکان</string>
-  <string name="morphe_feed_screen_title">پێشهات</string>
-  <string name="morphe_player_screen_title">لێدەر</string>
   <string name="morphe_video_screen_title">ڤیدێۆ</string>
-  <string name="morphe_general_title">گشتی</string>
-  <string name="morphe_navigation_screen_title">ناڤیگەیشن</string>
-  <string name="morphe_privacy_screen_title">پاراستنی نهێنی و لینکەکان</string>
-  <string name="morphe_morphe_settings_screen_title">ڕێکخستنەکان و پشتەنگ</string>
-  <string name="morphe_video_quality_category_title">کوالێتی</string>
-  <string name="morphe_video_audio_category_title">دەنگ</string>
-  <string name="morphe_video_picture_category_title">وێنە</string>
-  <string name="morphe_miniplayer_screen_title">مینیپڵەیەر</string>
-  <string name="morphe_appearance_title">ڕووکار</string>
-  <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>
   <string name="morphe_do_not_show_again">دووبارە نیشانی مەدە</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

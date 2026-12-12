@@ -27,7 +27,6 @@ import android.widget.Toolbar;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
-import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -39,7 +38,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
  * Hooks {@code com.google.android.gms.common.api.GoogleApiActivity}
- * to inject a custom {@link MusicPreferenceFragment} with a toolbar and search.
+ * to inject a custom {@link MusicPreferenceFragment} with a toolbar.
  */
 @SuppressWarnings({"deprecation", "RedundantSuppression"})
 public class MusicActivityHook extends BaseActivityHook {
@@ -54,7 +53,6 @@ public class MusicActivityHook extends BaseActivityHook {
     private static final String EXTRA_NO_HEADERS = ":android:no_headers";
 
     @SuppressLint("StaticFieldLeak")
-    public static MusicSearchViewController searchViewController;
 
     private static final boolean USE_BOLD_ICONS = Settings.SETTINGS_INITIALIZED.get()
             && !SpoofAppVersionPatch.isSpoofingToLessThan("8.40.00");
@@ -172,28 +170,7 @@ public class MusicActivityHook extends BaseActivityHook {
      */
     @Override
     protected View.OnClickListener getNavigationClickListener(Activity activity) {
-        return view -> {
-            if (searchViewController != null && searchViewController.isSearchActive()) {
-                searchViewController.closeSearch();
-            } else {
-                activity.finish();
-            }
-        };
-    }
-
-    /**
-     * Adds search view components to the toolbar for {@link MusicPreferenceFragment}.
-     *
-     * @param activity The activity hosting the toolbar.
-     * @param toolbar  The configured toolbar.
-     * @param fragment The PreferenceFragment associated with the activity.
-     */
-    @Override
-    protected void onPostToolbarSetup(Activity activity, Toolbar toolbar, PreferenceFragment fragment) {
-        if (fragment instanceof MusicPreferenceFragment) {
-            searchViewController = MusicSearchViewController.addSearchViewComponents(
-                    activity, toolbar, (MusicPreferenceFragment) fragment);
-        }
+        return view -> activity.finish();
     }
 
     /**
@@ -213,8 +190,7 @@ public class MusicActivityHook extends BaseActivityHook {
      */
     @SuppressWarnings("unused")
     public static boolean handleFinish(Activity activity) {
-        return MusicSearchViewController.handleFinish(searchViewController)
-                || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity);
+        return AbstractPreferenceFragment.showRestartDialogIfNeeded(activity);
     }
 
     /**

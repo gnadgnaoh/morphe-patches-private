@@ -34,23 +34,13 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
-import app.morphe.extension.shared.patches.CustomFontPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
 @SuppressWarnings({"deprecation", "RedundantSuppression"})
 public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == CustomFontFilePreference.PICK_FONT_REQUEST_CODE && CustomFontPatch.isPatchIncluded()) {
-            CustomFontFilePreference.handleActivityResult(getContext(), resultCode, data);
-        }
-    }
 
     /**
      * Removes the list of preferences from this fragment, if they exist.
@@ -151,14 +141,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             // Allow package-specific post-toolbar setup.
                             onPostToolbarSetup(toolbar, preferenceScreenDialog);
 
-                            rootView.addView(BaseSearchViewController.wrapToolbarWithSearchBar(toolbar), 0);
-                            Activity activity = getActivity();
-                            BaseSearchViewController searchController = activity == null
-                                    ? null
-                                    : createSubPageSearchController(activity, toolbar, (PreferenceScreen) childScreen);
-                            if (searchController != null) {
-                                searchController.initializeSearchData();
-                            }
+                            rootView.addView(toolbar, 0);
                             return false;
                         }
                 );
@@ -255,13 +238,4 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
      * Allows subclasses to perform actions after toolbar setup.
      */
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {}
-
-    /**
-     * @return The search controller of a sub-page, or null if the settings have no search.
-     */
-    @Nullable
-    protected BaseSearchViewController createSubPageSearchController(
-            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
-        return null;
-    }
 }

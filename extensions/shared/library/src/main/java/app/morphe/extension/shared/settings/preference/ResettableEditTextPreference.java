@@ -118,7 +118,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
             editText.setSelection(initialValue.length()); // Move cursor to end.
             // The dialog gives the text the color of its own text, so a hint would look like a value.
             final int textColor = ThemeUtils.getDialogTextColor();
-            editText.setHintTextColor((Math.round(Color.alpha(textColor) * ColorPickerPreference.DISABLED_ALPHA) << 24)
+            editText.setHintTextColor((Math.round(Color.alpha(textColor) * 0.5f) << 24)
                     | (textColor & 0x00FFFFFF));
 
             // Create custom dialog.

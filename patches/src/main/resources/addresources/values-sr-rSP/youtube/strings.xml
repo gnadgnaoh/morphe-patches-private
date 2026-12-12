@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Приказује видео који гледате на вашем Discord статусном профилу</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Омогући прилагођену ознаку траке за премотавање</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Замените ознаку траке за премотавање прилагођеном сликом или анимираним GIF-ом</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Слика ознаке</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Одаберите слику или анимирани GIF из складишта уређаја</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Одабрани фајл није подржана слика</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Прилагођена слика ознаке траке за премотавање није пронађена</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Величина ознаке</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Прилагоди траци за премотавање</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинална величина</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Редослед дугмади алатне траке</string>
   <string name="morphe_toolbar_buttons_order_summary">Превуците дугмад да промените њихов редослед у оквиру алатне траке</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Титлови</string>
   <string name="morphe_captions_advanced_title">Напредно</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Сакриј снакбар</string>
-  <string name="morphe_hide_snackbar_ai_hint">Мала трака са порукама која се појављује на дну, као што је \"Сачувано за касније\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ако сте недавно променили податке за пријаву на налог, деинсталирајте и поново инсталирајте MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Прикажи поруке у YouTube SnackBar-у</string>
-  <string name="morphe_native_snackbar_summary">Morphe поруке, као што је потврда дугмета за репродукцију, приказују се у YouTube SnackBar-у уместо у искачућем прозору</string>
   <string name="morphe_restore_old_settings_menus_title">Врати старе меније подешавања</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Трака за премотавање</string>
-  <string name="morphe_seekbar_screen_summary">Прилагодите изглед и понашање траке напретка видео записа</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Контроле превлачења</string>
-  <string name="morphe_swipe_controls_screen_summary">Повуците преко видео плеера да промените јачину осветљења, јачину звука и брзину, или да претражите видео</string>
-  <string name="morphe_gestures_screen_title">Гестови</string>
-  <string name="morphe_video_speed_category_title">Брзина репродукције</string>
-  <string name="morphe_player_fullscreen_category_title">Цео екран</string>
-  <string name="morphe_player_autoplay_category_title">Аутоматско пуштање и понављање</string>
-  <string name="morphe_player_background_category_title">Репродукција у позадини</string>
-  <string name="morphe_player_end_screen_category_title">Заврсни екран</string>
-  <string name="morphe_player_components_category_title">Компоненте плејера</string>
-  <string name="morphe_feed_thumbnails_category_title">Слике прегледа</string>
-  <string name="morphe_feed_video_menu_category_title">Видео мени</string>
-  <string name="morphe_feed_posts_category_title">Објаве</string>
-  <string name="morphe_feed_playlists_category_title">Плејлисте</string>
-  <string name="morphe_shorts_player_screen_title">Shorts плејер</string>
-  <string name="morphe_shorts_player_screen_summary">Изаберите компоненте које се појављују у Shorts плејеру</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Врати старо понашање титлова</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Враћа стари изглед дугмета за чување у плејлисту</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">Читајте титлове видео снимака наглас помоћу текста у говор на уређају, синхронизовано са репродукцијом</string>
   <string name="morphe_vot_enabled_summary">Приказује преклапајуће дугме у видео плејеру. Додирните да бисте пребацили превод, дуго додирните за брза подешавања.</string>
   <string name="morphe_vot_tts_voice_type">Глас</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

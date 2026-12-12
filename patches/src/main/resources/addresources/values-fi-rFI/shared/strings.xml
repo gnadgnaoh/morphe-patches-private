@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Tallenna</string>
   <string name="morphe_settings_reset">Nollaa</string>
   <string name="morphe_settings_reset_color">Nollaa väri</string>
-  <string name="morphe_settings_color_invalid">Virheellinen väri</string>
   <string name="morphe_settings_restart_title">Uudelleenkäynnistys vaaditaan</string>
   <string name="morphe_settings_restart_dialog_message">Käynnistä sovellus uudelleen, jotta muutos tulee voimaan</string>
   <string name="morphe_settings_restart">Käynnistä uudelleen</string>
   <string name="morphe_settings_navigate_up">Siirry ylös</string>
-  <string name="morphe_settings_search_hint">Hae asetuksista</string>
-  <string name="morphe_settings_search_bar_hint">%s haku</string>
-  <string name="morphe_settings_search_idle_description">Hae Morphen asetuksista</string>
   <string name="morphe_settings_screen_info_title">Tietoja</string>
-  <string name="morphe_settings_search_no_results_title">Tuloksia ei löytynyt haulle \"%s\"</string>
-  <string name="morphe_settings_search_no_results_summary">Kokeile toista hakusanaa</string>
-  <string name="morphe_settings_search_recent_searches">Viimeisimmät haut</string>
-  <string name="morphe_settings_search_more_results">Lisää tuloksia</string>
-  <string name="morphe_settings_search_remove_message">Poistetaanko hakuhistoriasta?</string>
-  <string name="morphe_settings_search_remove">Poistetaanko hakuhistoriasta</string>
-  <string name="morphe_settings_search_clear_history">Tyhjennä hakuhistoria</string>
-  <string name="morphe_settings_search_clear_history_message">Haluatko varmasti tyhjentää kaiken hakuhistorian?</string>
-  <string name="morphe_settings_search_tips_title">Hakuvinkit</string>
-  <string name="morphe_settings_search_tips_summary">"• Napauta polkua siirtyäksesi siihen
-• Pidä asetusta painettuna siirtyäksesi siihen
-• Paina Enter-näppäintä tallentaaksesi hakukyselyn historiaan
-• Haku ei huomioi kirjainkokoa eikä välimerkkejä
-• Ylätason asetukset näkyvät käytöstä poistettujen ala-asetusten yläpuolella"</string>
-  <string name="morphe_settings_search_empty_history_title">Hakuhistoria on tyhjä</string>
-  <string name="morphe_settings_search_empty_history_summary">Tallennaaksesi hakuhistorian, kirjoita hakukysely ja paina Enter-näppäintä</string>
-  <string name="morphe_settings_search_history_title">Näytä asetusten hakuhistoria</string>
-  <string name="morphe_settings_search_bar_title">Näytä hakupalkki asetuksissa</string>
-  <string name="morphe_settings_search_bar_summary">Asetusnäytöllä näkyy hakupalkki, jossa on Kieli- ja Tietoja-painikkeet, asetusten nimen ja haku-painikkeen sijaan</string>
   <string name="morphe_settings_name_title">Morphe-asetuksen nimi</string>
   <string name="morphe_settings_name_default_item">Oletus</string>
   <string name="morphe_settings_name_entry_2">Lisäasetukset</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Mukautettu</string>
   <string name="morphe_settings_name_custom_item_hint">Anna nimi</string>
   <string name="morphe_settings_name_empty_warning">Nimi ei voi olla tyhjä</string>
-  <string name="morphe_settings_new_indicator_days_title">Korosta uudet asetukset</string>
-  <string name="morphe_settings_new_indicator_days_summary">Päivien määrä, jonka piste näkyy päivityksellä lisättyjen asetusten ja vaihtoehtojen vieressä</string>
-  <string name="morphe_settings_new_indicator_days_off">Pois</string>
   <string name="morphe_show_menu_icons_title">Näytä Morphe-asetuskuvakkeet</string>
   <string name="morphe_settings_menu_copy_path">Kopioitu: %s</string>
-  <string name="morphe_language_title">Morphen kieli</string>
   <string name="morphe_pref_import_export_title">Tuonti/vienti</string>
   <string name="morphe_settings_import_file">Tuo tiedostosta</string>
   <string name="morphe_settings_import_file_success">Asetusten tuonti onnistui, napauta Tallenna sovellettavaksi</string>
@@ -80,44 +53,6 @@ Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia ase
   <string name="morphe_settings_copy_without_large">Kopioi ilman suurimpia</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Asetukset kopioitu, pois lukien: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Lisäosat</string>
-  <string name="morphe_settings_about_version">Versio</string>
-  <string name="morphe_settings_about_prerelease">Esijulkaisu</string>
-  <string name="morphe_settings_about_update_available">Päivitys saatavilla: %s</string>
-  <string name="morphe_settings_about_update_hint">Päivittääksesi korjaukset, käytä Morphe-sovellusta tämän sovelluksen uudelleenpäivitykseen</string>
-  <string name="morphe_settings_about_links_header">Viralliset linkit</string>
-  <string name="morphe_settings_about_links_website">Verkkosivusto</string>
-  <string name="morphe_settings_about_links_donate">Lahjoita</string>
-  <string name="morphe_settings_about_links_translations">Käännökset</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Ajantasainen</string>
-  <string name="morphe_settings_about_contributors">Avustajat</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Kaikki ajat</string>
-  <string name="morphe_settings_about_contributors_6_months">6 kuukautta</string>
-  <string name="morphe_settings_about_contributors_3_months">3 kuukautta</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Aikaväli</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s käyttäjää</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s committia</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub-profiili</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Tukijat</string>
-  <string name="morphe_settings_about_supporters_summary">Tukijat Open Collectivessa</string>
-  <string name="morphe_settings_about_supporters_become">Tule tukijaksi</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Ja %s muuta</string>
-  <string name="morphe_settings_about_people_unavailable">Listaa ei voitu ladata</string>
-  <string name="morphe_settings_about_contributors_current">Nykyinen kehitys</string>
-  <string name="morphe_settings_about_contributors_prior">Aiempi kehitys</string>
-  <string name="morphe_settings_about_links_morphe">Käynnissä oleva kehitys</string>
-  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
-  <string name="morphe_settings_about_links_licenses">Lisenssiehdot</string>
   <string name="morphe_debug_export_logs_title">Vie virheenkorjauslokit</string>
   <string name="morphe_debug_export_logs_success">Virheenkorjauslokit viety onnistuneesti</string>
   <string name="morphe_debug_export_logs_failed">Lokien vienti epäonnistui</string>
@@ -165,9 +100,6 @@ Jos akun optimointeja ei muuteta, voit kokea:
   <string name="morphe_gms_core_remote_auth_title">Kirjaudu Google-sovelluksiin</string>
   <string name="morphe_gms_core_remote_auth_summary">Sallii kirjautumisen muihin Google-sovelluksiin MicroG:n kautta</string>
   <string name="morphe_gms_core_remote_auth_not_available">Vaatii päivityksen uusimpaan MicroG-RE-versioon</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Avaa järjestelmän jakovalikko</string>
-  <string name="morphe_open_system_share_sheet_summary">Avaa järjestelmän jakovalikon sovelluksen oman valikon sijasta sisällön jaettaessa</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Sovelluksen linkkien käsittely</string>
   <string name="morphe_link_handling_summary">Määritä linkit avautumaan tässä sovelluksessa</string>
@@ -176,29 +108,9 @@ Jos akun optimointeja ei muuteta, voit kokea:
   <string name="morphe_link_handling_step2_title">Vaihe 2: Ota korjatun sovelluksen linkit käyttöön</string>
   <string name="morphe_link_handling_step2_message">Avaa korjatun sovelluksen asetukset ja ota kaikki toimialueiden linkit käyttöön</string>
   <string name="morphe_link_handling_open">Avaa asetukset</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Näytä sovelluksen sisäinen ilmoitus päivityspaketista</string>
-  <string name="morphe_patches_update_notice_entry_off">Pois</string>
-  <string name="morphe_patches_update_notice_entry_stable">Vakaat julkaisut</string>
-  <string name="morphe_patches_update_notice_entry_dev">Vakaat ja kehitysversio-julkaisut</string>
-  <string name="morphe_patches_update_notice_dialog_title">Uusia lisäosia saatavilla</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (nykyinen: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Uudet ominaisuudet</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Virhekorjaukset</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Muut muutokset</string>
-  <string name="morphe_patches_update_notice_dialog_more">…ja %s muuta</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Hylkää</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Tietoja</string>
-  <string name="morphe_ads_screen_title">Mainokset</string>
   <string name="morphe_misc_screen_title">Sekalaiset</string>
   <string name="morphe_settings_clear">Tyhjennä</string>
-  <string name="morphe_settings_close">Sulje</string>
   <string name="morphe_settings_continue">Jatka</string>
   <string name="morphe_settings_copy">Kopioi</string>
   <string name="morphe_settings_update">Päivitä</string>
-  <string name="morphe_settings_ai_search_type_title">Tekoälyhaku</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Haku ilman tekoälyä</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

@@ -25,6 +25,4 @@
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
   <!-- "Fixes playback issues using an external PoToken minter (Experimental)" should use the same wording as morphe_external_potoken_provider_summary
          'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_player_screen_title">ପ୍ଲେୟର୍</string>
 </resources>

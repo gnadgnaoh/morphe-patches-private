@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Khởi động lại để hoàn tất thiết lập</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Tải xuống</string>
   <string name="morphe_download_mode_title">Chế độ tải xuống</string>
   <string name="morphe_download_mode_entry_default">Mặc định</string>
   <string name="morphe_download_mode_entry_in_app">Tải xuống trong ứng dụng</string>
@@ -201,37 +199,10 @@ Nếu muốn tắt tính năng này sau đó, bạn nên xóa dữ liệu ứng 
   <string name="morphe_app_refresh_rate_type_entry_2">Phát lại dọc</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Phát lại toàn màn hình</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Phát lại dọc và toàn màn hình</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Phông chữ</string>
-  <string name="morphe_custom_font_type_entry_default">Mặc định</string>
-  <string name="morphe_custom_font_type_entry_system">Phông chữ hệ thống của thiết bị</string>
-  <string name="morphe_custom_font_file_title">Tệp phông chữ tùy chỉnh</string>
-  <string name="morphe_custom_font_file_summary">Chọn tệp phông chữ TTF hoặc OTF</string>
-  <string name="morphe_custom_font_file_invalid">Tệp đã chọn không phải là phông chữ TTF hoặc OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Không thể tải phông chữ tùy chỉnh và phông chữ này đã bị tắt</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Thanh công cụ</string>
   <string name="morphe_toolbar_screen_summary">Chọn những thành phần sẽ hiển thị trên thanh công cụ</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Nội dung</string>
-  <string name="morphe_settings_group_playback_title">Phát lại</string>
   <string name="morphe_settings_group_integrations_title">Tích hợp</string>
-  <string name="morphe_settings_group_app_title">Ứng dụng</string>
-  <string name="morphe_comments_screen_title">Bình luận</string>
-  <string name="morphe_feed_screen_title">Trang video</string>
-  <string name="morphe_player_screen_title">Trình phát</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Chung</string>
-  <string name="morphe_navigation_screen_title">Điều hướng</string>
-  <string name="morphe_privacy_screen_title">Quyền riêng tư &amp; liên kết</string>
-  <string name="morphe_morphe_settings_screen_title">Cài đặt &amp; sao lưu</string>
-  <string name="morphe_video_quality_category_title">Chất lượng</string>
-  <string name="morphe_video_audio_category_title">Âm thanh</string>
-  <string name="morphe_video_picture_category_title">Hình ảnh</string>
-  <string name="morphe_miniplayer_screen_title">Trình phát thu nhỏ</string>
-  <string name="morphe_appearance_title">Giao diện</string>
-  <string name="morphe_comments_screen_summary">Chọn những thành phần sẽ hiển thị trong phần bình luận</string>
   <string name="morphe_do_not_show_again">Không hiện lại nữa</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

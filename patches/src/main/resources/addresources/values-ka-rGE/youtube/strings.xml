@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">აჩვენებს ვიდეოს, რომელსაც უყურებთ, თქვენი Discord-ის მომხმარებლის პროფილის სტატუსში</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">გახსენით Seekbar-ის მორგებული სლაიდერი</string>
-  <string name="morphe_custom_seekbar_thumb_summary">შეცვალეთ Seekbar-ის სლაიდერი მორგებული სურათით ან ანიმირებული GIF-ით</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">სლაიდერის სურათი</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">აირჩიეთ სურათი ან ანიმირებული GIF მოწყობილობის მეხსიერებიდან</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">არჩეული ფაილი არ არის მხარდაჭერილი სურათი</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Seekbar-ის მორგებული სლაიდერის სურათი ვერ მოიძებნა</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">სლაიდერის ზომა</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">მორგება Seekbar-ს</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">ორიგინალი ზომა</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">ინსტრუმენტების პანელის ღილაკების თანმიმდევრობა</string>
   <string name="morphe_toolbar_buttons_order_summary">გადააადგილეთ ღილაკები ინსტრუმენტების პანელში მათი თანმიმდევრობის შესაცვლელად</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">სუბტიტრები</string>
   <string name="morphe_captions_advanced_title">გაფართოებული</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Snackbar-ის დამალვა</string>
-  <string name="morphe_hide_snackbar_ai_hint">პატარა შეტყობინებების ზოლი, რომელიც ქვემოდან ჩნდება, მაგალითად: \'შენახულია მოგვიანებით სანახავად\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">თუ ახლახან შეცვალეთ თქვენი ანგარიშის შესვლის მონაცემები, წაშალეთ და ხელახლა დააინსტალირეთ MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">შეტყობინებების ჩვენება YouTube-ის snackbar-ში</string>
-  <string name="morphe_native_snackbar_summary">Morphe-ის შეტყობინებები, მაგალითად, პლეერის ღილაკის დადასტურება, ჩნდება YouTube-ის snackbar-ში და არა popup ფანჯარაში</string>
   <string name="morphe_restore_old_settings_menus_title">YouTube-ის პარამეტრების ძველი ეკრანის აღდგენა</string>
-  <string name="morphe_settings_screen_07_seekbar_title">გადახვევის ზოლი</string>
-  <string name="morphe_seekbar_screen_summary">მორგეთ ვიდეოს პროგრესის პანელის გარეგნული სახე და ქცევა</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">სვაიპის კონტროლი</string>
-  <string name="morphe_swipe_controls_screen_summary">გადაისმეთ თითით ვიდეო პლეერზე სიკაშკაშის, ხმის სიძლიერისა და სიჩქარის შესაცვლელად ან перемоტკვრისთვის</string>
-  <string name="morphe_gestures_screen_title">ჟესტები</string>
-  <string name="morphe_video_speed_category_title">დაკვრის სიჩქარე</string>
-  <string name="morphe_player_fullscreen_category_title">სრული ეკრანი</string>
-  <string name="morphe_player_autoplay_category_title">ავტომატური დაკვრა და განმეორება</string>
-  <string name="morphe_player_background_category_title">ფონური დაკვრა</string>
-  <string name="morphe_player_end_screen_category_title">დასკვნითი ეკრანი</string>
-  <string name="morphe_player_components_category_title">პლეიერის კომპონენტები</string>
-  <string name="morphe_feed_thumbnails_category_title">მინიატურები</string>
-  <string name="morphe_feed_video_menu_category_title">ვიდეო მენიუ</string>
-  <string name="morphe_feed_posts_category_title">პოსტები</string>
-  <string name="morphe_feed_playlists_category_title">ფლეილისტები</string>
-  <string name="morphe_shorts_player_screen_title">Shorts-ის პლეერი</string>
-  <string name="morphe_shorts_player_screen_summary">აირჩიეთ, რომელი კომპონენტები გამოჩნდეს Shorts-ის პლეერში</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - სუბტიტრების ძველი ქცევის აღდგენა</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - პლეილისტში შენახვის ძველი ვერსიის აღდგენა</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">წაიკითხეთ ვიდეოს სუბტიტრები ხმამაღლა მოწყობილობის ტექსტის მეტყველების ფუნქციით, დაკვრასთან სინქრონულად</string>
   <string name="morphe_vot_enabled_summary">აჩვენებს ზემოთ მდებარე ღილაკს ვიდეო პლეერში. დააჭირეთ თარგმანის გადასართავად, დააჭირეთ და გეჭიროთ სწრაფი პარამეტრებისთვის</string>
   <string name="morphe_vot_tts_voice_type">ხმა</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

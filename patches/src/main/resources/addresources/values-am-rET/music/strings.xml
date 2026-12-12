@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">ግጥሞች</string>
   <string name="morphe_advanced_screen_title">የላቁ</string>
   <string name="morphe_music_hide_repeat_button_title">የድጋሚ ማጫወቻ ቁልፍን ደብቅ</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">የድጋሚ ማጫወቻ ሁኔታን አስታውስ</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">የሚኒፕሌየሩን ስታይል፣ ቁልፎች እና የምልክት ትዕዛዞችን ይቀይሩ</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">በDiscord የተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ እየሰሙት ያለውን ዘፈን ያሳያል</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">ከፍተኛ ማሳደጊያ</string>
   <string name="morphe_music_smart_loudness_auto_limit">የድምፅ መዛባትን በራስ-ሰር ይቀንሱ</string>

@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Рестартирайте, за да завършите настройката</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Изтегляния</string>
   <string name="morphe_download_mode_title">Режим изтегляне</string>
   <string name="morphe_download_mode_entry_default">По подразбиране</string>
   <string name="morphe_download_mode_entry_in_app">Изтегляне в приложението</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">Възпроизвеждане в портретен режим</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Възпроизвеждане на цял екран</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Възпроизвеждане в портретен режим и на цял екран</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Шрифт</string>
-  <string name="morphe_custom_font_type_entry_default">По подразбиране</string>
-  <string name="morphe_custom_font_type_entry_system">Системен шрифт на устройството</string>
-  <string name="morphe_custom_font_file_title">Файл с персонализиран шрифт</string>
-  <string name="morphe_custom_font_file_summary">Изберете TTF или OTF файл с шрифт</string>
-  <string name="morphe_custom_font_file_invalid">Избраният файл не е TTF или OTF шрифт</string>
-  <string name="morphe_custom_font_failed_to_load">Персонализираният шрифт не можа да бъде зареден и е изключен</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Лента с инструменти</string>
   <string name="morphe_toolbar_screen_summary">Изберете кои компоненти да се показват в лентата с инструменти</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Съдържание</string>
-  <string name="morphe_settings_group_playback_title">Възпроизвеждане</string>
   <string name="morphe_settings_group_integrations_title">Интеграции</string>
-  <string name="morphe_settings_group_app_title">Приложение</string>
-  <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_feed_screen_title">Емисия </string>
-  <string name="morphe_player_screen_title">Плейър</string>
   <string name="morphe_video_screen_title">Видео</string>
-  <string name="morphe_general_title">Основни</string>
-  <string name="morphe_navigation_screen_title">Навигация</string>
-  <string name="morphe_privacy_screen_title">Поверителност &amp; връзки</string>
-  <string name="morphe_morphe_settings_screen_title">Настройки &amp; архивиране</string>
-  <string name="morphe_video_quality_category_title">Качество</string>
-  <string name="morphe_video_audio_category_title">Аудио</string>
-  <string name="morphe_video_picture_category_title">Изображение</string>
-  <string name="morphe_miniplayer_screen_title">Миниплейър</string>
-  <string name="morphe_appearance_title">Външен вид</string>
-  <string name="morphe_comments_screen_summary">Изберете кои компоненти да се показват в раздела с коментари</string>
   <string name="morphe_do_not_show_again">Да не се показва отново</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

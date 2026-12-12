@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">तुम्ही पाहत असलेला व्हिडिओ तुमच्या Discord युझर प्रोफाइल स्टेटसवर दाखवतो</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">कस्टम सीकबार थम्ब सक्षम करा</string>
-  <string name="morphe_custom_seekbar_thumb_summary">सीकबार थम्बला कस्टम इमेज किंवा अ‍ॅनिमेटेड GIF ने बदला</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">थम्ब इमेज</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">डिव्हाइस स्टोरेजमधून इमेज किंवा अ‍ॅनिमेटेड GIF निवडा</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">निवडलेली फाईल समर्थित इमेज नाही</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">कस्टम सीकबार थम्ब इमेज सापडली नाही</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">थम्ब आकार</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">सीकबारला फिट करा</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">मूळ आकार</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">टूलबार बटणांचा क्रम</string>
   <string name="morphe_toolbar_buttons_order_summary">टूलबारमधील बटणांचा क्रम बदलण्यासाठी ती ड्रॅग करा</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">कॅप्शन्स</string>
   <string name="morphe_captions_advanced_title">प्रगत</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">स्नॅकबार लपवा</string>
-  <string name="morphe_hide_snackbar_ai_hint">तळाशी दिसणारी लहान मेसेज बार, जसे की \'Saved to Watch later\'</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">जर तुम्ही अलीकडेच तुमच्या खात्याच्या लॉगिन तपशीलात बदल केले असतील, तर MicroG अनइन्स्टॉल करून पुन्हा इन्स्टॉल करा</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">YouTube स्नॅकबार्‌मध्ये संदेश दाखवा</string>
-  <string name="morphe_native_snackbar_summary">प्लेअर बटणची पुष्टी यांसारखे Morphe संदेश, पॉपअपऐवजी YouTube स्नॅकबारमध्ये दाखवले जातात</string>
   <string name="morphe_restore_old_settings_menus_title">जुनी YouTube सेटिंग्ज स्क्रीन पुनर्संचयित करा</string>
-  <string name="morphe_settings_screen_07_seekbar_title">सीकबार</string>
-  <string name="morphe_seekbar_screen_summary">व्हिडिओ प्रोग्रेस बारचे स्वरूप आणि वर्तन कस्टमाइझ करा</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">स्वाइप नियंत्रणे</string>
-  <string name="morphe_swipe_controls_screen_summary">ब्राइटनेस, व्हॉल्यूम आणि वेग बदलण्यासाठी किंवा सीक करण्यासाठी व्हिडिओ प्लेयरवर स्वाइप करा</string>
-  <string name="morphe_gestures_screen_title">जेस्चर्स</string>
-  <string name="morphe_video_speed_category_title">प्लेबॅक वेग</string>
-  <string name="morphe_player_fullscreen_category_title">फुलस्क्रीन</string>
-  <string name="morphe_player_autoplay_category_title">ऑटोप्ले आणि लूप</string>
-  <string name="morphe_player_background_category_title">बॅकग्राउंड प्लेबॅक</string>
-  <string name="morphe_player_end_screen_category_title">एंड स्क्रीन</string>
-  <string name="morphe_player_components_category_title">प्लेअर घटक</string>
-  <string name="morphe_feed_thumbnails_category_title">थंबनेल्स</string>
-  <string name="morphe_feed_video_menu_category_title">व्हिडिओ मेनू</string>
-  <string name="morphe_feed_posts_category_title">पोस्ट्स</string>
-  <string name="morphe_feed_playlists_category_title">प्लेलिस्ट्स</string>
-  <string name="morphe_shorts_player_screen_title">Shorts प्लेयर</string>
-  <string name="morphe_shorts_player_screen_summary">Shorts प्लेयरमध्ये कोणते घटक दिसावेत ते निवडा</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">२१.११.४८ - कॅप्शनचे जुने वर्तन पुनर्संचयित करा</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - प्लेलिस्टमध्ये जुने सेव्ह वैशिष्ट्य परत आणा</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">डिव्हाइसवरील टेक्स्ट-टू-स्पीच वापरून व्हिडिओ कॅप्शन मोठ्याने वाचा, जे प्लेबॅकसह सिंक्रोनाइझ केलेले असेल.</string>
   <string name="morphe_vot_enabled_summary">व्हिडिओ प्लेयरमध्ये एक ओव्हरले बटण दाखवते. ट्रान्सलेशन चालू/बंद करण्यासाठी टॅप करा, क्विक सेटिंग्जसाठी टॅप करून धरा</string>
   <string name="morphe_vot_tts_voice_type">आवाज</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

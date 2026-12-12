@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Mostra o vídeo que você está assistindo no status do seu perfil de usuário do Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Ativar indicador personalizado da barra de progresso</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Substitua o indicador da barra de progresso por uma imagem personalizada ou um GIF animado</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Imagem do indicador</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Selecione uma imagem ou GIF animado do armazenamento do dispositivo</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">O arquivo selecionado não é uma imagem suportada</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Imagem do indicador personalizado da barra de progresso não encontrada</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Tamanho do indicador</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Ajustar à barra de progresso</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Tamanho original</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Ordem dos botões da barra de ferramentas</string>
   <string name="morphe_toolbar_buttons_order_summary">Arraste os botões para alterar a ordem deles na barra de ferramentas</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Legendas</string>
   <string name="morphe_captions_advanced_title">Avançado</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Ocultar snackbar</string>
-  <string name="morphe_hide_snackbar_ai_hint">A pequena barra de mensagem que aparece na parte inferior, como \"Salvo para Assistir mais tarde\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Se você alterou recentemente os detalhes de login da sua conta, desinstale e reinstale o MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Mostrar mensagens no snackbar do YouTube</string>
-  <string name="morphe_native_snackbar_summary">As mensagens do Morphe, como a confirmação de um botão do jogador, são exibidas no snackbar do YouTube em vez de uma caixa de diálogo pop-up</string>
   <string name="morphe_restore_old_settings_menus_title">Restaurar menus de configurações antigos</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Barra de progresso</string>
-  <string name="morphe_seekbar_screen_summary">Personalize a aparência e o comportamento da barra de progresso do vídeo</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Controles por gestos</string>
-  <string name="morphe_swipe_controls_screen_summary">Deslize no player de vídeo para alterar o brilho, o volume e a velocidade, ou para buscar</string>
-  <string name="morphe_gestures_screen_title">Gestos</string>
-  <string name="morphe_video_speed_category_title">Velocidade de reprodução</string>
-  <string name="morphe_player_fullscreen_category_title">Tela cheia</string>
-  <string name="morphe_player_autoplay_category_title">Reprodução automática e loop</string>
-  <string name="morphe_player_background_category_title">Reprodução em segundo plano</string>
-  <string name="morphe_player_end_screen_category_title">Tela final</string>
-  <string name="morphe_player_components_category_title">Componentes do player</string>
-  <string name="morphe_feed_thumbnails_category_title">Miniaturas</string>
-  <string name="morphe_feed_video_menu_category_title">Menu do vídeo</string>
-  <string name="morphe_feed_posts_category_title">Postagens</string>
-  <string name="morphe_feed_playlists_category_title">Listas de Reprodução</string>
-  <string name="morphe_shorts_player_screen_title">Player dos Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">Escolha quais componentes aparecem no player dos Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Restaurar comportamento antigo de legendas</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Restaurar o antigo \'Salvar na playlist\'</string>
@@ -269,5 +231,4 @@ A gravação automática é interrompida no modo anônimo, quando a identidade d
   <string name="morphe_vot_screen_summary">Leia as legendas do vídeo em voz alta usando a conversão de texto em fala no dispositivo, sincronizada com a reprodução</string>
   <string name="morphe_vot_enabled_summary">Exibe um botão de sobreposição no reprodutor de vídeo. Toque para alternar a tradução, toque e segure para acessar as configurações rápidas</string>
   <string name="morphe_vot_tts_voice_type">Voz</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

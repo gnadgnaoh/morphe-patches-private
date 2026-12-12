@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">ቅንብሩን ለማጠናቀቅ እንደገና ያስነሱ</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">የሚወርዱ ፋይሎች</string>
   <string name="morphe_download_mode_title">የማውረጃ ዘዴ</string>
   <string name="morphe_download_mode_entry_default">መደበኛ</string>
   <string name="morphe_download_mode_entry_in_app">በመተግበሪያው ውስጥ አውርድ</string>
@@ -201,37 +199,10 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_app_refresh_rate_type_entry_2">በቁመታዊ ማጫወቻ ጊዜ</string>
   <string name="morphe_app_refresh_rate_type_entry_3">የሙሉ ስክሪን ማጫወቻ</string>
   <string name="morphe_app_refresh_rate_type_entry_4">የቁመት እና የሙሉ ስክሪን ማጫወቻ</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">ፎንት</string>
-  <string name="morphe_custom_font_type_entry_default">መደበኛ</string>
-  <string name="morphe_custom_font_type_entry_system">የመሳሪያው ሲስተም ፎንት</string>
-  <string name="morphe_custom_font_file_title">ብጁ የፎንት ፋይል</string>
-  <string name="morphe_custom_font_file_summary">የTTF ወይም OTF ፎንት ፋይል ይምረጡ</string>
-  <string name="morphe_custom_font_file_invalid">የተመረጠው ፋይል TTF ወይም OTF የፎንት ዓይነት አይደለም</string>
-  <string name="morphe_custom_font_failed_to_load">ብጁ ፎንቱን መጫን አልተቻለም እና ተዘግቷል</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">የመሳሪያ አሞሌ</string>
   <string name="morphe_toolbar_screen_summary">በመሳሪያ ባሩ ላይ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">ይዘት</string>
-  <string name="morphe_settings_group_playback_title">ማጫወት</string>
   <string name="morphe_settings_group_integrations_title">ቅንጅቶች</string>
-  <string name="morphe_settings_group_app_title">መተግበሪያ</string>
-  <string name="morphe_comments_screen_title">አስተያየቶች</string>
-  <string name="morphe_feed_screen_title">ፊድ</string>
-  <string name="morphe_player_screen_title">ማጫወቻ</string>
   <string name="morphe_video_screen_title">ቪዲዮ</string>
-  <string name="morphe_general_title">ጠቅላላ</string>
-  <string name="morphe_navigation_screen_title">ግመና</string>
-  <string name="morphe_privacy_screen_title">ግላዊነት እና ሊንኮች</string>
-  <string name="morphe_morphe_settings_screen_title">ቅንብሮች እና ጥባቂ</string>
-  <string name="morphe_video_quality_category_title">ጥራት</string>
-  <string name="morphe_video_audio_category_title">ድምፅ</string>
-  <string name="morphe_video_picture_category_title">ምስል</string>
-  <string name="morphe_miniplayer_screen_title">ትንሽ ማጫወቻ</string>
-  <string name="morphe_appearance_title">ገጽታ</string>
-  <string name="morphe_comments_screen_summary">በ bình comments ክፍል ውስጥ የትኞቹ ክፍሎች እንደሚታዩ ይምረጡ</string>
   <string name="morphe_do_not_show_again">እንደገና አታሳይ</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

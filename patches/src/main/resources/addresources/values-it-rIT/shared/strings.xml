@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Salva</string>
   <string name="morphe_settings_reset">Reimposta</string>
   <string name="morphe_settings_reset_color">Reimposta colore</string>
-  <string name="morphe_settings_color_invalid">Colore non valido</string>
   <string name="morphe_settings_restart_title">Riavvio necessario</string>
   <string name="morphe_settings_restart_dialog_message">Riavvia l\'app affinché questa modifica abbia effetto</string>
   <string name="morphe_settings_restart">Riavvia</string>
   <string name="morphe_settings_navigate_up">Torna su</string>
-  <string name="morphe_settings_search_hint">Cerca impostazioni</string>
-  <string name="morphe_settings_search_bar_hint">Cerca in %s</string>
-  <string name="morphe_settings_search_idle_description">Cerca impostazioni Morphe</string>
   <string name="morphe_settings_screen_info_title">A proposito</string>
-  <string name="morphe_settings_search_no_results_title">Nessun risultato trovato per \"%s\"</string>
-  <string name="morphe_settings_search_no_results_summary">Prova con un\'altra parola chiave</string>
-  <string name="morphe_settings_search_recent_searches">Ricerche recenti</string>
-  <string name="morphe_settings_search_more_results">Altri risultati</string>
-  <string name="morphe_settings_search_remove_message">Rimuovere dalla cronologia di ricerca?</string>
-  <string name="morphe_settings_search_remove">Rimuovere dalla cronologia di ricerca</string>
-  <string name="morphe_settings_search_clear_history">Cancella cronologia ricerche</string>
-  <string name="morphe_settings_search_clear_history_message">Sei sicuro di voler cancellare tutta la cronologia delle ricerche?</string>
-  <string name="morphe_settings_search_tips_title">Suggerimenti per la ricerca</string>
-  <string name="morphe_settings_search_tips_summary">"• Tocca un percorso per accedervi
-• Premi a lungo un'impostazione per accedervi
-• Premi Invio per salvare una query di ricerca nella cronologia
-• La ricerca ignora maiuscole/minuscole e punteggiatura
-• Le impostazioni padre appaiono sopra le impostazioni figlio disabilitate"</string>
-  <string name="morphe_settings_search_empty_history_title">La cronologia delle ricerche è vuota</string>
-  <string name="morphe_settings_search_empty_history_summary">Per salvare la cronologia delle ricerche, digita una query di ricerca e premi Invio</string>
-  <string name="morphe_settings_search_history_title">Mostra la cronologia di ricerca delle impostazioni</string>
-  <string name="morphe_settings_search_bar_title">Mostra barra di ricerca nelle impostazioni</string>
-  <string name="morphe_settings_search_bar_summary">La schermata delle impostazioni mostra una barra di ricerca con i pulsanti Lingua e Informazioni, invece del nome delle impostazioni e di un pulsante di ricerca</string>
   <string name="morphe_settings_name_title">Nome impostazioni Morphe</string>
   <string name="morphe_settings_name_default_item">Predefinita</string>
   <string name="morphe_settings_name_entry_2">Extra</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Personalizzato</string>
   <string name="morphe_settings_name_custom_item_hint">Inserisci un nome</string>
   <string name="morphe_settings_name_empty_warning">Il nome non può essere vuoto</string>
-  <string name="morphe_settings_new_indicator_days_title">Evidenzia nuove impostazioni</string>
-  <string name="morphe_settings_new_indicator_days_summary">Numero di giorni in cui viene mostrato un punto accanto alle impostazioni e alle opzioni aggiunte da un aggiornamento</string>
-  <string name="morphe_settings_new_indicator_days_off">Spento</string>
   <string name="morphe_show_menu_icons_title">Mostra le icone delle impostazioni di Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiato: %s</string>
-  <string name="morphe_language_title">Lingua di Morphe</string>
   <string name="morphe_pref_import_export_title">Importa/Esporta</string>
   <string name="morphe_settings_import_file">Importa da file</string>
   <string name="morphe_settings_import_file_success">Impostazioni importate correttamente, tocca Salva per applicare</string>
@@ -80,44 +53,6 @@ Esporta le impostazioni in un file per salvarle tutte, oppure copia senza le imp
   <string name="morphe_settings_copy_without_large">Copia senza le più grandi</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Impostazioni copiate, escludendo: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Modifiche</string>
-  <string name="morphe_settings_about_version">Versione</string>
-  <string name="morphe_settings_about_prerelease">Anteprima</string>
-  <string name="morphe_settings_about_update_available">Aggiornamento disponibile: %s</string>
-  <string name="morphe_settings_about_update_hint">Per aggiornare le modifiche, usa Morphe per modificare nuovamente l\'app</string>
-  <string name="morphe_settings_about_links_header">Link ufficiali</string>
-  <string name="morphe_settings_about_links_website">Sito web</string>
-  <string name="morphe_settings_about_links_donate">Dona</string>
-  <string name="morphe_settings_about_links_translations">Traduzioni</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Aggiornato</string>
-  <string name="morphe_settings_about_contributors">Collaboratori</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Tutti</string>
-  <string name="morphe_settings_about_contributors_6_months">6 mesi</string>
-  <string name="morphe_settings_about_contributors_3_months">3 mesi</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Periodo di tempo</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s utenti</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commit</string>
-  <string name="morphe_settings_about_contributor_profile">Profilo GitHub</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Sostenitori</string>
-  <string name="morphe_settings_about_supporters_summary">Sostenitori su Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Diventa un sostenitore</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">E altri %s</string>
-  <string name="morphe_settings_about_people_unavailable">Impossibile caricare l\'elenco</string>
-  <string name="morphe_settings_about_contributors_current">Sviluppo corrente</string>
-  <string name="morphe_settings_about_contributors_prior">Sviluppo precedente</string>
-  <string name="morphe_settings_about_links_morphe">Sviluppo attivo</string>
-  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
-  <string name="morphe_settings_about_links_licenses">Avvisi di licenza</string>
   <string name="morphe_debug_export_logs_title">Esporta i registri di debug</string>
   <string name="morphe_debug_export_logs_success">Registri di debug esportati con successo</string>
   <string name="morphe_debug_export_logs_failed">Esportazione dei registri di debug non riuscita</string>
@@ -165,9 +100,6 @@ Se le ottimizzazioni della batteria non vengono modificate, potrebbero verificar
   <string name="morphe_gms_core_remote_auth_title">Accedi alle app di Google</string>
   <string name="morphe_gms_core_remote_auth_summary">Consente l\'accesso ad altre app di Google tramite MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">Richiede l\'aggiornamento all\'ultima versione di MicroG-RE</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Apri il pannello di condivisione di sistema</string>
-  <string name="morphe_open_system_share_sheet_summary">Apre il pannello di condivisione di sistema anziché quello integrato durante la condivisione di un contenuto</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Gestione dei link dell\'app</string>
   <string name="morphe_link_handling_summary">Configura i link per aprirli in questa app</string>
@@ -176,29 +108,9 @@ Se le ottimizzazioni della batteria non vengono modificate, potrebbero verificar
   <string name="morphe_link_handling_step2_title">Passaggio 2: abilita i link delle app patchate</string>
   <string name="morphe_link_handling_step2_message">Apri le impostazioni dell\'app patchata e abilita tutti i link di dominio</string>
   <string name="morphe_link_handling_open">Apri impostazioni</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Mostra notifica in-app per gli aggiornamenti delle patch</string>
-  <string name="morphe_patches_update_notice_entry_off">Spento</string>
-  <string name="morphe_patches_update_notice_entry_stable">Versioni stabili</string>
-  <string name="morphe_patches_update_notice_entry_dev">Versioni stabili e dev</string>
-  <string name="morphe_patches_update_notice_dialog_title">Nuove patch disponibili</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (attuale: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Nuove funzionalità</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Correzioni di bug</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Altri cambiamenti</string>
-  <string name="morphe_patches_update_notice_dialog_more">...e altri %s</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Chiudi</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">A proposito di</string>
-  <string name="morphe_ads_screen_title">Pubblicità</string>
   <string name="morphe_misc_screen_title">Varie</string>
   <string name="morphe_settings_clear">Disattiva</string>
-  <string name="morphe_settings_close">Chiudi</string>
   <string name="morphe_settings_continue">Continua</string>
   <string name="morphe_settings_copy">Copia</string>
   <string name="morphe_settings_update">Aggiorna</string>
-  <string name="morphe_settings_ai_search_type_title">Ricerca AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Ricerca non AI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

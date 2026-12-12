@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Орнотууну бүтүрүү үчүн кайра баштаңыз</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Жүктүүлөр</string>
   <string name="morphe_download_mode_title">Жүктөө режими</string>
   <string name="morphe_download_mode_entry_default">Жалпы</string>
   <string name="morphe_download_mode_entry_in_app">Тиркеменин ичинде жүктөө</string>
@@ -201,37 +199,10 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_app_refresh_rate_type_entry_2">Портрет режиминде ойнотуу</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Толук экранда ойнотуу</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Портреттик жана толук экрандуу ойнотуу</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Шрифт</string>
-  <string name="morphe_custom_font_type_entry_default">Негизги</string>
-  <string name="morphe_custom_font_type_entry_system">Түзмөктүн системалык шрифти</string>
-  <string name="morphe_custom_font_file_title">Ыйыкталган шрифт файлы</string>
-  <string name="morphe_custom_font_file_summary">TTF же OTF шрифт файлын тандаңыз</string>
-  <string name="morphe_custom_font_file_invalid">Тандалган файл TTF же OTF шрифти эмес</string>
-  <string name="morphe_custom_font_failed_to_load">Ыйыкталган шрифт жүктөлгөн жок жана өчүрүлдү</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Куралдар панели</string>
   <string name="morphe_toolbar_screen_summary">Куралдар панелинде кайсы компоненттер көрүнөрүн тандаңыз</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Мазмун</string>
-  <string name="morphe_settings_group_playback_title">Оynтуу</string>
   <string name="morphe_settings_group_integrations_title">Интеграциялар</string>
-  <string name="morphe_settings_group_app_title">Тиркеме</string>
-  <string name="morphe_comments_screen_title">Пикирлер</string>
-  <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_player_screen_title">Плеер</string>
   <string name="morphe_video_screen_title">Видео</string>
-  <string name="morphe_general_title">Жалпы</string>
-  <string name="morphe_navigation_screen_title">Навигация</string>
-  <string name="morphe_privacy_screen_title">Купуялуулук &amp; шилтемелер</string>
-  <string name="morphe_morphe_settings_screen_title">Орнотуулар &amp; резервдөө</string>
-  <string name="morphe_video_quality_category_title">Сапат</string>
-  <string name="morphe_video_audio_category_title">Аудио</string>
-  <string name="morphe_video_picture_category_title">Сүрөт</string>
-  <string name="morphe_miniplayer_screen_title">Мини-плеер</string>
-  <string name="morphe_appearance_title">Сырткы көрүнүш</string>
-  <string name="morphe_comments_screen_summary">Комментарийлер бөлүмүндө кайсы компоненттер көрүнөрүн тандаңыз</string>
   <string name="morphe_do_not_show_again">Кайра көрсөтпөө</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

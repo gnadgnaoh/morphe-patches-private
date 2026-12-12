@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Επανεκκινήστε για να ολοκληρωθεί η διαδικασία</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Λήψεις</string>
   <string name="morphe_download_mode_title">Λειτουργία λήψης</string>
   <string name="morphe_download_mode_entry_default">Προεπιλογή</string>
   <string name="morphe_download_mode_entry_in_app">Λήψη εντός εφαρμογής</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">Αναπαραγωγή σε κατακόρυφη λειτουργία</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Αναπαραγωγή σε πλήρη οθόνη</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Αναπαραγωγή σε κατακόρυφη λειτουργία και σε πλήρη οθόνη</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Γραμματοσειρά</string>
-  <string name="morphe_custom_font_type_entry_default">Προεπιλεγμένη</string>
-  <string name="morphe_custom_font_type_entry_system">Γραμματοσειρά συστήματος συσκευής</string>
-  <string name="morphe_custom_font_file_title">Προσαρμοσμένο αρχείο γραμματοσειράς</string>
-  <string name="morphe_custom_font_file_summary">Επιλέξτε ένα αρχείο γραμματοσειράς TTF ή OTF</string>
-  <string name="morphe_custom_font_file_invalid">Το επιλεγμένο αρχείο δεν είναι γραμματοσειρά TTF ή OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Η προσαρμοσμένη γραμματοσειρά δεν ήταν δυνατό να φορτωθεί και είναι απενεργοποιημένη</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Γραμμή εργαλείων</string>
   <string name="morphe_toolbar_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στη γραμμή εργαλείων</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Περιεχόμενο</string>
-  <string name="morphe_settings_group_playback_title">Αναπαραγωγή</string>
   <string name="morphe_settings_group_integrations_title">Ενσωματώσεις</string>
-  <string name="morphe_settings_group_app_title">Εφαρμογή</string>
-  <string name="morphe_comments_screen_title">Σχόλια</string>
-  <string name="morphe_feed_screen_title">Ροή</string>
-  <string name="morphe_player_screen_title">Πρόγραμμα αναπαραγωγής</string>
   <string name="morphe_video_screen_title">Βίντεο</string>
-  <string name="morphe_general_title">Γενικά</string>
-  <string name="morphe_navigation_screen_title">Πλοήγηση</string>
-  <string name="morphe_privacy_screen_title">Απόρρητο &amp; σύνδεσμοι</string>
-  <string name="morphe_morphe_settings_screen_title">Ρυθμίσεις &amp; αντίγραφα ασφαλείας</string>
-  <string name="morphe_video_quality_category_title">Ποιότητα</string>
-  <string name="morphe_video_audio_category_title">Ήχος</string>
-  <string name="morphe_video_picture_category_title">Εικόνα</string>
-  <string name="morphe_miniplayer_screen_title">Ελαχιστοποιημένη οθόνη αναπαραγωγής</string>
-  <string name="morphe_appearance_title">Εμφάνιση</string>
-  <string name="morphe_comments_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στην ενότητα σχολίων</string>
   <string name="morphe_do_not_show_again">Να μην εμφανιστεί ξανά</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

@@ -19,13 +19,7 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">பாடல் வரிகள்</string>
   <string name="morphe_advanced_screen_title">மேம்பட்ட</string>
-  <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
-  <string name="morphe_music_miniplayer_screen_summary">மினிப்ளேயரின் ஸ்டைல், பட்டன்கள் மற்றும் ஜஸ்டர்களை மாற்றவும்</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலையில் நீங்கள் கேட்கும் பாடத்தைக் காண்பிக்கிறது</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">அதிகபட்ச பூஸ்ட்</string>
   <string name="morphe_music_smart_loudness_auto_limit">சிதைவை தானாகவே குறைக்கவும்</string>

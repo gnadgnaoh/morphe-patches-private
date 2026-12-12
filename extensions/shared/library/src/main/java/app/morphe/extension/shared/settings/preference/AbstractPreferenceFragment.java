@@ -90,7 +90,6 @@ import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -1229,9 +1228,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             int order = index++;
             Preference pref = pair.second;
 
-            // Move any screens, intents, and the one off About preference to the top.
-            if (pref instanceof PreferenceScreen || pref instanceof MorpheAboutPreference
-                    || pref.getIntent() != null) {
+            // Move any screens and intents to the top.
+            if (pref instanceof PreferenceScreen || pref.getIntent() != null) {
                 // Any arbitrary large number.
                 order -= 1000;
             }

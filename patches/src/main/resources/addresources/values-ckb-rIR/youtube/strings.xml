@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">ئەو ڤیدیۆیەی سەیر دەکەیت لە ستاتوسی پرۆفایلی بەکارهێنەری Discord نیشان دەدات</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">چالاندانی پەنجەی تایبەتی شریتی پێشکەوتن</string>
-  <string name="morphe_custom_seekbar_thumb_summary">گۆڕینی پەنجەی شریتی پێشکەوتن بە وێنەیەکی تایبەت یان GIFـێکی جوڵاو</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">وێنەی پەنجە</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">وێنەیەک یان GIFـێکی جوڵاو هەڵبژێرە لە کۆگای ئامێرەکەوە</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">پەڕگەی دیاریکراو وێنەیەکی پشتگیریکراو نییە</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">وێنەی پەنجەی تایبەتی شریتی پێشکەوتن نەدۆزرایەوە</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">قەبارەی پەنجە</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">گونجاندنی لەگەڵ شریتی پێشکەوتن</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">قەبارەی ڕەسەن</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">ڕیزبەندی دووگمەکانی تولبار</string>
   <string name="morphe_toolbar_buttons_order_summary">دوگمەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندییان لە تولبار</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">ژێرنووسەکان</string>
   <string name="morphe_captions_advanced_title">پێشکەوتوو</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">شاردنەوەی سنەکبار</string>
-  <string name="morphe_hide_snackbar_ai_hint">شریتی نامەی بچووک کە لە خوارەوە دەردەکەوێت، وەک \"پاشکەوت کرا بۆ دواتر بینین\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">ئەگەر لەم دواییانەدا زانیارییەکانی چوونەژوورەوەی هەژمارت گۆڕیوە، ئەوا MicroG بسڕەوە و دووبارە دایبمەزرێنەوە</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">نیشاندانی نامەکان لە snackbarی YouTube</string>
-  <string name="morphe_native_snackbar_summary">نامەکانی Morphe، وەک پشتڕاستکردنەوەی دوگمەی یاریزان، لە snackbarی YouTube نیشان دەدرێن لە جیاتی popup</string>
   <string name="morphe_restore_old_settings_menus_title">گەڕاندنەوەی شاشەی ڕێکخستنە کۆنەکانی YouTube</string>
-  <string name="morphe_settings_screen_07_seekbar_title">شریتی کات</string>
-  <string name="morphe_seekbar_screen_summary">شێوە و ڕەفتاری شریتی پێشکەوتنی ڤیدیۆکە ڕێکبخە</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">کۆنتڕۆڵەکانی لێڕاندن</string>
-  <string name="morphe_swipe_controls_screen_summary">سڕانەوە لەسەر دیسپڵەی ڤیدیۆکە بۆ گۆڕینی ڕووناکی، دەنگ و خێرایی، یان بۆ گەڕان لەناو ڤیدیۆکە</string>
-  <string name="morphe_gestures_screen_title">ئاماژەکانی دەست</string>
-  <string name="morphe_video_speed_category_title">خێرایی لێدانەوە</string>
-  <string name="morphe_player_fullscreen_category_title">شاشەی تەواو</string>
-  <string name="morphe_player_autoplay_category_title">لێدانی خۆکار و دووبارەکردنەوە</string>
-  <string name="morphe_player_background_category_title">لێدانەوە لە پاشبنەما</string>
-  <string name="morphe_player_end_screen_category_title">شاشەی کۆتایی</string>
-  <string name="morphe_player_components_category_title">پێکهاتەکانی لێدەر</string>
-  <string name="morphe_feed_thumbnails_category_title">وێنەی پێشاکی</string>
-  <string name="morphe_feed_video_menu_category_title">میNúی ڤیدیۆ</string>
-  <string name="morphe_feed_posts_category_title">پۆستەکان</string>
-  <string name="morphe_feed_playlists_category_title">لیستەکانی پەخشکردن</string>
-  <string name="morphe_shorts_player_screen_title">لێدەری Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">دیاری بکە کام پێکهاتەکان لە پلەیەری Shorts دەردەکەون</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - گەڕاندنەوەی ڕەفتاری کۆنی ژێرنووسەکان</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - گەڕاندنەوەی پاشکەوتکردن بۆ لیست بە شێوازی کۆن</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">ژێرنووسەکانی ڤیدیۆ بە دەنگ دەخوێنێتەوە بە بەکارهێنانی دەق-بۆ-دەنگی ئامێرەکە، هاوکات لەگەڵ لێدانەکە</string>
   <string name="morphe_vot_enabled_summary">دوگمەیەکی سەرپۆش لە پلەیەری ڤیدیۆدا نیشان دەدات. کلیک بکە بۆ گۆڕینی وەرگێڕان، کلیکی درێژ بکە بۆ ڕێکخستنە خێراکان</string>
   <string name="morphe_vot_tts_voice_type">دەنگ</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

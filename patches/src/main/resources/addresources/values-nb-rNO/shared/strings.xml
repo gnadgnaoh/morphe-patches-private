@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Lagre</string>
   <string name="morphe_settings_reset">Tilbakestill</string>
   <string name="morphe_settings_reset_color">Tilbakestill farge</string>
-  <string name="morphe_settings_color_invalid">Ugyldig farge</string>
   <string name="morphe_settings_restart_title">Omstart kreves</string>
   <string name="morphe_settings_restart_dialog_message">Start appen på nytt for at denne endringen skal tre i kraft</string>
   <string name="morphe_settings_restart">Start på nytt</string>
   <string name="morphe_settings_navigate_up">Naviger opp</string>
-  <string name="morphe_settings_search_hint">Søk i innstillinger</string>
-  <string name="morphe_settings_search_bar_hint">Søk i %s</string>
-  <string name="morphe_settings_search_idle_description">Søk i Morphe-innstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
-  <string name="morphe_settings_search_no_results_title">Ingen resultater funnet for \'%s\'</string>
-  <string name="morphe_settings_search_no_results_summary">Prøv et annet nøkkelord</string>
-  <string name="morphe_settings_search_recent_searches">Nylige søk</string>
-  <string name="morphe_settings_search_more_results">Flere resultater</string>
-  <string name="morphe_settings_search_remove_message">Fjern fra søkehistorikk?</string>
-  <string name="morphe_settings_search_remove">Fjern fra søkehistorikken</string>
-  <string name="morphe_settings_search_clear_history">Slett søkehistorikk</string>
-  <string name="morphe_settings_search_clear_history_message">Er du sikker på at du vil slette hele søkehistorikken?</string>
-  <string name="morphe_settings_search_tips_title">Søketips</string>
-  <string name="morphe_settings_search_tips_summary">"• Trykk på en sti for å navigere til den
-• Langtrykk på en innstilling for å navigere til den
-• Trykk Enter for å lagre et søk i historikken
-• Søket ignorerer store og små bokstaver og tegnsetting
-• Overordnede innstillinger vises over deaktiverte underordnede innstillinger"</string>
-  <string name="morphe_settings_search_empty_history_title">Søkehistorikken er tom</string>
-  <string name="morphe_settings_search_empty_history_summary">For å lagre søkehistorikk, skriv inn et søkekriterium og trykk Enter</string>
-  <string name="morphe_settings_search_history_title">Vis innstillingssøkehistorikk</string>
-  <string name="morphe_settings_search_bar_title">Vis søkefelt i innstillinger</string>
-  <string name="morphe_settings_search_bar_summary">Innstillingsskjermen viser en søkelinje med knappene Språk og Om, i stedet for navnet på innstillingen og en søkeknapp</string>
   <string name="morphe_settings_name_title">Morphe-innstillingsnavn</string>
   <string name="morphe_settings_name_default_item">Standard</string>
   <string name="morphe_settings_name_entry_2">Ekstra</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Egendefinert</string>
   <string name="morphe_settings_name_custom_item_hint">Skriv inn et navn</string>
   <string name="morphe_settings_name_empty_warning">Navnet kan ikke være tomt</string>
-  <string name="morphe_settings_new_indicator_days_title">Marker nye innstillinger</string>
-  <string name="morphe_settings_new_indicator_days_summary">Antall dager en prikk vises ved siden av innstillinger og alternativer lagt til av en oppdatering</string>
-  <string name="morphe_settings_new_indicator_days_off">Av</string>
   <string name="morphe_show_menu_icons_title">Vis Morphe-innstillingsikoner</string>
   <string name="morphe_settings_menu_copy_path">Kopiert: %s</string>
-  <string name="morphe_language_title">Morphe språk</string>
   <string name="morphe_pref_import_export_title">Importer / Eksporter</string>
   <string name="morphe_settings_import_file">Importer fra fil</string>
   <string name="morphe_settings_import_file_success">Innstillinger importert, trykk Lagre for å bruke</string>
@@ -80,44 +53,6 @@ Eksporter innstillingene til en fil for å lagre alle, eller kopier uten de stø
   <string name="morphe_settings_copy_without_large">Kopier uten største</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Innstillinger kopiert, unntatt: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Patcher</string>
-  <string name="morphe_settings_about_version">Versjon</string>
-  <string name="morphe_settings_about_prerelease">Forhåndsversjon</string>
-  <string name="morphe_settings_about_update_available">Oppdatering tilgjengelig: %s</string>
-  <string name="morphe_settings_about_update_hint">For å oppdatere patchene dine, bruk Morphe til å patche denne appen på nytt</string>
-  <string name="morphe_settings_about_links_header">Offisielle lenker</string>
-  <string name="morphe_settings_about_links_website">Nettsted</string>
-  <string name="morphe_settings_about_links_donate">Støtt</string>
-  <string name="morphe_settings_about_links_translations">Oversettelser</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Oppdatert</string>
-  <string name="morphe_settings_about_contributors">Bidragsytere</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Hele tiden</string>
-  <string name="morphe_settings_about_contributors_6_months">6 måneder</string>
-  <string name="morphe_settings_about_contributors_3_months">3 måneder</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Tidsperiode</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s brukere</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commits</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub-profil</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Støttespillere</string>
-  <string name="morphe_settings_about_supporters_summary">Bidragsytere på Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Bli en støttespiller</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Og %s flere</string>
-  <string name="morphe_settings_about_people_unavailable">Kunne ikke laste listen</string>
-  <string name="morphe_settings_about_contributors_current">Nåværende utvikling</string>
-  <string name="morphe_settings_about_contributors_prior">Tidligere utvikling</string>
-  <string name="morphe_settings_about_links_morphe">Aktiv utvikling</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Lisensvilkår</string>
   <string name="morphe_debug_export_logs_title">Eksporter feilsøkingslogger</string>
   <string name="morphe_debug_export_logs_success">Feilsøkingslogger eksportert vellykket</string>
   <string name="morphe_debug_export_logs_failed">Eksportering av feilsøkingslogger mislyktes</string>
@@ -165,9 +100,6 @@ Hvis batterioptimaliseringer ikke endres, kan du oppleve:
   <string name="morphe_gms_core_remote_auth_title">Logg på Google-apper</string>
   <string name="morphe_gms_core_remote_auth_summary">Tillater pålogging i andre Google-apper via MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">Krever oppdatering til nyeste MicroG-RE</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Åpne systemets delingsmeny</string>
-  <string name="morphe_open_system_share_sheet_summary">Åpner systemets delingsmeny i stedet for den i appen når innhold deles</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Appkoblingshåndtering</string>
   <string name="morphe_link_handling_summary">Konfigurer lenker for å åpnes i denne appen</string>
@@ -176,29 +108,9 @@ Hvis batterioptimaliseringer ikke endres, kan du oppleve:
   <string name="morphe_link_handling_step2_title">Trinn 2: Aktiver patchede applenker</string>
   <string name="morphe_link_handling_step2_message">Åpne innstillingene for den patchede appen og aktiver alle domenetilknytninger</string>
   <string name="morphe_link_handling_open">Åpne innstillinger</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Vis varsel i appen for oppdatering av patcher</string>
-  <string name="morphe_patches_update_notice_entry_off">Av</string>
-  <string name="morphe_patches_update_notice_entry_stable">Stabile utgivelser</string>
-  <string name="morphe_patches_update_notice_entry_dev">Stabile og dev-utgivelser</string>
-  <string name="morphe_patches_update_notice_dialog_title">Nye patcher tilgjengelig</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (nåværende: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Nye funksjoner</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Feilrettinger</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Andre endringer</string>
-  <string name="morphe_patches_update_notice_dialog_more">…og %s flere</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Avvis</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Om</string>
-  <string name="morphe_ads_screen_title">Annonser</string>
   <string name="morphe_misc_screen_title">Diverse</string>
   <string name="morphe_settings_clear">Tøm</string>
-  <string name="morphe_settings_close">Lukk</string>
   <string name="morphe_settings_continue">Fortsett</string>
   <string name="morphe_settings_copy">Kopier</string>
   <string name="morphe_settings_update">Oppdater</string>
-  <string name="morphe_settings_ai_search_type_title">AI-søk</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Søk uten KI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

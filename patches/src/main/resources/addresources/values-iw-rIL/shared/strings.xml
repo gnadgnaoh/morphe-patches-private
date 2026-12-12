@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">שמור</string>
   <string name="morphe_settings_reset">איפוס</string>
   <string name="morphe_settings_reset_color">אפס צבע</string>
-  <string name="morphe_settings_color_invalid">צבע לא תקין</string>
   <string name="morphe_settings_restart_title">נדרשת הפעלה מחדש</string>
   <string name="morphe_settings_restart_dialog_message">יש להפעיל מחדש את היישום כדי שהשינוי ייכנס לתוקף</string>
   <string name="morphe_settings_restart">הפעלה מחדש</string>
   <string name="morphe_settings_navigate_up">ניווט למעלה</string>
-  <string name="morphe_settings_search_hint">חפש בהגדרות</string>
-  <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
-  <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
   <string name="morphe_settings_screen_info_title">אודות</string>
-  <string name="morphe_settings_search_no_results_title">לא נמצאו תוצאות עבור \'%s\'</string>
-  <string name="morphe_settings_search_no_results_summary">נסה מילת מפתח אחרת</string>
-  <string name="morphe_settings_search_recent_searches">חיפושים אחרונים</string>
-  <string name="morphe_settings_search_more_results">תוצאות נוספות</string>
-  <string name="morphe_settings_search_remove_message">להסיר מהיסטוריית החיפוש?</string>
-  <string name="morphe_settings_search_remove">הסר מהיסטוריית החיפוש</string>
-  <string name="morphe_settings_search_clear_history">נקה היסטוריית חיפושים</string>
-  <string name="morphe_settings_search_clear_history_message">האם אתה בטוח שברצונך למחוק את כל היסטוריית החיפושים?</string>
-  <string name="morphe_settings_search_tips_title">טיפים לחיפוש</string>
-  <string name="morphe_settings_search_tips_summary">"• הקש על נתיב כדי לנווט אליו
-• לחיצה ארוכה על הגדרה כדי לנווט אליה
-• לחץ על Enter כדי לשמור שאילתת חיפוש להיסטוריה
-• החיפוש מתעלם מאותיות גדולות/קטנות וסימני פיסוק
-• הגדרות הורים מופיעות מעל הגדרות ילדים מושבתות"</string>
-  <string name="morphe_settings_search_empty_history_title">היסטוריית החיפוש ריקה</string>
-  <string name="morphe_settings_search_empty_history_summary">כדי לשמור היסטוריית חיפוש, הקלד שאילתת חיפוש ולחץ על Enter</string>
-  <string name="morphe_settings_search_history_title">הצג הגדרות היסטוריית חיפוש</string>
-  <string name="morphe_settings_search_bar_title">הצג שורת חיפוש בהגדרות</string>
-  <string name="morphe_settings_search_bar_summary">מסך ההגדרות מציג שורת חיפוש עם כפתורי שפה ו\"אודות\", במקום את שם ההגדרות וכפתור חיפוש</string>
   <string name="morphe_settings_name_title">שם ההגדרות של Morphe</string>
   <string name="morphe_settings_name_default_item">ברירת מחדל</string>
   <string name="morphe_settings_name_entry_2">תוספות</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">מותאם אישית</string>
   <string name="morphe_settings_name_custom_item_hint">הזן שם</string>
   <string name="morphe_settings_name_empty_warning">השם לא יכול להיות ריק</string>
-  <string name="morphe_settings_new_indicator_days_title">הבלט הגדרות חדשות</string>
-  <string name="morphe_settings_new_indicator_days_summary">מספר הימים שבהם נקודה תוצג לצד הגדרות ואפשרויות שנוספו בעדכון</string>
-  <string name="morphe_settings_new_indicator_days_off">כבוי</string>
   <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Morphe</string>
   <string name="morphe_settings_menu_copy_path">הועתק: %s</string>
-  <string name="morphe_language_title">שפת Morphe</string>
   <string name="morphe_pref_import_export_title">ייבוא / ייצוא</string>
   <string name="morphe_settings_import_file">ייבוא מתוך קובץ</string>
   <string name="morphe_settings_import_file_success">ההגדרות יובאו בהצלחה, הקש על שמירה כדי להחיל</string>
@@ -80,44 +53,6 @@
   <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">טלאים</string>
-  <string name="morphe_settings_about_version">גרסה</string>
-  <string name="morphe_settings_about_prerelease">גרסת Pre-release</string>
-  <string name="morphe_settings_about_update_available">עדכון זמין: %s</string>
-  <string name="morphe_settings_about_update_hint">כדי לעדכן את הפאצ\'ים שלך, השתמש ב-Morphe כדי להחיל את הפאצ\'ים מחדש על אפליקציה זו</string>
-  <string name="morphe_settings_about_links_header">קישורים רשמיים</string>
-  <string name="morphe_settings_about_links_website">אתר אינטרנט</string>
-  <string name="morphe_settings_about_links_donate">תרומה</string>
-  <string name="morphe_settings_about_links_translations">תרגומים</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">עדכני</string>
-  <string name="morphe_settings_about_contributors">תורמים</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">כל הזמן</string>
-  <string name="morphe_settings_about_contributors_6_months">6 חודשים</string>
-  <string name="morphe_settings_about_contributors_3_months">3 חודשים</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">תקופת זמן</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s משתמשים</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s קומיט</string>
-  <string name="morphe_settings_about_contributor_commits">+%s קומיטים</string>
-  <string name="morphe_settings_about_contributor_profile">פרופיל GitHub</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">תומכים</string>
-  <string name="morphe_settings_about_supporters_summary">תומכים ב-Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">הפוך לתומך</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">ועוד %s נוספים</string>
-  <string name="morphe_settings_about_people_unavailable">לא ניתן היה לטעון את הרשימה</string>
-  <string name="morphe_settings_about_contributors_current">פיתוח נוכחי</string>
-  <string name="morphe_settings_about_contributors_prior">פיתוח קודם</string>
-  <string name="morphe_settings_about_links_morphe">פיתוח פעיל</string>
-  <string name="morphe_settings_about_links_rvx">2022 – 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 – 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 – 2022</string>
-  <string name="morphe_settings_about_links_licenses">הודעות רישיון</string>
   <string name="morphe_debug_export_logs_title">ייצוא יומני איתור באגים</string>
   <string name="morphe_debug_export_logs_success">יומני איתור הבאגים יוצאו בהצלחה</string>
   <string name="morphe_debug_export_logs_failed">נכשל לייצא יומני איתור באגים</string>
@@ -165,9 +100,6 @@
   <string name="morphe_gms_core_remote_auth_title">כניסה לאפליקציות Google</string>
   <string name="morphe_gms_core_remote_auth_summary">מאפשר כניסה לאפליקציות Google אחרות באמצעות MicroG</string>
   <string name="morphe_gms_core_remote_auth_not_available">דורש עדכון לגרסה האחרונה של MicroG-RE</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">פתח את גיליון השיתוף של המערכת</string>
-  <string name="morphe_open_system_share_sheet_summary">פותח את גליון השיתוף של המערכת במקום את גליון השיתוף שבתוך האפליקציה בעת שיתוף תוכן</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">טיפול בקישורים באפליקציה</string>
   <string name="morphe_link_handling_summary">הגדר קישורים שייפתחו באפליקציה זו</string>
@@ -176,29 +108,9 @@
   <string name="morphe_link_handling_step2_title">שלב 2: הפעלה של קישורים לאפליקציה המתוקנת</string>
   <string name="morphe_link_handling_step2_message">פתח את הגדרות האפליקציה המתוקנת והפעל את כל קישורי הדומיין</string>
   <string name="morphe_link_handling_open">פתח הגדרות</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">הצג התראה בתוך האפליקציה עבור עדכוני תיקון</string>
-  <string name="morphe_patches_update_notice_entry_off">כבוי</string>
-  <string name="morphe_patches_update_notice_entry_stable">גרסאות יציבות</string>
-  <string name="morphe_patches_update_notice_entry_dev">גרסאות יציבות וגרסאות פיתוח</string>
-  <string name="morphe_patches_update_notice_dialog_title">תיקונים חדשים זמינים</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (נוכחי: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ תכונות חדשות</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 תיקוני באגים</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 שינויים אחרים</string>
-  <string name="morphe_patches_update_notice_dialog_more">…ועוד %s</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">דחה</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">אודות</string>
-  <string name="morphe_ads_screen_title">מודעות</string>
   <string name="morphe_misc_screen_title">שונות</string>
   <string name="morphe_settings_clear">ניקוי</string>
-  <string name="morphe_settings_close">סגירה</string>
   <string name="morphe_settings_continue">המשך</string>
   <string name="morphe_settings_copy">העתק</string>
   <string name="morphe_settings_update">עדכן</string>
-  <string name="morphe_settings_ai_search_type_title">חיפוש AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">חיפוש ללא AI</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

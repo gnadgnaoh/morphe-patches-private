@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Lletres</string>
   <string name="morphe_advanced_screen_title">Avançats</string>
   <string name="morphe_music_hide_repeat_button_title">Ocultar el botó de Repetir</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Recordar l\'estat de repetició</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Canvia l\'estil, els botons i els gestos del minireproductor</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Mostra la cançó que estàs escoltant al teu estat del perfil d\'usuari de Discord</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Reforç màxim</string>
   <string name="morphe_music_smart_loudness_auto_limit">Reduir la distorsió automàticament</string>

@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">重启以完成设置</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">下载</string>
   <string name="morphe_download_mode_title">下载模式</string>
   <string name="morphe_download_mode_entry_default">默认</string>
   <string name="morphe_download_mode_entry_in_app">应用内下载</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">竖屏播放</string>
   <string name="morphe_app_refresh_rate_type_entry_3">全屏播放</string>
   <string name="morphe_app_refresh_rate_type_entry_4">竖屏和全屏播放</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">字体</string>
-  <string name="morphe_custom_font_type_entry_default">默认</string>
-  <string name="morphe_custom_font_type_entry_system">设备系统字体</string>
-  <string name="morphe_custom_font_file_title">自定义字体文件</string>
-  <string name="morphe_custom_font_file_summary">选择 TTF 或 OTF 字体文件</string>
-  <string name="morphe_custom_font_file_invalid">所选文件不是 TTF 或 OTF 字体</string>
-  <string name="morphe_custom_font_failed_to_load">自定义字体无法加载，已关闭</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">工具栏</string>
   <string name="morphe_toolbar_screen_summary">选择在工具栏中显示哪些组件</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">内容</string>
-  <string name="morphe_settings_group_playback_title">播放</string>
   <string name="morphe_settings_group_integrations_title">集成</string>
-  <string name="morphe_settings_group_app_title">应用</string>
-  <string name="morphe_comments_screen_title">评论</string>
-  <string name="morphe_feed_screen_title">订阅源</string>
-  <string name="morphe_player_screen_title">播放器</string>
   <string name="morphe_video_screen_title">视频</string>
-  <string name="morphe_general_title">常规</string>
-  <string name="morphe_navigation_screen_title">导航</string>
-  <string name="morphe_privacy_screen_title">隐私 &amp; 链接</string>
-  <string name="morphe_morphe_settings_screen_title">设置 &amp; 备份</string>
-  <string name="morphe_video_quality_category_title">画质</string>
-  <string name="morphe_video_audio_category_title">音频</string>
-  <string name="morphe_video_picture_category_title">图像</string>
-  <string name="morphe_miniplayer_screen_title">小型播放器</string>
-  <string name="morphe_appearance_title">外观</string>
-  <string name="morphe_comments_screen_summary">选择在评论区显示哪些组件</string>
   <string name="morphe_do_not_show_again">不再显示</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord 丰富状态</string>
 </resources>

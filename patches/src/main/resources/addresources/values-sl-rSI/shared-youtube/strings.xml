@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Za dokončanje nastavitve znova zaženite aplikacijo</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Prenosi</string>
   <string name="morphe_download_mode_title">Način prenosa</string>
   <string name="morphe_download_mode_entry_default">Privzeto</string>
   <string name="morphe_download_mode_entry_in_app">Prenos v aplikaciji</string>
@@ -201,37 +199,10 @@ To bo spremenilo videz in funkcije aplikacije, vendar se lahko pojavijo nepoznan
   <string name="morphe_app_refresh_rate_type_entry_2">Predvajanje v pokončnem načinu</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Predvajanje čez cel zaslon</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Predvajanje v pokončnem načinu in čez cel zaslon</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Pisava</string>
-  <string name="morphe_custom_font_type_entry_default">Privzeto</string>
-  <string name="morphe_custom_font_type_entry_system">Sistemska pisava naprave</string>
-  <string name="morphe_custom_font_file_title">Datoteka pisave po meri</string>
-  <string name="morphe_custom_font_file_summary">Izberite datoteko pisave TTF ali OTF</string>
-  <string name="morphe_custom_font_file_invalid">Izbrana datoteka ni pisava TTF ali OTF</string>
-  <string name="morphe_custom_font_failed_to_load">Pisave po meri ni bilo mogoče naložiti, zato je izklopljena</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Orodna vrstica</string>
   <string name="morphe_toolbar_screen_summary">Izberite, kateri elementi se pojavljajo v orodni vrstici</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Vsebina</string>
-  <string name="morphe_settings_group_playback_title">Predvajanje</string>
   <string name="morphe_settings_group_integrations_title">Integracije</string>
-  <string name="morphe_settings_group_app_title">Aplikacija</string>
-  <string name="morphe_comments_screen_title">Komentarji</string>
-  <string name="morphe_feed_screen_title">Vir videoposnetkov</string>
-  <string name="morphe_player_screen_title">Vorvajalnik</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Splošno</string>
-  <string name="morphe_navigation_screen_title">Navigacija</string>
-  <string name="morphe_privacy_screen_title">Zasebnost &amp; povezave</string>
-  <string name="morphe_morphe_settings_screen_title">Nastavitve &amp; varnostna kopija</string>
-  <string name="morphe_video_quality_category_title">Kakovost</string>
-  <string name="morphe_video_audio_category_title">Zvok</string>
-  <string name="morphe_video_picture_category_title">Slika</string>
-  <string name="morphe_miniplayer_screen_title">Mini predvajalnik</string>
-  <string name="morphe_appearance_title">Izgled</string>
-  <string name="morphe_comments_screen_summary">Izberi katere komponente so prikazane v odseku s komentarji</string>
   <string name="morphe_do_not_show_again">Ne prikazuj več</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Ցուցադրում է դիտած տեսանյութը ձեր Discord-ի օգտատիրոջ պրոֆիլի կարգավիճակում</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Միացնել seekbar-ի հատուկ կոճակը</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Փոխարինել seekbar-ի կոճակը հատուկ պատկերով կամ անիմացիոն GIF-ով</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Կոճակի պատկերը</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Ընտրել պատկեր կամ անիմացիոն GIF սարքի հիշողությունից</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Ընտրված ֆայլը աջակցվող պատկեր չէ</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Custom seekbar-ի թամբի պատկերը չի գտնվել</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Թամբի չափսը</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Համապատասխանեցնել seekbar-ին</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Բնօրինակ չափսը</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Գործիքագոտու կոճակների հերթականությունը</string>
   <string name="morphe_toolbar_buttons_order_summary">Քաշեք կոճակները՝ գործիքագոտում դրանց հերթականությունը փոխելու համար</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Ենթագրեր</string>
   <string name="morphe_captions_advanced_title">Ընդլայնված</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Թաքցնել snackbar-ը</string>
-  <string name="morphe_hide_snackbar_ai_hint">Փոքր հաղորդագրությունների տողը, որը հայտնվում է ներքևում, օրինակ՝ \"Պահպանված է՝ ավելի ուշ դիտելու համար\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Եթե դուք վերջերս փոխել եք ձեր հաշվի մուտքի տվյալները, ապա հեռացրեք և նորից տեղադրեք MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Ցուցադրել հաղորդագրությունները YouTube-ի snackbar-ում</string>
-  <string name="morphe_native_snackbar_summary">Morphe-ի հաղորդագրությունները, օրինակ՝ նվագարկիչի կոճակի հաստատումը, ցուցադրվում են YouTube-ի snackbar-ում առանձին պատուհանի փոխարեն</string>
   <string name="morphe_restore_old_settings_menus_title">Վերականգնել YouTube-ի կարգավորումների հին էջը</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Սահիչ</string>
-  <string name="morphe_seekbar_screen_summary">Անհատականացրեք տեսանյութի առաջդիմության սալի տեսքը և գործողությունները</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Սահեցման կառավարում</string>
-  <string name="morphe_swipe_controls_screen_summary">Սահեցրեք տեսանյութի նվագարկիչի վրա՝ փոխելու լուսավորությունը, ձայնի ուժը և արագությունը, կամ տեղափոխվելու տեսանյութի որևէ հատված</string>
-  <string name="morphe_gestures_screen_title">Զհեստեր</string>
-  <string name="morphe_video_speed_category_title">Վերարտադրման արագություն</string>
-  <string name="morphe_player_fullscreen_category_title">Լրամասն էկրան</string>
-  <string name="morphe_player_autoplay_category_title">Ավտոմատ նվագարկում և կրկնություն</string>
-  <string name="morphe_player_background_category_title">Ֆոնային նվագարկում</string>
-  <string name="morphe_player_end_screen_category_title">Վերջնական էկրան</string>
-  <string name="morphe_player_components_category_title">Նվագարկիչի բաղադրիչներ</string>
-  <string name="morphe_feed_thumbnails_category_title">Մինիատյուրներ</string>
-  <string name="morphe_feed_video_menu_category_title">Տեսանյութի մենյու</string>
-  <string name="morphe_feed_posts_category_title">Տարածումներ</string>
-  <string name="morphe_feed_playlists_category_title">Պլեյլիստեր</string>
-  <string name="morphe_shorts_player_screen_title">Shorts-ի նվագիչ</string>
-  <string name="morphe_shorts_player_screen_summary">Ընտրեք, թե որ բաղադրիչները հայտնվեն Shorts-ի նվագարկիչում</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Վերականգնել ենթագրերի հին վարքագիծը</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Վերականգնել հին պահպանումը ցուցակում</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">Բարձրաձայն կարդալ տեսանյութի ենթագրերը՝ օգտագործելով սարքի տեքստ-to-speech-ը, համաժամեցնելով նվագարկման հետ</string>
   <string name="morphe_vot_enabled_summary">Ցույց է տալիս վերադրվող կոճակ տեսանյութի նվագարկիչում: Հպեք՝ թարգմանությունը միացնելու/անջատելու համար, սեղմեք և պահեք՝ արագ կարգավորումների համար</string>
   <string name="morphe_vot_tts_voice_type">Ձայն</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

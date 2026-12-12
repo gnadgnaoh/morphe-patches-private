@@ -24,34 +24,11 @@
   <string name="morphe_settings_save">Сактоо</string>
   <string name="morphe_settings_reset">Калыбына келтирүү</string>
   <string name="morphe_settings_reset_color">Түстү калыбына келтир</string>
-  <string name="morphe_settings_color_invalid">Туура эмес түс</string>
   <string name="morphe_settings_restart_title">Кайра жүктөө талап кылынат</string>
   <string name="morphe_settings_restart_dialog_message">Бул өзгөртүүлөр күчүнө кириши үчүн колдонмону кайра иштетиңиз</string>
   <string name="morphe_settings_restart">Кайра жүктөө</string>
   <string name="morphe_settings_navigate_up">Жогоруга өтүү</string>
-  <string name="morphe_settings_search_hint">Жөндөөлөрдү издөө</string>
-  <string name="morphe_settings_search_bar_hint">%s издөө</string>
-  <string name="morphe_settings_search_idle_description">Morphe жөндөөлөрүнөн издөө</string>
   <string name="morphe_settings_screen_info_title">Маалымат</string>
-  <string name="morphe_settings_search_no_results_title">\'%s\' үчүн жыйынтыктар табылган жок</string>
-  <string name="morphe_settings_search_no_results_summary">Башка ачкыч сөздү колдонуп көрүңүз</string>
-  <string name="morphe_settings_search_recent_searches">Акыркы издөөлөр</string>
-  <string name="morphe_settings_search_more_results">Көбүрөөк натыйжалар</string>
-  <string name="morphe_settings_search_remove_message">Издөө тарыхынан өчүрөсүзбү?</string>
-  <string name="morphe_settings_search_remove">Издөө тарыхынан өчүрүү</string>
-  <string name="morphe_settings_search_clear_history">Издөө тарыхын тазалоо</string>
-  <string name="morphe_settings_search_clear_history_message">Издөө тарыхынын баарын тазалоону каалайсызбы?</string>
-  <string name="morphe_settings_search_tips_title">Издөө боюнча кеңештер</string>
-  <string name="morphe_settings_search_tips_summary">"• Жолго басып, ага өтүңүз
-• Жөндөөлөрдү узак басып, ага өтүңүз
-• Издөө суроосун тарыхка сактоо үчүн Enter баскычын басыңыз
-• Издөө учурунда чоң-кичине тамгалар жана пунктуация эске алынбайт
-• Ата-жөндөөлөр өчүрүлгөн балам-жөндөөлөрдүн жогору жагында көрүнөт"</string>
-  <string name="morphe_settings_search_empty_history_title">Издөө тарыхы бош</string>
-  <string name="morphe_settings_search_empty_history_summary">Издөө тарыхын сактоо үчүн, издөө суроосун жазып, Enter баскычын басыңыз</string>
-  <string name="morphe_settings_search_history_title">Жөндөөлөрдүн издөө тарыхын көрсөтүү</string>
-  <string name="morphe_settings_search_bar_title">Жөндөөлөрдө издөө панелини көрсөтүү</string>
-  <string name="morphe_settings_search_bar_summary">Орното жөндөөлөрдүн аталышы жана издөө баскычынын ордуна, жөндөөлөр экранында Тил жана Тууралуу баскычтары бар издөө панели көрсөтүлүүдө</string>
   <string name="morphe_settings_name_title">Morphe жөндөөлөрүнүн аталышы</string>
   <string name="morphe_settings_name_default_item">Негизги</string>
   <string name="morphe_settings_name_entry_2">Кошумчалар</string>
@@ -60,12 +37,8 @@
   <string name="morphe_settings_name_custom_item">Ыйыкталган</string>
   <string name="morphe_settings_name_custom_item_hint">Атын киргизиңиз</string>
   <string name="morphe_settings_name_empty_warning">Аты бош болбоосу керек</string>
-  <string name="morphe_settings_new_indicator_days_title">Жаңы жөндөөлөрдү белгилөө</string>
-  <string name="morphe_settings_new_indicator_days_summary">Жаңыртуу аркылуу кошулган жөндөөлөрдүн жана параметрлердин жанында чекит көрсөтүлө турган күндөрдүн саны</string>
-  <string name="morphe_settings_new_indicator_days_off">Өчүк</string>
   <string name="morphe_show_menu_icons_title">Morphe жөндөөлөрүнүн белгилерин көрсөтүү</string>
   <string name="morphe_settings_menu_copy_path">Көчүрүлдү: %s</string>
-  <string name="morphe_language_title">Morphe тили</string>
   <string name="morphe_pref_import_export_title">Импорт / Экспорт</string>
   <string name="morphe_settings_import_file">Файылдан импорттоо</string>
   <string name="morphe_settings_import_file_success">Жөндөөлөр ийгиликтүү импорттолду, колдонуу үчүн «Сактоо» баскычын басыңыз</string>
@@ -80,44 +53,6 @@
   <string name="morphe_settings_copy_without_large">Эң чоңдорусуз көчүрүү</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
   <string name="morphe_settings_copy_without_large_success">Жөндөөлөр көчүрүлдү, төмөнкүлөрдү кошпогондо: %s</string>
-  <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Патчтар</string>
-  <string name="morphe_settings_about_version">Версия</string>
-  <string name="morphe_settings_about_prerelease">Алдын ала чыгарылышы</string>
-  <string name="morphe_settings_about_update_available">Жаңыртуу бар: %s</string>
-  <string name="morphe_settings_about_update_hint">Патчтарыңызды жаңыртуу үчүн, бул колдонмону кайра патчтоодо Morphe колдонмосун колдонуңуз</string>
-  <string name="morphe_settings_about_links_header">Расмий шилтемелер</string>
-  <string name="morphe_settings_about_links_website">Веб-сайт</string>
-  <string name="morphe_settings_about_links_donate">Жардам бериңиз</string>
-  <string name="morphe_settings_about_links_translations">Котормолор</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">Актуалдуу</string>
-  <string name="morphe_settings_about_contributors">Салым кошкондор</string>
-  <!-- Periods the contributors are listed for, picked from a menu in the header -->
-  <string name="morphe_settings_about_contributors_all_time">Бардык убакыт</string>
-  <string name="morphe_settings_about_contributors_6_months">6 ай</string>
-  <string name="morphe_settings_about_contributors_3_months">3 ай</string>
-  <!-- Spoken name of the button in the header that opens the menu of periods -->
-  <string name="morphe_settings_about_contributors_period_menu">Убакыт аралыгы</string>
-  <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
-  <string name="morphe_settings_about_contributors_count">%s колдонуучу</string>
-  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
-  <string name="morphe_settings_about_contributor_commits_one">+%s коммит</string>
-  <string name="morphe_settings_about_contributor_commits">+%s коммит</string>
-  <string name="morphe_settings_about_contributor_profile">GitHub профили</string>
-  <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Колдоочулар</string>
-  <string name="morphe_settings_about_supporters_summary">Open Collective платформасындагы колдоочулар</string>
-  <string name="morphe_settings_about_supporters_become">Колдоочу болуңуз</string>
-  <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
-  <string name="morphe_settings_about_people_more">Жана дагы %s киши</string>
-  <string name="morphe_settings_about_people_unavailable">Тизмени жүктөө мүмкүн болгон жок</string>
-  <string name="morphe_settings_about_contributors_current">Учурдагы иштеп чыгуу</string>
-  <string name="morphe_settings_about_contributors_prior">Мурунку иштеп чыгуу</string>
-  <string name="morphe_settings_about_links_morphe">Активдүү иштеп чыгуу</string>
-  <string name="morphe_settings_about_links_rvx">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_rv">2022 &#8209; 2025</string>
-  <string name="morphe_settings_about_links_vanced">2019 &#8209; 2022</string>
-  <string name="morphe_settings_about_links_licenses">Лицензиялык эскертүүлөр</string>
   <string name="morphe_debug_export_logs_title">Ката издөө журналдарын экспорттоо</string>
   <string name="morphe_debug_export_logs_success">Ката издөө журналдары ийгиликтүү экспорттолду</string>
   <string name="morphe_debug_export_logs_failed">Ката издөө журналдарын экспорттоо мүмкүн болбоду</string>
@@ -165,9 +100,6 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
   <string name="morphe_gms_core_remote_auth_title">Google колдонмолоруна кирүү</string>
   <string name="morphe_gms_core_remote_auth_summary">MicroG аркылуу башка Google колдонмолоруна кирүүгө мүмкүндүк берет</string>
   <string name="morphe_gms_core_remote_auth_not_available">Эң акыркы MicroG-RE версиясына жаңыртуу талап кылынат</string>
-  <!-- misc.sharesheet.openSystemShareSheetPatch -->
-  <string name="morphe_open_system_share_sheet_title">Системалык бөлүшүү баракчасын ачуу</string>
-  <string name="morphe_open_system_share_sheet_summary">Мазмунду бөлүшкөндө колдонмонун ичиндеги эмес, системалык бөлүшүү баракчасын ачат</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Тиркеме шилтемелерин иштетүү</string>
   <string name="morphe_link_handling_summary">Шилтемелерди ушул тиркемеде ачууну конфигурациялоо</string>
@@ -176,29 +108,9 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
   <string name="morphe_link_handling_step2_title">2-кадам: Патчтелген тиркеменин шилтемелерин күйгүзүү</string>
   <string name="morphe_link_handling_step2_message">Патчтелген тиркеменин жөндөөлөрүн ачып, бардык домендик шилтемелерди күйгүзүңүз</string>
   <string name="morphe_link_handling_open">Жөндөөлөрдү ачуу</string>
-  <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Патч жаңыртуулары үчүн колдонмо ичиндеги билдирүүнү көрсөтүү</string>
-  <string name="morphe_patches_update_notice_entry_off">Өчүк</string>
-  <string name="morphe_patches_update_notice_entry_stable">Туруктуу версиялар</string>
-  <string name="morphe_patches_update_notice_entry_dev">Туруктуу жана иштеп чыгуу версиялары</string>
-  <string name="morphe_patches_update_notice_dialog_title">Жаңы патчтер бар</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (учурдагы: %2$s)</string>
-  <string name="morphe_patches_update_notice_dialog_features">✨ Жаңы функциялар</string>
-  <string name="morphe_patches_update_notice_dialog_fixes">🐛 Каталарды оңдоо</string>
-  <string name="morphe_patches_update_notice_dialog_other">🚀 Башка өзгөртүүлөр</string>
-  <string name="morphe_patches_update_notice_dialog_more">…жана дагы %s</string>
-  <string name="morphe_patches_update_notice_dialog_dismiss">Жабуу</string>
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_about_screen_title">Маалымат</string>
-  <string name="morphe_ads_screen_title">Жарнама</string>
   <string name="morphe_misc_screen_title">Майда-чүйдө</string>
   <string name="morphe_settings_clear">Тазалоо</string>
-  <string name="morphe_settings_close">Жабуу</string>
   <string name="morphe_settings_continue">Улантуу</string>
   <string name="morphe_settings_copy">Көчүрүү</string>
   <string name="morphe_settings_update">Жаңыртуу</string>
-  <string name="morphe_settings_ai_search_type_title">Жасалма интеллект издөө</string>
-  <string name="morphe_settings_ai_search_type_entry_none">AI эмес издөө</string>
-  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
 </resources>

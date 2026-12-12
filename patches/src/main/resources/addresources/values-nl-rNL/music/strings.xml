@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Songteksten</string>
   <string name="morphe_advanced_screen_title">Geavanceerd</string>
   <string name="morphe_music_hide_repeat_button_title">Herhaal-knop verbergen</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Onthoud herhaalstatus</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Wijzig de stijl, de knoppen en de gebaren van de miniplayer</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Toont het nummer dat je beluistert in de status van je Discord-gebruikersprofiel</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Maximale boost</string>
   <string name="morphe_music_smart_loudness_auto_limit">Vervorming automatisch verminderen</string>

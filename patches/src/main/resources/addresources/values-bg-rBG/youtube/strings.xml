@@ -19,51 +19,13 @@
 
 -->
 <resources>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Показва видеото, което гледате, в статуса на вашия потребителски профил в Discord</string>
-  <!-- interaction.seekbar.customSeekbarThumbPatch -->
-  <string name="morphe_custom_seekbar_thumb_title">Разрежи персонализиран плъзгач на лентата за търсене</string>
-  <string name="morphe_custom_seekbar_thumb_summary">Заменете плъзгача на лентата за търсене с персонализирано изображение или анимация GIF</string>
-  <string name="morphe_custom_seekbar_thumb_file_title">Изображение на плъзгача</string>
-  <string name="morphe_custom_seekbar_thumb_file_summary">Изберете изображение или анимация GIF от паметта на устройството</string>
-  <string name="morphe_custom_seekbar_thumb_file_invalid">Избраният файл не е поддържана изображение</string>
-  <string name="morphe_custom_seekbar_thumb_file_not_found">Персонализираното изображение на плъзгача не е намерено</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_title">Размер на плъзгача</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Съвпаднати с лентата за прегледване</string>
-  <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">Оригинален размер</string>
   <!-- Button does not have any text and is only shown as an icon, and only when the video information area is collapsed to a compact state. -->
   <string name="morphe_toolbar_buttons_order_title">Ред на бутоните в лентата с инструменти</string>
   <string name="morphe_toolbar_buttons_order_summary">Плъзгайте бутоните, за да промените техния ред в лентата с инструменти</string>
-  <!-- layout.captions.captionsPatch -->
-  <string name="morphe_captions_screen_title">Субтитри</string>
   <string name="morphe_captions_advanced_title">Разширени настройки</string>
-  <string name="morphe_dearrow_vote_title">DeArrow</string>
-  <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
-  <string name="morphe_hide_snackbar_title">Скрий лентата за известия</string>
-  <string name="morphe_hide_snackbar_ai_hint">Малкият лента за съобщения, който се появява най-отдолу, например \"Запазено за по-късно\"</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Ако скоро сте променили входните данни за акаунта си, деинсталирайте и преинсталирайте MicroG</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_native_snackbar_title">Показвай съобщенията в изскачащата лента на YouTube</string>
-  <string name="morphe_native_snackbar_summary">Съобщенията от Morphe, като например потвърждението при натискане на бутон в плейъра, се показват в изскачащата лента на YouTube вместо в изскачащ прозорец.</string>
   <string name="morphe_restore_old_settings_menus_title">Възстановяване на старите менюта за настройки</string>
-  <string name="morphe_settings_screen_07_seekbar_title">Лента на прогрес</string>
-  <string name="morphe_seekbar_screen_summary">Персонализиране на външния вид и поведението на лентата за прогрес на видеото</string>
-  <string name="morphe_settings_screen_08_swipe_controls_title">Плъзгащи контроли</string>
-  <string name="morphe_swipe_controls_screen_summary">Плъзгайте по видеоплейъра, за да промените яркостта, силата на звука и скоростта или за превъртане</string>
-  <string name="morphe_gestures_screen_title">Жестове</string>
-  <string name="morphe_video_speed_category_title">Скорост на възпроизвеждане</string>
-  <string name="morphe_player_fullscreen_category_title">Пълен екран</string>
-  <string name="morphe_player_autoplay_category_title">Автоматично възпроизвеждане и повторение</string>
-  <string name="morphe_player_background_category_title">Възпроизвеждане във фонов режим</string>
-  <string name="morphe_player_end_screen_category_title">Краен екран</string>
-  <string name="morphe_player_components_category_title">Компоненти на плейъра</string>
-  <string name="morphe_feed_thumbnails_category_title">Миниатюри</string>
-  <string name="morphe_feed_video_menu_category_title">Видео меню</string>
-  <string name="morphe_feed_posts_category_title">Публикации</string>
-  <string name="morphe_feed_playlists_category_title">Плейлисти</string>
-  <string name="morphe_shorts_player_screen_title">Плейър на Shorts</string>
-  <string name="morphe_shorts_player_screen_summary">Изберете кои компоненти да се показват в плейъра на Shorts</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_target_entry_21_11">21.11.48 - Възстановяване на старото поведение на субтитрите</string>
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Възстановяване на стария запис в плейлист</string>
@@ -269,5 +231,4 @@ AVC (H.264)
   <string name="morphe_vot_screen_summary">Четете надписите на видеото на глас, използвайки вграден текстов говор, синхронизиран с възпроизвеждането</string>
   <string name="morphe_vot_enabled_summary">Показва бутон върху видеоплейъра. Докоснете, за да превключите превода, докоснете и задръжте за бързи настройки.</string>
   <string name="morphe_vot_tts_voice_type">Глас</string>
-  <string name="morphe_shorts_title">Shorts</string>
 </resources>

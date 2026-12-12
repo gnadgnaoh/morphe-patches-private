@@ -19,16 +19,10 @@
 
 -->
 <resources>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_music_screen_04_lyrics_title">Sangtekster</string>
   <string name="morphe_advanced_screen_title">Avansert</string>
   <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Husk gjenta-status</string>
-  <!-- layout.buttons.navigation.navigationBarPatch -->
-  <string name="morphe_music_miniplayer_screen_summary">Endre stil, knapper og gester for minispilleren</string>
-  <!-- interaction.discordrpc.discordRpcPatch -->
-  <string name="morphe_discord_rpc_screen_ai_hint">Viser sangen du lytter til på din Discord-brukerprofilstatus</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <string name="morphe_music_smart_loudness_max_gain">Maksimal forsterkning</string>
   <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>

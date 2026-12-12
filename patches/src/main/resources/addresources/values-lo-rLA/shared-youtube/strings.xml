@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">ເລີ່ມແອັບໃໝ່ເພື່ອຕັ້ງຄ່າໃຫ້ສຳເລັດ</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">ການດາວໂຫຼດ</string>
   <string name="morphe_download_mode_title">ໂໝດດາວໂຫຼດ</string>
   <string name="morphe_download_mode_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_download_mode_entry_in_app">ດາວໂຫຼດໃນແອັບ</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">ການຫຼິ້ນແບບແນວຕັ້ງ</string>
   <string name="morphe_app_refresh_rate_type_entry_3">ຫຼິ້ນແບບເຕັມຈໍ</string>
   <string name="morphe_app_refresh_rate_type_entry_4">ຫຼິ້ນແບບຕັ້ງ ແລະ ເຕັມຈໍ</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">ຟອນ</string>
-  <string name="morphe_custom_font_type_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
-  <string name="morphe_custom_font_type_entry_system">ຟອນລະບົບຂອງອຸປະກອນ</string>
-  <string name="morphe_custom_font_file_title">ໄຟລ໌ຟອນທີ່ກຳນົດເອງ</string>
-  <string name="morphe_custom_font_file_summary">ເລືອກໄຟລ໌ຟອນ TTF ຫຼື OTF</string>
-  <string name="morphe_custom_font_file_invalid">ໄຟລ໌ທີ່ເລືອກບໍ່ແມ່ນຟອນ TTF ຫຼື OTF</string>
-  <string name="morphe_custom_font_failed_to_load">ບໍ່ສາມາດໂຫຼດຟອນຕ໌ທີ່ກຳນົດເອງໄດ້ ແລະ ຖືກປິດການໃຊ້ງານ</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">ແຖບເຄື່ອງມື</string>
   <string name="morphe_toolbar_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນແຖບເຄື່ອງມື</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">ເນື້ອຫາ</string>
-  <string name="morphe_settings_group_playback_title">ການຫຼິ້ນ</string>
   <string name="morphe_settings_group_integrations_title">ການເຊື່ອມຕໍ່</string>
-  <string name="morphe_settings_group_app_title">ແອັບ</string>
-  <string name="morphe_comments_screen_title">ຄວາມຄິດເຫັນ</string>
-  <string name="morphe_feed_screen_title">ຟີດ</string>
-  <string name="morphe_player_screen_title">ເຄື່ອງຫຼິ້ນ</string>
   <string name="morphe_video_screen_title">ວິດີໂອ</string>
-  <string name="morphe_general_title">ທົ່ວໄປ</string>
-  <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
-  <string name="morphe_privacy_screen_title">ຄວາມເປັນສ່ວນຕົວ &amp; ລິ້ງ</string>
-  <string name="morphe_morphe_settings_screen_title">ການຕັ້ງຄ່າ &amp; ການສຳຮອງຂໍ້ມູນ</string>
-  <string name="morphe_video_quality_category_title">ຄຸນນະພາບ</string>
-  <string name="morphe_video_audio_category_title">ສຽງ</string>
-  <string name="morphe_video_picture_category_title">ຮູບພາບ</string>
-  <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
-  <string name="morphe_appearance_title">ຮູບລັກສະນະ</string>
-  <string name="morphe_comments_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນພາກສ່ວນຄຳຄິດເຫັນ</string>
   <string name="morphe_do_not_show_again">ບໍ່ໃຫ້ສະແດງອີກ</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

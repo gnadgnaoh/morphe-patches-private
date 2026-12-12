@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Перезапустите для завершения настройки</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Загрузки</string>
   <string name="morphe_download_mode_title">Режим загрузки</string>
   <string name="morphe_download_mode_entry_default">По умолчанию</string>
   <string name="morphe_download_mode_entry_in_app">Загрузка в приложении</string>
@@ -201,37 +199,10 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_app_refresh_rate_type_entry_2">Просмотр в портретной ориентации</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Просмотр в полноэкранном режиме</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Просмотр в портретной ориентации и в полноэкранном режиме</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Шрифт</string>
-  <string name="morphe_custom_font_type_entry_default">По умолчанию</string>
-  <string name="morphe_custom_font_type_entry_system">Системный шрифт устройства</string>
-  <string name="morphe_custom_font_file_title">Файл пользовательского шрифта</string>
-  <string name="morphe_custom_font_file_summary">Выберите TTF или OTF файл шрифта</string>
-  <string name="morphe_custom_font_file_invalid">Выбранный файл не является TTF или OTF шрифтом</string>
-  <string name="morphe_custom_font_failed_to_load">Не удалось загрузить и применить пользовательский шрифт</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Панель инструментов</string>
   <string name="morphe_toolbar_screen_summary">Выберите, какие компоненты отображать на панели инструментов</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Контент</string>
-  <string name="morphe_settings_group_playback_title">Воспроизведение</string>
   <string name="morphe_settings_group_integrations_title">Интеграции</string>
-  <string name="morphe_settings_group_app_title">Приложение</string>
-  <string name="morphe_comments_screen_title">Комментарии</string>
-  <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_player_screen_title">Проигрыватель</string>
   <string name="morphe_video_screen_title">Видео</string>
-  <string name="morphe_general_title">Общие</string>
-  <string name="morphe_navigation_screen_title">Навигация</string>
-  <string name="morphe_privacy_screen_title">Конфиденциальность и ссылки</string>
-  <string name="morphe_morphe_settings_screen_title">Настройки и резервное копирование</string>
-  <string name="morphe_video_quality_category_title">Качество</string>
-  <string name="morphe_video_audio_category_title">Звук</string>
-  <string name="morphe_video_picture_category_title">Изображение</string>
-  <string name="morphe_miniplayer_screen_title">Мини-проигрыватель</string>
-  <string name="morphe_appearance_title">Внешний вид</string>
-  <string name="morphe_comments_screen_summary">Выберите, какие компоненты будут отображаться в разделе комментариев</string>
   <string name="morphe_do_not_show_again">Не показывать снова</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>

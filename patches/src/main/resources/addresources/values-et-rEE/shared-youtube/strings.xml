@@ -21,8 +21,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Seadistamise lõpetamiseks taaskäivitage</string>
-  <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_title">Allalaadimised</string>
   <string name="morphe_download_mode_title">Allalaadimise režiim</string>
   <string name="morphe_download_mode_entry_default">Vaikimisi</string>
   <string name="morphe_download_mode_entry_in_app">Laada alla rakenduses</string>
@@ -201,37 +199,10 @@ Kui see hiljem välja lülitada, on soovitatav puhastada rakenduse andmed, et v�
   <string name="morphe_app_refresh_rate_type_entry_2">Taastoomine portreettrežiimis</string>
   <string name="morphe_app_refresh_rate_type_entry_3">Taastoomine täisekraanis</string>
   <string name="morphe_app_refresh_rate_type_entry_4">Taastoomine portreettrežiimis ja täisekraanil</string>
-  <!-- layout.font.baseCustomFontPatch -->
-  <string name="morphe_custom_font_type_title">Font</string>
-  <string name="morphe_custom_font_type_entry_default">Vaikimisi</string>
-  <string name="morphe_custom_font_type_entry_system">Seadme süsteemifont</string>
-  <string name="morphe_custom_font_file_title">Kohandatud fondifail</string>
-  <string name="morphe_custom_font_file_summary">Valige TTF või OTF fondifail</string>
-  <string name="morphe_custom_font_file_invalid">Valitud fail ei ole TTF või OTF font</string>
-  <string name="morphe_custom_font_failed_to_load">Kohandatud fonti ei õnnestunud laadida ja see on välja lülitatud</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_toolbar_screen_title">Tööriistariba</string>
   <string name="morphe_toolbar_screen_summary">Vali, millised komponendid kuvatakse tööriistade ribal</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_group_content_title">Sisu</string>
-  <string name="morphe_settings_group_playback_title">Taasesitus</string>
   <string name="morphe_settings_group_integrations_title">Integratsioonid</string>
-  <string name="morphe_settings_group_app_title">Rakendus</string>
-  <string name="morphe_comments_screen_title">Kommentaarid</string>
-  <string name="morphe_feed_screen_title">Voog</string>
-  <string name="morphe_player_screen_title">Pleier</string>
   <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_general_title">Üldine</string>
-  <string name="morphe_navigation_screen_title">Navigeerimine</string>
-  <string name="morphe_privacy_screen_title">Privaatsus &amp; lingid</string>
-  <string name="morphe_morphe_settings_screen_title">Seaded &amp; varundamine</string>
-  <string name="morphe_video_quality_category_title">Kvaliteet</string>
-  <string name="morphe_video_audio_category_title">Audio</string>
-  <string name="morphe_video_picture_category_title">Pilt</string>
-  <string name="morphe_miniplayer_screen_title">Minipleier</string>
-  <string name="morphe_appearance_title">Välimus</string>
-  <string name="morphe_comments_screen_summary">Vali, millised komponendid kommentaaride jaotises kuvatakse</string>
   <string name="morphe_do_not_show_again">Ära rohkem näita</string>
-  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
-  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
 </resources>
