@@ -18,7 +18,6 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.preference.PreferenceFragment;
 import android.view.View;
-import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 

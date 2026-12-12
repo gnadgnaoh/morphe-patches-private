@@ -20,10 +20,6 @@ patches {
     }
 }
 
-// Separate configuration so gson is available at runtime for the
-// generatePatchesList task but never bundled into the APK.
-val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
-
 // Resolve local composite build projects (smali, patcher) to jars for compilation,
 // same as the runtime classpath. Otherwise, both the classes directory and the jar
 // are passed to D8 by buildAndroid, and it fails with "Classpath type already present".
@@ -52,8 +48,6 @@ dependencies {
     implementation(libs.guava)
 
     implementation(libs.morphe.patches.library)
-
-    patchListGeneratorClasspath(libs.gson)
 
     // Android API stubs defined here.
     compileOnly(project(":patches:stub"))
@@ -106,22 +100,8 @@ tasks {
         mainClass.set("app.morphe.patches.util.resource.CheckStringResourcesKt")
     }
 
-    register<JavaExec>("generatePatchesList") {
-        description = "Build patch with patch list"
-
-        dependsOn(build)
-
-        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-        mainClass.set("app.morphe.util.PatchListGeneratorKt")
-    }
-
     // The check task already runs it, but buildAndroid does not depend on check.
     named("buildAndroid") {
         dependsOn("animalsnifferMain")
-    }
-
-    // Used by gradle-semantic-release-plugin.
-    publish {
-        dependsOn("generatePatchesList")
     }
 }

@@ -10,13 +10,10 @@
 
 package app.morphe.extension.music.settings.preference;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.preference.PreferenceScreen;
-import android.view.View;
 import android.widget.Toolbar;
 
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.Logger;
@@ -31,13 +28,6 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
      * The main PreferenceScreen used to display the current set of preferences.
      */
     private PreferenceScreen preferenceScreen;
-    @Nullable
-    private static String pendingPreferenceKey;
-
-    public static void requestPreferenceNavigation(String preferenceKey) {
-        pendingPreferenceKey = preferenceKey;
-    }
-
 
     /**
      * Initializes the preference fragment.
@@ -53,33 +43,6 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
 
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
-        }
-    }
-
-    /**
-     * Called when the fragment starts.
-     */
-    @Override
-    public void onStart() {
-        super.onStart();
-        schedulePendingPreferenceNavigation();
-    }
-
-    private void schedulePendingPreferenceNavigation() {
-        String preferenceKey = pendingPreferenceKey;
-        if (preferenceKey == null) return;
-        View view = getView();
-        if (view == null) return;
-        pendingPreferenceKey = null;
-        view.post(() -> navigateToPreference(preferenceKey));
-    }
-
-    private void navigateToPreference(String preferenceKey) {
-        Preference preference = findPreference(preferenceKey);
-        if (preference == null) return;
-        Preference parent = preference.getParent();
-        if (parent instanceof PreferenceScreen screen && screen != getPreferenceScreen()) {
-            Utils.clickPreference(screen);
         }
     }
 

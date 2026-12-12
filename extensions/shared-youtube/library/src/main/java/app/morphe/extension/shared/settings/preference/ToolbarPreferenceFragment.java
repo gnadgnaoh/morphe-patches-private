@@ -13,9 +13,7 @@ package app.morphe.extension.shared.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.Dialog;
-import android.content.Intent;
 import android.graphics.Insets;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
