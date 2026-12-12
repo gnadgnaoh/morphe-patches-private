@@ -32,7 +32,6 @@ import app.morphe.patches.shared.GoogleApiActivityOnCreateFingerprint
 import app.morphe.patches.shared.misc.initialization.initializationPatch
 import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
-import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.InputType
@@ -123,37 +122,6 @@ val settingsPatch = patch(
         setAddResourceLocale(localesYouTube)
         addAppResources("shared-youtube")
         addAppResources("music")
-
-        SettingsHeadersOnCreatePreferencesFingerprint.let {
-            val peerMethod = it.instructionMatches.first().methodReference
-            val fragmentField = it.instructionMatches.last()
-                .fieldReference
-
-            // 9.44+ overwrites the peer register before returning, so the peer is
-            // read again from the unchanged p0.
-            it.method.cloneParameters().apply {
-                val insertIndex = implementation!!.instructions.size - 1
-
-                addInstructions(
-                    insertIndex,
-                    customSettingsNameInstructions(
-                        getPreferenceScreen = """
-                            invoke-virtual { p0 }, $peerMethod
-                            move-result-object t0
-                            iget-object t0, t0, $fragmentField
-                            invoke-virtual { t0 }, $SETTINGS_HEADERS_FRAGMENT_CLASS->getPreferenceScreen()Landroidx/preference/PreferenceScreen;
-                            move-result-object t0
-                        """,
-                        screenRegister = "t0",
-                        preferenceRegister = "t1",
-                        nameRegister = "t2"
-                    )
-                )
-            }
-
-            // Other patches hook the cloned method.
-            it.clearMatch()
-        }
 
         modifyActivityForSettingsInjection(
             GoogleApiActivityOnCreateFingerprint,

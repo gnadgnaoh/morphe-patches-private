@@ -32,7 +32,6 @@ import app.morphe.patches.shared.layout.branding.addLicensePatch
 import app.morphe.patches.shared.misc.initialization.initializationPatch
 import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
-import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
 import app.morphe.patches.shared.misc.settings.overrideThemeColors
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
@@ -47,14 +46,6 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.settingsPatch
 import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.fix.contentprovider.fixContentProviderPatch
-import app.morphe.patches.youtube.misc.fix.delayedping.fixDelayedPingCrashPatch
-import app.morphe.patches.youtube.misc.fix.likebutton.fixLikeButtonPatch
-import app.morphe.patches.youtube.misc.fix.mediasession.fixMediaSessionStopPatch
-import app.morphe.patches.youtube.misc.fix.playbackspeed.fixPlaybackSpeedWhilePlayingPatch
-import app.morphe.patches.youtube.misc.fix.preference.addPreferenceScreenHook
-import app.morphe.patches.youtube.misc.fix.preference.fixPreferenceIconPatch
-import app.morphe.patches.youtube.misc.fix.preference.preferenceScreenHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
@@ -191,13 +182,6 @@ val settingsPatch = patch(
         versionCheckPatch,
         // Currently there is no easy way to make patches mandatory,
         // so for now these are all dependents of this patch.
-        fixPlaybackSpeedWhilePlayingPatch,
-        fixPreferenceIconPatch,
-        preferenceScreenHookPatch,
-        fixLikeButtonPatch,
-        fixContentProviderPatch,
-        fixDelayedPingCrashPatch,
-        fixMediaSessionStopPatch,
         addLicensePatch,
         removeLinkVerification,
         initializationPatch(
@@ -291,15 +275,6 @@ val settingsPatch = patch(
                     """
                 )
             }
-        }
-
-        addPreferenceScreenHook(2) { screenRegister, (preferenceRegister, nameRegister) ->
-            customSettingsNameInstructions(
-                getPreferenceScreen = "",
-                screenRegister = screenRegister,
-                preferenceRegister = preferenceRegister,
-                nameRegister = nameRegister
-            )
         }
 
         modifyActivityForSettingsInjection(

@@ -21,6 +21,7 @@ DIRS=(
 	$K/shared/misc/gms $K/youtube/misc/gms $K/music/misc/gms
 	$K/shared/misc/spoof $K/youtube/misc/spoof $K/music/misc/spoof
 	$K/shared/misc/potoken $K/youtube/misc/potoken $K/music/misc/potoken
+	$K/shared/misc/fix/proto
 	$E/spoof
 	extensions/music/src/main/java/app/morphe/extension/music/patches/spoof
 	extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/spoof
