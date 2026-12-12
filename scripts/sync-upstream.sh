@@ -52,6 +52,11 @@ python3 "$(dirname "$0")/sync_upstream.py" "$UP" "$MANIFEST" "${DIRS[@]}" -- "${
 sed -i 's/linkHandlingScreen = PreferenceScreen.PRIVACY,/linkHandlingScreen = PreferenceScreen.MISC,/' \
 	$K/youtube/misc/gms/GmsCoreSupportPatch.kt $K/music/misc/gms/GmsCoreSupportPatch.kt
 
+# Google Play delivers only the xxhdpi resources, which lack this drawable: the patch finds the
+# methods by their string alone.
+sed -i '/resourceLiteral(ResourceType.DRAWABLE, "ic_offline_no_content_upside_down"),/d' \
+	$K/youtube/misc/gms/Fingerprints.kt
+
 mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
 	patches/src/main/resources/addresources gradle/libs.versions.toml
