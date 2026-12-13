@@ -1,6 +1,6 @@
 # Xessex patches (private)
 
-Patches for YouTube and YouTube Music, built as a Morphe patches file (`.mpp`).
+Patches for YouTube, YouTube Music and Google Photos, built as a Morphe patches file (`.mpp`).
 This file is written so any person or AI tool can maintain the repo without prior context.
 
 ## What is in the bundle
@@ -13,6 +13,9 @@ This file is written so any person or AI tool can maintain the repo without prio
 | SponsorBlock | YouTube, Music | Xessex |
 | Enable forced miniplayer, Hide Premium promotions, Enable exclusive audio playback | Music | Xessex |
 | GmsCore support, Spoof video streams, PoToken | YouTube, Music | Morphe upstream |
+| GmsCore support (Morphe MicroG, keeps the account after a force close) | Google Photos | De-Vanced, ported; uses the Morphe GmsCore constants |
+| Spoof features (Pixel XL: unlimited storage, Pixel features) | Google Photos | Xessex module, ported |
+| Enable DCIM folders backup control (off by default, not used by the APK repo) | Google Photos | Xessex module, ported |
 
 The Morphe settings screen only has two entries: SponsorBlock and Advanced (spoof, PoToken, GmsCore).
 
@@ -21,8 +24,13 @@ The Morphe settings screen only has two entries: SponsorBlock and Advanced (spoo
 - `patches/src/main/kotlin/app/morphe/patches/` – patch code (Kotlin, runs at patch time).
   - `shared/misc/xessex/` – helpers used by the Xessex patches.
   - `{youtube,music}/misc/{gms,spoof}`, `shared/misc/{gms,spoof,potoken}` – the 3 Morphe patches.
+  - `googlephotos/` – the Photos patches (own code, never synced): `misc/gms` (MicroG, package
+    `app.morphe.android.apps.photos`), `misc/login` (account kept after a force close; uses obfuscated
+    method names `o`/`p`, the first thing to check if Photos logs out again), `misc/features`,
+    `misc/backup`, `shared/Constants.kt`.
 - `extensions/` – Java code injected into the app (runs on the phone).
   - `shared-youtube/.../shared/xsb/` – SponsorBlock UI and logic.
+  - `googlephotos/` – `SpoofFeaturesPatch.java` (Build values and device tier for Photos).
 - `patches/src/main/resources/addresources/` – strings (all languages).
 - `scripts/sync-upstream.sh` – copies the 3 Morphe patches from upstream.
 
@@ -51,8 +59,8 @@ Two workflows in `.github/workflows/`:
   `v<version>-x<UTC date and time>` with the `.mpp`, keeping the last 3.
 
 The APK repo (`revanced-magisk-module-private`) has the same split:
-`check.yml` (daily 03:17 UTC) looks for a new `.mpp` release here (and a new De-Vanced
-release for Google Photos), commits the new `.mpp` into `xessex/`, then calls its `build.yml`,
+`check.yml` (every hour at :17) looks for a new `.mpp` release here and for new app versions on
+Google Play, commits the new `.mpp` into `xessex/`, then calls its `build.yml`,
 which builds the APKs and releases them. It needs the secret `PATCHES_TOKEN`
 (a GitHub token with Contents: Read on this repo).
 
@@ -78,5 +86,11 @@ scripts/sync-upstream.sh <git URL> <branch or tag>
 ```
 
 Change the default URL/branch at the top of the script to make it permanent.
-The script overwrites only the Morphe patch files, then re-applies one local change
-(GmsCore link-handling entry moved to the Advanced screen).
+The script overwrites only the Morphe patch files, then re-applies these local changes (step 5,
+`sed`/edits at the end of the script; keep them when changing the script):
+
+- GmsCore link-handling entry moved to the Advanced screen.
+- `youtube/misc/gms/Fingerprints.kt`: the line `resourceLiteral(ResourceType.DRAWABLE, "ic_offline_no_content_upside_down"),`
+  is removed (the fingerprint also matches without it).
+- `shared/misc/gms/GmsCoreSupportPatch.kt`: `private object Constants` becomes `internal object Constants`,
+  because the Photos GmsCore patch uses its PERMISSIONS, ACTIONS and AUTHORITIES.
