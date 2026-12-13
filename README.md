@@ -50,7 +50,7 @@ Needs JDK 17 and the Android SDK (CI has both).
 
 Two workflows in `.github/workflows/`:
 
-- `check.yml` – daily at 02:17 UTC (or manually). Runs `scripts/sync-upstream.sh` against
+- `check.yml` – every 6 hours at :05 UTC (or manually). Runs `scripts/sync-upstream.sh` against
   `https://github.com/MorpheApp/morphe-patches` branch `dev`. If ANY file of the 3 Morphe
   patches changed, it calls `build.yml`; otherwise it stops (no build, no release).
 - `build.yml` – builds the `.mpp`. Runs when `check.yml` calls it, on every push to `main`,
@@ -59,10 +59,14 @@ Two workflows in `.github/workflows/`:
   `v<version>-x<UTC date and time>` with the `.mpp`, keeping the last 3.
 
 The APK repo (`revanced-magisk-module-private`) has the same split:
-`check.yml` (every hour at :17) looks for a new `.mpp` release here and for new app versions on
+`check.yml` (every hour at :23) looks for a new `.mpp` release here and for new app versions on
 Google Play, commits the new `.mpp` into `xessex/`, then calls its `build.yml`,
 which builds the APKs and releases them. It needs the secret `PATCHES_TOKEN`
 (a GitHub token with Contents: Read on this repo).
+
+GitHub's `schedule` events barely arrive (platform-wide problem since November 2026), so a
+Cloudflare Worker `gh-dispatch` dispatches both repositories' `check.yml` (and the APK repo's
+`sync-upstream.yml`) on the same crons; see `xessex/README.md` in the APK repo for its details.
 
 If a build fails, GitHub emails the owner and nothing is released; the previous release stays.
 
