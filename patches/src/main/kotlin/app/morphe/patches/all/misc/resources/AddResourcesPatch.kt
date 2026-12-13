@@ -418,6 +418,14 @@ internal val addResourcesPatch = patch(
          * extension keeps the one of the later app.
          */
         fun addTranslations(locale: AppLocale) {
+            // Xessex: no translation of this locale is bundled, nothing to add.
+            val src = locale.getSrcLocaleFolderName()
+            if (appsToInclude.none { app ->
+                    inputStreamFromBundledResource(TRANSLATIONS_BUNDLED_DIR, "$src/$app.json")?.close() != null ||
+                        inputStreamFromBundledResource("addresources", "$src/$app/strings.xml")?.close() != null
+                }
+            ) return
+
             val stringsSubPath = "res/${locale.getDestLocaleFolderName()}/strings.xml"
             if (locale.isBuiltInLanguage && stringsSubPath !in appStringsFiles) {
                 // Either the user provided a bad APKM that doesn't have all languages,

@@ -61,6 +61,14 @@ sed -i '/resourceLiteral(ResourceType.DRAWABLE, "ic_offline_no_content_upside_do
 # The Google Photos GmsCore support uses the lists of permissions, actions and authorities.
 sed -i 's/^private object Constants {/internal object Constants {/' $K/shared/misc/gms/GmsCoreSupportPatch.kt
 
+# Only English and Vietnamese are kept: a locale without a translation is skipped, without the warning
+# that the app lacks it and without adding an empty translation to the app.
+F=$K/all/misc/resources/AddResourcesPatch.kt
+if ! grep -q 'Xessex: no translation' "$F"; then
+	perl -0pi -e 's|(        fun addTranslations\(locale: AppLocale\) \{\n)|$1            // Xessex: no translation of this locale is bundled, nothing to add.\n            val src = locale.getSrcLocaleFolderName()\n            if (appsToInclude.none { app ->\n                    inputStreamFromBundledResource(TRANSLATIONS_BUNDLED_DIR, "\$src/\$app.json")?.close() != null \|\|\n                        inputStreamFromBundledResource("addresources", "\$src/\$app/strings.xml")?.close() != null\n                }\n            ) return\n\n|' "$F"
+	grep -q 'Xessex: no translation' "$F" || { echo "AddResourcesPatch.kt changed upstream: update step 5"; exit 1; }
+fi
+
 mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
 	patches/src/main/resources/addresources gradle/libs.versions.toml
