@@ -57,6 +57,9 @@ sed -i 's/linkHandlingScreen = PreferenceScreen.PRIVACY,/linkHandlingScreen = Pr
 sed -i '/resourceLiteral(ResourceType.DRAWABLE, "ic_offline_no_content_upside_down"),/d' \
 	$K/youtube/misc/gms/Fingerprints.kt
 
+# The Google Photos GmsCore support uses the lists of permissions, actions and authorities.
+sed -i 's/^private object Constants {/internal object Constants {/' $K/shared/misc/gms/GmsCoreSupportPatch.kt
+
 mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
 	patches/src/main/resources/addresources gradle/libs.versions.toml

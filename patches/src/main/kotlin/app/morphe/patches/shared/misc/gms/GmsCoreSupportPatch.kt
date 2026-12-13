@@ -259,7 +259,7 @@ fun gmsCoreSupportPatch(
  * A collection of permissions, intents and content provider authorities
  * that are present in GmsCore which need to be transformed.
  */
-private object Constants {
+internal object Constants {
     /**
      * All permissions.
      */
