@@ -1,7 +1,6 @@
 package app.morphe.patches.music.shared
 
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
 internal object Constants {
@@ -16,30 +15,7 @@ internal object Constants {
             // Android 7+
             "a2a1ad7ba7f41dfca4514e2afeb90691719af6d0fdbed4b09bbf0ed897701ceb"
         ),
-        targets = listOf(
-            AppTarget(
-                version = "9.50.51",
-                minSdk = 28,
-                isExperimental = true,
-            ),
-            AppTarget(
-                version = "9.49.54",
-                minSdk = 28,
-                isExperimental = true,
-            ),
-            AppTarget(
-                version = "9.44.56",  // Last version for Android 8.0
-                minSdk = 26,
-                isExperimental = true,
-            ),
-            AppTarget(
-                version = "9.35.54",
-                minSdk = 26
-            ),
-            AppTarget(
-                version = "9.15.51",
-                minSdk = 26
-            )
-        )
+        // No targets: the APK repository patches the version Google Play serves with -f and goes to a
+        // lower version when a patch fails, so a list of versions is not used.
     )
 }

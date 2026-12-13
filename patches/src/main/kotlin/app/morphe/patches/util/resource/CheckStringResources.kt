@@ -116,11 +116,8 @@ internal fun main(@Suppress("unused") args: Array<String>) {
             inputStreamFromBundledResource(
                 "addresources", srcSubPath
             ).use { stream ->
-                // SponsorBlock only ships the translations Xessex has.
-                if (stream == null) {
-                    if (appId == "sponsorblock") return@use
-                    throw IllegalArgumentException("Could not find resource $srcSubPath")
-                }
+                // Only English and Vietnamese are kept: other locales have no file.
+                if (stream == null) return@use
                 readXml(stream).use { strings ->
                     strings.elements("string").forEach { element ->
                         val name = element.attribute("name").orEmpty()

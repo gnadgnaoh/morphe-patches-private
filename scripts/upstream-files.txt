@@ -57,7 +57,6 @@ patches/src/main/kotlin/app/morphe/patches/music/misc/fileprovider/FileProviderP
 patches/src/main/kotlin/app/morphe/patches/music/misc/fileprovider/Fingerprints.kt
 patches/src/main/kotlin/app/morphe/patches/music/misc/playservice/VersionCheckPatch.kt
 patches/src/main/kotlin/app/morphe/patches/music/misc/request/MediaRequestPatch.kt
-patches/src/main/kotlin/app/morphe/patches/music/shared/Constants.kt
 patches/src/main/kotlin/app/morphe/patches/shared/layout/branding/AddBrandLicensePatch.kt
 patches/src/main/kotlin/app/morphe/patches/shared/misc/initialization/Fingerprints.kt
 patches/src/main/kotlin/app/morphe/patches/shared/misc/initialization/InitializationPatch.kt
@@ -78,4 +77,3 @@ patches/src/main/kotlin/app/morphe/patches/youtube/misc/extension/SharedExtensio
 patches/src/main/kotlin/app/morphe/patches/youtube/misc/extension/hooks/ApplicationInitHook.kt
 patches/src/main/kotlin/app/morphe/patches/youtube/misc/playservice/VersionCheckPatch.kt
 patches/src/main/kotlin/app/morphe/patches/youtube/misc/request/MediaRequestPatch.kt
-patches/src/main/kotlin/app/morphe/patches/youtube/shared/Constants.kt

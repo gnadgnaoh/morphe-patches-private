@@ -1,7 +1,6 @@
 package app.morphe.patches.youtube.shared
 
 import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
 internal object Constants {
@@ -16,38 +15,7 @@ internal object Constants {
             // Android 7+
             "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
         ),
-        targets = listOf(
-            AppTarget(
-                version = "21.49.128",
-                minSdk = 29,
-                isExperimental = true
-            ),
-            AppTarget(
-                version = "21.47.485",
-                minSdk = 29,
-                isExperimental = true
-            ),
-            AppTarget(
-                version = "21.46.524",
-                minSdk = 29,
-                isExperimental = true
-            ),
-            AppTarget(
-                version = "21.35.448",
-                minSdk = 29
-            ),
-            AppTarget(
-                version = "21.28.208", // Last version with different miniplayers.
-                minSdk = 29
-            ),
-            AppTarget(
-                version = "21.23.492", // Last version for Android 9.0
-                minSdk = 28
-            ),
-            AppTarget(
-                version = "20.26.46", // Last version for Android 8.0
-                minSdk = 26
-            )
-        )
+        // No targets: the APK repository patches the version Google Play serves with -f and goes to a
+        // lower version when a patch fails, so a list of versions is not used.
     )
 }
