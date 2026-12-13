@@ -62,7 +62,7 @@ Ekspor pengaturan ke file untuk menyimpan semuanya, atau salin tanpa pengaturan 
   <string name="morphe_debug_logs_copied_to_clipboard">Pencatatan debug disalin</string>
   <string name="morphe_debug_logs_failed_to_export">Gagal mengekspor pencatatan debug: %s</string>
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
-  <string name="morphe_gms_core_screen_summary">Konfigurasi opsi MicroG</string>
+  <string name="morphe_gms_core_screen_summary">Konfigurasi setelan MicroG</string>
   <string name="microg_settings_ai_hint">Kelola login akun Google, GmsCore, dan pengaturan pemberitahuan push latar belakang</string>
   <string name="microg_settings_summary">Buka setelan MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
