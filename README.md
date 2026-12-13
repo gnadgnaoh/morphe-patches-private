@@ -31,7 +31,7 @@ The Morphe settings screen only has two entries: SponsorBlock and Advanced (spoo
 - `extensions/` – Java code injected into the app (runs on the phone).
   - `shared-youtube/.../shared/xsb/` – SponsorBlock UI and logic.
   - `googlephotos/` – `SpoofFeaturesPatch.java` (Build values and device tier for Photos).
-- `patches/src/main/resources/addresources/` – strings (all languages).
+- `patches/src/main/resources/addresources/` – strings (English and Vietnamese only).
 - `scripts/sync-upstream.sh` – copies the 3 Morphe patches from upstream.
 
 ## Build
@@ -73,7 +73,11 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
   extension classes). Files deleted upstream are deleted.
 - New upstream files the synced code uses (found by imports, same-package names and extension class
   names), repeated until nothing more is needed; they are added to the list. Other new files are skipped.
-- Strings of the patches in every language, and new strings the synced code uses.
+- Strings of the patches in English and Vietnamese, and new strings the synced code uses. Only these two
+  languages are kept in `addresources` (`values`, `values-vi-rVN`); other languages fall back to English.
+- Not taken: an upstream change of only the app versions in `youtube/shared/Constants.kt` or
+  `music/shared/Constants.kt` (the APK repo builds the Google Play version with `-f` and falls back to a
+  lower one when a patch fails), so it never starts a build.
 - The versions of the Morphe patcher libraries in `gradle/libs.versions.toml`.
 
 Files changed on purpose here (the trimmed settings) are never synced. If upstream code needs a change

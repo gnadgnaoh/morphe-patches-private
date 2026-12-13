@@ -13,10 +13,11 @@
 #  2. Takes the new upstream files that the synced code uses (imports, names of the same package,
 #     extension classes named by the patches), repeated until nothing new is needed, and adds
 #     them to scripts/upstream-files.txt. New upstream files nothing uses (other patches) are not taken.
-#  3. Updates the strings of the patches in every language, and adds the strings the synced
-#     code uses that this repository lacks.
+#  3. Updates the strings of the patches in English and Vietnamese (the only languages kept here),
+#     and adds the strings the synced code uses that this repository lacks.
 #  4. Takes the versions of the Morphe patcher libraries.
-#  5. Applies again the changes of this repository to the synced files.
+#  5. Applies again the changes of this repository to the synced files, and keeps the own
+#     Constants.kt when upstream changed only its list of app versions.
 # Everything is staged. Files this repository changed on purpose (the trimmed settings) are never
 # touched; when upstream code needs a change of them, the build fails and nothing is released.
 set -euo pipefail
@@ -59,6 +60,17 @@ sed -i '/resourceLiteral(ResourceType.DRAWABLE, "ic_offline_no_content_upside_do
 
 # The Google Photos GmsCore support uses the lists of permissions, actions and authorities.
 sed -i 's/^private object Constants {/internal object Constants {/' $K/shared/misc/gms/GmsCoreSupportPatch.kt
+
+# The apps are built from the version Google Play serves and patched with -f (the APK repository goes
+# to a lower version when a patch fails), so the list of versions of an app is not used: an upstream
+# change of only these lines is not taken, and is no reason to build.
+for f in $K/youtube/shared/Constants.kt $K/music/shared/Constants.kt; do
+	if git diff --quiet HEAD -- "$f"; then continue; fi
+	if ! git diff -U0 HEAD -- "$f" | grep '^[-+]' | grep -v '^\(---\|+++\)' | grep -qv 'version = "'; then
+		git checkout -q HEAD -- "$f"
+		echo "Only versions changed upstream, not taken: $f"
+	fi
+done
 
 mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
