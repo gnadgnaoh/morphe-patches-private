@@ -25,8 +25,6 @@ internal object SpecificNetworkErrorViewControllerFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     filters = listOf(
-        // No drawable filter: ic_offline_no_content_upside_down is not in the
-        // xxhdpi split Google Play delivers, and the string finds the same methods.
         resourceLiteral(ResourceType.STRING, "offline_no_content_body_text_not_offline_eligible"),
         methodCall(name = "getString", returnType = "Ljava/lang/String;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
