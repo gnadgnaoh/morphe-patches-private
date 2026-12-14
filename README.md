@@ -50,7 +50,7 @@ Needs JDK 17 and the Android SDK (CI has both).
 
 Two workflows in `.github/workflows/`:
 
-- `check.yml` – every 6 hours at :05 UTC (or manually). Runs `scripts/sync-upstream.sh` against
+- `check.yml` – every 6 hours at :05 UTC, dispatched by the Cloudflare Worker (or manually). Runs `scripts/sync-upstream.sh` against
   `https://github.com/MorpheApp/morphe-patches` branch `dev`. If ANY file of the 3 Morphe
   patches changed, it calls `build.yml`; otherwise it stops (no build, no release).
 - `build.yml` – builds the `.mpp`. Runs when `check.yml` calls it, on every push to `main`,
@@ -64,9 +64,10 @@ Google Play, commits the new `.mpp` into `xessex/`, then calls its `build.yml`,
 which builds the APKs and releases them. It needs the secret `PATCHES_TOKEN`
 (a GitHub token with Contents: Read on this repo).
 
-GitHub's `schedule` events barely arrive (platform-wide problem since November 2026), so a
-Cloudflare Worker `gh-dispatch` dispatches both repositories' `check.yml` (and the APK repo's
-`sync-upstream.yml`) on the same crons; see `xessex/README.md` in the APK repo for its details.
+GitHub's `schedule` events barely arrive (platform-wide problem since November 2026), so no
+workflow has a `schedule`: a Cloudflare Worker `gh-dispatch` dispatches both repositories'
+`check.yml` (and the APK repo's `sync-upstream.yml`); see `xessex/README.md` in the APK repo for
+its details. If the Worker stops (token expired), nothing runs by itself; manual runs still work.
 
 If a build fails, GitHub emails the owner and nothing is released; the previous release stays.
 
