@@ -9,7 +9,7 @@
    is found exactly once: this takes renames of calls and arguments next to trimmed parts.
 3. An upstream import whose name the merged file uses is added.
 Mode "edits" (steps 2 and 3 only) takes the renames of an API without new upstream code, which may
-use what was trimmed here.
+use what was trimmed here. scripts/build-sync.sh uses only this mode.
 """
 import difflib
 import re

@@ -87,16 +87,17 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
 
 ### Own files and upstream changes (`scripts/build-sync.sh`)
 
-Files changed on purpose here (the trimmed settings, Constants.kt, …) are not replaced by the sync.
-`scripts/upstream-base` holds the upstream commit of the last sync. The build of a sync goes:
+Only the 3 Morphe patches are taken from upstream. The Xessex patches (SponsorBlock, ads, background
+playback, miniplayer, audio, Photos, …) are written here and never get Morphe code, even where their
+files have the same path as a Morphe file. `scripts/upstream-base` holds the upstream commit of the
+last sync. The build of a sync goes:
 
-1. **Level 1**: upstream with its library versions. If the compiler fails on one of those own files,
-   that file is adapted by `scripts/merge3.py` against upstream (last sync → now): first only
-   upstream's one-line edits in place with their imports (`edits`: renamed calls, new arguments), then,
-   if it still fails, a full three-way merge (`full`: `git merge-file --ours`, the trimmed parts stay
-   trimmed). When the errors are only in synced files, the own files upstream changed are merged in
-   full. Up to 4 builds. Success → `scripts/upstream-base` moves to the new upstream commit.
-2. **Level 2**: the same synced files, the library versions of this repository kept, own files not
+1. **Level 1**: upstream with its library versions. If the compiler fails on one of the shared
+   settings files listed in `scripts/upstream-adapt.txt` (trimmed here, the 3 patches compile against
+   them), that file gets only upstream's one-line edits in place, with their imports
+   (`scripts/merge3.py edits`: renamed calls, new arguments), never new upstream code. Up to 3
+   builds. Success → `scripts/upstream-base` moves to the new upstream commit.
+2. **Level 2**: the same synced files, the library versions of this repository kept, no own file
    changed, `scripts/upstream-base` not moved (the next sync tries level 1 again). The commit is
    "Take upstream changes of the Morphe patches (library kept)" and the run shows a warning: fixes
    of the 3 patches keep arriving while a library change waits.

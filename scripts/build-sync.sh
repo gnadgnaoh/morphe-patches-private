@@ -6,13 +6,12 @@
 #   scripts/build-sync.sh [repository URL] [branch, tag or commit]
 #
 # Level 1: upstream with its library versions.
-#   When the build fails on a file of this repository that upstream has too (the trimmed
-#   settings and other files changed here on purpose), that file is adapted with
-#   scripts/merge3.py against the upstream versions of the last sync (scripts/upstream-base)
-#   and of now: first only upstream's edits in place (renamed calls, changed arguments,
-#   with their imports), then, if it still fails, a full three-way merge. When the errors are
-#   only in synced files, the files of this repository that upstream changed are merged in full.
-#   Up to 4 builds. On success scripts/upstream-base becomes the new upstream commit.
+#   When the build fails on one of the shared settings files of scripts/upstream-adapt.txt (trimmed
+#   here, used by the 3 patches), that file gets upstream's in-place edits between the last sync
+#   (scripts/upstream-base) and now, with their imports (scripts/merge3.py edits): renamed calls,
+#   changed arguments. No new upstream code is added, and no other file of this repository (the
+#   Xessex patches) is ever changed. Up to 3 builds. On success scripts/upstream-base becomes the
+#   new upstream commit.
 # Level 2: the same upstream files, but the library versions of this repository are kept, and no
 #   own file is changed (scripts/upstream-base stays, so the next sync tries level 1 again).
 #   Taken when level 1 fails: fixes of the 3 patches still arrive while a library change waits.
@@ -47,12 +46,13 @@ error_files() {
 		grep -v '^/' | sort -u
 }
 
-# Files of this repository that upstream had at the last sync and has now, and changed in between.
+# Files of scripts/upstream-adapt.txt among the given ones that upstream had at the last sync and
+# has now, changed in between, and not already the upstream file.
 adaptable() {
 	local f
 	for f in "$@"; do
+		grep -qxF "$f" scripts/upstream-adapt.txt || continue
 		git cat-file -e "$BASE:$f" 2>/dev/null && git cat-file -e "$UP:$f" 2>/dev/null || continue
-		# Changed upstream since the last sync, and not already the upstream file (synced files are).
 		[ "$(git rev-parse "$BASE:$f")" != "$(git rev-parse "$UP:$f")" ] &&
 			[ "$(git hash-object "$f")" != "$(git rev-parse "$UP:$f")" ] && echo "$f"
 	done
@@ -86,29 +86,19 @@ fi
 git fetch -q --depth 1 "$UPSTREAM" "$BASE" || { echo "::warning::Cannot fetch the base $BASE"; BASE=$UP; }
 
 declare -A tried
-for attempt in 1 2 3 4; do
+for attempt in 1 2 3; do
 	if build; then
 		echo "$UP" > scripts/upstream-base
 		git add scripts/upstream-base
 		echo "Built at level 1 (attempt $attempt)."
 		done_ok 1
 	fi
-	[ "$attempt" = 4 ] && break
-	mapfile -t own < <(adaptable $(error_files))
-	if [ ${#own[@]} -eq 0 ]; then
-		# Errors only in synced files: they need something new of this repository's files.
-		mapfile -t own < <(adaptable $(git ls-files '*.java' '*.kt'))
-		mode=full
-	else
-		mode=edits
-	fi
+	[ "$attempt" = 3 ] && break
 	acted=0
-	for f in "${own[@]}"; do
-		m=$mode
-		[ "${tried[$f]:-}" = edits ] && m=full
-		[ "${tried[$f]:-}" = full ] && continue
-		merge3 "$m" "$f"
-		tried[$f]=$m
+	for f in $(adaptable $(error_files)); do
+		[ -n "${tried[$f]:-}" ] && continue
+		merge3 edits "$f"
+		tried[$f]=1
 		acted=1
 	done
 	[ "$acted" = 1 ] || break
