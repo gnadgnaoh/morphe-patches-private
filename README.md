@@ -54,8 +54,8 @@ Two workflows in `.github/workflows/`:
   `https://github.com/MorpheApp/morphe-patches` branch `dev`. If ANY file of the 3 Morphe
   patches changed, it calls `build.yml`; otherwise it stops (no build, no release).
 - `build.yml` – builds the `.mpp`. Runs when `check.yml` calls it, on every push to `main`,
-  or manually (tick "sync" to take upstream first). When called for a sync, it commits the
-  synced files to `main` only after the build passes. Then it publishes a release
+  or manually (tick "sync" to take upstream first). When called for a sync, it runs
+  `scripts/build-sync.sh` (below) and commits to `main` only after the build passes. Then it publishes a release
   `v<version>-x<UTC date and time>` with the `.mpp`, keeping the last 3.
 
 The APK repo (`revanced-magisk-module-private`) has the same split:
@@ -85,12 +85,28 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
   one when a patch fails), so new upstream versions never start a build.
 - The versions of the Morphe patcher libraries in `gradle/libs.versions.toml`.
 
-Files changed on purpose here (the trimmed settings) are never synced. If upstream code needs a change
-of them, the build fails, nothing is committed or released, and GitHub emails the owner.
-Fix: read the compile error of the Build job, change the own file the way upstream changed its copy
-(example: library 2.5.0-dev.3 replaced the boolean `includeWithImportExport` of the `Setting`
-constructors with `ImportExport.INCLUDE/EXCLUDE`, so `SharedYouTubeSettings.java` was updated),
-commit with `[skip ci]`, then run `check.yml` again.
+### Own files and upstream changes (`scripts/build-sync.sh`)
+
+Files changed on purpose here (the trimmed settings, Constants.kt, …) are not replaced by the sync.
+`scripts/upstream-base` holds the upstream commit of the last sync. The build of a sync goes:
+
+1. **Level 1**: upstream with its library versions. If the compiler fails on one of those own files,
+   that file is adapted by `scripts/merge3.py` against upstream (last sync → now): first only
+   upstream's one-line edits in place with their imports (`edits`: renamed calls, new arguments), then,
+   if it still fails, a full three-way merge (`full`: `git merge-file --ours`, the trimmed parts stay
+   trimmed). When the errors are only in synced files, the own files upstream changed are merged in
+   full. Up to 4 builds. Success → `scripts/upstream-base` moves to the new upstream commit.
+2. **Level 2**: the same synced files, the library versions of this repository kept, own files not
+   changed, `scripts/upstream-base` not moved (the next sync tries level 1 again). The commit is
+   "Take upstream changes of the Morphe patches (library kept)" and the run shows a warning: fixes
+   of the 3 patches keep arriving while a library change waits.
+3. Otherwise the build fails, nothing is committed or released, and GitHub emails the owner.
+   Fix by hand: read the compile error, change the own file the way upstream changed its copy, commit
+   with `[skip ci]`, then run `check.yml` again.
+
+Tested on the failure of 2026-12-15 (library 2.5.0-dev.3 replaced the boolean `includeWithImportExport`
+of the `Setting` constructors with `ImportExport`): level 1 adapted `SharedYouTubeSettings.java`
+(13 lines, 1 import) and built at the second attempt; with adapting made impossible, level 2 built.
 
 ## Switching the upstream source
 

@@ -33,46 +33,44 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Take upstream changes
-        id: sync
-        if: ${{ inputs.sync }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          scripts/sync-upstream.sh
-          if git diff --cached --quiet; then
-            echo "No upstream changes."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Setup Java
-        if: ${{ steps.sync.outputs.changed != 'false' }}
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
 
       - name: Cache Gradle
-        if: ${{ steps.sync.outputs.changed != 'false' }}
         uses: burrunan/gradle-cache-action@v3
 
+      # Takes upstream and builds; adapts this repository's own files only when the build needs it,
+      # and falls back to the library versions of this repository (see scripts/build-sync.sh).
+      - name: Take upstream changes and build
+        id: sync
+        if: ${{ inputs.sync }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/build-sync.sh
+
       - name: Check string resources
-        if: ${{ steps.sync.outputs.changed != 'false' }}
+        if: ${{ !inputs.sync }}
         run: chmod +x gradlew && ./gradlew :patches:checkStringResources --no-daemon
 
       # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
       # that same archive without DEX, so Android packaging must run last.
       - name: Build Android bundle
-        if: ${{ steps.sync.outputs.changed != 'false' }}
+        if: ${{ !inputs.sync }}
         run: ./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon
 
       # Only a build that passed changes main.
       - name: Commit upstream changes
         if: ${{ steps.sync.outputs.changed == 'true' }}
         run: |
-          git commit -m "Take upstream changes of the Morphe patches"
+          if [ "${{ steps.sync.outputs.level }}" = 2 ]; then
+            git commit -m "Take upstream changes of the Morphe patches (library kept)"
+          else
+            git commit -m "Take upstream changes of the Morphe patches"
+          fi
           git push origin HEAD:main
 
       - name: Release

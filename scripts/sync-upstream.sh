@@ -15,11 +15,12 @@
 #     them to scripts/upstream-files.txt. New upstream files nothing uses (other patches) are not taken.
 #  3. Updates the strings of the patches in English and Vietnamese (the only languages kept here),
 #     and adds the strings the synced code uses that this repository lacks.
-#  4. Takes the versions of the Morphe patcher libraries.
+#  4. Takes the versions of the Morphe patcher libraries (not with KEEP_LIBRARY=1).
 #  5. Applies again the changes of this repository to the synced files.
 # Everything is staged. Files this repository changed on purpose (the trimmed settings, and
-# youtube/music shared/Constants.kt without the lists of app versions) are never
-# touched; when upstream code needs a change of them, the build fails and nothing is released.
+# youtube/music shared/Constants.kt without the lists of app versions) are not touched here:
+# scripts/build-sync.sh changes them only when the build needs it (see there).
+# The upstream commit is written to .git/upstream-head.
 set -euo pipefail
 
 UPSTREAM=${1:-https://github.com/MorpheApp/morphe-patches}
@@ -45,6 +46,7 @@ RES_DIRS=(patches/src/main/resources/spoof)
 echo "Fetching $UPSTREAM $REF"
 git fetch -q --depth 1 "$UPSTREAM" "$REF"
 UP=$(git rev-parse FETCH_HEAD)
+echo "$UP" > "$(git rev-parse --git-dir)/upstream-head"
 
 python3 "$(dirname "$0")/sync_upstream.py" "$UP" "$MANIFEST" "${DIRS[@]}" -- "${RES_DIRS[@]}"
 
