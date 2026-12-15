@@ -2,6 +2,7 @@
 
 Patches for YouTube, YouTube Music and Google Photos, built as a Morphe patches file (`.mpp`).
 This file is written so any person or AI tool can maintain the repo without prior context.
+AI agents: read `AGENTS.md` first (what may be changed, how to fix a sync build).
 
 ## What is in the bundle
 
@@ -98,6 +99,9 @@ far as the build needs it:
 - `scripts/add_missing.py`: a declaration the compiler misses ("cannot find symbol",
   "Unresolved reference"), for example a new setting of Spoof video streams, copied from upstream;
   a missing class that upstream has as a file of its own (the enum of a new setting) is taken whole.
+
+- `scripts/ai_fix.py` (level 1 only, when the AI fixer is set up, see `AGENTS.md`): an AI model edits
+  the same files when the two scripts above find nothing to do; its edits outside the list are refused.
 
 Each attempt builds up to 6 times, adapting between builds. The first level that builds wins:
 

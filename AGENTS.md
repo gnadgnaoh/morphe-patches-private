@@ -1,0 +1,81 @@
+# Instructions for AI agents (Copilot, Claude, Gemini, the AI fixer of the sync build)
+
+Read README.md for the whole picture. This file holds the rules for changing code, and what to do
+when a sync with upstream Morphe does not build. It is also the system prompt of `scripts/ai_fix.py`.
+
+## What this repository is
+
+A private Morphe patches bundle (`.mpp`) for YouTube, YouTube Music and Google Photos.
+Two kinds of code live here, and they must never be mixed:
+
+1. **The 3 Morphe patches** – GmsCore support, Spoof video streams, PoToken – copied from
+   https://github.com/MorpheApp/morphe-patches (branch `dev`) by `scripts/sync-upstream.sh`, with
+   every file they use (folders `gms`, `spoof`, `potoken`, `fix/proto`, `clone` and the files of
+   `scripts/upstream-files.txt`). **Never edit these files by hand**: the next sync overwrites them.
+   They must stay identical to upstream (except the few edits step 5 of `sync-upstream.sh` re-applies).
+2. **The Xessex patches**, written here: SponsorBlock (`*/layout/sponsorblock/`, `extensions/.../xsb/`),
+   Hide ads (`*/ad/`), background playback, miniplayer, exclusive audio, Hide Premium, Sanitize
+   sharing links, Google Photos (`googlephotos/`), helpers in `shared/misc/xessex/`. Some have the same
+   path as a Morphe file, but the code is different. **Never copy Morphe code into them**, never
+   "update" them from upstream, never change them to fix a sync build.
+
+Between the two: **the shared settings files** of `scripts/upstream-adapt.txt` – Morphe's settings
+classes and screens, trimmed here to SponsorBlock + Advanced (spoof, PoToken, GmsCore). The 3 Morphe
+patches compile against them (for example `SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_*`,
+`BaseSettings`, `PreferenceScreen.MISC`), and the Xessex SponsorBlock settings live in some of them.
+These are the only files a sync may change, and only as far as the build needs.
+
+## How a sync builds (`scripts/build-sync.sh`, run by `.github/workflows/build.yml`)
+
+1. `sync-upstream.sh` copies the 3 patches; `scripts/upstream-base` holds the upstream commit of the
+   last sync.
+2. Build. If it fails, the shared settings files are adapted, then build again (up to 6 builds):
+   - `scripts/merge3.py edits`: upstream's one-line changes since the last sync (renamed calls,
+     changed arguments) with their imports;
+   - `scripts/add_missing.py`: a declaration the compiler misses (a new setting of the 3 patches) is
+     copied from upstream; a missing class that upstream has as its own file is taken whole;
+   - `scripts/ai_fix.py` (this file is its prompt): an AI model edits the shared settings files.
+3. Fallbacks: upstream build versions; the library versions of this repository; the newest upstream
+   commit since the last sync that builds. Nothing is released unless the build passes.
+
+## Rules for fixing a sync build
+
+- Change **only** files listed in `scripts/upstream-adapt.txt`.
+- Do what upstream did to its own copy of the same file (its diff is given): same names, same
+  constructor arguments, same imports. Prefer the smallest change that compiles.
+- When the 3 patches use a setting, method or constant that the trimmed file lacks, add **only that
+  declaration**, copied from the upstream file, in the same section; add the imports it needs.
+- Do not re-add settings, screens or features that were trimmed (Ask Music, Lyrics, DeArrow,
+  Discord, custom branding, theme colors, …) unless the compiler needs them for the 3 patches.
+- Keep every Xessex line (SponsorBlock settings and screens) as it is.
+- Keep the keys (`"morphe_…"` strings) and default values as upstream has them: users' saved
+  settings use the keys.
+- Never disable, delete or comment out code of the 3 patches to make it compile.
+
+## Examples of past fixes
+
+- 2026-12-15, library 2.5.0-dev.3: the `Setting` constructors replaced the boolean
+  `includeWithImportExport` with the enum `Setting.ImportExport`. In `SharedYouTubeSettings.java`,
+  `new BooleanSetting("morphe_settings_initialized", FALSE, false, false)` became
+  `new BooleanSetting("morphe_settings_initialized", FALSE, false, ImportExport.EXCLUDE)` (13 lines),
+  plus `import static app.morphe.extension.shared.settings.Setting.ImportExport;`.
+- A new Spoof video streams setting (`SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK`) used by the synced code
+  and missing here: its one declaration line is copied from upstream `SharedYouTubeSettings.java`.
+
+## Building
+
+```
+./gradlew :patches:checkStringResources --no-daemon
+./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon
+```
+Java errors look like `path/File.java:25: error: …`, Kotlin ones like `e: file:///path/File.kt:12:5 …`.
+
+## AI fixer setup
+
+`scripts/ai_fix.py` calls any OpenAI-compatible chat completions API. It runs only when the repository
+has (Settings → Secrets and variables → Actions):
+- secret `AI_API_KEY` – the API key;
+- variable `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
+  (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
+- variable `AI_MODEL` – a model name of that provider.
+Without them the level is skipped and the other levels work as before.

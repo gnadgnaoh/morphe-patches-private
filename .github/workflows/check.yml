@@ -41,5 +41,6 @@ jobs:
     permissions:
       contents: write
     uses: ./.github/workflows/build.yml
+    secrets: inherit
     with:
       sync: true

@@ -10,7 +10,9 @@
 #   - scripts/merge3.py edits: upstream's in-place edits since the last sync (scripts/upstream-base),
 #     with their imports (renamed calls, changed arguments);
 #   - scripts/add_missing.py: the declarations the compiler misses (a new setting of the 3 patches),
-#     copied from upstream.
+#     copied from upstream;
+#   - scripts/ai_fix.py, at level 1 only and when the repository has an AI API key (AGENTS.md):
+#     an AI model edits those files when the two scripts above find nothing to do.
 # Each attempt builds up to 6 times, adapting between builds while that changes anything.
 #
 # Levels, the first that builds wins:
@@ -90,6 +92,7 @@ attempt() {
 	UP=$(cat "$GIT_DIR/upstream-head")
 	git diff --cached --quiet && return 2
 	declare -A tried=()
+	local ai_calls=0
 	for n in 1 2 3 4 5 6; do
 		build && return 0
 		[ "$n" = 6 ] && return 1
@@ -104,6 +107,11 @@ attempt() {
 			done
 		fi
 		python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1
+		# The AI fixer, when the scripts found nothing to do (at most 2 calls per attempt).
+		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "${ai_calls:-0}" -lt 2 ]; then
+			ai_calls=$((${ai_calls:-0} + 1))
+			python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$ALLOW" && acted=1
+		fi
 		[ "$acted" = 1 ] || return 1
 		git add -A $(grep -v '^#' "$ALLOW") extensions
 	done
@@ -134,8 +142,8 @@ git fetch -q --depth 1 "$UPSTREAM" "$BASE" || { echo "::warning::Cannot fetch th
 
 # TEST_LEVEL4=1 (tests only) goes straight to level 4.
 if [ "${TEST_LEVEL4:-}" != 1 ]; then
-	# Level 1
-	attempt "$TARGET"
+	# Level 1 (the AI fixer, when set up, only here)
+	AI_FIX=1 attempt "$TARGET"
 	case $? in
 		0) move_base "$UP"; finish 1 ;;
 		2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;

@@ -47,6 +47,11 @@ jobs:
       - name: Take upstream changes and build
         id: sync
         if: ${{ inputs.sync }}
+        env:
+          # Optional AI fixer (AGENTS.md, "AI fixer setup"); off when not set.
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_URL: ${{ vars.AI_API_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
