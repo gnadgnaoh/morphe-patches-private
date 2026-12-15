@@ -75,9 +75,9 @@ Java errors look like `path/File.java:25: error: …`, Kotlin ones like `e: file
 `scripts/ai_fix.py` calls any OpenAI-compatible chat completions API. It runs only when the repository
 has (Settings → Secrets and variables → Actions):
 - secret `AI_API_KEY` – the API key;
-- variable `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
+- variable (or secret) `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
   (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
-- variable `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
+- variable (or secret) `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
   (here: `gemini-4-hydrogen,gemini-3.5-flash`).
 Without them the level is skipped and the other levels work as before.
 
