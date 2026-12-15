@@ -87,6 +87,10 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
 
 Files changed on purpose here (the trimmed settings) are never synced. If upstream code needs a change
 of them, the build fails, nothing is committed or released, and GitHub emails the owner.
+Fix: read the compile error of the Build job, change the own file the way upstream changed its copy
+(example: library 2.5.0-dev.3 replaced the boolean `includeWithImportExport` of the `Setting`
+constructors with `ImportExport.INCLUDE/EXCLUDE`, so `SharedYouTubeSettings.java` was updated),
+commit with `[skip ci]`, then run `check.yml` again.
 
 ## Switching the upstream source
 
