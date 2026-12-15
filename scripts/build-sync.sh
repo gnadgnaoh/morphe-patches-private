@@ -99,7 +99,8 @@ attempt() {
 		[ "$n" = 6 ] && return 1
 		acted=0
 		# Base-dependent edits only when the base is the last sync (not for level 3).
-		if [ "${ADAPT_EDITS:-1}" = 1 ]; then
+		# TEST_AI_ONLY=1 (tests only): no script adaptation, the AI fixer alone.
+		if [ "${ADAPT_EDITS:-1}" = 1 ] && [ "${TEST_AI_ONLY:-}" != 1 ]; then
 			for f in $(adaptable $(error_files)); do
 				[ -n "${tried[$f]:-}" ] && continue
 				edits "$f"
@@ -107,7 +108,7 @@ attempt() {
 				acted=1
 			done
 		fi
-		python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1
+		[ "${TEST_AI_ONLY:-}" = 1 ] || { python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1; }
 		# The AI fixer, when the scripts found nothing to do (at most 2 calls per attempt).
 		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "${ai_calls:-0}" -lt 2 ]; then
 			ai_calls=$((${ai_calls:-0} + 1))
