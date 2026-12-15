@@ -4,15 +4,17 @@
 #
 #   scripts/build-sync.sh [repository URL] [branch, tag or commit]
 #
-# Only the 3 Morphe patches come from upstream. The Xessex patches are never changed here. Of this
-# repository's own files, only the shared settings files of scripts/upstream-adapt.txt (trimmed copies
-# the 3 patches compile against) may be adapted, and only as far as the build needs it:
+# Only the 3 Morphe patches come from upstream. Of this repository's own files, the shared settings
+# files of scripts/upstream-adapt.txt (trimmed copies the 3 patches compile against) are adapted, only
+# as far as the build needs it:
 #   - scripts/merge3.py edits: upstream's in-place edits since the last sync (scripts/upstream-base),
 #     with their imports (renamed calls, changed arguments);
 #   - scripts/add_missing.py: the declarations the compiler misses (a new setting of the 3 patches),
 #     copied from upstream;
 #   - scripts/ai_fix.py, at level 1 only and when the repository has an AI API key (AGENTS.md):
-#     an AI model edits those files when the two scripts above find nothing to do.
+#     an AI model edits those files when the two scripts above find nothing to do; when a Xessex
+#     file no longer compiles (an API of the library or of the 3 patches changed), a second AI call
+#     adapts that file to the new API, without Morphe code (AGENTS.md, "Xessex files").
 # Each attempt builds up to 6 times, adapting between builds while that changes anything.
 #
 # Levels, the first that builds wins:
@@ -41,8 +43,9 @@ ALLOW=scripts/upstream-adapt.txt
 
 build() {
 	chmod +x gradlew
-	{ ./gradlew :patches:checkStringResources --no-daemon &&
-		./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon; } > "$LOG" 2>&1
+	# With the Gradle daemon: the builds of one run reuse it, and skip most of Gradle's start.
+	{ ./gradlew :patches:checkStringResources &&
+		./gradlew :patches:buildAndroid -PpatchesName="Xessex"; } > "$LOG" 2>&1
 	local rc=$?
 	grep -E 'BUILD (SUCCESSFUL|FAILED)|: error:|^e: ' "$LOG" | head -20
 	return $rc
@@ -57,6 +60,20 @@ reset_tree() {
 error_files() {
 	grep -E '(: error:|^e: )' "$LOG" | grep -oE '(/[^ :]+\.(java|kt))' | sed "s|^file://||;s|^$PWD/||" |
 		grep -v '^/' | sort -u
+}
+
+# Xessex files among the files of the compiler errors: not in the allow list, not synced from
+# upstream (scripts/upstream-files.txt and the folders of the 3 patches).
+own_files() {
+	local f
+	for f in $(error_files); do
+		[ -f "$f" ] || continue
+		grep -qxF "$f" "$ALLOW" scripts/upstream-files.txt && continue
+		case "$f" in
+		*/gms/* | */spoof/* | */potoken/* | */fix/proto/* | */misc/clone/*) continue ;;
+		esac
+		echo "$f"
+	done
 }
 
 # Files of the allow list among the given ones that upstream changed between base and now,
@@ -109,13 +126,19 @@ attempt() {
 			done
 		fi
 		[ "${TEST_AI_ONLY:-}" = 1 ] || { python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1; }
-		# The AI fixer, when the scripts found nothing to do (at most 2 calls per attempt).
-		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "${ai_calls:-0}" -lt 2 ]; then
-			ai_calls=$((${ai_calls:-0} + 1))
+		# The AI fixer, when the scripts found nothing to do (at most 3 calls per attempt): the shared
+		# settings files first, else the Xessex files that no longer compile.
+		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "$ai_calls" -lt 3 ]; then
+			ai_calls=$((ai_calls + 1))
 			python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$ALLOW" && acted=1
+			if [ "$acted" = 0 ]; then
+				own_files > "$GIT_DIR/ai-own.txt"
+				[ -s "$GIT_DIR/ai-own.txt" ] &&
+					python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$GIT_DIR/ai-own.txt" own && acted=1
+			fi
 		fi
 		[ "$acted" = 1 ] || return 1
-		git add -A $(grep -v '^#' "$ALLOW") extensions
+		git add -A $(grep -v '^#' "$ALLOW") extensions patches
 	done
 }
 
@@ -125,7 +148,7 @@ finish() {
 	echo "level=$1" >> "$OUT"
 	if [ -s "$GIT_DIR/ai-fixed" ]; then
 		echo "ai=true" >> "$OUT"
-		echo "::warning::An AI model changed the shared settings files: $(tr '\n' ' ' < "$GIT_DIR/ai-fixed")"
+		echo "::warning::An AI model changed code (review the commit): $(tr '\n' ' ' < "$GIT_DIR/ai-fixed")"
 	fi
 	echo "Built at level $1, upstream $UP."
 	exit 0

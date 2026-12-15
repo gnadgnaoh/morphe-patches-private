@@ -102,6 +102,9 @@ far as the build needs it:
 
 - `scripts/ai_fix.py` (level 1 only, when the AI fixer is set up, see `AGENTS.md`): an AI model edits
   the same files when the two scripts above find nothing to do; its edits outside the list are refused.
+  When the errors are in Xessex files instead (an API of the library or of the 3 patches changed), a
+  second call adapts only those files to the new API, without Morphe code (`AGENTS.md`, "Xessex files").
+  A commit with an AI edit ends with "(AI fix)"; the run shows the model's note as a warning.
 
 Each attempt builds up to 6 times, adapting between builds. The first level that builds wins:
 

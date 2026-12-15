@@ -17,13 +17,14 @@ Two kinds of code live here, and they must never be mixed:
    Hide ads (`*/ad/`), background playback, miniplayer, exclusive audio, Hide Premium, Sanitize
    sharing links, Google Photos (`googlephotos/`), helpers in `shared/misc/xessex/`. Some have the same
    path as a Morphe file, but the code is different. **Never copy Morphe code into them**, never
-   "update" them from upstream, never change them to fix a sync build.
+   "update" them from upstream. A sync changes them only when they no longer compile because an API
+   they call changed (see "Xessex files" below).
 
 Between the two: **the shared settings files** of `scripts/upstream-adapt.txt` – Morphe's settings
 classes and screens, trimmed here to SponsorBlock + Advanced (spoof, PoToken, GmsCore). The 3 Morphe
 patches compile against them (for example `SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_*`,
 `BaseSettings`, `PreferenceScreen.MISC`), and the Xessex SponsorBlock settings live in some of them.
-These are the only files a sync may change, and only as far as the build needs.
+A sync changes them only as far as the build needs.
 
 ## How a sync builds (`scripts/build-sync.sh`, run by `.github/workflows/build.yml`)
 
@@ -34,7 +35,8 @@ These are the only files a sync may change, and only as far as the build needs.
      changed arguments) with their imports;
    - `scripts/add_missing.py`: a declaration the compiler misses (a new setting of the 3 patches) is
      copied from upstream; a missing class that upstream has as its own file is taken whole;
-   - `scripts/ai_fix.py` (this file is its prompt): an AI model edits the shared settings files.
+   - `scripts/ai_fix.py` (this file is its prompt): an AI model edits the shared settings files;
+     if the errors are in Xessex files instead, a second call adapts those files (see below).
 3. Fallbacks: upstream build versions; the library versions of this repository; the newest upstream
    commit since the last sync that builds. Nothing is released unless the build passes.
 
@@ -51,6 +53,19 @@ These are the only files a sync may change, and only as far as the build needs.
 - Keep the keys (`"morphe_…"` strings) and default values as upstream has them: users' saved
   settings use the keys.
 - Never disable, delete or comment out code of the 3 patches to make it compile.
+
+## Xessex files
+
+When the errors are in a Xessex file (the "own" mode of `scripts/ai_fix.py`), the Morphe library or
+the 3 synced patches changed an API that file uses (a renamed class or method, new constructor
+arguments, a moved package, a fingerprint API change). Then:
+- Change only the files given, and only the lines that fail and the imports they need.
+- Adapt each call to the new API, the way upstream changed its own calls of the same API (examples
+  are given); the result must do exactly what the old code did.
+- Never copy code, features or settings of Morphe patches into a Xessex file, never "improve" or
+  reformat it, never remove a feature, a setting, a check or a hook to make it compile.
+- Keep keys (`"xsb_…"`, `"morphe_…"`), default values and texts as they are.
+- If the fix needs more than adapting calls, answer with no edits.
 
 ## Examples of past fixes
 
