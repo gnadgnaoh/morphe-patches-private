@@ -167,7 +167,13 @@ print(f'Strings updated in {changed} files')
 
 # 4. Versions of the Morphe patcher libraries.
 toml = 'gradle/libs.versions.toml'
-if os.environ.get('KEEP_LIBRARY') == '1':
+if os.environ.get('ALL_VERSIONS') == '1':
+    # Build tools too (Kotlin, Android Gradle plugin, Gradle): the whole version catalog and wrapper.
+    for p in (toml, 'gradle/wrapper/gradle-wrapper.properties', 'gradle/wrapper/gradle-wrapper.jar', 'build.gradle.kts'):
+        if p in up_files:
+            take(p)
+    print('All build versions taken from upstream (ALL_VERSIONS=1)')
+elif os.environ.get('KEEP_LIBRARY') == '1':
     print('Morphe library versions kept (KEEP_LIBRARY=1)')
 elif toml in up_files:
     theirs = dict(re.findall(r'^(morphe-[\w-]+)\s*=\s*"([^"]+)"', up_text(toml), flags=re.M))

@@ -42,8 +42,8 @@ jobs:
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
 
-      # Takes upstream and builds; adapts this repository's own files only when the build needs it,
-      # and falls back to the library versions of this repository (see scripts/build-sync.sh).
+      # Takes upstream and builds, adapting the shared settings files only as the build needs it,
+      # with fallbacks down to the newest upstream commit that builds (see scripts/build-sync.sh).
       - name: Take upstream changes and build
         id: sync
         if: ${{ inputs.sync }}
@@ -66,15 +66,24 @@ jobs:
       - name: Commit upstream changes
         if: ${{ steps.sync.outputs.changed == 'true' }}
         run: |
-          if [ "${{ steps.sync.outputs.level }}" = 2 ]; then
-            git commit -m "Take upstream changes of the Morphe patches (library kept)"
-          else
-            git commit -m "Take upstream changes of the Morphe patches"
-          fi
+          case "${{ steps.sync.outputs.level }}" in
+            2) note=" (build versions of upstream)" ;;
+            3) note=" (library kept)" ;;
+            4) note=" (newest commit that builds)" ;;
+            *) note="" ;;
+          esac
+          git commit -m "Take upstream changes of the Morphe patches${note}"
+          git push origin HEAD:main
+
+      # Nothing since the last sync builds: remember the upstream commit, so that later runs skip it.
+      - name: Remember the upstream commit that does not build
+        if: ${{ steps.sync.outputs.changed == 'stuck' }}
+        run: |
+          git commit -m "Upstream does not build yet, waiting for it to move on [skip ci]"
           git push origin HEAD:main
 
       - name: Release
-        if: ${{ steps.sync.outputs.changed != 'false' }}
+        if: ${{ !inputs.sync || steps.sync.outputs.changed == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

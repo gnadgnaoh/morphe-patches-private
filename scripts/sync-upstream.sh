@@ -15,7 +15,8 @@
 #     them to scripts/upstream-files.txt. New upstream files nothing uses (other patches) are not taken.
 #  3. Updates the strings of the patches in English and Vietnamese (the only languages kept here),
 #     and adds the strings the synced code uses that this repository lacks.
-#  4. Takes the versions of the Morphe patcher libraries (not with KEEP_LIBRARY=1).
+#  4. Takes the versions of the Morphe patcher libraries (not with KEEP_LIBRARY=1; with ALL_VERSIONS=1
+#     the whole version catalog, the Gradle wrapper and build.gradle.kts).
 #  5. Applies again the changes of this repository to the synced files.
 # Everything is staged. Files this repository changed on purpose (the trimmed settings, and
 # youtube/music shared/Constants.kt without the lists of app versions) are not touched here:
@@ -73,7 +74,7 @@ fi
 
 mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
-	patches/src/main/resources/addresources gradle/libs.versions.toml
+	patches/src/main/resources/addresources gradle/libs.versions.toml gradle/wrapper build.gradle.kts
 git status --short
 echo
 echo "Upstream: $UPSTREAM @ $UP"

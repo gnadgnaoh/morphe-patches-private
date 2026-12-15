@@ -1,23 +1,31 @@
 #!/usr/bin/env bash
-# Takes upstream (scripts/sync-upstream.sh) and builds the patches, adapting this repository's own
-# files only as far as the build needs it. Used by .github/workflows/build.yml; on success the
-# result is staged for the commit.
+# Takes upstream (scripts/sync-upstream.sh) and builds the patches. Used by
+# .github/workflows/build.yml; on success the result is staged for the commit.
 #
 #   scripts/build-sync.sh [repository URL] [branch, tag or commit]
 #
-# Level 1: upstream with its library versions.
-#   When the build fails on one of the shared settings files of scripts/upstream-adapt.txt (trimmed
-#   here, used by the 3 patches), that file gets upstream's in-place edits between the last sync
-#   (scripts/upstream-base) and now, with their imports (scripts/merge3.py edits): renamed calls,
-#   changed arguments. No new upstream code is added, and no other file of this repository (the
-#   Xessex patches) is ever changed. Up to 3 builds. On success scripts/upstream-base becomes the
-#   new upstream commit.
-# Level 2: the same upstream files, but the library versions of this repository are kept, and no
-#   own file is changed (scripts/upstream-base stays, so the next sync tries level 1 again).
-#   Taken when level 1 fails: fixes of the 3 patches still arrive while a library change waits.
-# Otherwise the script fails: nothing is committed or released, GitHub emails the owner.
+# Only the 3 Morphe patches come from upstream. The Xessex patches are never changed here. Of this
+# repository's own files, only the shared settings files of scripts/upstream-adapt.txt (trimmed copies
+# the 3 patches compile against) may be adapted, and only as far as the build needs it:
+#   - scripts/merge3.py edits: upstream's in-place edits since the last sync (scripts/upstream-base),
+#     with their imports (renamed calls, changed arguments);
+#   - scripts/add_missing.py: the declarations the compiler misses (a new setting of the 3 patches),
+#     copied from upstream.
+# Each attempt builds up to 6 times, adapting between builds while that changes anything.
 #
-# Outputs (in $GITHUB_OUTPUT when set): changed=true|false, level=1|2.
+# Levels, the first that builds wins:
+#   1. upstream with its Morphe library versions;
+#   2. upstream with all its build versions (Kotlin, Android Gradle plugin, Gradle wrapper);
+#   3. upstream with the library versions of this repository kept;
+#   4. the newest upstream commit since the last sync that builds (level 1 at that commit, binary
+#      search, at most 5 commits tried): fixes made upstream before a breaking change still arrive.
+# Levels 1, 2 and 4 move scripts/upstream-base to the upstream commit built; level 3 does not
+# (the next sync tries again from the same base).
+# When nothing newer builds, the upstream commit is written to scripts/upstream-stuck and the run ends
+# without release, with a warning; later runs skip that same upstream commit at once, and try again
+# as soon as upstream moves on.
+#
+# Outputs (in $GITHUB_OUTPUT when set): changed=true|false, level=1..4, stuck=true when stuck.
 set -uo pipefail
 
 UPSTREAM=${1:-https://github.com/MorpheApp/morphe-patches}
@@ -27,12 +35,15 @@ GIT_DIR=$(git rev-parse --git-dir)
 BASE=$(cat scripts/upstream-base)
 OUT=${GITHUB_OUTPUT:-/dev/null}
 LOG=$GIT_DIR/build-sync.log
+ALLOW=scripts/upstream-adapt.txt
 
 build() {
 	chmod +x gradlew
 	{ ./gradlew :patches:checkStringResources --no-daemon &&
-		./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon; } 2>&1 | tee "$LOG"
-	return "${PIPESTATUS[0]}"
+		./gradlew :patches:buildAndroid -PpatchesName="Xessex" --no-daemon; } > "$LOG" 2>&1
+	local rc=$?
+	grep -E 'BUILD (SUCCESSFUL|FAILED)|: error:|^e: ' "$LOG" | head -20
+	return $rc
 }
 
 reset_tree() {
@@ -46,75 +57,134 @@ error_files() {
 		grep -v '^/' | sort -u
 }
 
-# Files of scripts/upstream-adapt.txt among the given ones that upstream had at the last sync and
-# has now, changed in between, and not already the upstream file.
+# Files of the allow list among the given ones that upstream changed between base and now,
+# and that are not already the upstream file.
 adaptable() {
 	local f
 	for f in "$@"; do
-		grep -qxF "$f" scripts/upstream-adapt.txt || continue
+		grep -qxF "$f" "$ALLOW" || continue
 		git cat-file -e "$BASE:$f" 2>/dev/null && git cat-file -e "$UP:$f" 2>/dev/null || continue
 		[ "$(git rev-parse "$BASE:$f")" != "$(git rev-parse "$UP:$f")" ] &&
 			[ "$(git hash-object "$f")" != "$(git rev-parse "$UP:$f")" ] && echo "$f"
 	done
 }
 
-# merge3 <mode> <file>
-merge3() {
+edits() {
 	local tmp
 	tmp=$(mktemp -d)
-	git show "$BASE:$2" > "$tmp/base"
-	git show "$UP:$2" > "$tmp/theirs"
-	echo "Adapting ($1): $2: $(python3 scripts/merge3.py "$1" "$2" "$tmp/base" "$tmp/theirs")"
+	git show "$BASE:$1" > "$tmp/base"
+	git show "$UP:$1" > "$tmp/theirs"
+	echo "Adapting (upstream edits): $1: $(python3 scripts/merge3.py edits "$1" "$tmp/base" "$tmp/theirs")"
 	rm -rf "$tmp"
-	git add "$2"
 }
 
-done_ok() {
+# attempt <ref> [VAR=1 ...]: sync to ref with the given environment, then build and adapt.
+# Returns 0 built, 1 failed, 2 nothing changed.
+attempt() {
+	local ref=$1 f n acted
+	shift
+	reset_tree
+	echo "=== Attempt: $ref $*"
+	env "$@" scripts/sync-upstream.sh "$UPSTREAM" "$ref" > "$GIT_DIR/sync.log" 2>&1 ||
+		{ cat "$GIT_DIR/sync.log"; return 1; }
+	UP=$(cat "$GIT_DIR/upstream-head")
+	git diff --cached --quiet && return 2
+	declare -A tried=()
+	for n in 1 2 3 4 5 6; do
+		build && return 0
+		[ "$n" = 6 ] && return 1
+		acted=0
+		# Base-dependent edits only when the base is the last sync (not for level 3).
+		if [ "${ADAPT_EDITS:-1}" = 1 ]; then
+			for f in $(adaptable $(error_files)); do
+				[ -n "${tried[$f]:-}" ] && continue
+				edits "$f"
+				tried[$f]=1
+				acted=1
+			done
+		fi
+		python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1
+		[ "$acted" = 1 ] || return 1
+		git add -A $(grep -v '^#' "$ALLOW")
+	done
+}
+
+finish() {
+	git add -A
 	echo "changed=true" >> "$OUT"
 	echo "level=$1" >> "$OUT"
+	echo "Built at level $1, upstream $UP."
 	exit 0
 }
 
-# Level 1
-scripts/sync-upstream.sh "$UPSTREAM" "$REF" || exit 1
-UP=$(cat "$GIT_DIR/upstream-head")
-if git diff --cached --quiet; then
-	echo "No upstream changes."
+move_base() {
+	echo "$1" > scripts/upstream-base
+	rm -f scripts/upstream-stuck
+}
+
+# Upstream now.
+git fetch -q --depth 1 "$UPSTREAM" "$REF" || exit 1
+TARGET=$(git rev-parse FETCH_HEAD)
+if [ "$TARGET" = "$(cat scripts/upstream-stuck 2>/dev/null)" ]; then
+	echo "::warning::Upstream $TARGET did not build before; waiting for upstream to move on."
 	echo "changed=false" >> "$OUT"
 	exit 0
 fi
-git fetch -q --depth 1 "$UPSTREAM" "$BASE" || { echo "::warning::Cannot fetch the base $BASE"; BASE=$UP; }
+git fetch -q --depth 1 "$UPSTREAM" "$BASE" || { echo "::warning::Cannot fetch the base $BASE"; BASE=$TARGET; }
 
-declare -A tried
-for attempt in 1 2 3; do
-	if build; then
-		echo "$UP" > scripts/upstream-base
-		git add scripts/upstream-base
-		echo "Built at level 1 (attempt $attempt)."
-		done_ok 1
-	fi
-	[ "$attempt" = 3 ] && break
-	acted=0
-	for f in $(adaptable $(error_files)); do
-		[ -n "${tried[$f]:-}" ] && continue
-		merge3 edits "$f"
-		tried[$f]=1
-		acted=1
+# TEST_LEVEL4=1 (tests only) goes straight to level 4.
+if [ "${TEST_LEVEL4:-}" != 1 ]; then
+	# Level 1
+	attempt "$TARGET"
+	case $? in
+		0) move_base "$UP"; finish 1 ;;
+		2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
+	esac
+	# Level 2
+	echo "::warning::Level 1 failed; trying the build versions of upstream."
+	attempt "$TARGET" ALL_VERSIONS=1 && { move_base "$UP"; finish 2; }
+	# Level 3
+	echo "::warning::Level 2 failed; trying the library versions of this repository."
+	ADAPT_EDITS=0 attempt "$TARGET" KEEP_LIBRARY=1 && finish 3
+fi
+
+# Level 4: newest upstream commit since the base that builds.
+echo "::warning::Level 3 failed; looking for the newest upstream commit that builds."
+since=$(git log -1 --format=%cI "$BASE" 2>/dev/null)
+if [ -n "$since" ] && git fetch -q --shallow-since="$since" "$UPSTREAM" "$REF"; then
+	mapfile -t commits < <(git rev-list --first-parent "$BASE..$TARGET" 2>/dev/null | tail -n +2)
+	# commits: newest first, TARGET excluded (already tried). Binary search for the newest that builds.
+	lo=0 hi=${#commits[@]} best="" last="" tries=0
+	while [ "$lo" -lt "$hi" ] && [ "$tries" -lt 5 ]; do
+		mid=$(((lo + hi) / 2))
+		tries=$((tries + 1))
+		attempt "${commits[$mid]}"
+		rc=$?
+		last=${commits[$mid]}:$rc
+		if [ "$rc" = 0 ]; then
+			best=${commits[$mid]}
+			hi=$mid
+		elif [ "$rc" = 2 ]; then
+			hi=$mid
+		else
+			lo=$((mid + 1))
+		fi
 	done
-	[ "$acted" = 1 ] || break
-done
+	if [ -n "$best" ]; then
+		# The tree holds the last attempt: build the best one again unless that was it.
+		[ "$last" = "$best:0" ] || attempt "$best" || best=""
+	fi
+	if [ -n "$best" ]; then
+		move_base "$UP"
+		echo "$TARGET" > scripts/upstream-stuck
+		finish 4
+	fi
+fi
 
-# Level 2
-echo "::warning::Level 1 failed: building with the library versions of this repository."
+echo "::warning::No upstream commit since the last sync builds. Kept the current release; the next run waits for upstream to move on."
 reset_tree
-KEEP_LIBRARY=1 scripts/sync-upstream.sh "$UPSTREAM" "$REF" || exit 1
-if git diff --cached --quiet; then
-	echo "::error::Upstream changed only what level 1 could not build."
-	exit 1
-fi
-if build; then
-	echo "::warning::Built at level 2: the Morphe library is not updated; this repository's own files need a change."
-	done_ok 2
-fi
-echo "::error::Upstream changes do not build. Nothing is committed or released."
-exit 1
+echo "$TARGET" > scripts/upstream-stuck
+git add scripts/upstream-stuck
+echo "changed=stuck" >> "$OUT"
+echo "stuck=true" >> "$OUT"
+exit 0

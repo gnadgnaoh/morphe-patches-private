@@ -89,25 +89,33 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
 
 Only the 3 Morphe patches are taken from upstream. The Xessex patches (SponsorBlock, ads, background
 playback, miniplayer, audio, Photos, …) are written here and never get Morphe code, even where their
-files have the same path as a Morphe file. `scripts/upstream-base` holds the upstream commit of the
-last sync. The build of a sync goes:
+files have the same path as a Morphe file. Of the own files, only the shared settings files listed in
+`scripts/upstream-adapt.txt` (trimmed copies the 3 patches compile against) may change, and only as
+far as the build needs it:
 
-1. **Level 1**: upstream with its library versions. If the compiler fails on one of the shared
-   settings files listed in `scripts/upstream-adapt.txt` (trimmed here, the 3 patches compile against
-   them), that file gets only upstream's one-line edits in place, with their imports
-   (`scripts/merge3.py edits`: renamed calls, new arguments), never new upstream code. Up to 3
-   builds. Success → `scripts/upstream-base` moves to the new upstream commit.
-2. **Level 2**: the same synced files, the library versions of this repository kept, no own file
-   changed, `scripts/upstream-base` not moved (the next sync tries level 1 again). The commit is
-   "Take upstream changes of the Morphe patches (library kept)" and the run shows a warning: fixes
-   of the 3 patches keep arriving while a library change waits.
-3. Otherwise the build fails, nothing is committed or released, and GitHub emails the owner.
-   Fix by hand: read the compile error, change the own file the way upstream changed its copy, commit
-   with `[skip ci]`, then run `check.yml` again.
+- `scripts/merge3.py edits`: upstream's one-line edits in place since the last sync
+  (`scripts/upstream-base`), with their imports: renamed calls, new arguments.
+- `scripts/add_missing.py`: a declaration the compiler misses ("cannot find symbol",
+  "Unresolved reference"), for example a new setting of Spoof video streams, copied from upstream.
 
-Tested on the failure of 2026-12-15 (library 2.5.0-dev.3 replaced the boolean `includeWithImportExport`
-of the `Setting` constructors with `ImportExport`): level 1 adapted `SharedYouTubeSettings.java`
-(13 lines, 1 import) and built at the second attempt; with adapting made impossible, level 2 built.
+Each attempt builds up to 6 times, adapting between builds. The first level that builds wins:
+
+1. upstream with its Morphe library versions;
+2. upstream with all its build versions (Kotlin, Android Gradle plugin, Gradle wrapper);
+3. upstream with the library versions of this repository kept (`upstream-base` does not move);
+4. the newest upstream commit since the last sync that builds (binary search, at most 5 tries):
+   fixes made before a breaking upstream change still arrive.
+
+The commit says which level it took ("… (library kept)", "… (newest commit that builds)").
+When nothing since the last sync builds, the upstream commit is written to `scripts/upstream-stuck`
+(commit "Upstream does not build yet…"), nothing is released, the run is green with a warning, and
+later runs skip that commit at once until upstream moves on. A manual fix is then the only way:
+read the compile error, change the own file the way upstream changed its copy, commit with
+`[skip ci]`, run `check.yml`.
+
+Tested on copies of real upstream history: the library change of 2026-12-15 (`includeWithImportExport`
+→ `ImportExport`, adapted by edits), a missing Spoof video streams setting (copied), level 3 (built with
+the old library) and level 4 (found the newest buildable commit of 16).
 
 ## Switching the upstream source
 
