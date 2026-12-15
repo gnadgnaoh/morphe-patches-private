@@ -86,6 +86,7 @@ attempt() {
 	local ref=$1 f n acted
 	shift
 	reset_tree
+	rm -f "$GIT_DIR/ai-fixed"
 	echo "=== Attempt: $ref $*"
 	env "$@" scripts/sync-upstream.sh "$UPSTREAM" "$ref" > "$GIT_DIR/sync.log" 2>&1 ||
 		{ cat "$GIT_DIR/sync.log"; return 1; }
@@ -121,6 +122,10 @@ finish() {
 	git add -A
 	echo "changed=true" >> "$OUT"
 	echo "level=$1" >> "$OUT"
+	if [ -s "$GIT_DIR/ai-fixed" ]; then
+		echo "ai=true" >> "$OUT"
+		echo "::warning::An AI model changed the shared settings files: $(tr '\n' ' ' < "$GIT_DIR/ai-fixed")"
+	fi
 	echo "Built at level $1, upstream $UP."
 	exit 0
 }

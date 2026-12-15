@@ -78,6 +78,12 @@ has (Settings → Secrets and variables → Actions):
 - variable `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
   (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
 - variable `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
-  (here: `gemini-pro-latest,gemini-3.5-flash`; a free Gemini key has no quota for Pro and falls
-  back to Flash, which fixed the 2026-12-15 failure exactly like the manual fix, in 48 s).
+  (here: `gemini-4-hydrogen,gemini-3.5-flash`).
 Without them the level is skipped and the other levels work as before.
+
+Safety: edits outside `scripts/upstream-adapt.txt` and edits whose search text is not unique are
+refused; an answer changing more than 80 lines (`AI_MAX_LINES`) is refused whole; nothing is released
+unless the build passes; a commit with an AI edit ends with "(AI fix)" and the run shows a warning
+with the model's note, so it can be reviewed or reverted.
+Tested on the 2026-12-15 failure with a free key: `gemini-4-hydrogen` 14 s and `gemini-3.5-flash`
+48 s, both exactly the manual fix; Pro models and `gemini-4-carbon`/`gemini-4-neon` had no free quota.

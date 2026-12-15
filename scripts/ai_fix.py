@@ -111,6 +111,13 @@ try:
 except json.JSONDecodeError:
     answer = {}
 print(f"AI fixer note: {answer.get('note', '(none)')}")
+# A fix of the shared settings is small: a larger answer is refused whole (AI_MAX_LINES, default 80).
+max_lines = int(os.environ.get('AI_MAX_LINES', '80'))
+size = sum(max(e.get('search', '').count('\n'), e.get('replace', '').count('\n')) + 1
+           for e in answer.get('edits', []) if isinstance(e, dict))
+if size > max_lines:
+    print(f'AI fixer: refused, the answer changes about {size} lines (limit {max_lines})')
+    sys.exit(1)
 applied = 0
 for e in answer.get('edits', []):
     p, s, r = e.get('file'), e.get('search'), e.get('replace')
@@ -124,4 +131,8 @@ for e in answer.get('edits', []):
     open(p, 'w', encoding='utf-8').write(cur.replace(s, r, 1))
     applied += 1
     print(f'AI fixer: edited {p}')
+if applied:
+    # Marks the result, so that the commit says an AI changed code (scripts/build-sync.sh).
+    gd = subprocess.run(['git', 'rev-parse', '--git-dir'], capture_output=True, text=True).stdout.strip()
+    open(os.path.join(gd, 'ai-fixed'), 'a').write(f"{answer.get('note', '')}\n")
 sys.exit(0 if applied else 1)
