@@ -25,6 +25,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 
 base, up, log_path, allow_path = sys.argv[1:5]
@@ -134,19 +135,61 @@ else:
         sys.exit(1)
     # AI_MODEL may list several models, comma separated: the next one is tried when one fails
     # (for example no quota for a Pro model on a free key).
-    content = None
-    for name in [m.strip() for m in model.split(',') if m.strip()]:
+    def ask(name):
         body = json.dumps({'model': name, 'temperature': 0,
                            'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
         req = urllib.request.Request(url, data=body.encode(), method='POST', headers={
             'Content-Type': 'application/json', 'Authorization': f'Bearer {key}'})
+        # A busy or rate-limited provider (429, 5xx, timeout) is asked again, twice, after a pause;
+        # any other failure (404: no such model) goes on to the next model at once.
+        for wait in (30, 90, None):
+            try:
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    answer = json.load(r)['choices'][0]['message']['content']
+                print(f'AI fixer: answer of {name}')
+                return answer
+            except Exception as e:  # noqa: BLE001 - any failure only means no AI fix with this model
+                code = getattr(e, 'code', None)
+                transient = code in (429, 500, 502, 503, 504) or code is None
+                print(f'AI fixer: {name} failed: {e}' + (f', again in {wait} s' if transient and wait else ''))
+                if not transient or wait is None:
+                    return None
+                time.sleep(wait)
+
+    def newest_models(tried):
+        """The provider's newest chat models, when the configured ones fail (a preview model is
+        retired, a free quota ends): GET <url without /chat/completions>/models."""
         try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                content = json.load(r)['choices'][0]['message']['content']
-            print(f'AI fixer: answer of {name}')
+            req = urllib.request.Request(url.rsplit('/chat/completions', 1)[0] + '/models',
+                                         headers={'Authorization': f'Bearer {key}', 'x-api-key': key,
+                                                  'anthropic-version': '2023-06-01'})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                ids = [m.get('id', '') for m in json.load(r).get('data', [])]
+        except Exception as e:  # noqa: BLE001
+            print(f'AI fixer: cannot list the models: {e}')
+            return []
+        ids = [i.split('/', 1)[1] if i.startswith('models/') else i for i in ids]
+        skip = re.compile(r'embed|image|tts|audio|live|vision|robotics|learnlm|gemma|aqa|imagen|veo|lite|nano|computer')
+        ok = [i for i in ids if re.match(r'(gemini|claude)', i) and not skip.search(i) and i not in tried]
+
+        def rank(i):
+            nums = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', i)[:2]] or [0]
+            # Stable names before previews; then the newest version; Flash/Sonnet first (free quota).
+            return (('preview' in i or 'exp' in i), -nums[0], not re.search(r'flash|sonnet|hydrogen', i), i)
+        return sorted(ok, key=rank)[:5]
+
+    content = None
+    tried = [m.strip() for m in model.split(',') if m.strip()]
+    for name in tried:
+        content = ask(name)
+        if content is not None:
             break
-        except Exception as e:  # noqa: BLE001 - any failure only means no AI fix with this model
-            print(f'AI fixer: {name} failed: {e}')
+    if content is None and os.environ.get('AI_DISCOVER', '1') == '1':
+        for name in newest_models(tried):
+            content = ask(name)
+            if content is not None:
+                print(f'::warning::AI fixer: the configured model failed, {name} answered; set AI_MODEL to it.')
+                break
     if content is None:
         sys.exit(1)
 

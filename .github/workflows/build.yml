@@ -42,6 +42,19 @@ jobs:
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@v3
 
+      # Gradle's own start-up (wrapper, compiled build scripts): about 20 s less per run.
+      - name: Cache Gradle start-up
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/9.*/kotlin-dsl
+            ~/.gradle/caches/9.*/generated-gradle-jars
+            ~/.gradle/caches/jars-9
+            ~/.gradle/caches/transforms-4
+          key: gradle-startup-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-startup-
+
       # Takes upstream and builds, adapting the shared settings files only as the build needs it,
       # with fallbacks down to the newest upstream commit that builds (see scripts/build-sync.sh).
       - name: Take upstream changes and build
@@ -87,6 +100,10 @@ jobs:
         run: |
           git commit -m "Upstream does not build yet, waiting for it to move on [skip ci]"
           git push origin HEAD:main
+          # Fails once, so GitHub emails the owner; the next runs skip this upstream commit quietly
+          # and build again by themselves as soon as upstream moves on. The current release stays.
+          echo "::error::Upstream $(cat scripts/upstream-stuck) does not build, even with the AI fixer. The current release stays; the next upstream commit is tried by itself. Nothing to do unless this repeats for days (see AGENTS.md)."
+          exit 1
 
       - name: Release
         if: ${{ !inputs.sync || steps.sync.outputs.changed == 'true' }}
