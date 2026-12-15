@@ -95,6 +95,9 @@ has (Settings → Secrets and variables → Actions):
 - variable (or secret) `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
   (here: `gemini-4-hydrogen,gemini-3.5-flash`).
 Without them the level is skipped and the other levels work as before.
+A busy provider (HTTP 429 or 5xx) is asked again after 30 and 90 s. When every configured model fails
+(a preview model is retired, a free quota ends), the provider's newest chat models are tried
+(`GET …/models`), and the run warns which one answered: set `AI_MODEL` to it.
 
 Safety: edits outside `scripts/upstream-adapt.txt` and edits whose search text is not unique are
 refused; an answer changing more than 80 lines (`AI_MAX_LINES`) is refused whole; nothing is released

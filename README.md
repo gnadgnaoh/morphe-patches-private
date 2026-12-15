@@ -116,10 +116,10 @@ Each attempt builds up to 6 times, adapting between builds. The first level that
 
 The commit says which level it took ("… (library kept)", "… (newest commit that builds)").
 When nothing since the last sync builds, the upstream commit is written to `scripts/upstream-stuck`
-(commit "Upstream does not build yet…"), nothing is released, the run is green with a warning, and
-later runs skip that commit at once until upstream moves on. A manual fix is then the only way:
-read the compile error, change the own file the way upstream changed its copy, commit with
-`[skip ci]`, run `check.yml`.
+(commit "Upstream does not build yet…"), nothing is released, that run fails once (GitHub emails the
+owner), and later runs skip that commit quietly until upstream moves on; then everything is tried
+again by itself. Only if that repeats for days is a manual fix needed: read the compile error, change
+the own file the way upstream changed its copy, commit with `[skip ci]`, run `check.yml`.
 
 Tested on copies of real upstream history: the library change of 2026-12-15 (`includeWithImportExport`
 → `ImportExport`, adapted by edits), a missing Spoof video streams setting (copied), level 3 (built with
