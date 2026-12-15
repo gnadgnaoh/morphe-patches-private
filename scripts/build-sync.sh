@@ -105,7 +105,7 @@ attempt() {
 		fi
 		python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1
 		[ "$acted" = 1 ] || return 1
-		git add -A $(grep -v '^#' "$ALLOW")
+		git add -A $(grep -v '^#' "$ALLOW") extensions
 	done
 }
 

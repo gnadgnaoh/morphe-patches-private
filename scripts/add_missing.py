@@ -6,10 +6,12 @@ When upstream code of the 3 patches uses a setting, method or constant that the 
 shared settings file (listed in <allow list>) does not have, javac reports "cannot find symbol"
 and kotlinc "Unresolved reference". The declaration of that name is taken from the upstream version
 of a listed file that has it and the local one lacks, and put after the same neighbour line as
-upstream (or before the last closing brace), with the upstream imports it uses. Nothing else is
-changed: no other file of this repository, no other upstream code.
+upstream (or before the last closing brace), with the upstream imports it uses. A missing class that
+upstream has as its own extension file this repository lacks is taken whole. Nothing else is
+changed: no file of the Xessex patches, no other upstream code.
 Prints one line per copied declaration; exit 0 when anything was copied, 1 when nothing.
 """
+import os
 import re
 import subprocess
 import sys
@@ -67,6 +69,22 @@ def declaration(lines, name, kotlin):
 
 IMPORT = re.compile(r'^import\s+(?:static\s+)?([\w.]+?)(?:\.\*)?\s*;?\s*$')
 changed = False
+
+# A missing class that upstream has as a file of its own and this repository lacks (for example the
+# enum of a new setting): the whole upstream file is taken, nothing else.
+up_files = subprocess.run(['git', 'ls-tree', '-r', '--name-only', up], capture_output=True, text=True).stdout.split()
+by_name = {}
+for f in up_files:
+    if f.endswith(('.java', '.kt')) and f.startswith('extensions/') and '/src/main/' in f:
+        by_name.setdefault(f.rsplit('/', 1)[1].rsplit('.', 1)[0], []).append(f)
+for name in sorted(names):
+    cands = [f for f in by_name.get(name, []) if not os.path.exists(f)]
+    if len(cands) == 1:
+        os.makedirs(os.path.dirname(cands[0]), exist_ok=True)
+        open(cands[0], 'w', encoding='utf-8').write(upstream(cands[0]))
+        print(f'Taken from upstream: {cands[0]}')
+        changed = True
+
 for name in sorted(names):
     for p in allowed:
         theirs = upstream(p)

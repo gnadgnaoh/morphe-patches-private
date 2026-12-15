@@ -96,7 +96,8 @@ far as the build needs it:
 - `scripts/merge3.py edits`: upstream's one-line edits in place since the last sync
   (`scripts/upstream-base`), with their imports: renamed calls, new arguments.
 - `scripts/add_missing.py`: a declaration the compiler misses ("cannot find symbol",
-  "Unresolved reference"), for example a new setting of Spoof video streams, copied from upstream.
+  "Unresolved reference"), for example a new setting of Spoof video streams, copied from upstream;
+  a missing class that upstream has as a file of its own (the enum of a new setting) is taken whole.
 
 Each attempt builds up to 6 times, adapting between builds. The first level that builds wins:
 
