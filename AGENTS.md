@@ -77,5 +77,7 @@ has (Settings → Secrets and variables → Actions):
 - secret `AI_API_KEY` – the API key;
 - variable `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
   (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
-- variable `AI_MODEL` – a model name of that provider.
+- variable `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
+  (here: `gemini-pro-latest,gemini-3.5-flash`; a free Gemini key has no quota for Pro and falls
+  back to Flash, which fixed the 2026-12-15 failure exactly like the manual fix, in 48 s).
 Without them the level is skipped and the other levels work as before.

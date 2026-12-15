@@ -87,15 +87,22 @@ else:
     if not (key and url and model):
         print('AI fixer: off (AI_API_KEY, AI_API_URL or AI_MODEL not set)')
         sys.exit(1)
-    body = json.dumps({'model': model, 'temperature': 0,
-                       'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
-    req = urllib.request.Request(url, data=body.encode(), method='POST', headers={
-        'Content-Type': 'application/json', 'Authorization': f'Bearer {key}'})
-    try:
-        with urllib.request.urlopen(req, timeout=300) as r:
-            content = json.load(r)['choices'][0]['message']['content']
-    except Exception as e:  # noqa: BLE001 - any failure only means no AI fix
-        print(f'AI fixer: request failed: {e}')
+    # AI_MODEL may list several models, comma separated: the next one is tried when one fails
+    # (for example no quota for a Pro model on a free key).
+    content = None
+    for name in [m.strip() for m in model.split(',') if m.strip()]:
+        body = json.dumps({'model': name, 'temperature': 0,
+                           'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
+        req = urllib.request.Request(url, data=body.encode(), method='POST', headers={
+            'Content-Type': 'application/json', 'Authorization': f'Bearer {key}'})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                content = json.load(r)['choices'][0]['message']['content']
+            print(f'AI fixer: answer of {name}')
+            break
+        except Exception as e:  # noqa: BLE001 - any failure only means no AI fix with this model
+            print(f'AI fixer: {name} failed: {e}')
+    if content is None:
         sys.exit(1)
 
 m = re.search(r'\{.*\}', content, re.S)
