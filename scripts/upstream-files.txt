@@ -25,8 +25,10 @@ extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/sett
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/ExternalPoTokenProviderPreference.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/GmsCoreRemoteAuthSwitchPreference.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/OAuth2Preference.java
+extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/PreferenceResumeCallbacks.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/WebsiteSignInPreference.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/ReminderDialog.java
+extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/SignInWebView.java
 extensions/shared-youtube/stub/src/main/java/com/google/android/libraries/youtube/media/interfaces/HttpHeader.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/patches/SettingsNamePatch.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/requests/Requester.java
@@ -39,10 +41,12 @@ extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/pre
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/PreferenceTranslations.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/SettingChange.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/SettingPreference.java
+extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/SettingsChangeListener.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/SettingsGroupCategory.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/TitledPreferenceCategory.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/settings/preference/ToolbarButtons.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/ui/LanguageDirection.java
+extensions/shared/library/src/main/java/app/morphe/extension/shared/utils/ActivityLifecycleAdapter.java
 extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/AccountCredentialsInvalidTextPatch.java
 extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/DisableVideoCodecsPatch.java
 extensions/youtube/src/main/java/app/morphe/extension/youtube/patches/VersionCheckPatch.java
