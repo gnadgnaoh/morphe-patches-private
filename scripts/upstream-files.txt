@@ -29,6 +29,10 @@ extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/sett
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/preference/WebsiteSignInPreference.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/ReminderDialog.java
 extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/ui/SignInWebView.java
+extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/player_response.proto
+extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/reel_item_watch_response.proto
+extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/response_context.proto
+extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/saved_video.proto
 extensions/shared-youtube/stub/src/main/java/com/google/android/libraries/youtube/media/interfaces/HttpHeader.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/patches/SettingsNamePatch.java
 extensions/shared/library/src/main/java/app/morphe/extension/shared/requests/Requester.java

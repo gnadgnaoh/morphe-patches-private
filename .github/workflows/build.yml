@@ -4,10 +4,17 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       sync:
         description: Take the GmsCore, Spoof video streams and PoToken patches from upstream first
+        type: boolean
+        default: false
+      force_ai:
+        description: Bypass upstream-stuck and existing AI PR checks to run the AI agent
         type: boolean
         default: false
   # Called by check.yml when upstream changed the Morphe patches.
@@ -26,6 +33,8 @@ jobs:
     name: Build
     permissions:
       contents: write
+      pull-requests: write
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -65,6 +74,9 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_API_URL: ${{ vars.AI_API_URL || secrets.AI_API_URL }}
           AI_MODEL: ${{ vars.AI_MODEL || secrets.AI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FORCE_AI: ${{ inputs.force_ai && '1' || '0' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -94,6 +106,48 @@ jobs:
           git commit -m "Take upstream changes of the Morphe patches${note}"
           git push origin HEAD:main
 
+      # Tier 2 AI evolution fix (sync script / build config / larger edit): open a PR for review.
+      - name: Open PR for AI evolution fix
+        if: ${{ steps.sync.outputs.changed == 'pr' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          BRANCH="${{ steps.sync.outputs.ai_branch }}"
+          UP_SHORT="${{ steps.sync.outputs.ai_upstream }}"
+          REPORT="${{ steps.sync.outputs.ai_report }}"
+          git checkout -B "$BRANCH"
+          git commit -m "AI fix: adapt build/sync for upstream ${UP_SHORT}"
+          git push -f origin "HEAD:$BRANCH"
+
+          PR_NUM=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$PR_NUM" ]; then
+            gh pr edit "$PR_NUM" --body-file "$REPORT" || true
+            echo "Updated PR #$PR_NUM for $BRANCH."
+          elif PR_OUT=$(gh pr create --base main --head "$BRANCH" \
+              --title "AI fix: adapt build/sync for upstream ${UP_SHORT}" \
+              --body-file "$REPORT" 2>&1); then
+            echo "Opened PR: $PR_OUT"
+            {
+              echo "### AI Evolution PR Opened"
+              echo "- PR: $PR_OUT"
+              echo ""
+              cat "$REPORT"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            COMPARE_URL="https://github.com/${{ github.repository }}/compare/main...${BRANCH}?expand=1"
+            ONE_LINE_ERR=$(printf '%s' "$PR_OUT" | tr '\n' ' ')
+            echo "::warning::Pushed AI fix to branch $BRANCH, but GitHub Actions could not open PR (${ONE_LINE_ERR}). Open manually: $COMPARE_URL"
+            {
+              echo "### AI Evolution Fix Pushed to \`$BRANCH\`"
+              echo "GitHub Actions could not open the PR automatically (enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**)."
+              echo ""
+              echo "**Create PR in 1 click:** $COMPARE_URL"
+              echo ""
+              cat "$REPORT"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       # Nothing since the last sync builds: remember the upstream commit, so that later runs skip it.
       - name: Remember the upstream commit that does not build
         if: ${{ steps.sync.outputs.changed == 'stuck' }}
@@ -106,7 +160,7 @@ jobs:
           exit 1
 
       - name: Release
-        if: ${{ !inputs.sync || steps.sync.outputs.changed == 'true' }}
+        if: ${{ github.event_name != 'pull_request' && (!inputs.sync || steps.sync.outputs.changed == 'true') }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}

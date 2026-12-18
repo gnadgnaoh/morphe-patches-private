@@ -40,6 +40,8 @@ jobs:
     if: ${{ needs.check.outputs.changed == 'true' }}
     permissions:
       contents: write
+      pull-requests: write
+      actions: read
     uses: ./.github/workflows/build.yml
     secrets: inherit
     with:
