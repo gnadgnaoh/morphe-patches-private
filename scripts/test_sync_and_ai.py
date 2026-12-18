@@ -455,6 +455,30 @@ class AutonomousAgentTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertIn('FIXED', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
 
+    def test_rank_discovered_models_prefers_flash_over_paid_models(self):
+        candidates = [
+            'models/gemini-4-argon',
+            'models/gemini-4-carbon',
+            'models/gemini-4-neon',
+            'models/gemini-3.5-flash',
+            'models/gemini-3.8-flash',
+            'models/gemini-4-hydrogen-preview',
+        ]
+        ranked = ai_fix.rank_discovered_models(candidates, tried=['gemini-4-hydrogen'])
+        self.assertNotIn('gemini-4-argon', ranked)
+        self.assertEqual(ranked[:2], ['gemini-3.8-flash', 'gemini-3.5-flash'])
+        self.assertEqual(ranked[2], 'gemini-4-hydrogen-preview')
+
+    def test_prompt_preloads_failing_file_snippet(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, up, log_path = self._setup_agent_repo(tmp)
+            turns = [{'thought': 'ok', 'done': True, 'status': 'cannot_fix', 'summary': 'stop'}]
+            self._run_agent(tmp, base, up, log_path, turns)
+            prompt = read_text(os.path.join(tmp, '.git/prompt_out.txt'))
+            self.assertIn('## Failing File Snippets', prompt)
+            self.assertIn('### extensions/shared/Settings.java', prompt)
+            self.assertIn('int mode = 1;', prompt)
+
 
 if __name__ == '__main__':
     unittest.main()

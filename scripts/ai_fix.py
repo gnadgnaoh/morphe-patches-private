@@ -281,6 +281,19 @@ def restore_tree(before_tree, before_index_tree):
     subprocess.run(['git', 'read-tree', before_index_tree], check=True, capture_output=True)
 
 
+def rank_discovered_models(ids, tried):
+    clean = [i.split('/', 1)[1] if i.startswith('models/') else i for i in ids]
+    skip = re.compile(r'embed|image|tts|audio|live|vision|robotics|learnlm|gemma|aqa|imagen|veo|lite|nano|computer|argon')
+    tried_set = set(tried or ())
+    ok = [i for i in clean if re.match(r'(gemini|claude)', i) and not skip.search(i) and i not in tried_set]
+
+    def rank(i):
+        nums = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', i)[:2]] or [0]
+        return (not re.search(r'flash|hydrogen|sonnet', i), ('preview' in i or 'exp' in i), -nums[0], i)
+
+    return sorted(ok, key=rank)[:6]
+
+
 class LLMClient:
     def __init__(self):
         self.fake_path = os.environ.get('AI_FAKE_RESPONSE')
@@ -309,23 +322,33 @@ class LLMClient:
         self.discovered = None
         self.active_model = None
         self.used_model = None
+        self.dropped_opts = {}
 
     def _ask_once(self, name, messages):
-        body = json.dumps({'model': name, 'temperature': 0, 'messages': messages})
-        req = urllib.request.Request(
-            self.url,
-            data=body.encode('utf-8'),
-            method='POST',
-            headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {self.key}'},
-        )
+        http_timeout = int(os.environ.get('AI_HTTP_TIMEOUT', '180'))
+        effort = os.environ.get('AI_REASONING_EFFORT', 'low').strip()
+        dropped = self.dropped_opts.setdefault(name, set())
         attempt = 0
         while True:
+            payload = {'model': name, 'temperature': 0, 'messages': messages}
+            if 'response_format' not in dropped:
+                payload['response_format'] = {'type': 'json_object'}
+            if effort and 'reasoning_effort' not in dropped:
+                payload['reasoning_effort'] = effort
+            req = urllib.request.Request(
+                self.url,
+                data=json.dumps(payload).encode('utf-8'),
+                method='POST',
+                headers={'Content-Type': 'application/json', 'Authorization': f'Bearer {self.key}'},
+            )
             t0 = time.monotonic()
             log(f'AI fixer: asking {name}...')
             try:
-                with urllib.request.urlopen(req, timeout=120) as r:
+                with urllib.request.urlopen(req, timeout=http_timeout) as r:
                     resp = json.load(r)
-                msg = resp['choices'][0]['message']
+                choice = resp['choices'][0]
+                finish_reason = choice.get('finish_reason') or '?'
+                msg = choice['message']
                 content = msg.get('content')
                 if isinstance(content, list):
                     content = '\n'.join(
@@ -334,18 +357,41 @@ class LLMClient:
                 if content is None:
                     content = ''
                 elapsed = time.monotonic() - t0
-                log(f'AI fixer: answer of {name} ({elapsed:.1f}s)')
+                log(f'AI fixer: answer of {name} ({elapsed:.1f}s, {len(content)} chars, finish={finish_reason})')
                 return content
             except Exception as e:  # noqa: BLE001
+                err_body = ''
+                if hasattr(e, 'read'):
+                    try:
+                        err_body = e.read().decode('utf-8', 'replace').replace('\n', ' ').strip()
+                    except Exception:  # noqa: BLE001
+                        err_body = ''
+                snippet = f' [{err_body[:200]}]' if err_body else ''
                 code = getattr(e, 'code', None)
+                if code == 400:
+                    if effort and 'reasoning_effort' not in dropped:
+                        log(f'AI fixer: {name} HTTP 400{snippet}; retrying without reasoning_effort')
+                        dropped.add('reasoning_effort')
+                        continue
+                    if 'response_format' not in dropped:
+                        log(f'AI fixer: {name} HTTP 400{snippet}; retrying without response_format')
+                        dropped.add('response_format')
+                        continue
+                    log(f'AI fixer: {name} failed: {e}{snippet}')
+                    return None
                 if code == 429:
+                    if 'limit: 0' in err_body.lower():
+                        log(f'AI fixer: {name} has zero free quota (429 limit: 0), skipping{snippet}')
+                        return None
                     wait = 15 if attempt == 0 else None
-                elif code in (500, 502, 503, 504) or code is None:
-                    waits = (10, 30, None)
+                elif code in (500, 502, 503, 504):
+                    waits = (5, 15, None)
                     wait = waits[attempt] if attempt < len(waits) else None
+                elif code is None:
+                    wait = 5 if attempt == 0 else None
                 else:
                     wait = None
-                log(f'AI fixer: {name} failed: {e}' + (f', again in {wait} s' if wait else ''))
+                log(f'AI fixer: {name} failed: {e}{snippet}' + (f', again in {wait} s' if wait else ''))
                 if not wait:
                     return None
                 time.sleep(wait)
@@ -366,15 +412,7 @@ class LLMClient:
         except Exception as e:  # noqa: BLE001
             log(f'AI fixer: cannot list the models: {e}')
             return []
-        ids = [i.split('/', 1)[1] if i.startswith('models/') else i for i in ids]
-        skip = re.compile(r'embed|image|tts|audio|live|vision|robotics|learnlm|gemma|aqa|imagen|veo|lite|nano|computer')
-        ok = [i for i in ids if re.match(r'(gemini|claude)', i) and not skip.search(i) and i not in self.tried]
-
-        def rank(i):
-            nums = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', i)[:2]] or [0]
-            return (('preview' in i or 'exp' in i), -nums[0], not re.search(r'flash|sonnet|hydrogen', i), i)
-
-        return sorted(ok, key=rank)[:3]
+        return rank_discovered_models(ids, self.tried)
 
     def chat(self, messages):
         if self.fake_turns is not None:
@@ -940,6 +978,7 @@ Output ONLY a single valid JSON object per turn. No extra prose outside JSON.
             with open(self.log_path, encoding='utf-8', errors='replace') as f:
                 log_text = f.read()
         errs = extract_errors(log_text)
+        snippets = self._extract_failing_snippets(errs)
         status_short = run_cmd(['git', 'status', '--short']).stdout.strip()[:6000]
         diff_stat = run_cmd(['git', 'diff', '--stat', self.base, self.up]).stdout.strip()[:6000]
         scripts_list = '\n'.join(sorted(
@@ -952,13 +991,63 @@ Output ONLY a single valid JSON object per turn. No extra prose outside JSON.
             f'- Upstream target: `{self.up}`\n'
             f'- Budgets: max {self.max_steps} turns, max {self.max_builds} builds, max {self.max_seconds}s\n\n'
             f'## Extracted Errors\n```\n{errs or "(none)"}\n```\n\n'
-            f'## Working Tree Status (`git status --short`)\n```\n{status_short or "(clean)"}\n```\n\n'
+            + (f'## Failing File Snippets\n{snippets}\n' if snippets else '')
+            + f'## Working Tree Status (`git status --short`)\n```\n{status_short or "(clean)"}\n```\n\n'
             f'## Upstream Diff Stat (`{self.base[:7]}..{self.up[:7]}`)\n```\n{diff_stat or "(none)"}\n```\n\n'
             f'## Scripts in `scripts/`\n```\n{scripts_list}\n```\n\n'
             f'Investigate the root cause using tools, apply the cleanest fix, verify with `run_build("full")`, '
             f'and then reply with `done: true`.'
         )
         return system, user
+
+    def _extract_failing_snippets(self, errs, max_total_chars=10000):
+        cwd = os.getcwd().rstrip('/') + '/'
+        by_file = {}
+        order = []
+        for line in errs.splitlines():
+            clean = line.replace(cwd, '').strip()
+            m = re.match(r'^([^\s:]+\.(?:java|kt)):(\d+):\s*error:', clean)
+            if not m:
+                m = re.match(r'^e:\s*(?:file://)?([^\s:]+\.(?:java|kt)):(\d+)(?::\d+)?:', clean)
+            if not m:
+                continue
+            p = resolve_repo_path(m.group(1).replace(cwd, ''))
+            ln = int(m.group(2))
+            if not p or not os.path.isfile(p):
+                continue
+            if p not in by_file:
+                if len(order) >= 2:
+                    continue
+                order.append(p)
+                by_file[p] = []
+            by_file[p].append(ln)
+
+        blocks = []
+        used = 0
+        for p in order:
+            with open(p, encoding='utf-8', errors='replace') as f:
+                lines = f.read().splitlines()
+            total = len(lines)
+            err_lines = sorted(set(by_file[p]))
+            if total <= 140:
+                ranges = [(1, total)]
+            else:
+                lo = max(1, err_lines[0] - 35)
+                hi = min(total, err_lines[0] + 35)
+                ranges = [(lo, hi)]
+                if err_lines[-1] - err_lines[0] > 70:
+                    lo2 = max(hi + 1, err_lines[-1] - 20)
+                    hi2 = min(total, err_lines[-1] + 20)
+                    if lo2 <= hi2:
+                        ranges.append((lo2, hi2))
+            for s_ln, e_ln in ranges:
+                numbered = '\n'.join(f'{i:5d} {lines[i - 1]}' for i in range(s_ln, e_ln + 1))
+                blk = f'### {p} (lines {s_ln}-{e_ln} of {total})\n```\n{numbered}\n```\n'
+                if used + len(blk) > max_total_chars:
+                    break
+                blocks.append(blk)
+                used += len(blk)
+        return '\n'.join(blocks)
 
     def _trim_messages(self, messages):
         def total_chars(msgs):
@@ -997,6 +1086,7 @@ Output ONLY a single valid JSON object per turn. No extra prose outside JSON.
 
             obj = extract_json_object(raw)
             if obj is None:
+                log(f'AI fixer: invalid JSON (len={len(raw)}): {raw[:240]!r}')
                 format_retries += 1
                 if format_retries > 2:
                     log('AI fixer: aborted after repeated invalid JSON responses')
