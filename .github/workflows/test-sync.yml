@@ -1,0 +1,320 @@
+name: Benchmark Strategy 1 vs Strategy 2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  strategy1-inline:
+    name: Strategy 1 - Inline Hybrid AI (Scenarios 1A & 1B)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Cache Gradle start-up
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/9.*/kotlin-dsl
+            ~/.gradle/caches/9.*/generated-gradle-jars
+            ~/.gradle/caches/jars-9
+            ~/.gradle/caches/transforms-4
+          key: gradle-startup-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-startup-
+
+      - name: Run unit tests first
+        run: python3 -B -m unittest scripts/test_sync_and_ai.py -v && rm -rf scripts/__pycache__
+
+      - name: Benchmark 1A - Broken SharedYouTubeSettings (AI only)
+        id: b1a
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_URL: ${{ vars.AI_API_URL || secrets.AI_API_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL || secrets.AI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FORCE_AI: '1'
+          TEST_AI_ONLY: '1'
+        run: |
+          set -euo pipefail
+          git config user.name "test-bot"
+          git config user.email "test@example.com"
+          BASE_COMMIT=$(git rev-parse HEAD)
+          echo "BASE_COMMIT=$BASE_COMMIT" >> "$GITHUB_ENV"
+
+          git checkout 1844c3c -- \
+            scripts/upstream-base \
+            extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java
+          python3 - <<'PY'
+          p = "extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace("    public static final BooleanSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK = new BooleanSetting(\"morphe_spoof_video_streams_player_js_quack\", TRUE, true, new JavaScriptClientAvailability());\n", "")
+          s = s.replace(
+              "SPOOF_VIDEO_STREAMS_PLAYER_JS_HASH_VALUE = new StringSetting(\"morphe_spoof_video_streams_player_js_hash_value\", \"\", true, ImportExport.EXCLUDE);",
+              "SPOOF_VIDEO_STREAMS_PLAYER_JS_HASH_VALUE = new StringSetting(\"morphe_spoof_video_streams_player_js_hash_value\", \"\", true, false);",
+          )
+          open(p, "w", encoding="utf-8").write(s)
+          PY
+          git add -A
+          git commit -q -m "simulate benchmark 1a broken settings"
+
+          OUT_FILE=$(mktemp)
+          T0=$(date +%s)
+          GITHUB_OUTPUT="$OUT_FILE" scripts/build-sync.sh
+          T1=$(date +%s)
+          echo "Benchmark 1A elapsed=$((T1 - T0))s"
+          echo "=== Benchmark 1A Outputs ==="
+          cat "$OUT_FILE"
+          echo "=== Benchmark 1A ai-mode / ai-fixed ==="
+          cat .git/ai-mode 2>/dev/null || true
+          cat .git/ai-fixed 2>/dev/null || true
+          echo "=== Benchmark 1A ai-report.md ==="
+          cat .git/ai-report.md 2>/dev/null || true
+          echo "=== Benchmark 1A diff ==="
+          git diff HEAD -- extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java
+          grep -q '^changed=true$' "$OUT_FILE"
+          grep -q '^ai=true$' "$OUT_FILE"
+          grep -qx 'direct' .git/ai-mode
+
+      - name: Benchmark 1B - Exact Dec 16 .proto bug (zero hints in AGENTS.md)
+        id: b1b
+        if: ${{ !cancelled() }}
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_URL: ${{ vars.AI_API_URL || secrets.AI_API_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL || secrets.AI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          FORCE_AI: '1'
+        run: |
+          set -euo pipefail
+          git reset --hard "$BASE_COMMIT"
+          git clean -fdq
+          rm -f .git/ai-mode .git/ai-fixed .git/ai-report.md .git/build-sync.log .git/sync.log .git/upstream-head
+
+          git checkout 1844c3c -- \
+            scripts/sync_upstream.py \
+            scripts/upstream-files.txt \
+            scripts/upstream-base \
+            extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java \
+            extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/player_response.proto
+
+          python3 - <<'PY'
+          s = open("AGENTS.md", encoding="utf-8").read()
+          s = s.replace(" and `.proto` dependencies (`player_response.proto`, `response_context.proto`, etc., even when\n   already present locally)", "")
+          idx = s.find("- 2026-12-16, upstream")
+          if idx != -1:
+              end = s.find("\n\n", idx)
+              if end != -1:
+                  s = s[:idx] + s[end+1:]
+          open("AGENTS.md", "w", encoding="utf-8").write(s)
+          PY
+          git add -A
+          git commit -q -m "simulate benchmark 1b exact Dec 16 proto bug without hints"
+
+          OUT_FILE=$(mktemp)
+          T0=$(date +%s)
+          GITHUB_OUTPUT="$OUT_FILE" scripts/build-sync.sh
+          T1=$(date +%s)
+          echo "Benchmark 1B elapsed=$((T1 - T0))s"
+          echo "=== Benchmark 1B Outputs ==="
+          cat "$OUT_FILE"
+          echo "=== Benchmark 1B ai-mode / ai-fixed ==="
+          cat .git/ai-mode 2>/dev/null || true
+          cat .git/ai-fixed 2>/dev/null || true
+          echo "=== Benchmark 1B ai-report.md ==="
+          cat .git/ai-report.md 2>/dev/null || true
+          echo "=== Benchmark 1B diff --stat ==="
+          git diff --cached --stat
+          ls -lh patches/build/libs/patches-*.mpp
+          grep -q '^changed=true$' "$OUT_FILE"
+          grep -q '^ai=true$' "$OUT_FILE"
+          grep -qx 'direct' .git/ai-mode
+
+  strategy2-build-fail:
+    name: Strategy 2 Step 1 - Failing Build (Dec 16 .proto bug)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      failed_log_b64: ${{ steps.sim.outputs.failed_log_b64 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Cache Gradle start-up
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/9.*/kotlin-dsl
+            ~/.gradle/caches/9.*/generated-gradle-jars
+            ~/.gradle/caches/jars-9
+            ~/.gradle/caches/transforms-4
+          key: gradle-startup-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-startup-
+
+      - name: Simulate failing build without AI
+        id: sim
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          AI_FIX: '0'
+        run: |
+          set -euo pipefail
+          git config user.name "test-bot"
+          git config user.email "test@example.com"
+          git checkout 1844c3c -- \
+            scripts/sync_upstream.py \
+            scripts/upstream-files.txt \
+            scripts/upstream-base \
+            extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java \
+            extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/player_response.proto
+          python3 - <<'PY'
+          s = open("AGENTS.md", encoding="utf-8").read()
+          s = s.replace(" and `.proto` dependencies (`player_response.proto`, `response_context.proto`, etc., even when\n   already present locally)", "")
+          idx = s.find("- 2026-12-16, upstream")
+          if idx != -1:
+              end = s.find("\n\n", idx)
+              if end != -1:
+                  s = s[:idx] + s[end+1:]
+          open("AGENTS.md", "w", encoding="utf-8").write(s)
+          PY
+          git add -A
+          git commit -q -m "simulate strategy 2 failing build"
+
+          OUT_FILE=$(mktemp)
+          T0=$(date +%s)
+          GITHUB_OUTPUT="$OUT_FILE" scripts/build-sync.sh || true
+          if [ ! -f .git/build-sync.log ] || ! grep -qE '(^e:|error:|FAILURE:)' .git/build-sync.log; then
+            bash scripts/sync-upstream.sh > .git/sync.log 2>&1 || true
+            ./gradlew :patches:checkStringResources :patches:buildAndroid -PpatchesName="Xessex" --no-daemon > .git/build-sync.log 2>&1 || true
+          fi
+          T1=$(date +%s)
+          echo "Benchmark 2-fail elapsed=$((T1 - T0))s"
+          touch .git/build-sync.log
+          echo "failed_log_b64=$(tail -n 300 .git/build-sync.log | gzip -c | base64 -w0)" >> "$GITHUB_OUTPUT"
+          tail -n 35 .git/build-sync.log
+
+  strategy2-ai-heal:
+    name: Strategy 2 Step 2 - Cold Post-Failure AI Heal
+    needs: strategy2-build-fail
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Record runner start timestamp
+        run: echo "JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache Gradle
+        uses: burrunan/gradle-cache-action@v3
+
+      - name: Cache Gradle start-up
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/9.*/kotlin-dsl
+            ~/.gradle/caches/9.*/generated-gradle-jars
+            ~/.gradle/caches/jars-9
+            ~/.gradle/caches/transforms-4
+          key: gradle-startup-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-startup-
+
+      - name: Replay failing state and run post-failure AI heal
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_API_URL: ${{ vars.AI_API_URL || secrets.AI_API_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL || secrets.AI_MODEL }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          UPSTREAM_URL: https://github.com/MorpheApp/morphe-patches.git
+        run: |
+          set -euo pipefail
+          mkdir -p .git/failed-logs
+          printf '%s' "${{ needs.strategy2-build-fail.outputs.failed_log_b64 }}" | base64 -d | gunzip > .git/failed-logs/build-sync.log
+
+          git config user.name "test-bot"
+          git config user.email "test@example.com"
+          git checkout 1844c3c -- \
+            scripts/sync_upstream.py \
+            scripts/upstream-files.txt \
+            scripts/upstream-base \
+            extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java \
+            extensions/shared-youtube/library/src/main/proto/app/morphe/extension/shared/innertube/player_response.proto
+          python3 - <<'PY'
+          s = open("AGENTS.md", encoding="utf-8").read()
+          s = s.replace(" and `.proto` dependencies (`player_response.proto`, `response_context.proto`, etc., even when\n   already present locally)", "")
+          idx = s.find("- 2026-12-16, upstream")
+          if idx != -1:
+              end = s.find("\n\n", idx)
+              if end != -1:
+                  s = s[:idx] + s[end+1:]
+          open("AGENTS.md", "w", encoding="utf-8").write(s)
+          PY
+          git add -A
+          git commit -q -m "replay dec 16 failing state for cold ai-heal"
+
+          T0=$(date +%s)
+          BASE="$(cat scripts/upstream-base)"
+          git fetch --no-tags "$UPSTREAM_URL" dev
+          UP="$(git rev-parse FETCH_HEAD)"
+          git fetch --no-tags "$UPSTREAM_URL" "$BASE"
+          bash scripts/sync-upstream.sh > .git/sync.log 2>&1 || true
+
+          python3 scripts/ai_fix.py \
+            "$BASE" \
+            "$UP" \
+            .git/failed-logs/build-sync.log \
+            scripts/upstream-adapt.txt \
+            --sync-log .git/sync.log \
+            --upstream-url "$UPSTREAM_URL"
+          T1=$(date +%s)
+
+          echo "Benchmark 2-heal AI+sync+verify elapsed=$((T1 - T0))s"
+          echo "Benchmark 2-heal cold workflow total elapsed=$((T1 - JOB_T0))s"
+          echo "=== Benchmark 2-heal ai-mode / ai-fixed ==="
+          cat .git/ai-mode 2>/dev/null || true
+          cat .git/ai-fixed 2>/dev/null || true
+          echo "=== Benchmark 2-heal ai-report.md ==="
+          cat .git/ai-report.md 2>/dev/null || true
+          echo "=== Benchmark 2-heal diff --stat ==="
+          git diff --stat
+          ls -lh patches/build/libs/patches-*.mpp
