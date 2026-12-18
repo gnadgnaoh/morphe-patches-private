@@ -1,20 +1,20 @@
-"""Autonomous unrestricted build-fixer agent for scripts/build-sync.sh.
+"""Hybrid 1-2 shot stateless build-fixer agent for scripts/build-sync.sh.
 
     ai_fix.py <upstream_base> <upstream_now> <build_log> <allow_list>
               [--sync-log <path>] [--upstream-url <url>] [--sync-failed]
 
-Runs a bounded multi-turn ReAct JSON agent over OpenAI-compatible chat completions
-with full repository authority solely to diagnose and fix build/sync failures.
-
-Technical boundaries (only what cannot be changed safely in CI):
-- `.git/*`, `.github/workflows/*` (GITHUB_TOKEN cannot push workflow edits), and
-  `gradlew`/`gradlew.bat` (the build runner itself).
-- Any modified `scripts/*.py` or `scripts/*.sh` must pass syntax verification.
-- The full build (`:patches:checkStringResources` + `:patches:buildAndroid -PpatchesName="Xessex"`)
-  must exit 0 on the exact final tree and produce `patches/build/libs/patches-*.mpp`
-  (unless `AI_SKIP_FINAL_BUILD=1` in unit tests).
-
-Verified fixes route directly to `main` (`ai-mode = "direct"`), unless `AI_ALWAYS_PR=1`.
+Architecture:
+1. Zero-token deterministic context collector: extracts compiler/sync errors,
+   snippets of failing local files, upstream diffs for those files, reverse-searched
+   upstream symbol definitions (including .proto schemas), and (when relevant)
+   the sync scripts themselves.
+2. Compact stateless prompt (~1.5KB system prompt + focused context): AI returns a
+   complete fix plan JSON (`copy_from_upstream`, `edits`, `writes`, `shell`, `resync`)
+   in 1 API call (with at most 1 optional `inspect` sub-turn per round, up to 3 rounds).
+3. Full repository authority solely to fix sync/build errors; only `.git/*`,
+   `.github/workflows/*`, and `gradlew`/`gradlew.bat` are protected. Modified scripts
+   must pass `py_compile`/`bash -n`, and the full Gradle build must pass and produce
+   `patches/build/libs/patches-*.mpp`.
 """
 import argparse
 import glob
@@ -68,6 +68,13 @@ REMOTE_WRITE_RE = re.compile(
     r'\bgit\s+(?:-[Cc]\s+\S+\s+)*push\b|'
     r'\bgh\s+(?:pr|release|issue|workflow|run\s+rerun|api\b.*-X\s*(?:POST|PUT|PATCH|DELETE))\b'
 )
+
+NOISE_SYMBOLS = {
+    'String', 'Object', 'Boolean', 'Integer', 'Long', 'Double', 'Float', 'Class',
+    'List', 'Map', 'Set', 'Collection', 'Optional', 'Override', 'SuppressWarnings',
+    'public', 'private', 'protected', 'static', 'final', 'void', 'return', 'import',
+    'class', 'interface', 'package', 'true', 'false', 'null', 'this', 'super',
+}
 
 
 def log(msg):
@@ -141,7 +148,7 @@ def is_sync_dir_path(path):
     return any(path.startswith(d) for d in SYNC_DIRS)
 
 
-def extract_errors(log_text, max_chars=12000):
+def extract_errors(log_text, max_chars=5000):
     lines = log_text.splitlines()
     cwd = os.getcwd().rstrip('/') + '/'
     picked = []
@@ -296,6 +303,11 @@ def rank_discovered_models(ids, tried):
 
 class LLMClient:
     def __init__(self):
+        self.total_calls = 0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+        self.total_tokens = 0
+
         self.fake_path = os.environ.get('AI_FAKE_RESPONSE')
         self.fake_turns = None
         self.fake_idx = 0
@@ -325,7 +337,7 @@ class LLMClient:
         self.dropped_opts = {}
 
     def _ask_once(self, name, messages):
-        http_timeout = int(os.environ.get('AI_HTTP_TIMEOUT', '180'))
+        http_timeout = int(os.environ.get('AI_HTTP_TIMEOUT', '120'))
         effort = os.environ.get('AI_REASONING_EFFORT', 'low').strip()
         dropped = self.dropped_opts.setdefault(name, set())
         attempt = 0
@@ -356,8 +368,16 @@ class LLMClient:
                     )
                 if content is None:
                     content = ''
+                usage = resp.get('usage') or {}
+                pt = int(usage.get('prompt_tokens') or 0)
+                ct = int(usage.get('completion_tokens') or 0)
+                tt = int(usage.get('total_tokens') or (pt + ct))
+                self.total_calls += 1
+                self.prompt_tokens += pt
+                self.completion_tokens += ct
+                self.total_tokens += tt
                 elapsed = time.monotonic() - t0
-                log(f'AI fixer: answer of {name} ({elapsed:.1f}s, {len(content)} chars, finish={finish_reason})')
+                log(f'AI fixer: answer of {name} ({elapsed:.1f}s, in={pt}, out={ct}, finish={finish_reason})')
                 return content
             except Exception as e:  # noqa: BLE001
                 err_body = ''
@@ -419,12 +439,12 @@ class LLMClient:
             if self.fake_idx >= len(self.fake_turns):
                 return json.dumps({
                     'thought': 'No more fake responses',
-                    'done': True,
-                    'status': 'cannot_fix',
+                    'cannot_fix': True,
                     'summary': 'Fake response list exhausted',
                 })
             ans = self.fake_turns[self.fake_idx]
             self.fake_idx += 1
+            self.total_calls += 1
             return ans
 
         if self.active_model:
@@ -467,13 +487,10 @@ class AgentSession:
         self.upstream_url = upstream_url or 'https://github.com/MorpheApp/morphe-patches'
         self.sync_failed = sync_failed
 
-        self.max_steps = int(os.environ.get('AI_MAX_STEPS', '20'))
-        self.max_builds = int(os.environ.get('AI_MAX_BUILDS', '6'))
-        self.max_seconds = int(os.environ.get('AI_MAX_SECONDS', '900'))
-        self.max_context_chars = int(os.environ.get('AI_MAX_CONTEXT_CHARS', '180000'))
+        self.max_rounds = int(os.environ.get('AI_MAX_ROUNDS', '3'))
+        self.max_wall_seconds = int(os.environ.get('AI_MAX_SECONDS', '600'))
         self.skip_final_build = os.environ.get('AI_SKIP_FINAL_BUILD') == '1'
 
-        self.builds_used = 0
         self.last_full_build_passed = False
         self.dirty_since_full_build = True
         self.upstream_history_fetched = False
@@ -481,28 +498,7 @@ class AgentSession:
         self.before_tree = snapshot_tree()
         self.before_index_tree = run_cmd(['git', 'write-tree']).stdout.strip()
 
-    # ---- Tool implementations ----
-
-    def tool_read_log(self, which='build', tail=200, grep=None):
-        target = self.sync_log if which == 'sync' and self.sync_log else self.log_path
-        if not target or not os.path.exists(target):
-            return f'Log file not found: {target}'
-        try:
-            tail = max(1, min(int(tail), 500))
-        except (TypeError, ValueError):
-            tail = 200
-        with open(target, encoding='utf-8', errors='replace') as f:
-            lines = f.read().splitlines()
-        cwd = os.getcwd().rstrip('/') + '/'
-        lines = [l.replace(cwd, '') for l in lines]
-        if grep:
-            try:
-                rx = re.compile(grep)
-                lines = [l for l in lines if rx.search(l)]
-            except re.error as e:
-                return f'Invalid regex for grep: {e}'
-        chunk = '\n'.join(lines[-tail:])
-        return chunk[-16000:] if chunk else '(log empty or no matches)'
+    # ---- Inspect helpers ----
 
     def tool_list_files(self, path='', pattern=None, ref='local', limit=100):
         try:
@@ -538,7 +534,7 @@ class AgentSession:
             out += f'\n... ({total - limit} more files omitted)'
         return out or '(no matching files)'
 
-    def tool_read_file(self, path, ref='local', start_line=1, end_line=250):
+    def tool_read_file(self, path, ref='local', start_line=1, end_line=220):
         p = resolve_repo_path(path)
         if not p:
             return f'Invalid path: {path}'
@@ -546,9 +542,9 @@ class AgentSession:
             start_line = max(1, int(start_line))
             end_line = max(start_line, int(end_line))
         except (TypeError, ValueError):
-            start_line, end_line = 1, 250
-        if end_line - start_line + 1 > 300:
-            end_line = start_line + 299
+            start_line, end_line = 1, 220
+        if end_line - start_line + 1 > 250:
+            end_line = start_line + 249
 
         if ref == 'local':
             if not os.path.exists(p):
@@ -569,7 +565,7 @@ class AgentSession:
             return f'{p} has only {total} lines (requested {start_line}-{end_line}).'
         slice_lines = lines[start_line - 1:end_line]
         numbered = '\n'.join(f'{i:5d} {l}' for i, l in enumerate(slice_lines, start=start_line))
-        return f'[{p} @ {ref}, lines {start_line}-{min(end_line, total)} of {total}]\n{numbered}'[:16000]
+        return f'[{p} @ {ref}, lines {start_line}-{min(end_line, total)} of {total}]\n{numbered}'[:14000]
 
     def tool_search_code(self, query, path='', ref='local', limit=60):
         if not isinstance(query, str) or not query:
@@ -601,7 +597,7 @@ class AgentSession:
         out = '\n'.join(shown)
         if len(lines) > limit:
             out += f'\n... ({len(lines) - limit} more matches omitted)'
-        return out[:12000]
+        return out[:10000]
 
     def _ensure_upstream_history(self):
         if self.upstream_history_fetched:
@@ -622,24 +618,23 @@ class AgentSession:
         pref = resolve_repo_path(path) if path else ''
         if path and pref is None:
             return 'Invalid path.'
-
         if action == 'diff_stat':
             cmd = ['git', 'diff', '--stat', self.base, self.up]
             if pref:
                 cmd.extend(['--', pref])
-            return (run_cmd(cmd).stdout or '(no diff)')[:12000]
+            return (run_cmd(cmd).stdout or '(no diff)')[:10000]
         if action == 'diff_file':
             if not pref:
                 return 'path is required for diff_file.'
             r = run_cmd(['git', 'diff', '-U3', self.base, self.up, '--', pref])
-            return (r.stdout or f'(no diff for {pref} between base and upstream)')[:16000]
+            return (r.stdout or f'(no diff for {pref} between base and upstream)')[:14000]
         if action == 'log':
             self._ensure_upstream_history()
             cmd = ['git', 'log', '--oneline', f'-n{limit}', f'{self.base}..{self.up}']
             if pref:
                 cmd.extend(['--', pref])
             r = run_cmd(cmd)
-            return (r.stdout or r.stderr or '(no commits found)')[:12000]
+            return (r.stdout or r.stderr or '(no commits found)')[:10000]
         if action == 'show_commit':
             if not isinstance(commit, str) or not re.match(r'^[0-9A-Za-z_./^-]{4,40}$', commit) or commit.startswith('-'):
                 return 'Invalid commit ref.'
@@ -648,36 +643,10 @@ class AgentSession:
             if pref:
                 cmd.extend(['--', pref])
             r = run_cmd(cmd)
-            return (r.stdout or r.stderr or '(empty commit)')[:16000]
+            return (r.stdout or r.stderr or '(empty commit)')[:14000]
         return f'Unknown git_upstream action: {action}'
 
-    def tool_inspect_ci(self, action='list_runs', run_id='', limit=5):
-        repo = os.environ.get('GITHUB_REPOSITORY', '')
-        if not repo:
-            return 'CI inspection unavailable: GITHUB_REPOSITORY not set.'
-        try:
-            limit = max(1, min(int(limit), 15))
-        except (TypeError, ValueError):
-            limit = 5
-        if action == 'list_runs':
-            r = run_cmd([
-                'gh', 'run', 'list', '-R', repo, '--limit', str(limit),
-                '--json', 'databaseId,workflowName,status,conclusion,createdAt,headBranch,event',
-            ])
-            if r.returncode != 0:
-                return f'gh run list unavailable: {(r.stderr or r.stdout).strip()}'
-            return r.stdout[:12000]
-        if action == 'failed_log':
-            if not re.match(r'^\d+$', str(run_id)):
-                return 'run_id must be numeric.'
-            r = run_cmd(['gh', 'run', 'view', str(run_id), '-R', repo, '--log-failed'])
-            if r.returncode != 0:
-                return f'gh run view failed: {(r.stderr or r.stdout).strip()}'
-            lines = r.stdout.splitlines()
-            errs = extract_errors(r.stdout, max_chars=8000)
-            tail = '\n'.join(lines[-150:])
-            return (f'--- Extracted errors ---\n{errs}\n\n--- Tail ---\n{tail}')[:16000]
-        return f'Unknown inspect_ci action: {action}'
+    # ---- Write & Execution Tools ----
 
     def tool_edit_file(self, path, search, replace):
         p = resolve_repo_path(path)
@@ -768,7 +737,7 @@ class AgentSession:
                 tmp_dir.cleanup()
         self.dirty_since_full_build = True
         tail = '\n'.join(combined.splitlines()[-120:])
-        return f'run_sync exited with {rc}.\n{tail}'[-14000:]
+        return f'run_sync exited with {rc}.\n{tail}'[-12000:]
 
     def tool_run_shell(self, command, timeout=60):
         if not isinstance(command, str) or not command.strip():
@@ -787,14 +756,9 @@ class AgentSession:
             rc, combined = run_cmd_to_file(['bash', '-lc', command], out_path, env=env, timeout=timeout)
         self.dirty_since_full_build = True
         tail = '\n'.join(combined.splitlines()[-200:])
-        return f'run_shell exited with {rc}.\n{tail}'[-12000:]
+        return f'run_shell exited with {rc}.\n{tail}'[-10000:]
 
-    def tool_run_build(self, task='full', count_budget=True):
-        if count_budget:
-            if self.builds_used >= self.max_builds:
-                return f'Build budget exhausted ({self.max_builds} builds max).'
-            self.builds_used += 1
-
+    def tool_run_build(self, task='full'):
         if os.path.exists('gradlew'):
             os.chmod('gradlew', 0o755)
         if task == 'strings':
@@ -827,39 +791,322 @@ class AgentSession:
             self.dirty_since_full_build = False
         if rc == 0:
             return f'Build task "{task}" PASSED (exit 0).'
-        errs = extract_errors(combined, max_chars=10000)
+        errs = extract_errors(combined, max_chars=5000)
         return f'Build task "{task}" FAILED (exit {rc}).\n{errs}'
 
-    def execute_action(self, action):
-        if not isinstance(action, dict):
-            return 'Malformed action (must be JSON object).'
-        tool = action.get('tool')
-        args = action.get('args') or {}
-        if not isinstance(args, dict):
-            return f'Malformed args for {tool} (must be object).'
-        dispatch = {
-            'read_log': lambda: self.tool_read_log(**{k: args[k] for k in ('which', 'tail', 'grep') if k in args}),
-            'list_files': lambda: self.tool_list_files(**{k: args[k] for k in ('path', 'pattern', 'ref', 'limit') if k in args}),
-            'read_file': lambda: self.tool_read_file(**{k: args[k] for k in ('path', 'ref', 'start_line', 'end_line') if k in args}),
-            'search_code': lambda: self.tool_search_code(**{k: args[k] for k in ('query', 'path', 'ref', 'limit') if k in args}),
-            'git_upstream': lambda: self.tool_git_upstream(**{k: args[k] for k in ('action', 'path', 'commit', 'limit') if k in args}),
-            'inspect_ci': lambda: self.tool_inspect_ci(**{k: args[k] for k in ('action', 'run_id', 'limit') if k in args}),
-            'edit_file': lambda: self.tool_edit_file(**{k: args[k] for k in ('path', 'search', 'replace') if k in args}),
-            'write_file': lambda: self.tool_write_file(**{k: args[k] for k in ('path', 'content') if k in args}),
-            'copy_from_upstream': lambda: self.tool_copy_from_upstream(**{k: args[k] for k in ('path', 'track_in_manifest') if k in args}),
-            'run_sync': lambda: self.tool_run_sync(**{k: args[k] for k in ('extra_env',) if k in args}),
-            'run_shell': lambda: self.tool_run_shell(**{k: args[k] for k in ('command', 'timeout') if k in args}),
-            'run_build': lambda: self.tool_run_build(**{k: args[k] for k in ('task',) if k in args}),
-        }
-        fn = dispatch.get(tool)
-        if not fn:
-            return f'Unknown tool: {tool}'
-        try:
-            return fn()
-        except TypeError as e:
-            return f'Invalid arguments for {tool}: {e}'
-        except Exception as e:  # noqa: BLE001
-            return f'Tool {tool} raised {type(e).__name__}: {e}'
+    def run_inspect(self, item):
+        if not isinstance(item, dict):
+            return 'Malformed inspect item.'
+        tool = item.get('tool')
+        if tool == 'read_file':
+            return self.tool_read_file(**{k: item[k] for k in ('path', 'ref', 'start_line', 'end_line') if k in item})
+        if tool == 'search_code':
+            return self.tool_search_code(**{k: item[k] for k in ('query', 'path', 'ref', 'limit') if k in item})
+        if tool == 'git_upstream':
+            return self.tool_git_upstream(**{k: item[k] for k in ('action', 'path', 'commit', 'limit') if k in item})
+        if tool == 'list_files':
+            return self.tool_list_files(**{k: item[k] for k in ('path', 'pattern', 'ref', 'limit') if k in item})
+        if tool == 'run_shell':
+            return self.tool_run_shell(**{k: item[k] for k in ('command', 'timeout') if k in item})
+        return f'Unknown inspect tool: {tool}'
+
+    # ---- Zero-Token Deterministic Context Collector ----
+
+    def _parse_error_locations(self, errs):
+        cwd = os.getcwd().rstrip('/') + '/'
+        by_file = {}
+        order = []
+        for line in errs.splitlines():
+            clean = line.replace(cwd, '').strip()
+            m = re.match(r'^([^\s:]+\.(?:java|kt|proto)):(\d+):\s*error:', clean)
+            if not m:
+                m = re.match(r'^e:\s*(?:file://)?([^\s:]+\.(?:java|kt)):(\d+)(?::\d+)?:', clean)
+            if not m:
+                continue
+            p = resolve_repo_path(m.group(1).replace(cwd, ''))
+            ln = int(m.group(2))
+            if not p or not os.path.isfile(p):
+                continue
+            if p not in by_file:
+                if len(order) >= 4:
+                    continue
+                order.append(p)
+                by_file[p] = []
+            by_file[p].append(ln)
+        return order, by_file
+
+    def _collect_failing_snippets(self, errs, order, by_file, max_total_chars=8000):
+        blocks = []
+        used = 0
+        line_idents = []
+        for p in order:
+            with open(p, encoding='utf-8', errors='replace') as f:
+                lines = f.read().splitlines()
+            total = len(lines)
+            err_lines = sorted(set(by_file[p]))
+            for ln in err_lines:
+                if 1 <= ln <= total:
+                    for ident in re.findall(r'\b[A-Z][A-Z0-9_]{3,}\b|\b[A-Z][A-Za-z0-9]{2,}\b', lines[ln - 1]):
+                        if ident not in NOISE_SYMBOLS and ident not in line_idents:
+                            line_idents.append(ident)
+            if total <= 150:
+                ranges = [(1, total)]
+            else:
+                lo = max(1, err_lines[0] - 35)
+                hi = min(total, err_lines[0] + 35)
+                ranges = [(lo, hi)]
+                if err_lines[-1] - err_lines[0] > 70:
+                    lo2 = max(hi + 1, err_lines[-1] - 20)
+                    hi2 = min(total, err_lines[-1] + 20)
+                    if lo2 <= hi2:
+                        ranges.append((lo2, hi2))
+            for s_ln, e_ln in ranges:
+                numbered = '\n'.join(f'{i:5d} {lines[i - 1]}' for i in range(s_ln, e_ln + 1))
+                blk = f'### {p} (lines {s_ln}-{e_ln} of {total})\n```\n{numbered}\n```\n'
+                if used + len(blk) > max_total_chars:
+                    break
+                blocks.append(blk)
+                used += len(blk)
+        return '\n'.join(blocks), line_idents
+
+    def _collect_upstream_file_diffs(self, order, max_total_chars=5000):
+        diffs = []
+        used = 0
+        for p in order:
+            d = run_cmd(['git', 'diff', '-U3', self.base, self.up, '--', p]).stdout.strip()
+            if not d:
+                continue
+            chunk = f'### Upstream diff of {p} (`{self.base[:7]}..{self.up[:7]}`)\n```diff\n{d[:3500]}\n```\n'
+            if used + len(chunk) > max_total_chars:
+                break
+            diffs.append(chunk)
+            used += len(chunk)
+        return '\n'.join(diffs)
+
+    def _extract_missing_symbols(self, errs, line_idents):
+        raw_syms = []
+        patterns = (
+            r'symbol:\s+(?:static |variable |method |class |constructor )?(\w+)',
+            r"Unresolved reference:?\s*'?(\w+)'?",
+            r'constructor\s+(\w+)\.',
+            r'no suitable constructor found for\s+(\w+)\(',
+            r'error:\s*cannot find symbol\s*\n\s*import static [\w.]+\.(\w+);',
+        )
+        for pat in patterns:
+            for m in re.finditer(pat, errs):
+                raw_syms.append(m.group(1))
+        raw_syms.extend(line_idents)
+
+        base_syms = []
+        for s in raw_syms:
+            if len(s) >= 3 and s not in NOISE_SYMBOLS and s not in base_syms:
+                base_syms.append(s)
+
+        expanded = {}
+        for s in base_syms:
+            terms = []
+            candidates = [s]
+            m = re.match(r'^(?:has|get|set|clear|add|mutable)([A-Z]\w*)$', s)
+            if m:
+                pascal = m.group(1)
+                camel = pascal[0].lower() + pascal[1:]
+                candidates.extend([pascal, camel])
+            for c in list(candidates):
+                snake = re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', c).lower()
+                if snake and snake != c and '_' in snake:
+                    candidates.append(snake)
+            for t in candidates:
+                if t not in terms:
+                    terms.append(t)
+            expanded[s] = terms
+        return base_syms, expanded
+
+    def _reverse_search_upstream(self, errs, line_idents, max_diff_chars=7000, max_grep_chars=4000):
+        base_syms, expanded = self._extract_missing_symbols(errs, line_idents)
+        if not base_syms:
+            return '', ''
+
+        all_terms = []
+        for s in base_syms:
+            for t in expanded[s]:
+                if t not in all_terms:
+                    all_terms.append(t)
+
+        # 1. Search git diff BASE..UP across all code/proto/build files.
+        diff_out = run_cmd([
+            'git', 'diff', '-U2', self.base, self.up, '--',
+            '*.proto', '*.java', '*.kt', '*.kts', '*.toml', '*.xml',
+        ]).stdout
+        diff_hunks = []
+        matched_syms = set()
+        if diff_out:
+            chunks = re.split(r'(?m)^(?=diff --git |@@ )', diff_out)
+            head = ''
+            used = 0
+            for ch in chunks:
+                if ch.startswith('diff --git'):
+                    head = ch.splitlines()[0] + '\n'
+                    continue
+                if not ch.strip():
+                    continue
+                hits = [t for t in all_terms if re.search(r'\b' + re.escape(t) + r'\b', ch)]
+                if hits:
+                    entry = (head + ch) if head else ch
+                    head = ''
+                    if used + len(entry) > max_diff_chars:
+                        break
+                    diff_hunks.append(entry)
+                    used += len(entry)
+                    for s, terms in expanded.items():
+                        if any(t in hits for t in terms):
+                            matched_syms.add(s)
+
+        # 2. For symbols not found in BASE..UP diff, grep directly on UP tree.
+        grep_lines = []
+        used_g = 0
+        for s in base_syms:
+            if s in matched_syms:
+                continue
+            for t in expanded[s]:
+                r = run_cmd([
+                    'git', 'grep', '-n', '-F', '-C', '1', '-e', t, self.up,
+                    '--', 'extensions/', 'patches/', 'gradle/',
+                ])
+                if r.returncode != 0 or not r.stdout.strip():
+                    continue
+                lines = r.stdout.splitlines()[:18]
+                block = f'### Upstream matches for `{t}` (`{self.up[:7]}`)\n```\n' + '\n'.join(lines) + '\n```\n'
+                if used_g + len(block) > max_grep_chars:
+                    break
+                grep_lines.append(block)
+                used_g += len(block)
+                break
+            if used_g >= max_grep_chars:
+                break
+
+        return ''.join(diff_hunks).strip(), '\n'.join(grep_lines).strip()
+
+    def _should_include_sync_scripts(self, order):
+        if self.sync_failed:
+            return True
+        manifest_set = set()
+        if os.path.exists('scripts/upstream-files.txt'):
+            with open('scripts/upstream-files.txt', encoding='utf-8') as f:
+                manifest_set = {l.strip() for l in f if l.strip() and not l.startswith('#')}
+        for p in order:
+            if is_sync_dir_path(p) or p in manifest_set or p.endswith('.proto'):
+                return True
+        return False
+
+    def collect_context(self, errs, round_num, prior_notes):
+        order, by_file = self._parse_error_locations(errs)
+        snippets, line_idents = self._collect_failing_snippets(errs, order, by_file)
+        file_diffs = self._collect_upstream_file_diffs(order)
+        diff_hunks, grep_hits = self._reverse_search_upstream(errs, line_idents)
+
+        parts = [
+            f'## Round {round_num}/{self.max_rounds} ({"SYNC FAILED" if self.sync_failed and round_num == 1 else "BUILD FAILED"})',
+            f'- Upstream base: `{self.base}` | target: `{self.up}`',
+        ]
+        if prior_notes:
+            parts.append('\n## Previous Round Summary\n' + '\n'.join(f'- {n}' for n in prior_notes))
+        parts.append(f'\n## Compiler / Build Errors\n```\n{errs or "(none)"}\n```')
+        if snippets:
+            parts.append(f'\n## Failing Local Files\n{snippets}')
+        if file_diffs:
+            parts.append(f'\n## Upstream Diffs of Failing Files\n{file_diffs}')
+        if diff_hunks:
+            parts.append(f'\n## Reverse-Searched Upstream Diff Hunks (symbols/protos)\n```diff\n{diff_hunks}\n```')
+        if grep_hits:
+            parts.append(f'\n## Reverse-Searched Upstream Symbols\n{grep_hits}')
+        if self._should_include_sync_scripts(order):
+            sync_blocks = []
+            for sp, cap in (('scripts/sync_upstream.py', 7500), ('scripts/sync-upstream.sh', 3000)):
+                if os.path.exists(sp):
+                    with open(sp, encoding='utf-8', errors='replace') as f:
+                        txt = f.read()[:cap]
+                    sync_blocks.append(f'### {sp}\n```\n{txt}\n```')
+            if sync_blocks:
+                parts.append('\n## Local Sync Scripts\n' + '\n'.join(sync_blocks))
+        status_short = run_cmd(['git', 'status', '--short']).stdout.strip()[:2500]
+        if status_short:
+            parts.append(f'\n## Working Tree Status\n```\n{status_short}\n```')
+        return '\n'.join(parts)
+
+    def build_system_prompt(self):
+        return '''You are the autonomous CI fixer for a private Morphe patches repo (YouTube, YouTube Music, Google Photos).
+Layout:
+- 3 Morphe upstream patches (`gms`, `spoof`, `potoken`, `fix/proto`, `all/misc/clone` + `scripts/upstream-files.txt`) come from MorpheApp/morphe-patches via `scripts/sync-upstream.sh`.
+- Xessex patches (`xsb`, `ad`, `googlephotos`, `backgroundplayback`, `miniplayer`, `audio`, `premium`, `privacy`) are own code.
+- Shared settings (`scripts/upstream-adapt.txt`) are trimmed Morphe settings that both compile against.
+
+Authority & Rules:
+1. You have FULL AUTHORITY to edit/write/copy/delete ANY file (`copy_from_upstream`, `edits`, `writes`, `shell`, `resync`) solely to fix the build/sync error so `:patches:checkStringResources` + `:patches:buildAndroid -PpatchesName="Xessex"` pass and produce `patches/build/libs/patches-*.mpp`.
+2. NEVER modify `.git/*`, `.github/workflows/*`, or `gradlew*`. Never fake a green build or strip working patch features. Keep `"morphe_*"`/`"xsb_*"` keys and defaults intact.
+3. Prefer answering in ONE shot with a Fix Plan JSON (since failing files and upstream symbol matches are pre-loaded):
+{"thought":"brief root cause","copy_from_upstream":["path/in/upstream"],"edits":[{"path":"...","search":"exact unique text","replace":"new text"}],"writes":[{"path":"...","content":"full text"}],"shell":["optional local bash command"],"resync":false,"summary":"one-sentence fix summary"}
+4. ONLY if essential context is truly missing, you may make ONE `inspect` request before your Fix Plan:
+{"thought":"what is missing","inspect":[{"tool":"read_file","path":"...","ref":"local|upstream|base","start_line":1,"end_line":220}]}
+Inspect tools: `read_file`, `search_code` (`query,path,ref`), `git_upstream` (`action,path,commit`), `list_files` (`path,pattern,ref`), `run_shell` (`command`).
+5. If unfixable, return: `{"thought":"...","cannot_fix":true,"summary":"..."}`.
+Output ONLY one valid JSON object.'''
+
+    def _apply_fix_plan(self, obj, round_num):
+        applied = []
+        errors = []
+
+        for item in obj.get('copy_from_upstream') or []:
+            if isinstance(item, str):
+                res = self.tool_copy_from_upstream(item, track_in_manifest=True)
+            elif isinstance(item, dict) and item.get('path'):
+                res = self.tool_copy_from_upstream(
+                    item['path'], track_in_manifest=bool(item.get('track_in_manifest', True))
+                )
+            else:
+                res = 'Invalid copy_from_upstream entry.'
+            log(f'AI fixer [round {round_num}] copy_from_upstream -> {res}')
+            (errors if res.startswith(('Refused', 'Invalid', 'File ')) else applied).append(res)
+
+        for e in obj.get('edits') or []:
+            if not isinstance(e, dict):
+                errors.append('Invalid edit entry.')
+                continue
+            path = e.get('path') or e.get('file') or ''
+            res = self.tool_edit_file(path, e.get('search', ''), e.get('replace', ''))
+            log(f'AI fixer [round {round_num}] edit_file({path}) -> {res}')
+            (errors if not res.startswith('Edited ') else applied).append(res)
+
+        for w in obj.get('writes') or []:
+            if not isinstance(w, dict):
+                errors.append('Invalid write entry.')
+                continue
+            path = w.get('path') or w.get('file') or ''
+            res = self.tool_write_file(path, w.get('content', ''))
+            log(f'AI fixer [round {round_num}] write_file({path}) -> {res}')
+            (errors if not res.startswith('Wrote ') else applied).append(res)
+
+        for cmd in obj.get('shell') or []:
+            if not isinstance(cmd, str):
+                errors.append('Invalid shell entry.')
+                continue
+            res = self.tool_run_shell(cmd)
+            first = (res.splitlines()[0] if res else '(empty)')[:160]
+            log(f'AI fixer [round {round_num}] run_shell({cmd[:80]}) -> {first}')
+            if res.startswith('Refused') or 'exited with 0' not in first:
+                errors.append(res[:500])
+            else:
+                applied.append(first)
+
+        if obj.get('resync'):
+            res = self.tool_run_sync()
+            first = (res.splitlines()[0] if res else '(empty)')[:160]
+            log(f'AI fixer [round {round_num}] run_sync -> {first}')
+            if 'exited with 0' not in first:
+                errors.append(res[:500])
+            else:
+                applied.append(first)
+
+        return applied, errors
 
     def check_script_syntax(self, changes):
         for status, p in changes:
@@ -875,7 +1122,7 @@ class AgentSession:
                     return f'Shell syntax error in {p}:\n{(r.stderr or r.stdout).strip()}'
         return None
 
-    def verify_and_record(self, summary, notes):
+    def verify_and_record(self, summary, notes, rounds_used, client, elapsed):
         after_tree = snapshot_tree()
         changes = diff_trees(self.before_tree, after_tree)
         if not changes:
@@ -910,6 +1157,9 @@ class AgentSession:
             f'- **Mode:** `{mode}`',
             f'- **Upstream commit range:** `{self.base[:7]}..{self.up[:7]}`',
             f'- **Changed lines:** {total_lines}',
+            f'- **Stats:** rounds={rounds_used}, calls={client.total_calls}, '
+            f'tokens={client.total_tokens} (in={client.prompt_tokens}, out={client.completion_tokens}), '
+            f'elapsed={elapsed:.1f}s',
             '',
             '## Changes Made',
             '```',
@@ -921,266 +1171,144 @@ class AgentSession:
         with open(os.path.join(gd, 'ai-report.md'), 'w', encoding='utf-8') as f:
             f.write('\n'.join(report) + '\n')
 
-        return True, mode
-
-    def build_prompts(self):
-        rules = ''
-        if os.path.exists('AGENTS.md'):
-            with open('AGENTS.md', encoding='utf-8') as f:
-                rules = f.read()
-        system = rules + '''
-
-## Autonomous Build-Fixer Mode (Unrestricted Repository Authority)
-
-You are the autonomous CI fixer for `scripts/build-sync.sh`.
-You have **FULL AUTHORITY** to inspect, edit, write, delete, or copy from upstream **ANY file in this
-repository** (source code, `.proto` schemas, `scripts/*`, `gradle/*`, `build.gradle.kts`, manifests)
-and run local shell commands, **solely to diagnose and fix whatever prevents the sync/build from
-succeeding**.
-
-### Only Hard Rules
-1. Stay focused strictly on fixing the sync/build failure — do not make unrelated changes.
-2. Never modify `.github/workflows/*`, `.git/*`, or `gradlew`/`gradlew.bat`, and never fake a green
-   build by disabling checks or stripping out working patch features.
-3. Before finishing with `"status": "fixed"`, verify `run_build("full")` passes (producing
-   `patches/build/libs/patches-*.mpp`). If you modified any `scripts/*.py` or `scripts/*.sh`, verify
-   syntax as well (`py_compile` / `bash -n`).
-
-### Available Tools
-Return JSON to run up to 6 actions per turn:
-{"thought": "<brief reasoning>", "actions": [{"tool": "<name>", "args": {...}}]}
-
-Tool reference:
-1. `read_log`: `{"which": "build"|"sync", "tail": 200, "grep": "<optional regex>"}`
-2. `list_files`: `{"path": "", "pattern": "<optional regex>", "ref": "local"|"upstream"|"base", "limit": 100}`
-3. `read_file`: `{"path": "...", "ref": "local"|"upstream"|"base", "start_line": 1, "end_line": 250}`
-4. `search_code`: `{"query": "<regex>", "path": "", "ref": "local"|"upstream", "limit": 60}`
-5. `git_upstream`: `{"action": "log"|"diff_stat"|"diff_file"|"show_commit", "path": "", "commit": "", "limit": 20}`
-6. `inspect_ci`: `{"action": "list_runs"|"failed_log", "run_id": "", "limit": 5}`
-7. `edit_file`: `{"path": "...", "search": "<exact unique substring>", "replace": "<new text>"}`
-8. `write_file`: `{"path": "...", "content": "<full file text>"}`
-9. `copy_from_upstream`: `{"path": "...", "track_in_manifest": true}`
-10. `run_sync`: `{"extra_env": {"ALL_VERSIONS": "0"|"1", "KEEP_LIBRARY": "0"|"1"}}`
-11. `run_shell`: `{"command": "<local bash command>", "timeout": 60}`
-12. `run_build`: `{"task": "full"|"kotlin"|"strings"}`
-
-### When Finished
-Return JSON:
-{"thought": "<final reasoning>", "done": true, "status": "fixed"|"cannot_fix",
- "summary": "<concise explanation of root cause and fix>",
- "evolution_notes": "<optional notes on any script/config fixes made>"}
-
-Output ONLY a single valid JSON object per turn. No extra prose outside JSON.
-'''
-
-        log_text = ''
-        if self.log_path and os.path.exists(self.log_path):
-            with open(self.log_path, encoding='utf-8', errors='replace') as f:
-                log_text = f.read()
-        errs = extract_errors(log_text)
-        snippets = self._extract_failing_snippets(errs)
-        status_short = run_cmd(['git', 'status', '--short']).stdout.strip()[:6000]
-        diff_stat = run_cmd(['git', 'diff', '--stat', self.base, self.up]).stdout.strip()[:6000]
-        scripts_list = '\n'.join(sorted(
-            f for f in run_cmd(['git', 'ls-files', 'scripts']).stdout.splitlines() if f
-        ))
-        mode_desc = 'SYNC SCRIPT FAILED' if self.sync_failed else 'BUILD FAILED AFTER SYNC'
-        user = (
-            f'## Status: {mode_desc}\n'
-            f'- Upstream base: `{self.base}`\n'
-            f'- Upstream target: `{self.up}`\n'
-            f'- Budgets: max {self.max_steps} turns, max {self.max_builds} builds, max {self.max_seconds}s\n\n'
-            f'## Extracted Errors\n```\n{errs or "(none)"}\n```\n\n'
-            + (f'## Failing File Snippets\n{snippets}\n' if snippets else '')
-            + f'## Working Tree Status (`git status --short`)\n```\n{status_short or "(clean)"}\n```\n\n'
-            f'## Upstream Diff Stat (`{self.base[:7]}..{self.up[:7]}`)\n```\n{diff_stat or "(none)"}\n```\n\n'
-            f'## Scripts in `scripts/`\n```\n{scripts_list}\n```\n\n'
-            f'Investigate the root cause using tools, apply the cleanest fix, verify with `run_build("full")`, '
-            f'and then reply with `done: true`.'
+        log(
+            f'AI fixer: stats: rounds={rounds_used}, calls={client.total_calls}, '
+            f'tokens={client.total_tokens} (in={client.prompt_tokens}, out={client.completion_tokens}), '
+            f'elapsed={elapsed:.1f}s'
         )
-        return system, user
-
-    def _extract_failing_snippets(self, errs, max_total_chars=10000):
-        cwd = os.getcwd().rstrip('/') + '/'
-        by_file = {}
-        order = []
-        for line in errs.splitlines():
-            clean = line.replace(cwd, '').strip()
-            m = re.match(r'^([^\s:]+\.(?:java|kt)):(\d+):\s*error:', clean)
-            if not m:
-                m = re.match(r'^e:\s*(?:file://)?([^\s:]+\.(?:java|kt)):(\d+)(?::\d+)?:', clean)
-            if not m:
-                continue
-            p = resolve_repo_path(m.group(1).replace(cwd, ''))
-            ln = int(m.group(2))
-            if not p or not os.path.isfile(p):
-                continue
-            if p not in by_file:
-                if len(order) >= 2:
-                    continue
-                order.append(p)
-                by_file[p] = []
-            by_file[p].append(ln)
-
-        blocks = []
-        used = 0
-        for p in order:
-            with open(p, encoding='utf-8', errors='replace') as f:
-                lines = f.read().splitlines()
-            total = len(lines)
-            err_lines = sorted(set(by_file[p]))
-            if total <= 140:
-                ranges = [(1, total)]
-            else:
-                lo = max(1, err_lines[0] - 35)
-                hi = min(total, err_lines[0] + 35)
-                ranges = [(lo, hi)]
-                if err_lines[-1] - err_lines[0] > 70:
-                    lo2 = max(hi + 1, err_lines[-1] - 20)
-                    hi2 = min(total, err_lines[-1] + 20)
-                    if lo2 <= hi2:
-                        ranges.append((lo2, hi2))
-            for s_ln, e_ln in ranges:
-                numbered = '\n'.join(f'{i:5d} {lines[i - 1]}' for i in range(s_ln, e_ln + 1))
-                blk = f'### {p} (lines {s_ln}-{e_ln} of {total})\n```\n{numbered}\n```\n'
-                if used + len(blk) > max_total_chars:
-                    break
-                blocks.append(blk)
-                used += len(blk)
-        return '\n'.join(blocks)
-
-    def _trim_messages(self, messages):
-        def total_chars(msgs):
-            return sum(len(m.get('content', '')) for m in msgs)
-
-        while len(messages) > 4 and total_chars(messages) > self.max_context_chars:
-            dropped = messages[3].get('content', '')[:300]
-            messages[2:4] = [{'role': 'user', 'content': f'[Earlier turn compacted: {dropped}...]'}]
-        return messages
+        return True, mode
 
     def run(self, client):
         start_time = time.monotonic()
-        system, user = self.build_prompts()
-        if os.environ.get('AI_PROMPT_OUT'):
-            with open(os.environ['AI_PROMPT_OUT'], 'w', encoding='utf-8') as f:
-                f.write(system + '\n=====\n' + user)
+        system = self.build_system_prompt()
+        prior_notes = []
 
-        messages = [
-            {'role': 'system', 'content': system},
-            {'role': 'user', 'content': user},
-        ]
-        format_retries = 0
-        steps = 0
+        cur_log = ''
+        if self.log_path and os.path.exists(self.log_path):
+            with open(self.log_path, encoding='utf-8', errors='replace') as f:
+                cur_log = f.read()
+        errs = extract_errors(cur_log)
 
-        while steps < self.max_steps:
-            if time.monotonic() - start_time >= self.max_seconds:
-                log(f'AI fixer: wall-clock deadline ({self.max_seconds}s) reached; rolling back')
+        for round_num in range(1, self.max_rounds + 1):
+            if time.monotonic() - start_time >= self.max_wall_seconds:
+                log(f'AI fixer: wall-clock deadline ({self.max_wall_seconds}s) reached; rolling back')
                 restore_tree(self.before_tree, self.before_index_tree)
                 return 1
 
-            self._trim_messages(messages)
-            raw = client.chat(messages)
-            if raw is None:
-                restore_tree(self.before_tree, self.before_index_tree)
-                return 1
+            user = self.collect_context(errs, round_num, prior_notes)
+            if round_num == 1 and os.environ.get('AI_PROMPT_OUT'):
+                with open(os.environ['AI_PROMPT_OUT'], 'w', encoding='utf-8') as f:
+                    f.write(system + '\n=====\n' + user)
 
-            obj = extract_json_object(raw)
-            if obj is None:
-                log(f'AI fixer: invalid JSON (len={len(raw)}): {raw[:240]!r}')
-                format_retries += 1
-                if format_retries > 2:
-                    log('AI fixer: aborted after repeated invalid JSON responses')
-                    restore_tree(self.before_tree, self.before_index_tree)
-                    return 1
-                messages.append({'role': 'assistant', 'content': raw})
-                messages.append({
-                    'role': 'user',
-                    'content': 'Your last message was not valid JSON. Reply ONLY with one valid JSON object matching the schema.',
-                })
-                continue
+            messages = [
+                {'role': 'system', 'content': system},
+                {'role': 'user', 'content': user},
+            ]
 
+            obj = None
+            inspect_used = False
             format_retries = 0
-            messages.append({'role': 'assistant', 'content': raw})
-
-            if obj.get('done'):
-                status = obj.get('status')
-                summary = str(obj.get('summary') or obj.get('note') or '(none)').strip()
-                evo = str(obj.get('evolution_notes') or '').strip()
-                log(f'AI fixer note: {summary}')
-                if status != 'fixed':
-                    log(f'AI fixer: agent reported {status}: {summary}')
+            while True:
+                raw = client.chat(messages)
+                if raw is None:
                     restore_tree(self.before_tree, self.before_index_tree)
                     return 1
+                obj = extract_json_object(raw)
+                if obj is None:
+                    log(f'AI fixer: invalid JSON (len={len(raw)}): {raw[:240]!r}')
+                    format_retries += 1
+                    if format_retries > 1:
+                        obj = None
+                        break
+                    messages.append({'role': 'assistant', 'content': raw})
+                    messages.append({'role': 'user', 'content': 'Invalid JSON. Reply ONLY with one valid JSON object.'})
+                    continue
 
-                cur_changes = diff_trees(self.before_tree, snapshot_tree())
-                syntax_err = self.check_script_syntax(cur_changes)
-                if syntax_err:
-                    steps += 1
-                    if steps < self.max_steps:
-                        messages.append({
-                            'role': 'user',
-                            'content': f'Script syntax check FAILED after your `done: true`:\n{syntax_err}\nPlease fix it before finishing.',
-                        })
-                        continue
-                    log(f'AI fixer: refused: {syntax_err}')
-                    restore_tree(self.before_tree, self.before_index_tree)
-                    return 1
+                if obj.get('inspect') and not inspect_used:
+                    inspect_used = True
+                    thought = str(obj.get('thought') or '').replace('\n', ' ').strip()
+                    if thought:
+                        log(f'AI fixer [round {round_num}] inspect thought: {thought[:200]}')
+                    insp_res = []
+                    for idx, item in enumerate(obj['inspect'][:5], start=1):
+                        t_name = item.get('tool') if isinstance(item, dict) else 'invalid'
+                        res = self.run_inspect(item)
+                        first = (res.splitlines()[0] if res else '(empty)')[:140]
+                        log(f'AI fixer [round {round_num}] inspect {t_name} -> {first}')
+                        insp_res.append(f'### Inspect {idx}: {t_name}\n{res}')
+                    messages.append({'role': 'assistant', 'content': raw})
+                    messages.append({
+                        'role': 'user',
+                        'content': '\n\n'.join(insp_res)[:28000] + '\n\nNow return your Fix Plan JSON.',
+                    })
+                    continue
+                break
 
-                if not self.skip_final_build and (self.dirty_since_full_build or not self.last_full_build_passed):
-                    build_res = self.tool_run_build('full', count_budget=False)
-                    if not self.last_full_build_passed:
-                        steps += 1
-                        if steps < self.max_steps:
-                            messages.append({
-                                'role': 'user',
-                                'content': f'Verification full build FAILED after your `done: true`:\n{build_res}\nPlease fix the remaining error before finishing.',
-                            })
-                            continue
-                        log('AI fixer: refused because final verification build failed')
-                        restore_tree(self.before_tree, self.before_index_tree)
-                        return 1
-
-                ok, detail = self.verify_and_record(summary, evo)
-                if not ok:
-                    log(f'AI fixer: refused: {detail}')
-                    restore_tree(self.before_tree, self.before_index_tree)
-                    return 1
-                log(f'AI fixer: verified fix accepted in mode={detail}')
-                return 0
-
-            actions = obj.get('actions')
-            if not isinstance(actions, list) or not actions:
-                steps += 1
-                messages.append({
-                    'role': 'user',
-                    'content': 'Return either `actions` (non-empty list of tool calls) or `done: true`.',
-                })
+            if obj is None:
+                prior_notes.append(f'Round {round_num} produced invalid JSON.')
                 continue
+
+            if obj.get('cannot_fix'):
+                summary = str(obj.get('summary') or '(none)').strip()
+                log(f'AI fixer: agent reported cannot_fix: {summary}')
+                restore_tree(self.before_tree, self.before_index_tree)
+                return 1
 
             thought = str(obj.get('thought') or '').replace('\n', ' ').strip()
+            summary = str(obj.get('summary') or obj.get('note') or '(none)').strip()
+            evo = str(obj.get('evolution_notes') or '').strip()
             if thought:
-                log(f'AI fixer [step {steps + 1}] thought: {thought[:240]}')
+                log(f'AI fixer [round {round_num}] thought: {thought[:240]}')
 
-            results = []
-            for idx, act in enumerate(actions[:6], start=1):
-                tool_name = act.get('tool') if isinstance(act, dict) else 'invalid'
-                brief_args = json.dumps(act.get('args', {}), ensure_ascii=False)[:140] if isinstance(act, dict) else ''
-                res = self.execute_action(act)
-                first_line = (res.splitlines()[0] if res else '(empty)')[:160]
-                log(f'AI fixer [step {steps + 1}] tool {tool_name}({brief_args}) -> {first_line}')
-                results.append(f'### Action {idx}: {tool_name}\n{res}')
-            steps += 1
-            remaining = self.max_steps - steps
-            feedback = '\n\n'.join(results) + f'\n\n[Remaining turns: {remaining}, builds used: {self.builds_used}/{self.max_builds}]'
-            messages.append({'role': 'user', 'content': feedback[:40000]})
+            applied, action_errors = self._apply_fix_plan(obj, round_num)
 
-        log('AI fixer: step budget exhausted without verified fix')
+            cur_changes = diff_trees(self.before_tree, snapshot_tree())
+            for _, p in cur_changes:
+                if is_harness_protected(p):
+                    log(f'AI fixer: refused: harness-protected file modified ({p}); rolling back')
+                    restore_tree(self.before_tree, self.before_index_tree)
+                    return 1
+
+            syntax_err = self.check_script_syntax(cur_changes)
+            if syntax_err:
+                prior_notes.append(f'Round {round_num} script syntax error: {syntax_err[:400]}')
+                errs = syntax_err
+                continue
+
+            if not cur_changes:
+                prior_notes.append(f'Round {round_num} made no file changes (errors: {"; ".join(action_errors)[:300]}).')
+                continue
+
+            if not self.skip_final_build:
+                build_res = self.tool_run_build('full')
+                log(f'AI fixer [round {round_num}] build -> {build_res.splitlines()[0]}')
+                if not self.last_full_build_passed:
+                    errs = extract_errors(build_res) if 'FAILED' in build_res else build_res
+                    err_note = f'Round {round_num} ({summary}) still failed build'
+                    if action_errors:
+                        err_note += f' [action errors: {"; ".join(action_errors)[:200]}]'
+                    prior_notes.append(err_note)
+                    continue
+            elif action_errors and not applied:
+                prior_notes.append(f'Round {round_num} actions failed: {"; ".join(action_errors)[:250]}')
+                continue
+
+            elapsed = time.monotonic() - start_time
+            ok, detail = self.verify_and_record(summary, evo, round_num, client, elapsed)
+            if not ok:
+                log(f'AI fixer: refused: {detail}')
+                restore_tree(self.before_tree, self.before_index_tree)
+                return 1
+            log(f'AI fixer: verified fix accepted in mode={detail}')
+            return 0
+
+        log(f'AI fixer: exhausted {self.max_rounds} rounds without passing build; rolling back')
         restore_tree(self.before_tree, self.before_index_tree)
         return 1
 
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser(description='Autonomous unrestricted build-fixer agent')
+    parser = argparse.ArgumentParser(description='Hybrid 1-2 shot stateless build-fixer agent')
     parser.add_argument('base')
     parser.add_argument('up')
     parser.add_argument('log_path')

@@ -298,47 +298,101 @@ class AutonomousAgentTests(unittest.TestCase):
                 os.environ.clear()
                 os.environ.update(old_env)
 
-    def test_unrestricted_direct_fix_and_verified_build(self):
+    def test_collect_context_reverse_searches_proto_and_symbols(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            init_test_repo(tmp)
+            write_rel(tmp, 'scripts/sync_upstream.py', '# sync helper\n')
+            write_rel(tmp, 'scripts/sync-upstream.sh', '#!/usr/bin/env bash\n')
+            write_rel(tmp, 'scripts/upstream-files.txt', '# manifest\n')
+            write_rel(
+                tmp,
+                'extensions/shared/Settings.java',
+                'class Settings {\n'
+                '  void check() {\n'
+                '    hasPlaybackStartConfig();\n'
+                '    use(SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK);\n'
+                '  }\n'
+                '}\n',
+            )
+            write_rel(
+                tmp,
+                'extensions/shared/Spoof.java',
+                'class Spoof {\n'
+                '  static final String SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK = "quack";\n'
+                '}\n',
+            )
+            write_rel(
+                tmp,
+                'extensions/shared/proto/player_response.proto',
+                'message PlayerResponse {\n}\n',
+            )
+            git_run(tmp, 'add', '-A')
+            git_run(tmp, 'commit', '-m', 'base')
+            base = git_run(tmp, 'rev-parse', 'HEAD')
+
+            git_run(tmp, 'checkout', '-b', 'upstream')
+            write_rel(
+                tmp,
+                'extensions/shared/proto/player_response.proto',
+                'message PlayerResponse {\n  optional string playback_start_config = 1;\n}\n',
+            )
+            git_run(tmp, 'add', '-A')
+            git_run(tmp, 'commit', '-m', 'upstream')
+            up = git_run(tmp, 'rev-parse', 'HEAD')
+            git_run(tmp, 'checkout', 'main')
+
+            log_path = os.path.join(tmp, '.git', 'build-sync.log')
+            errs = (
+                'extensions/shared/Settings.java:3: error: cannot find symbol\n'
+                '  symbol: method hasPlaybackStartConfig()\n'
+                'extensions/shared/Settings.java:4: error: cannot find symbol\n'
+                '  symbol: variable SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK\n'
+            )
+            with open(log_path, 'w', encoding='utf-8') as f:
+                f.write(errs)
+
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
+                ctx = session.collect_context(errs, 1, [])
+                self.assertIn('## Failing Local Files', ctx)
+                self.assertIn('extensions/shared/Settings.java', ctx)
+                self.assertIn('## Reverse-Searched Upstream Diff Hunks', ctx)
+                self.assertIn('playback_start_config', ctx)
+                self.assertIn('## Reverse-Searched Upstream Symbols', ctx)
+                self.assertIn('SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK', ctx)
+                self.assertNotIn('## Local Sync Scripts', ctx)
+
+                proto_ctx = session.collect_context(
+                    'extensions/shared/proto/player_response.proto:1: error: bad syntax\n', 1, []
+                )
+                self.assertIn('## Local Sync Scripts', proto_ctx)
+                self.assertIn('scripts/sync_upstream.py', proto_ctx)
+            finally:
+                os.chdir(old_cwd)
+
+    def test_hybrid_one_shot_direct_fix(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, up, log_path = self._setup_agent_repo(tmp)
             turns = [
                 {
-                    'thought': 'Inspect build log, files, code search, and upstream diff',
-                    'actions': [
-                        {'tool': 'read_log', 'args': {'which': 'build', 'tail': 50}},
-                        {'tool': 'list_files', 'args': {'ref': 'upstream', 'pattern': 'ExtraHelper'}},
-                        {'tool': 'search_code', 'args': {'query': 'mode =', 'ref': 'local'}},
-                        {'tool': 'read_file', 'args': {'path': 'extensions/shared/Settings.java', 'ref': 'upstream'}},
-                        {'tool': 'git_upstream', 'args': {'action': 'diff_file', 'path': 'extensions/shared/Settings.java'}},
+                    'thought': 'Copy ExtraHelper and update Settings.java + sync_upstream.py in one shot',
+                    'copy_from_upstream': [
+                        {'path': 'extensions/shared/ExtraHelper.java', 'track_in_manifest': True},
                     ],
-                },
-                {
-                    'thought': 'Copy ExtraHelper, edit Settings.java AND sync_upstream.py, and verify full build',
-                    'actions': [
-                        {'tool': 'copy_from_upstream', 'args': {'path': 'extensions/shared/ExtraHelper.java', 'track_in_manifest': True}},
+                    'edits': [
                         {
-                            'tool': 'edit_file',
-                            'args': {
-                                'path': 'extensions/shared/Settings.java',
-                                'search': '  int mode = 1;',
-                                'replace': '  int mode = 2; // FIXED',
-                            },
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 1;',
+                            'replace': '  int mode = 2; // FIXED',
                         },
                         {
-                            'tool': 'edit_file',
-                            'args': {
-                                'path': 'scripts/sync_upstream.py',
-                                'search': '# sync helper v1',
-                                'replace': '# sync helper v2 FIXED',
-                            },
+                            'path': 'scripts/sync_upstream.py',
+                            'search': '# sync helper v1',
+                            'replace': '# sync helper v2 FIXED',
                         },
-                        {'tool': 'run_build', 'args': {'task': 'full'}},
                     ],
-                },
-                {
-                    'thought': 'Build passed and produced .mpp',
-                    'done': True,
-                    'status': 'fixed',
                     'summary': 'Updated Settings.java, sync_upstream.py, and copied ExtraHelper',
                 },
             ]
@@ -349,29 +403,28 @@ class AutonomousAgentTests(unittest.TestCase):
             self.assertIn('FIXED', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
             self.assertIn('sync helper v2', read_text(os.path.join(tmp, 'scripts/sync_upstream.py')))
             self.assertIn('extensions/shared/ExtraHelper.java', read_text(os.path.join(tmp, 'scripts/upstream-files.txt')))
+            report = read_text(os.path.join(tmp, '.git/ai-report.md'))
+            self.assertIn('rounds=1, calls=1', report)
 
-    def test_optional_ai_always_pr_routes_to_pr(self):
+    def test_hybrid_inspect_then_fix_and_optional_pr(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, up, log_path = self._setup_agent_repo(tmp)
             turns = [
                 {
-                    'thought': 'Fix sync_upstream.py and verify build',
-                    'actions': [
-                        {
-                            'tool': 'edit_file',
-                            'args': {
-                                'path': 'scripts/sync_upstream.py',
-                                'search': '# sync helper v1',
-                                'replace': '# sync helper v2 FIXED',
-                            },
-                        },
-                        {'tool': 'run_build', 'args': {'task': 'full'}},
+                    'thought': 'Inspect local sync_upstream.py first',
+                    'inspect': [
+                        {'tool': 'read_file', 'path': 'scripts/sync_upstream.py', 'ref': 'local'},
                     ],
                 },
                 {
-                    'thought': 'Verified',
-                    'done': True,
-                    'status': 'fixed',
+                    'thought': 'Fix sync_upstream.py after inspection',
+                    'edits': [
+                        {
+                            'path': 'scripts/sync_upstream.py',
+                            'search': '# sync helper v1',
+                            'replace': '# sync helper v2 FIXED',
+                        },
+                    ],
                     'summary': 'Updated sync_upstream.py logic',
                     'evolution_notes': 'Sync script handles extra case.',
                 },
@@ -383,10 +436,46 @@ class AutonomousAgentTests(unittest.TestCase):
             )
             self.assertEqual(rc, 0)
             self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'pr')
-            self.assertIn('SYNC SCRIPT FAILED', read_text(os.path.join(tmp, '.git/prompt_out.txt')))
+            prompt = read_text(os.path.join(tmp, '.git/prompt_out.txt'))
+            self.assertIn('SYNC FAILED', prompt)
+            self.assertIn('## Local Sync Scripts', prompt)
             report = read_text(os.path.join(tmp, '.git/ai-report.md'))
+            self.assertIn('rounds=1, calls=2', report)
             self.assertIn('Sync script handles extra case.', report)
             self.assertIn('scripts/sync_upstream.py', report)
+
+    def test_hybrid_stateless_round2_recovery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, up, log_path = self._setup_agent_repo(tmp)
+            turns = [
+                {
+                    'thought': 'Round 1 attempt without FIXED token',
+                    'edits': [
+                        {
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 1;',
+                            'replace': '  int mode = 99;',
+                        },
+                    ],
+                    'summary': 'Partial attempt',
+                },
+                {
+                    'thought': 'Round 2 receives build error and fixes properly',
+                    'edits': [
+                        {
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 99;',
+                            'replace': '  int mode = 2; // FIXED',
+                        },
+                    ],
+                    'summary': 'Fixed Settings.java on round 2',
+                },
+            ]
+            rc = self._run_agent(tmp, base, up, log_path, turns)
+            self.assertEqual(rc, 0)
+            self.assertIn('FIXED', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
+            report = read_text(os.path.join(tmp, '.git/ai-report.md'))
+            self.assertIn('rounds=2, calls=2', report)
 
     def test_harness_boundaries_mpp_check_and_rollback(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -396,7 +485,7 @@ class AutonomousAgentTests(unittest.TestCase):
                 os.chdir(tmp)
                 session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
 
-                # Only harness files (.github/workflows/*, gradlew) are refused
+                # Only harness files (.github/workflows/*, gradlew*) are refused
                 self.assertIn('Refused', session.tool_edit_file('.github/workflows/build.yml', 'Build', 'Hacked'))
                 self.assertIn('Refused', session.tool_write_file('gradlew', '#!/bin/sh\nexit 0\n'))
 
@@ -410,31 +499,34 @@ class AutonomousAgentTests(unittest.TestCase):
             finally:
                 os.chdir(old_cwd)
 
-            # Mandatory final build failure rolls back all changes
+            # Exhausted rounds rollback all changes
             turns = [
                 {
-                    'thought': 'Edit Settings without fixing build',
-                    'actions': [
+                    'thought': 'Round 1 edit without passing build',
+                    'edits': [
                         {
-                            'tool': 'edit_file',
-                            'args': {
-                                'path': 'extensions/shared/Settings.java',
-                                'search': '  int mode = 1;',
-                                'replace': '  int mode = 99;',
-                            },
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 1;',
+                            'replace': '  int mode = 99;',
                         },
                     ],
+                    'summary': 'Round 1 partial',
                 },
                 {
-                    'thought': 'Claim fixed without passing build',
-                    'done': True,
-                    'status': 'fixed',
-                    'summary': 'Should fail final build and roll back',
+                    'thought': 'Round 2 edit still failing forced gradle',
+                    'edits': [
+                        {
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 99;',
+                            'replace': '  int mode = 100;',
+                        },
+                    ],
+                    'summary': 'Round 2 partial',
                 },
             ]
             rc = self._run_agent(
                 tmp, base, up, log_path, turns,
-                extra_env={'FORCE_FAIL_GRADLE': '1', 'AI_MAX_STEPS': '2'},
+                extra_env={'FORCE_FAIL_GRADLE': '1', 'AI_MAX_ROUNDS': '2'},
             )
             self.assertEqual(rc, 1)
             self.assertIn('int mode = 1;', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
@@ -445,8 +537,7 @@ class AutonomousAgentTests(unittest.TestCase):
             base, up, log_path = self._setup_agent_repo(tmp)
             turns = [
                 'Here is my thought without valid JSON!',
-                '```json\n{"thought": "recovered", "actions": [{"tool": "edit_file", "args": {"path": "extensions/shared/Settings.java", "search": "  int mode = 1;", "replace": "  int mode = 2; // FIXED"}}]}\n```',
-                {'thought': 'Done', 'done': True, 'status': 'fixed', 'summary': 'Recovered JSON and fixed'},
+                '```json\n{"thought": "recovered", "edits": [{"path": "extensions/shared/Settings.java", "search": "  int mode = 1;", "replace": "  int mode = 2; // FIXED"}], "summary": "Recovered JSON and fixed"}\n```',
             ]
             rc = self._run_agent(
                 tmp, base, up, log_path, turns,
@@ -468,16 +559,6 @@ class AutonomousAgentTests(unittest.TestCase):
         self.assertNotIn('gemini-4-argon', ranked)
         self.assertEqual(ranked[:2], ['gemini-3.8-flash', 'gemini-3.5-flash'])
         self.assertEqual(ranked[2], 'gemini-4-hydrogen-preview')
-
-    def test_prompt_preloads_failing_file_snippet(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            base, up, log_path = self._setup_agent_repo(tmp)
-            turns = [{'thought': 'ok', 'done': True, 'status': 'cannot_fix', 'summary': 'stop'}]
-            self._run_agent(tmp, base, up, log_path, turns)
-            prompt = read_text(os.path.join(tmp, '.git/prompt_out.txt'))
-            self.assertIn('## Failing File Snippets', prompt)
-            self.assertIn('### extensions/shared/Settings.java', prompt)
-            self.assertIn('int mode = 1;', prompt)
 
 
 if __name__ == '__main__':
