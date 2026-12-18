@@ -560,6 +560,47 @@ class AutonomousAgentTests(unittest.TestCase):
         self.assertEqual(ranked[:2], ['gemini-3.8-flash', 'gemini-3.5-flash'])
         self.assertEqual(ranked[2], 'gemini-4-hydrogen-preview')
 
+    def test_quota_exhausted_429_fails_fast_without_sleeping(self):
+        import io
+        import urllib.error
+        from unittest import mock
+
+        chat_models_tried = []
+
+        def fake_urlopen(req, timeout=60):
+            url = req.full_url
+            if url.endswith('/models'):
+                return io.BytesIO(json.dumps({
+                    'data': [
+                        {'id': 'models/gemini-3.5-flash'},
+                        {'id': 'models/gemini-3.7-flash'},
+                        {'id': 'models/gemini-4-hydrogen'},
+                        {'id': 'models/gemini-4-neon'},
+                    ]
+                }).encode('utf-8'))
+            body = json.loads(req.data.decode('utf-8'))
+            chat_models_tried.append(body['model'])
+            raise urllib.error.HTTPError(
+                url, 429, 'Too Many Requests', {},
+                io.BytesIO(b'{"error":{"message":"Quota exceeded: RESOURCE_EXHAUSTED"}}'),
+            )
+
+        with mock.patch.dict(os.environ, {
+            'AI_API_KEY': 'test-key',
+            'AI_API_URL': 'https://example.invalid/v1/chat/completions',
+            'AI_MODEL': 'gemini-3.8-flash',
+            'AI_DISCOVER': '1',
+        }, clear=False):
+            os.environ.pop('AI_FAKE_RESPONSE', None)
+            client = ai_fix.LLMClient()
+            with mock.patch('urllib.request.urlopen', side_effect=fake_urlopen), \
+                 mock.patch('time.sleep') as sleep_mock:
+                res = client.chat([{'role': 'user', 'content': 'hi'}])
+
+        self.assertIsNone(res)
+        self.assertFalse(sleep_mock.called)
+        self.assertLessEqual(len(chat_models_tried), 2)
+
 
 if __name__ == '__main__':
     unittest.main()

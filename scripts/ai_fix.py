@@ -307,6 +307,8 @@ class LLMClient:
         self.prompt_tokens = 0
         self.completion_tokens = 0
         self.total_tokens = 0
+        self.last_http_code = None
+        self.exhausted_models = set()
 
         self.fake_path = os.environ.get('AI_FAKE_RESPONSE')
         self.fake_turns = None
@@ -337,6 +339,7 @@ class LLMClient:
         self.dropped_opts = {}
 
     def _ask_once(self, name, messages):
+        self.last_http_code = None
         http_timeout = int(os.environ.get('AI_HTTP_TIMEOUT', '120'))
         effort = os.environ.get('AI_REASONING_EFFORT', 'low').strip()
         dropped = self.dropped_opts.setdefault(name, set())
@@ -388,6 +391,7 @@ class LLMClient:
                         err_body = ''
                 snippet = f' [{err_body[:200]}]' if err_body else ''
                 code = getattr(e, 'code', None)
+                self.last_http_code = code
                 if code == 400:
                     if effort and 'reasoning_effort' not in dropped:
                         log(f'AI fixer: {name} HTTP 400{snippet}; retrying without reasoning_effort')
@@ -400,10 +404,20 @@ class LLMClient:
                     log(f'AI fixer: {name} failed: {e}{snippet}')
                     return None
                 if code == 429:
-                    if 'limit: 0' in err_body.lower():
-                        log(f'AI fixer: {name} has zero free quota (429 limit: 0), skipping{snippet}')
+                    err_lower = err_body.lower()
+                    quota_markers = (
+                        'limit: 0', 'per_day', 'daily', 'insufficient_quota',
+                        'quota exceeded', 'resource_exhausted', 'exhausted', 'billing',
+                    )
+                    if any(tok in err_lower for tok in quota_markers):
+                        self.exhausted_models.add(name)
+                        log(f'AI fixer: {name} quota exhausted (429), skipping{snippet}')
                         return None
-                    wait = 15 if attempt == 0 else None
+                    if attempt == 0:
+                        wait = 15
+                    else:
+                        self.exhausted_models.add(name)
+                        wait = None
                 elif code in (500, 502, 503, 504):
                     waits = (5, 15, None)
                     wait = waits[attempt] if attempt < len(waits) else None
@@ -447,25 +461,37 @@ class LLMClient:
             self.total_calls += 1
             return ans
 
-        if self.active_model:
+        quota_429_count = 0
+
+        if self.active_model and self.active_model not in self.exhausted_models:
             ans = self._ask_once(self.active_model, messages)
             if ans is not None:
                 return ans
+            if self.last_http_code == 429:
+                quota_429_count += 1
+                if quota_429_count >= 2:
+                    log('AI fixer: quota exhausted across multiple models (429); aborting fallback discovery')
+                    return None
 
         for name in self.tried:
-            if name == self.active_model:
+            if name == self.active_model or name in self.exhausted_models:
                 continue
             ans = self._ask_once(name, messages)
             if ans is not None:
                 self.active_model = name
                 self.used_model = name
                 return ans
+            if self.last_http_code == 429:
+                quota_429_count += 1
+                if quota_429_count >= 2:
+                    log('AI fixer: quota exhausted across multiple models (429); aborting fallback discovery')
+                    return None
 
         if os.environ.get('AI_DISCOVER', '1') == '1':
             if self.discovered is None:
                 self.discovered = self._newest_models()
             for name in self.discovered:
-                if name == self.active_model:
+                if name == self.active_model or name in self.exhausted_models:
                     continue
                 ans = self._ask_once(name, messages)
                 if ans is not None:
@@ -474,6 +500,11 @@ class LLMClient:
                     self.active_model = name
                     self.used_model = name
                     return ans
+                if self.last_http_code == 429:
+                    quota_429_count += 1
+                    if quota_429_count >= 2:
+                        log('AI fixer: quota exhausted across multiple models (429); aborting fallback discovery')
+                        return None
         return None
 
 
