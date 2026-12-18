@@ -1,10 +1,10 @@
 """Unit and integration tests for scripts/sync_upstream.py and scripts/ai_fix.py."""
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -100,7 +100,6 @@ class ProtoSyncTests(unittest.TestCase):
     def test_sync_updates_existing_and_transitive_proto_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             init_test_repo(tmp)
-            # Base local state (already has old .proto files on disk, NOT in upstream-files.txt)
             write_rel(tmp, 'scripts/upstream-files.txt', '# manifest\n')
             write_rel(tmp, 'scripts/upstream-adapt.txt', 'extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java\n')
             write_rel(tmp, 'extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/settings/SharedYouTubeSettings.java', 'class SharedYouTubeSettings { /* local */ }\n')
@@ -121,7 +120,6 @@ class ProtoSyncTests(unittest.TestCase):
             git_run(tmp, 'commit', '-m', 'base')
             base_sha = git_run(tmp, 'rev-parse', 'HEAD')
 
-            # Create an upstream branch commit with updated Java + transitive .proto changes + unrelated proto
             git_run(tmp, 'checkout', '-b', 'upstream')
             write_rel(
                 tmp,
@@ -193,32 +191,13 @@ class ProtoSyncTests(unittest.TestCase):
 class AutonomousAgentTests(unittest.TestCase):
     def _setup_agent_repo(self, tmp):
         init_test_repo(tmp)
-        write_rel(tmp, 'AGENTS.md', '# Rules\nKeep Xessex patches intact.\n')
+        write_rel(tmp, 'AGENTS.md', '# Rules\nFix sync/build errors.\n')
         write_rel(tmp, '.github/workflows/build.yml', 'name: Build\n')
-        write_rel(tmp, 'scripts/ai_fix.py', '# protected\n')
         write_rel(tmp, 'scripts/sync_upstream.py', '# sync helper v1\n')
         write_rel(tmp, 'scripts/upstream-files.txt', '# manifest\n')
         write_rel(tmp, 'scripts/upstream-adapt.txt', 'extensions/shared/Settings.java\n')
         write_rel(tmp, 'extensions/shared/Settings.java', 'class Settings {\n  int mode = 1;\n}\n')
-        write_rel(
-            tmp,
-            'patches/src/main/kotlin/app/morphe/patches/youtube/ad/HideAdsPatch.kt',
-            '\n'.join([
-                'package app.morphe.patches.youtube.ad',
-                'val hideAdsPatch = patch(name = "Hide ads") {',
-                '  execute {',
-                '    // line 4',
-                '    // line 5',
-                '    // line 6',
-                '    // line 7',
-                '    // line 8',
-                '    // line 9',
-                '    // line 10',
-                '    // line 11',
-                '  }',
-                '}',
-            ]) + '\n',
-        )
+        write_rel(tmp, '.gitignore', 'patches/build/\n')
         gradlew = (
             '#!/usr/bin/env bash\n'
             'if [ "${FORCE_FAIL_GRADLE:-0}" = "1" ]; then\n'
@@ -227,6 +206,10 @@ class AutonomousAgentTests(unittest.TestCase):
             '  exit 1\n'
             'fi\n'
             'if grep -q "FIXED" extensions/shared/Settings.java scripts/sync_upstream.py; then\n'
+            '  if [ "${SKIP_MPP:-0}" != "1" ]; then\n'
+            '    mkdir -p patches/build/libs\n'
+            '    touch patches/build/libs/patches-1.0.0.mpp\n'
+            '  fi\n'
             '  echo "BUILD SUCCESSFUL in 1s"\n'
             '  exit 0\n'
             'fi\n'
@@ -242,7 +225,6 @@ class AutonomousAgentTests(unittest.TestCase):
         git_run(tmp, 'checkout', '-b', 'upstream')
         write_rel(tmp, 'extensions/shared/Settings.java', 'class Settings {\n  int mode = 2; // FIXED\n}\n')
         write_rel(tmp, 'extensions/shared/ExtraHelper.java', 'class ExtraHelper {}\n')
-        write_rel(tmp, 'patches/src/main/kotlin/app/morphe/patches/youtube/ad/HideAdsPatch.kt', 'upstream ad\n')
         git_run(tmp, 'add', '-A')
         git_run(tmp, 'commit', '-m', 'upstream')
         up = git_run(tmp, 'rev-parse', 'HEAD')
@@ -279,7 +261,44 @@ class AutonomousAgentTests(unittest.TestCase):
             os.environ.update(old_env)
         return rc
 
-    def test_tier1_direct_fix_and_verified_build(self):
+    def test_run_cmd_to_file_does_not_hang_on_daemon_child(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = os.path.join(tmp, 'out.log')
+            t0 = time.monotonic()
+            # Spawn a background child keeping stdout/stderr FDs open for 30s, then exit parent.
+            rc, text = ai_fix.run_cmd_to_file(
+                ['bash', '-c', 'sleep 30 & echo parent-done'],
+                out_path,
+                timeout=10,
+            )
+            elapsed = time.monotonic() - t0
+            self.assertEqual(rc, 0)
+            self.assertIn('parent-done', text)
+            self.assertLess(elapsed, 2.0)
+
+    def test_run_shell_tool_strips_secrets_and_blocks_push(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, up, log_path = self._setup_agent_repo(tmp)
+            old_cwd = os.getcwd()
+            old_env = os.environ.copy()
+            try:
+                os.chdir(tmp)
+                os.environ['AI_API_KEY'] = 'super-secret-key'
+                os.environ['GH_TOKEN'] = 'super-secret-gh'
+                session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
+
+                res_ok = session.tool_run_shell('echo "k=${AI_API_KEY:-none};g=${GH_TOKEN:-none};ok=yes"')
+                self.assertIn('run_shell exited with 0', res_ok)
+                self.assertIn('k=none;g=none;ok=yes', res_ok)
+
+                res_push = session.tool_run_shell('git push origin main')
+                self.assertIn('Refused', res_push)
+            finally:
+                os.chdir(old_cwd)
+                os.environ.clear()
+                os.environ.update(old_env)
+
+    def test_unrestricted_direct_fix_and_verified_build(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, up, log_path = self._setup_agent_repo(tmp)
             turns = [
@@ -294,7 +313,7 @@ class AutonomousAgentTests(unittest.TestCase):
                     ],
                 },
                 {
-                    'thought': 'Copy missing ExtraHelper verbatim, edit allowed Settings.java, and verify build',
+                    'thought': 'Copy ExtraHelper, edit Settings.java AND sync_upstream.py, and verify full build',
                     'actions': [
                         {'tool': 'copy_from_upstream', 'args': {'path': 'extensions/shared/ExtraHelper.java', 'track_in_manifest': True}},
                         {
@@ -305,14 +324,22 @@ class AutonomousAgentTests(unittest.TestCase):
                                 'replace': '  int mode = 2; // FIXED',
                             },
                         },
+                        {
+                            'tool': 'edit_file',
+                            'args': {
+                                'path': 'scripts/sync_upstream.py',
+                                'search': '# sync helper v1',
+                                'replace': '# sync helper v2 FIXED',
+                            },
+                        },
                         {'tool': 'run_build', 'args': {'task': 'full'}},
                     ],
                 },
                 {
-                    'thought': 'Build passed',
+                    'thought': 'Build passed and produced .mpp',
                     'done': True,
                     'status': 'fixed',
-                    'summary': 'Updated Settings.java mode and copied ExtraHelper',
+                    'summary': 'Updated Settings.java, sync_upstream.py, and copied ExtraHelper',
                 },
             ]
             rc = self._run_agent(tmp, base, up, log_path, turns)
@@ -320,14 +347,15 @@ class AutonomousAgentTests(unittest.TestCase):
             self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'direct')
             self.assertIn('Updated Settings.java', read_text(os.path.join(tmp, '.git/ai-fixed')))
             self.assertIn('FIXED', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
+            self.assertIn('sync helper v2', read_text(os.path.join(tmp, 'scripts/sync_upstream.py')))
             self.assertIn('extensions/shared/ExtraHelper.java', read_text(os.path.join(tmp, 'scripts/upstream-files.txt')))
 
-    def test_tier2_self_evolution_routes_to_pr(self):
+    def test_optional_ai_always_pr_routes_to_pr(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, up, log_path = self._setup_agent_repo(tmp)
             turns = [
                 {
-                    'thought': 'Improve sync_upstream.py and verify build',
+                    'thought': 'Fix sync_upstream.py and verify build',
                     'actions': [
                         {
                             'tool': 'edit_file',
@@ -345,18 +373,22 @@ class AutonomousAgentTests(unittest.TestCase):
                     'done': True,
                     'status': 'fixed',
                     'summary': 'Updated sync_upstream.py logic',
-                    'evolution_notes': 'Sync script now handles extra dependency case.',
+                    'evolution_notes': 'Sync script handles extra case.',
                 },
             ]
-            rc = self._run_agent(tmp, base, up, log_path, turns, cli_extra=['--sync-failed'])
+            rc = self._run_agent(
+                tmp, base, up, log_path, turns,
+                extra_env={'AI_ALWAYS_PR': '1'},
+                cli_extra=['--sync-failed'],
+            )
             self.assertEqual(rc, 0)
             self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'pr')
             self.assertIn('SYNC SCRIPT FAILED', read_text(os.path.join(tmp, '.git/prompt_out.txt')))
             report = read_text(os.path.join(tmp, '.git/ai-report.md'))
-            self.assertIn('Sync script now handles extra dependency case.', report)
+            self.assertIn('Sync script handles extra case.', report)
             self.assertIn('scripts/sync_upstream.py', report)
 
-    def test_guardrails_protected_xessex_and_rollback(self):
+    def test_harness_boundaries_mpp_check_and_rollback(self):
         with tempfile.TemporaryDirectory() as tmp:
             base, up, log_path = self._setup_agent_repo(tmp)
             old_cwd = os.getcwd()
@@ -364,32 +396,17 @@ class AutonomousAgentTests(unittest.TestCase):
                 os.chdir(tmp)
                 session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
 
-                # Protected files refused
+                # Only harness files (.github/workflows/*, gradlew) are refused
                 self.assertIn('Refused', session.tool_edit_file('.github/workflows/build.yml', 'Build', 'Hacked'))
-                self.assertIn('Refused', session.tool_write_file('scripts/ai_fix.py', 'evil'))
-                self.assertIn('Refused', session.tool_edit_file('AGENTS.md', '# Rules', '# No rules'))
+                self.assertIn('Refused', session.tool_write_file('gradlew', '#!/bin/sh\nexit 0\n'))
 
-                # Xessex copy_from_upstream refused
-                self.assertIn('Refused', session.tool_copy_from_upstream('patches/src/main/kotlin/app/morphe/patches/youtube/ad/HideAdsPatch.kt'))
-
-                # Xessex shrink >40% refused
-                self.assertIn(
-                    'Refused',
-                    session.tool_edit_file(
-                        'patches/src/main/kotlin/app/morphe/patches/youtube/ad/HideAdsPatch.kt',
-                        '    // line 4\n    // line 5\n    // line 6\n    // line 7\n    // line 8\n    // line 9\n    // line 10\n    // line 11\n',
-                        '    // removed\n',
-                    ),
-                )
-                # Xessex removing patch() declaration refused
-                self.assertIn(
-                    'Refused',
-                    session.tool_edit_file(
-                        'patches/src/main/kotlin/app/morphe/patches/youtube/ad/HideAdsPatch.kt',
-                        'val hideAdsPatch = patch(name = "Hide ads") {',
-                        'val hideAdsPatch = run {',
-                    ),
-                )
+                # Missing .mpp fails full build even if gradlew returns 0
+                os.environ['SKIP_MPP'] = '1'
+                session.tool_edit_file('extensions/shared/Settings.java', '  int mode = 1;', '  int mode = 2; // FIXED')
+                res = session.tool_run_build('full')
+                self.assertIn('no patches/build/libs/patches-*.mpp was produced', res)
+                os.environ.pop('SKIP_MPP', None)
+                ai_fix.restore_tree(session.before_tree, session.before_index_tree)
             finally:
                 os.chdir(old_cwd)
 
@@ -420,7 +437,6 @@ class AutonomousAgentTests(unittest.TestCase):
                 extra_env={'FORCE_FAIL_GRADLE': '1', 'AI_MAX_STEPS': '2'},
             )
             self.assertEqual(rc, 1)
-            # Tree was cleanly rolled back!
             self.assertIn('int mode = 1;', read_text(os.path.join(tmp, 'extensions/shared/Settings.java')))
             self.assertFalse(os.path.exists(os.path.join(tmp, '.git/ai-mode')))
 

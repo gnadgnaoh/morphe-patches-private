@@ -104,15 +104,10 @@ by deterministic scripts:
   a missing class that upstream has as a file of its own (the enum of a new setting) is taken whole.
 - `scripts/ai_fix.py` (level 1 only, when `AI_API_KEY` is configured, see `AGENTS.md`): an autonomous
   tool-using AI agent runs when deterministic scripts find nothing to do or when `sync-upstream.sh`
-  fails. It inspects logs, files, scripts, Morphe upstream commits/diffs, and CI runs, fixes the root
-  cause, and verifies a full Gradle build passes before finishing.
-  - **Tier 1 (`direct`)**: small fixes strictly within `scripts/upstream-adapt.txt`, Xessex files
-    (API adaptations only), or verbatim upstream files + `scripts/upstream-files.txt` commit to `main`
-    with "(AI fix)".
-  - **Tier 2 (`pr`)**: changes to sync/build scripts (`sync_upstream.py`, `build-sync.sh`, etc.),
-    build configs, or larger changes are pushed to branch `ai/fix-<short_sha>` and opened as a Pull
-    Request for review (enable **Settings → Actions → General → Allow GitHub Actions to create and
-    approve pull requests** for automatic PR creation).
+  fails. It has full authority across the repo (code, `.proto`, `scripts/*`, Gradle configs, plus
+  `run_shell`) solely to fix build/sync errors. Once `:patches:checkStringResources` and
+  `:patches:buildAndroid` pass and produce `patches-*.mpp` (and modified scripts pass syntax checks),
+  fixes commit directly to `main` with "(AI fix)" (or open a PR on `ai/fix-*` if `AI_ALWAYS_PR=1`).
 
 Each deterministic attempt builds up to 6 times, adapting between builds. The first level that builds wins:
 
