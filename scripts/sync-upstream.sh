@@ -72,7 +72,7 @@ if ! grep -q 'Xessex: no translation' "$F"; then
 	grep -q 'Xessex: no translation' "$F" || { echo "AddResourcesPatch.kt changed upstream: update step 5"; exit 1; }
 fi
 
-mapfile -t LISTED < <(grep -v '^#' "$MANIFEST")
+mapfile -t LISTED < <(grep -Ev '^[[:space:]]*(#|$)' "$MANIFEST")
 git add -A "${DIRS[@]}" "${RES_DIRS[@]}" "$MANIFEST" "${LISTED[@]}" \
 	patches/src/main/resources/addresources gradle/libs.versions.toml gradle/wrapper build.gradle.kts
 git status --short

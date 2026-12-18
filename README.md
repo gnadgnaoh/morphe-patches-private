@@ -54,9 +54,11 @@ Two workflows in `.github/workflows/`:
 - `check.yml` – every 6 hours at :05 UTC, dispatched by the Cloudflare Worker (or manually). Runs `scripts/sync-upstream.sh` against
   `https://github.com/MorpheApp/morphe-patches` branch `dev`. If ANY file of the 3 Morphe
   patches changed, it calls `build.yml`; otherwise it stops (no build, no release).
-- `build.yml` – builds the `.mpp`. Runs when `check.yml` calls it, on every push to `main`,
-  or manually (tick "sync" to take upstream first). When called for a sync, it runs
-  `scripts/build-sync.sh` (below) and commits to `main` only after the build passes. Then it publishes a release
+- `build.yml` – builds the `.mpp`. Runs when `check.yml` calls it, on every push or pull request
+  to `main`, or manually (tick "sync" to take upstream first, and "force_ai" to bypass
+  `scripts/upstream-stuck` / existing AI PR checks). When called for a sync, it runs
+  `scripts/build-sync.sh` (below) and commits to `main` only after the build passes (or opens a
+  Tier 2 PR if the AI agent modified sync/build scripts). On non-PR builds, it publishes a release
   `v<version>-x<UTC date and time>` with the `.mpp`, keeping the last 3.
 
 The APK repo (`revanced-magisk-module-private`) has the same split:
@@ -76,9 +78,10 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
 
 - Every file of the patch folders (`gms`, `spoof`, `potoken`, `fix/proto`, `clone`, and their extension folders).
 - Every file of `scripts/upstream-files.txt`: what those patches use elsewhere (helpers, fingerprints,
-  extension classes). Files deleted upstream are deleted.
-- New upstream files the synced code uses (found by imports, same-package names and extension class
-  names), repeated until nothing more is needed; they are added to the list. Other new files are skipped.
+  extension classes, `.proto` schemas). Files deleted upstream are deleted.
+- New upstream files (`.kt`/`.java`) and `.proto` dependencies (including transitive `.proto` imports,
+  even when the `.proto` file already exists locally) used by the synced code, repeated until nothing
+  more is needed; they are added to `scripts/upstream-files.txt`. Other new files are skipped.
 - Strings of the patches in English and Vietnamese, and new strings the synced code uses. Only these two
   languages are kept in `addresources` (`values`, `values-vi-rVN`); other languages fall back to English.
 - Not synced: `youtube/shared/Constants.kt` and `music/shared/Constants.kt` are own files without the
@@ -91,22 +94,27 @@ If a build fails, GitHub emails the owner and nothing is released; the previous 
 Only the 3 Morphe patches are taken from upstream. The Xessex patches (SponsorBlock, ads, background
 playback, miniplayer, audio, Photos, …) are written here and never get Morphe code, even where their
 files have the same path as a Morphe file. Of the own files, only the shared settings files listed in
-`scripts/upstream-adapt.txt` (trimmed copies the 3 patches compile against) may change, and only as
-far as the build needs it:
+`scripts/upstream-adapt.txt` (trimmed copies the 3 patches compile against) are adapted automatically
+by deterministic scripts:
 
 - `scripts/merge3.py edits`: upstream's one-line edits in place since the last sync
   (`scripts/upstream-base`), with their imports: renamed calls, new arguments.
 - `scripts/add_missing.py`: a declaration the compiler misses ("cannot find symbol",
   "Unresolved reference"), for example a new setting of Spoof video streams, copied from upstream;
   a missing class that upstream has as a file of its own (the enum of a new setting) is taken whole.
+- `scripts/ai_fix.py` (level 1 only, when `AI_API_KEY` is configured, see `AGENTS.md`): an autonomous
+  tool-using AI agent runs when deterministic scripts find nothing to do or when `sync-upstream.sh`
+  fails. It inspects logs, files, scripts, Morphe upstream commits/diffs, and CI runs, fixes the root
+  cause, and verifies a full Gradle build passes before finishing.
+  - **Tier 1 (`direct`)**: small fixes strictly within `scripts/upstream-adapt.txt`, Xessex files
+    (API adaptations only), or verbatim upstream files + `scripts/upstream-files.txt` commit to `main`
+    with "(AI fix)".
+  - **Tier 2 (`pr`)**: changes to sync/build scripts (`sync_upstream.py`, `build-sync.sh`, etc.),
+    build configs, or larger changes are pushed to branch `ai/fix-<short_sha>` and opened as a Pull
+    Request for review (enable **Settings → Actions → General → Allow GitHub Actions to create and
+    approve pull requests** for automatic PR creation).
 
-- `scripts/ai_fix.py` (level 1 only, when the AI fixer is set up, see `AGENTS.md`): an AI model edits
-  the same files when the two scripts above find nothing to do; its edits outside the list are refused.
-  When the errors are in Xessex files instead (an API of the library or of the 3 patches changed), a
-  second call adapts only those files to the new API, without Morphe code (`AGENTS.md`, "Xessex files").
-  A commit with an AI edit ends with "(AI fix)"; the run shows the model's note as a warning.
-
-Each attempt builds up to 6 times, adapting between builds. The first level that builds wins:
+Each deterministic attempt builds up to 6 times, adapting between builds. The first level that builds wins:
 
 1. upstream with its Morphe library versions;
 2. upstream with all its build versions (Kotlin, Android Gradle plugin, Gradle wrapper);

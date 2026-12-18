@@ -28,21 +28,26 @@ A sync changes them only as far as the build needs.
 
 ## How a sync builds (`scripts/build-sync.sh`, run by `.github/workflows/build.yml`)
 
-1. `sync-upstream.sh` copies the 3 patches; `scripts/upstream-base` holds the upstream commit of the
-   last sync.
-2. Build. If it fails, the shared settings files are adapted, then build again (up to 6 builds):
+1. `sync-upstream.sh` (via `scripts/sync_upstream.py`) copies the 3 patches, transitive `.kt`/`.java`
+   and `.proto` dependencies (`player_response.proto`, `response_context.proto`, etc., even when
+   already present locally), and updates `scripts/upstream-files.txt`; `scripts/upstream-base` holds
+   the upstream commit of the last sync.
+2. Build. If it fails, the shared settings files are adapted deterministically, then build again:
    - `scripts/merge3.py edits`: upstream's one-line changes since the last sync (renamed calls,
      changed arguments) with their imports;
    - `scripts/add_missing.py`: a declaration the compiler misses (a new setting of the 3 patches) is
      copied from upstream; a missing class that upstream has as its own file is taken whole;
-   - `scripts/ai_fix.py` (this file is its prompt): an AI model edits the shared settings files;
-     if the errors are in Xessex files instead, a second call adapts those files (see below).
+   - `scripts/ai_fix.py` (this file is its system prompt): when deterministic adaptation is not enough
+     (or `sync-upstream.sh` itself fails), a bounded autonomous tool-using agent inspects full
+     build/sync logs, local files, scripts, Morphe upstream code/diffs/commits, and CI runs, applies
+     fixes, and runs Gradle to verify the build passes before returning.
 3. Fallbacks: upstream build versions; the library versions of this repository; the newest upstream
    commit since the last sync that builds. Nothing is released unless the build passes.
 
 ## Rules for fixing a sync build
 
-- Change **only** files listed in `scripts/upstream-adapt.txt`.
+- Prefer fixing shared settings files listed in `scripts/upstream-adapt.txt` (Tier 1) or copying missing
+  upstream dependencies (`.java`, `.kt`, `.proto`) via `copy_from_upstream` (Tier 1).
 - Do what upstream did to its own copy of the same file (its diff is given): same names, same
   constructor arguments, same imports. Prefer the smallest change that compiles.
 - When the 3 patches use a setting, method or constant that the trimmed file lacks, add **only that
@@ -56,16 +61,25 @@ A sync changes them only as far as the build needs.
 
 ## Xessex files
 
-When the errors are in a Xessex file (the "own" mode of `scripts/ai_fix.py`), the Morphe library or
-the 3 synced patches changed an API that file uses (a renamed class or method, new constructor
-arguments, a moved package, a fingerprint API change). Then:
-- Change only the files given, and only the lines that fail and the imports they need.
-- Adapt each call to the new API, the way upstream changed its own calls of the same API (examples
-  are given); the result must do exactly what the old code did.
+When compiler errors hit a Xessex file, the Morphe library or the 3 synced patches changed an API that
+file uses (a renamed class or method, new constructor arguments, a moved package, a fingerprint API
+change). Then:
+- Change only the failing lines and the imports they need.
+- Adapt each call to the new API, the way upstream changed its own calls of the same API; the result
+  must do exactly what the old code did.
 - Never copy code, features or settings of Morphe patches into a Xessex file, never "improve" or
-  reformat it, never remove a feature, a setting, a check or a hook to make it compile.
+  reformat it, never remove a feature, a setting, a check or a patch declaration to make it compile.
 - Keep keys (`"xsb_…"`, `"morphe_…"`), default values and texts as they are.
-- If the fix needs more than adapting calls, answer with no edits.
+- If the fix needs more than adapting calls, stop with `status: "cannot_fix"`.
+
+## Self-evolution (Tier 2 PRs)
+
+If the root cause is an omission or bug in `scripts/sync_upstream.py`, `scripts/sync-upstream.sh`,
+`scripts/add_missing.py`, `scripts/merge3.py`, `scripts/upstream-adapt.txt`, or Gradle build configs
+(`gradle/libs.versions.toml`, `build.gradle.kts`), fix it cleanly and verify `run_sync` +
+`run_build("full")`. `scripts/ai_fix.py` classifies such fixes as Tier 2 (`pr`), so `build.yml`
+pushes to branch `ai/fix-<short_sha>` and opens a Pull Request for human review instead of pushing
+directly to `main`.
 
 ## Examples of past fixes
 
@@ -76,6 +90,9 @@ arguments, a moved package, a fingerprint API change). Then:
   plus `import static app.morphe.extension.shared.settings.Setting.ImportExport;`.
 - A new Spoof video streams setting (`SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK`) used by the synced code
   and missing here: its one declaration line is copied from upstream `SharedYouTubeSettings.java`.
+- 2026-12-16, upstream `8a71666`: `StreamingDataRequest.java` used `PlaybackStartConfig` from
+  `player_response.proto`, which was not tracked in `scripts/upstream-files.txt`. `sync_upstream.py`
+  now indexes and updates `.proto` dependencies automatically.
 
 ## Building
 
@@ -87,8 +104,10 @@ Java errors look like `path/File.java:25: error: …`, Kotlin ones like `e: file
 
 ## AI fixer setup
 
-`scripts/ai_fix.py` calls any OpenAI-compatible chat completions API. It runs only when the repository
-has (Settings → Secrets and variables → Actions):
+`scripts/ai_fix.py` calls any OpenAI-compatible chat completions API in a bounded ReAct JSON loop
+(`AI_MAX_STEPS=14`, `AI_MAX_BUILDS=4`). Tools provided: `read_log`, `list_files`, `read_file`,
+`search_code`, `git_upstream`, `inspect_ci`, `edit_file`, `write_file`, `copy_from_upstream`,
+`run_sync`, and `run_build`. It runs only when the repository has (Settings → Secrets and variables → Actions):
 - secret `AI_API_KEY` – the API key;
 - variable (or secret) `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
   (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
@@ -99,9 +118,18 @@ A busy provider (HTTP 429 or 5xx) is asked again after 30 and 90 s. When every c
 (a preview model is retired, a free quota ends), the provider's newest chat models are tried
 (`GET …/models`), and the run warns which one answered: set `AI_MODEL` to it.
 
-Safety: edits outside `scripts/upstream-adapt.txt` and edits whose search text is not unique are
-refused; an answer changing more than 80 lines (`AI_MAX_LINES`) is refused whole; nothing is released
-unless the build passes; a commit with an AI edit ends with "(AI fix)" and the run shows a warning
-with the model's note, so it can be reviewed or reverted.
-Tested on the 2026-12-15 failure with a free key: `gemini-4-hydrogen` 14 s and `gemini-3.5-flash`
-48 s, both exactly the manual fix; Pro models and `gemini-4-carbon`/`gemini-4-neon` had no free quota.
+Workflow dispatch also provides `force_ai` (`FORCE_AI=1`) to bypass `scripts/upstream-stuck` and
+existing AI PR branch checks. For automatic Tier 2 PR creation in GitHub Actions, enable
+**Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** (if
+disabled, CI still pushes the `ai/fix-*` branch and prints a 1-click compare link in the summary).
+
+Safety & guardrails (enforced deterministically in Python):
+- Protected files (`.github/workflows/*`, `scripts/ai_fix.py`, `scripts/test_sync_and_ai.py`,
+  `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `patches/build.gradle.kts`,
+  `CheckStringResources.kt`) can never be modified.
+- Xessex files cannot be deleted, shrunk by >40%, or lose patch declarations (`patch(...)`).
+- A full Gradle verification build (`:patches:checkStringResources` + `:patches:buildAndroid`) must
+  pass on the exact final tree; otherwise edits are rolled back.
+- Tier 1 (`direct`) requires non-upstream edits <= 120 lines (`AI_MAX_LINES`) and only allowed/Xessex/verbatim-upstream
+  files; Tier 2 (`pr`) allows up to 400 lines (`AI_PR_MAX_LINES`) and routes script/build changes to a PR.
+- Commits with a Tier 1 AI edit end with "(AI fix)" and show a warning with the summary.

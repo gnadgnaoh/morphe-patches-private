@@ -12,10 +12,11 @@
 #   - scripts/add_missing.py: the declarations the compiler misses (a new setting of the 3 patches),
 #     copied from upstream;
 #   - scripts/ai_fix.py, at level 1 only and when the repository has an AI API key (AGENTS.md):
-#     an AI model edits those files when the two scripts above find nothing to do; when a Xessex
-#     file no longer compiles (an API of the library or of the 3 patches changed), a second AI call
-#     adapts that file to the new API, without Morphe code (AGENTS.md, "Xessex files").
-# Each attempt builds up to 6 times, adapting between builds while that changes anything.
+#     an autonomous tool-using AI agent inspects build/sync logs, local files, scripts, and
+#     upstream commits, fixes code or sync scripts, and verifies the build passes. Small fixes to
+#     allowed/Xessex/verbatim-upstream files are committed directly (Tier 1); script/build changes
+#     are routed to a feature branch and Pull Request (Tier 2).
+# Each deterministic attempt builds up to 6 times, adapting between builds while scripts change anything.
 #
 # Levels, the first that builds wins:
 #   1. upstream with its Morphe library versions;
@@ -29,7 +30,7 @@
 # without release, with a warning; later runs skip that same upstream commit at once, and try again
 # as soon as upstream moves on.
 #
-# Outputs (in $GITHUB_OUTPUT when set): changed=true|false, level=1..4, stuck=true when stuck.
+# Outputs (in $GITHUB_OUTPUT when set): changed=true|false|pr|stuck, level=1..4, stuck=true, ai=true.
 set -uo pipefail
 
 UPSTREAM=${1:-https://github.com/MorpheApp/morphe-patches}
@@ -47,7 +48,10 @@ build() {
 	{ ./gradlew :patches:checkStringResources &&
 		./gradlew :patches:buildAndroid -PpatchesName="Xessex"; } > "$LOG" 2>&1
 	local rc=$?
-	grep -E 'BUILD (SUCCESSFUL|FAILED)|: error:|^e: ' "$LOG" | head -20
+	grep -E 'BUILD (SUCCESSFUL|FAILED)' "$LOG" | tail -10 || true
+	if [ "$rc" -ne 0 ]; then
+		grep -E -A 4 '(: error:|^e: )' "$LOG" | head -60 || true
+	fi
 	return $rc
 }
 
@@ -60,20 +64,6 @@ reset_tree() {
 error_files() {
 	grep -E '(: error:|^e: )' "$LOG" | grep -oE '(/[^ :]+\.(java|kt))' | sed "s|^file://||;s|^$PWD/||" |
 		grep -v '^/' | sort -u
-}
-
-# Xessex files among the files of the compiler errors: not in the allow list, not synced from
-# upstream (scripts/upstream-files.txt and the folders of the 3 patches).
-own_files() {
-	local f
-	for f in $(error_files); do
-		[ -f "$f" ] || continue
-		grep -qxF "$f" "$ALLOW" scripts/upstream-files.txt && continue
-		case "$f" in
-		*/gms/* | */spoof/* | */potoken/* | */fix/proto/* | */misc/clone/*) continue ;;
-		esac
-		echo "$f"
-	done
 }
 
 # Files of the allow list among the given ones that upstream changed between base and now,
@@ -98,15 +88,26 @@ edits() {
 }
 
 # attempt <ref> [VAR=1 ...]: sync to ref with the given environment, then build and adapt.
-# Returns 0 built, 1 failed, 2 nothing changed.
+# Returns 0 built, 1 failed, 2 nothing changed, 3 built for Tier 2 PR.
 attempt() {
 	local ref=$1 f n acted
 	shift
 	reset_tree
-	rm -f "$GIT_DIR/ai-fixed"
+	rm -f "$GIT_DIR/ai-fixed" "$GIT_DIR/ai-mode" "$GIT_DIR/ai-report.md"
 	echo "=== Attempt: $ref $*"
-	env "$@" scripts/sync-upstream.sh "$UPSTREAM" "$ref" > "$GIT_DIR/sync.log" 2>&1 ||
-		{ cat "$GIT_DIR/sync.log"; return 1; }
+	if ! env "$@" scripts/sync-upstream.sh "$UPSTREAM" "$ref" > "$GIT_DIR/sync.log" 2>&1; then
+		cat "$GIT_DIR/sync.log"
+		if [ "${AI_FIX:-0}" = 1 ] && [ -s "$GIT_DIR/upstream-head" ]; then
+			UP=$(cat "$GIT_DIR/upstream-head")
+			if python3 scripts/ai_fix.py "$BASE" "$UP" "$GIT_DIR/sync.log" "$ALLOW" \
+				--sync-log "$GIT_DIR/sync.log" --upstream-url "$UPSTREAM" --sync-failed; then
+				[ "$(cat "$GIT_DIR/ai-mode" 2>/dev/null || echo direct)" = "pr" ] && return 3
+				git add -A
+				return 0
+			fi
+		fi
+		return 1
+	fi
 	UP=$(cat "$GIT_DIR/upstream-head")
 	git diff --cached --quiet && return 2
 	declare -A tried=()
@@ -126,19 +127,18 @@ attempt() {
 			done
 		fi
 		[ "${TEST_AI_ONLY:-}" = 1 ] || { python3 scripts/add_missing.py "$UP" "$LOG" "$ALLOW" && acted=1; }
-		# The AI fixer, when the scripts found nothing to do (at most 3 calls per attempt): the shared
-		# settings files first, else the Xessex files that no longer compile.
-		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "$ai_calls" -lt 3 ]; then
+		# The autonomous AI agent runs once when deterministic scripts find nothing to do.
+		if [ "$acted" = 0 ] && [ "${AI_FIX:-0}" = 1 ] && [ "$ai_calls" -lt 1 ]; then
 			ai_calls=$((ai_calls + 1))
-			python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$ALLOW" && acted=1
-			if [ "$acted" = 0 ]; then
-				own_files > "$GIT_DIR/ai-own.txt"
-				[ -s "$GIT_DIR/ai-own.txt" ] &&
-					python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$GIT_DIR/ai-own.txt" own && acted=1
+			if python3 scripts/ai_fix.py "$BASE" "$UP" "$LOG" "$ALLOW" \
+				--sync-log "$GIT_DIR/sync.log" --upstream-url "$UPSTREAM"; then
+				[ "$(cat "$GIT_DIR/ai-mode" 2>/dev/null || echo direct)" = "pr" ] && return 3
+				git add -A
+				return 0
 			fi
 		fi
 		[ "$acted" = 1 ] || return 1
-		git add -A $(grep -v '^#' "$ALLOW") extensions patches
+		git add -A $(grep -Ev '^[[:space:]]*(#|$)' "$ALLOW") extensions patches
 	done
 }
 
@@ -154,6 +154,21 @@ finish() {
 	exit 0
 }
 
+finish_pr() {
+	move_base "$UP"
+	git add -A
+	local branch="ai/fix-${UP:0:7}"
+	echo "changed=pr" >> "$OUT"
+	echo "level=$1" >> "$OUT"
+	echo "ai=true" >> "$OUT"
+	echo "ai_branch=$branch" >> "$OUT"
+	echo "ai_upstream=${UP:0:7}" >> "$OUT"
+	echo "ai_report=$GIT_DIR/ai-report.md" >> "$OUT"
+	echo "::warning::AI evolution fix prepared on branch $branch (review PR): $(tr '\n' ' ' < "$GIT_DIR/ai-fixed")"
+	echo "Prepared PR fix on branch $branch at level $1, upstream $UP."
+	exit 0
+}
+
 move_base() {
 	echo "$1" > scripts/upstream-base
 	rm -f scripts/upstream-stuck
@@ -162,8 +177,14 @@ move_base() {
 # Upstream now.
 git fetch -q --depth 1 "$UPSTREAM" "$REF" || exit 1
 TARGET=$(git rev-parse FETCH_HEAD)
-if [ "$TARGET" = "$(cat scripts/upstream-stuck 2>/dev/null)" ]; then
+if [ "${FORCE_AI:-0}" != 1 ] && [ "$TARGET" = "$(cat scripts/upstream-stuck 2>/dev/null)" ]; then
 	echo "::warning::Upstream $TARGET did not build before; waiting for upstream to move on."
+	echo "changed=false" >> "$OUT"
+	exit 0
+fi
+AI_BRANCH="ai/fix-${TARGET:0:7}"
+if [ "${FORCE_AI:-0}" != 1 ] && git ls-remote --heads origin "$AI_BRANCH" 2>/dev/null | grep -q .; then
+	echo "::warning::AI fix branch $AI_BRANCH already exists and awaits review."
 	echo "changed=false" >> "$OUT"
 	exit 0
 fi
@@ -176,6 +197,7 @@ if [ "${TEST_LEVEL4:-}" != 1 ]; then
 	case $? in
 		0) move_base "$UP"; finish 1 ;;
 		2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
+		3) finish_pr 1 ;;
 	esac
 	# Level 2
 	echo "::warning::Level 1 failed; trying the build versions of upstream."
