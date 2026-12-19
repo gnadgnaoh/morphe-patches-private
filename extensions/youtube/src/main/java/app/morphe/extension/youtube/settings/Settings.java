@@ -195,11 +195,10 @@ public class Settings extends SharedYouTubeSettings {
 
         // The glow startup animation requires 21.39+, and Morphe Glow requires 21.30+.
 
-        // The Android XR and visionOS AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
+        // The Android XR AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
         ClientType client = SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
         if (client == ClientType.ANDROID_XR_SABR || client == ClientType.ANDROID_XR_DASH
-                || client == ClientType.ANDROID_XR_EXPERIMENTAL
-                || client == ClientType.VISIONOS_1_03 || client == ClientType.VISIONOS_1_06_AV1) {
+                || client == ClientType.ANDROID_XR_EXPERIMENTAL) {
             SPOOF_VIDEO_STREAMS_CLIENT_TYPE.resetToDefault();
         }
 
