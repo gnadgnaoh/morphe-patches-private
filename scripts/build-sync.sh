@@ -192,16 +192,40 @@ git fetch -q --depth 1 "$UPSTREAM" "$BASE" || { echo "::warning::Cannot fetch th
 
 # TEST_LEVEL4=1 (tests only) goes straight to level 4.
 if [ "${TEST_LEVEL4:-}" != 1 ]; then
-	# Level 1 (the AI fixer, when set up, only here)
-	AI_FIX=1 attempt "$TARGET"
-	case $? in
-		0) move_base "$UP"; finish 1 ;;
-		2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
-		3) finish_pr 1 ;;
-	esac
-	# Level 2
-	echo "::warning::Level 1 failed; trying the build versions of upstream."
-	attempt "$TARGET" ALL_VERSIONS=1 && { move_base "$UP"; finish 2; }
+	if [ "${TEST_AI_ONLY:-}" = 1 ]; then
+		AI_FIX=1 attempt "$TARGET"
+		case $? in
+			0) move_base "$UP"; finish 1 ;;
+			2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
+			3) finish_pr 1 ;;
+		esac
+	else
+		# 1. Deterministic Level 1 first (0 AI tokens).
+		AI_FIX=0 attempt "$TARGET"
+		case $? in
+			0) move_base "$UP"; finish 1 ;;
+			2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
+		esac
+		# 2. If upstream changed build/library versions, try deterministic Level 2 before spending AI tokens.
+		tried_level2=0
+		if ! git diff --quiet "$BASE" "$TARGET" -- gradle/libs.versions.toml build.gradle.kts gradle/wrapper 2>/dev/null; then
+			echo "::warning::Level 1 failed and upstream changed build versions; trying deterministic Level 2 before AI."
+			tried_level2=1
+			attempt "$TARGET" ALL_VERSIONS=1 && { move_base "$UP"; finish 2; }
+		fi
+		# 3. AI fixer at Level 1.
+		AI_FIX=1 attempt "$TARGET"
+		case $? in
+			0) move_base "$UP"; finish 1 ;;
+			2) echo "No upstream changes."; echo "changed=false" >> "$OUT"; exit 0 ;;
+			3) finish_pr 1 ;;
+		esac
+		# 4. Level 2 fallback (if not already tried above).
+		if [ "$tried_level2" != 1 ]; then
+			echo "::warning::Level 1 failed; trying the build versions of upstream."
+			attempt "$TARGET" ALL_VERSIONS=1 && { move_base "$UP"; finish 2; }
+		fi
+	fi
 	# Level 3
 	echo "::warning::Level 2 failed; trying the library versions of this repository."
 	ADAPT_EDITS=0 attempt "$TARGET" KEEP_LIBRARY=1 && finish 3

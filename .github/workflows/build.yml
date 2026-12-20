@@ -36,6 +36,7 @@ jobs:
       pull-requests: write
       actions: read
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -81,6 +82,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           scripts/build-sync.sh
+
+      - name: Run sync and AI unit tests
+        if: ${{ !inputs.sync }}
+        run: |
+          bash -n scripts/sync-upstream.sh scripts/build-sync.sh
+          python3 -m unittest scripts/test_sync_and_ai.py -v
 
       - name: Check string resources
         if: ${{ !inputs.sync }}

@@ -72,14 +72,23 @@ change). Then:
 - Keep keys (`"xsb_…"`, `"morphe_…"`), default values and texts as they are.
 - If the fix needs more than adapting calls, stop with `status: "cannot_fix"`.
 
-## Self-evolution (Tier 2 PRs)
+## Full-authority build fixer (`scripts/ai_fix.py`)
 
-If the root cause is an omission or bug in `scripts/sync_upstream.py`, `scripts/sync-upstream.sh`,
-`scripts/add_missing.py`, `scripts/merge3.py`, `scripts/upstream-adapt.txt`, or Gradle build configs
-(`gradle/libs.versions.toml`, `build.gradle.kts`), fix it cleanly and verify `run_sync` +
-`run_build("full")`. `scripts/ai_fix.py` classifies such fixes as Tier 2 (`pr`), so `build.yml`
-pushes to branch `ai/fix-<short_sha>` and opens a Pull Request for human review instead of pushing
-directly to `main`.
+When deterministic adaptation (Level 1) and deterministic version-bump sync (Level 2 when upstream
+changed `gradle/libs.versions.toml`, `build.gradle.kts`, or `gradle/wrapper`) fail, or when
+`sync-upstream.sh` itself fails, `scripts/ai_fix.py` runs as a **hybrid 1–2 shot stateless agent**
+(`AI_MAX_ROUNDS=2`, `AI_MAX_TOKENS=2048`, `AI_REASONING_EFFORT=low`, `AI_MAX_SECONDS=600`).
+It pre-collects errors, failing file snippets, upstream diffs (deduplicated against reverse-search
+hunks), and symbol/proto matches with zero API tokens, omitting sync scripts on Round 1 unless
+`sync-upstream.sh` failed. It may edit/write any source file, `.proto` schema, `scripts/*` file,
+or Gradle config and run local shell commands via `run_shell`. Every verified fix (producing
+`patches/build/libs/patches-*.mpp`) commits directly to `main` (`ai-mode = "direct"`), unless
+`AI_ALWAYS_PR=1` is explicitly set.
+
+For non-sync `Build patches` failures on `main` (and manual deep healing via `workflow_dispatch`),
+`.github/workflows/ai-heal.yml` runs automatically with `AI_MAX_ROUNDS=3` and configurable
+`reasoning_effort` (default `medium`), publishing releases in the standard `v<base>-x<timestamp>`
+format expected by `revanced-magisk-module-private`.
 
 ## Examples of past fixes
 
@@ -104,32 +113,37 @@ Java errors look like `path/File.java:25: error: …`, Kotlin ones like `e: file
 
 ## AI fixer setup
 
-`scripts/ai_fix.py` calls any OpenAI-compatible chat completions API in a bounded ReAct JSON loop
-(`AI_MAX_STEPS=14`, `AI_MAX_BUILDS=4`). Tools provided: `read_log`, `list_files`, `read_file`,
-`search_code`, `git_upstream`, `inspect_ci`, `edit_file`, `write_file`, `copy_from_upstream`,
-`run_sync`, and `run_build`. It runs only when the repository has (Settings → Secrets and variables → Actions):
+`scripts/ai_fix.py` calls any OpenAI-compatible chat completions API in a token-efficient hybrid
+1–2 shot stateless JSON loop (with at most 1 optional `inspect` sub-turn per round).
+Pre-loaded context is tightly capped and deduplicated for free-tier API quotas; sync scripts are
+omitted on Round 1 of normal compile errors and only attached when `sync-upstream.sh` fails or on
+Round 2+. `max_tokens` defaults to `2048` (`AI_MAX_TOKENS`) and `reasoning_effort` to `low`
+(`AI_REASONING_EFFORT`), both auto-dropped on HTTP 400 if a provider rejects them.
+It runs only when the repository has (Settings → Secrets and variables → Actions):
 - secret `AI_API_KEY` – the API key;
 - variable (or secret) `AI_API_URL` – for example `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`
   (Google Gemini) or `https://api.anthropic.com/v1/chat/completions` (Anthropic);
 - variable (or secret) `AI_MODEL` – a model name of that provider, or several separated by commas, tried in order
   (here: `gemini-4-hydrogen,gemini-3.5-flash`).
 Without them the level is skipped and the other levels work as before.
-A busy provider (HTTP 429 or 5xx) is asked again after 30 and 90 s. When every configured model fails
-(a preview model is retired, a free quota ends), the provider's newest chat models are tried
-(`GET …/models`), and the run warns which one answered: set `AI_MODEL` to it.
+Transient errors retry quickly (`15s` once on HTTP `429`, `5s`/`15s` on `5xx`, `5s` on timeouts)
+and fail fast on quota-exhausted 429s before moving to the next model; when every configured model
+fails, `_newest_models()` prefers flash/helium/hydrogen/sonnet models (`GET …/models`) and warns
+which one answered.
 
 Workflow dispatch also provides `force_ai` (`FORCE_AI=1`) to bypass `scripts/upstream-stuck` and
-existing AI PR branch checks. For automatic Tier 2 PR creation in GitHub Actions, enable
-**Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** (if
-disabled, CI still pushes the `ai/fix-*` branch and prints a 1-click compare link in the summary).
+existing AI PR branch checks. If `AI_ALWAYS_PR=1` is set, verified fixes open a PR on `ai/fix-*`
+instead of committing to `main` (requires **Allow GitHub Actions to create and approve pull requests**
+under Settings → Actions → General).
 
-Safety & guardrails (enforced deterministically in Python):
-- Protected files (`.github/workflows/*`, `scripts/ai_fix.py`, `scripts/test_sync_and_ai.py`,
-  `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, `patches/build.gradle.kts`,
-  `CheckStringResources.kt`) can never be modified.
-- Xessex files cannot be deleted, shrunk by >40%, or lose patch declarations (`patch(...)`).
-- A full Gradle verification build (`:patches:checkStringResources` + `:patches:buildAndroid`) must
-  pass on the exact final tree; otherwise edits are rolled back.
-- Tier 1 (`direct`) requires non-upstream edits <= 120 lines (`AI_MAX_LINES`) and only allowed/Xessex/verbatim-upstream
-  files; Tier 2 (`pr`) allows up to 400 lines (`AI_PR_MAX_LINES`) and routes script/build changes to a PR.
-- Commits with a Tier 1 AI edit end with "(AI fix)" and show a warning with the summary.
+Verification & boundaries (enforced deterministically in Python):
+- Self-integrity & harness files (`.git/*`, `.github/workflows/*`, `gradlew`/`gradlew.bat`,
+  `scripts/ai_fix.py`, `scripts/test_sync_and_ai.py`, `patches/build.gradle.kts`,
+  `CheckStringResources.kt`) are protected from modification; `run_shell` strips secret env vars
+  and blocks remote pushes.
+- Xessex files cannot be deleted, shrunk by >40% (for files >= 20 lines), or lose patch declarations
+  (`patch(...)`, `bytecodePatch(...)`, `resourcePatch(...)`, `rawResourcePatch(...)`).
+- Any modified `scripts/*.py` or `scripts/*.sh` must pass `py_compile` / `bash -n`.
+- The full Gradle build (`:patches:checkStringResources` + `:patches:buildAndroid`) must pass on the
+  exact final tree and produce `patches/build/libs/patches-*.mpp`; otherwise all edits are rolled back.
+- Commits with an AI edit end with "(AI fix)" and show a warning with the summary.
