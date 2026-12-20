@@ -192,20 +192,26 @@ def extract_errors(log_text, max_chars=3500):
     lines = log_text.splitlines()
     cwd = os.getcwd().rstrip('/') + '/'
     picked = []
+    seen_blocks = set()
     i = 0
     while i < len(lines):
         line = lines[i].replace(cwd, '')
         if re.search(r'(: error:|^e: |\bFAILURE:\b|Execution failed for task)', line):
             end = min(len(lines), i + 6)
             j = i
+            blk = []
             for j in range(i, end):
                 l2 = lines[j].replace(cwd, '')
                 if j > i and re.search(r'(: error:|^e: )', l2):
                     break
-                picked.append(l2)
+                blk.append(l2)
                 if j > i and not re.match(r'^(\s+(symbol|location|required|found|reason|where):|\s*\^|\s*$|> )', l2):
                     if j >= i + 3:
                         break
+            key = '\n'.join(l.strip() for l in blk if l.strip())
+            if key and key not in seen_blocks:
+                seen_blocks.add(key)
+                picked.extend(blk)
             i = j if (j > i and re.search(r'(: error:|^e: )', lines[j].replace(cwd, ''))) else (j + 1)
             continue
         i += 1
@@ -962,7 +968,7 @@ class AgentSession:
         return '\n'.join(diffs)
 
     def _extract_missing_symbols(self, errs, line_idents):
-        raw_syms = []
+        explicit_syms = []
         patterns = (
             r'symbol:\s+(?:static |variable |method |class |constructor )?(\w+)',
             r"Unresolved reference:?\s*'?(\w+)'?",
@@ -972,11 +978,12 @@ class AgentSession:
         )
         for pat in patterns:
             for m in re.finditer(pat, errs):
-                raw_syms.append(m.group(1))
-        raw_syms.extend(line_idents)
+                sym = m.group(1)
+                if len(sym) >= 3 and sym not in NOISE_SYMBOLS and sym not in explicit_syms:
+                    explicit_syms.append(sym)
 
-        base_syms = []
-        for s in raw_syms:
+        base_syms = list(explicit_syms)
+        for s in line_idents:
             if len(s) >= 3 and s not in NOISE_SYMBOLS and s not in base_syms:
                 base_syms.append(s)
 
@@ -997,12 +1004,12 @@ class AgentSession:
                 if t not in terms:
                     terms.append(t)
             expanded[s] = terms
-        return base_syms, expanded
+        return base_syms, expanded, explicit_syms
 
     def _reverse_search_upstream(self, errs, line_idents, skip_files=None, max_diff_chars=4500, max_grep_chars=2500):
-        base_syms, expanded = self._extract_missing_symbols(errs, line_idents)
+        base_syms, expanded, explicit_syms = self._extract_missing_symbols(errs, line_idents)
         if not base_syms:
-            return '', ''
+            return '', '', ''
 
         skip_set = set(skip_files or ())
         all_terms = []
@@ -1018,6 +1025,7 @@ class AgentSession:
         ]).stdout
         diff_hunks = []
         matched_syms = set()
+        found_upstream = set()
         if diff_out:
             chunks = re.split(r'(?m)^(?=diff --git |@@ )', diff_out)
             head = ''
@@ -1045,6 +1053,7 @@ class AgentSession:
                     for s, terms in expanded.items():
                         if any(t in hits for t in terms):
                             matched_syms.add(s)
+                            found_upstream.add(s)
 
         # 2. For symbols not found in BASE..UP diff, grep directly on UP tree.
         grep_lines = []
@@ -1059,6 +1068,7 @@ class AgentSession:
                 ])
                 if r.returncode != 0 or not r.stdout.strip():
                     continue
+                found_upstream.add(s)
                 lines = r.stdout.splitlines()[:18]
                 block = f'### Upstream matches for `{t}` (`{self.up[:7]}`)\n```\n' + '\n'.join(lines) + '\n```\n'
                 if used_g + len(block) > max_grep_chars:
@@ -1069,7 +1079,19 @@ class AgentSession:
             if used_g >= max_grep_chars:
                 break
 
-        return ''.join(diff_hunks).strip(), '\n'.join(grep_lines).strip()
+        # 3. Compact summary for explicit compiler missing symbols (including explicit 0-match results).
+        summary_lines = []
+        for s in explicit_syms[:6]:
+            rl = run_cmd(['git', 'grep', '-n', '-F', '-e', s, '--', 'extensions/', 'patches/'])
+            local_matches = rl.stdout.splitlines() if rl.returncode == 0 and rl.stdout.strip() else []
+            local_count = len(local_matches)
+            first_loc = local_matches[0].split(':', 2)
+            first_ref = f'{first_loc[0]}:{first_loc[1]}' if len(first_loc) >= 2 else ''
+            up_note = 'found in upstream (see above)' if s in found_upstream else '0 matches in upstream'
+            loc_note = f'{local_count} local match(es)' + (f' ({first_ref})' if first_ref else '')
+            summary_lines.append(f'- `{s}`: {up_note}, {loc_note}')
+
+        return ''.join(diff_hunks).strip(), '\n'.join(grep_lines).strip(), '\n'.join(summary_lines).strip()
 
     def _should_include_sync_scripts(self, order, round_num=1):
         if self.sync_failed:
@@ -1089,7 +1111,7 @@ class AgentSession:
         order, by_file = self._parse_error_locations(errs)
         snippets, line_idents = self._collect_failing_snippets(errs, order, by_file)
         file_diffs = self._collect_upstream_file_diffs(order)
-        diff_hunks, grep_hits = self._reverse_search_upstream(errs, line_idents, skip_files=set(order))
+        diff_hunks, grep_hits, search_summary = self._reverse_search_upstream(errs, line_idents, skip_files=set(order))
 
         parts = [
             f'## Round {round_num}/{self.max_rounds} ({"SYNC FAILED" if self.sync_failed and round_num == 1 else "BUILD FAILED"})',
@@ -1106,6 +1128,8 @@ class AgentSession:
             parts.append(f'\n## Reverse-Searched Upstream Diff Hunks (symbols/protos)\n```diff\n{diff_hunks}\n```')
         if grep_hits:
             parts.append(f'\n## Reverse-Searched Upstream Symbols\n{grep_hits}')
+        if search_summary:
+            parts.append(f'\n## Pre-Searched Missing Symbols (already searched locally & upstream)\n{search_summary}')
         if self._should_include_sync_scripts(order, round_num):
             sync_blocks = []
             for sp, cap in (('scripts/sync_upstream.py', 5500), ('scripts/sync-upstream.sh', 2500)):
@@ -1130,9 +1154,9 @@ Layout:
 Authority & Rules:
 1. You have FULL AUTHORITY to edit/write/copy/delete ANY file (`copy_from_upstream`, `edits`, `writes`, `shell`, `resync`) solely to fix the build/sync error so `:patches:checkStringResources` + `:patches:buildAndroid -PpatchesName="Xessex"` pass and produce `patches/build/libs/patches-*.mpp`.
 2. NEVER modify `.git/*`, `.github/workflows/*`, or `gradlew*`. Never fake a green build or strip working patch features. Keep `"morphe_*"`/`"xsb_*"` keys and defaults intact.
-3. Prefer answering in ONE shot with a Fix Plan JSON (since failing files and upstream symbol matches are pre-loaded):
+3. All failing files and missing symbols are ALREADY pre-searched locally and in upstream (including explicit 0-match results). Do NOT use inspect to re-check a symbol that already shows 0 upstream matches; return your Fix Plan JSON directly in ONE shot whenever you have enough information:
 {"thought":"brief root cause","copy_from_upstream":["path/in/upstream"],"edits":[{"path":"...","search":"exact unique text","replace":"new text"}],"writes":[{"path":"...","content":"full text"}],"shell":["optional local bash command"],"resync":false,"summary":"one-sentence fix summary"}
-4. ONLY if essential context is truly missing, you may make ONE `inspect` request before your Fix Plan:
+4. ONLY if essential context is truly missing (not already in the prompt), you may make ONE `inspect` request before your Fix Plan:
 {"thought":"what is missing","inspect":[{"tool":"read_file","path":"...","ref":"local|upstream|base","start_line":1,"end_line":220}]}
 Inspect tools: `read_file`, `search_code` (`query,path,ref`), `git_upstream` (`action,path,commit`), `list_files` (`path,pattern,ref`), `run_shell` (`command`).
 5. If unfixable, return: `{"thought":"...","cannot_fix":true,"summary":"..."}`.
