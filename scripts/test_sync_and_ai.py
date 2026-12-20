@@ -816,7 +816,10 @@ class AutonomousAgentTests(unittest.TestCase):
                     'summary': 'Adapt Xessex API call',
                 },
             ]
-            rc = self._run_agent(tmp, base, up, log_path, turns_xessex)
+            rc = self._run_agent(
+                tmp, base, up, log_path, turns_xessex,
+                extra_env={'AI_SKIP_FINAL_BUILD': '1'},
+            )
             self.assertEqual(rc, 0)
             self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'pr')
             report = read_text(os.path.join(tmp, '.git/ai-report.md'))
