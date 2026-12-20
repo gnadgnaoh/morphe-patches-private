@@ -772,6 +772,57 @@ class AutonomousAgentTests(unittest.TestCase):
             finally:
                 os.chdir(old_cwd)
 
+    def test_xessex_edit_routes_to_pr_while_non_xessex_stays_direct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base, up, log_path = self._setup_agent_repo(tmp)
+            # 1. Non-Xessex edit stays direct
+            turns_direct = [
+                {
+                    'thought': 'Update shared settings',
+                    'edits': [
+                        {
+                            'path': 'extensions/shared/Settings.java',
+                            'search': '  int mode = 1;',
+                            'replace': '  int mode = 2; // FIXED',
+                        },
+                    ],
+                    'summary': 'Non-Xessex fix',
+                },
+            ]
+            rc = self._run_agent(tmp, base, up, log_path, turns_direct)
+            self.assertEqual(rc, 0)
+            self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'direct')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base, up, log_path = self._setup_agent_repo(tmp)
+            xessex_path = 'patches/src/main/kotlin/app/morphe/patches/youtube/layout/sponsorblock/SponsorBlockPatch.kt'
+            lines = ['// line ' + str(i) for i in range(25)]
+            lines.append('val sponsorBlockPatch = bytecodePatch(name = "SponsorBlock") {}')
+            write_rel(tmp, xessex_path, '\n'.join(lines) + '\n')
+            git_run(tmp, 'add', xessex_path)
+            git_run(tmp, 'commit', '-m', 'add xessex file')
+            base = git_run(tmp, 'rev-parse', 'HEAD')
+
+            turns_xessex = [
+                {
+                    'thought': 'Adapt API call in Xessex file',
+                    'edits': [
+                        {
+                            'path': xessex_path,
+                            'search': '// line 0',
+                            'replace': '// adapted API call',
+                        },
+                    ],
+                    'summary': 'Adapt Xessex API call',
+                },
+            ]
+            rc = self._run_agent(tmp, base, up, log_path, turns_xessex)
+            self.assertEqual(rc, 0)
+            self.assertEqual(read_text(os.path.join(tmp, '.git/ai-mode')).strip(), 'pr')
+            report = read_text(os.path.join(tmp, '.git/ai-report.md'))
+            self.assertIn('Review required (Xessex files modified)', report)
+            self.assertIn(xessex_path, report)
+
 
 if __name__ == '__main__':
     unittest.main()

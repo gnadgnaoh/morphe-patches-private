@@ -1233,11 +1233,14 @@ Output ONLY one valid JSON object.'''
                     return f'Shell syntax error in {p}:\n{(r.stderr or r.stdout).strip()}'
         return None
 
-    def check_xessex_guardrails(self, changes):
-        adapt_set = set()
+    def _load_adapt_set(self):
         if self.allow_path and os.path.exists(self.allow_path):
             with open(self.allow_path, encoding='utf-8') as f:
-                adapt_set = {l.strip() for l in f if l.strip() and not l.startswith('#')}
+                return {l.strip() for l in f if l.strip() and not l.startswith('#')}
+        return set()
+
+    def check_xessex_guardrails(self, changes):
+        adapt_set = self._load_adapt_set()
         for status, p in changes:
             if not is_xessex_path(p, adapt_set):
                 continue
@@ -1276,7 +1279,12 @@ Output ONLY one valid JSON object.'''
 
         stats = diff_numstat(self.before_tree, after_tree)
         total_lines = sum(a + d for a, d in stats.values())
-        mode = 'pr' if os.environ.get('AI_ALWAYS_PR') == '1' else 'direct'
+        adapt_set = self._load_adapt_set()
+        touched_xessex = [p for _, p in changes if is_xessex_path(p, adapt_set)]
+        if os.environ.get('AI_ALWAYS_PR') == '1' or touched_xessex:
+            mode = 'pr'
+        else:
+            mode = 'direct'
 
         gd = run_cmd(['git', 'rev-parse', '--git-dir']).stdout.strip()
         names = ', '.join(os.path.basename(p) for _, p in changes[:8])
@@ -1304,6 +1312,12 @@ Output ONLY one valid JSON object.'''
             diff_stat_out,
             '```',
         ]
+        if touched_xessex:
+            report.insert(
+                4,
+                f'- **Review required (Xessex files modified):** '
+                + ', '.join(f'`{p}`' for p in touched_xessex),
+            )
         if notes:
             report.extend(['', '## Notes', notes])
         with open(os.path.join(gd, 'ai-report.md'), 'w', encoding='utf-8') as f:

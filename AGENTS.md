@@ -81,9 +81,12 @@ changed `gradle/libs.versions.toml`, `build.gradle.kts`, or `gradle/wrapper`) fa
 It pre-collects errors, failing file snippets, upstream diffs (deduplicated against reverse-search
 hunks), and symbol/proto matches with zero API tokens, omitting sync scripts on Round 1 unless
 `sync-upstream.sh` failed. It may edit/write any source file, `.proto` schema, `scripts/*` file,
-or Gradle config and run local shell commands via `run_shell`. Every verified fix (producing
-`patches/build/libs/patches-*.mpp`) commits directly to `main` (`ai-mode = "direct"`), unless
-`AI_ALWAYS_PR=1` is explicitly set.
+or Gradle config and run local shell commands via `run_shell`. Verified fixes that touch only
+non-Xessex code commit directly to `main` (`ai-mode = "direct"`). Any fix that touches a **Xessex**
+file automatically routes to `ai-mode = "pr"` and opens a Pull Request for review instead of pushing
+directly to `main` (enforced in both `build.yml` and `ai-heal.yml`), while keeping all Xessex
+anti-delete / anti-shrink / anti-patch-removal guardrails. Setting `AI_ALWAYS_PR=1` forces PR mode
+for all edits.
 
 For non-sync `Build patches` failures on `main` (and manual deep healing via `workflow_dispatch`),
 `.github/workflows/ai-heal.yml` runs automatically with `AI_MAX_ROUNDS=3` and configurable
@@ -142,7 +145,9 @@ Verification & boundaries (enforced deterministically in Python):
   `CheckStringResources.kt`) are protected from modification; `run_shell` strips secret env vars
   and blocks remote pushes.
 - Xessex files cannot be deleted, shrunk by >40% (for files >= 20 lines), or lose patch declarations
-  (`patch(...)`, `bytecodePatch(...)`, `resourcePatch(...)`, `rawResourcePatch(...)`).
+  (`patch(...)`, `bytecodePatch(...)`, `resourcePatch(...)`, `rawResourcePatch(...)`). Any edit
+  touching a Xessex file automatically routes to `mode = "pr"` so a Pull Request is opened for
+  human review in both `build.yml` and `ai-heal.yml` (never pushed directly to `main`).
 - Any modified `scripts/*.py` or `scripts/*.sh` must pass `py_compile` / `bash -n`.
 - The full Gradle build (`:patches:checkStringResources` + `:patches:buildAndroid`) must pass on the
   exact final tree and produce `patches/build/libs/patches-*.mpp`; otherwise all edits are rolled back.
