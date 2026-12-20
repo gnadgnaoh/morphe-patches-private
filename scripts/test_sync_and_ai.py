@@ -714,6 +714,64 @@ class AutonomousAgentTests(unittest.TestCase):
             finally:
                 os.chdir(old_cwd)
 
+    def test_extract_errors_deduplicates_repeated_gradle_blocks(self):
+        log_text = (
+            'extensions/shared/Settings.java:202: error: cannot find symbol\n'
+            '                || client == ClientType.VISIONOS_1_03) {\n'
+            '                                       ^\n'
+            '  symbol:   variable VISIONOS_1_03\n'
+            '  location: class ClientType\n'
+            '> Task :extensions:youtube:compileReleaseJavaWithJavac FAILED\n'
+            '  extensions/shared/Settings.java:202: error: cannot find symbol\n'
+            '                  || client == ClientType.VISIONOS_1_03) {\n'
+            '                                         ^\n'
+            '    symbol:   variable VISIONOS_1_03\n'
+            '    location: class ClientType\n'
+        )
+        extracted = ai_fix.extract_errors(log_text)
+        self.assertEqual(extracted.count('error: cannot find symbol'), 1)
+
+    def test_collect_context_reports_zero_match_missing_symbol(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            init_test_repo(tmp)
+            write_rel(tmp, 'scripts/upstream-adapt.txt', '# adapt\n')
+            write_rel(
+                tmp,
+                'extensions/shared/Settings.java',
+                'class Settings {\n  void check() {\n    use(REMOVED_CONST_XYZ);\n  }\n}\n',
+            )
+            git_run(tmp, 'add', '-A')
+            git_run(tmp, 'commit', '-m', 'base')
+            base = git_run(tmp, 'rev-parse', 'HEAD')
+
+            git_run(tmp, 'checkout', '-b', 'upstream')
+            write_rel(
+                tmp,
+                'extensions/shared/Settings.java',
+                'class Settings {\n  void check() {}\n}\n',
+            )
+            git_run(tmp, 'add', '-A')
+            git_run(tmp, 'commit', '-m', 'upstream without constant')
+            up = git_run(tmp, 'rev-parse', 'HEAD')
+            git_run(tmp, 'checkout', 'main')
+
+            log_path = os.path.join(tmp, '.git', 'build-sync.log')
+            errs = (
+                'extensions/shared/Settings.java:3: error: cannot find symbol\n'
+                '  symbol: variable REMOVED_CONST_XYZ\n'
+            )
+            write_rel(tmp, '.git/build-sync.log', errs)
+
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(tmp)
+                session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
+                ctx = session.collect_context(errs, 1, [])
+                self.assertIn('## Pre-Searched Missing Symbols', ctx)
+                self.assertIn('`REMOVED_CONST_XYZ`: 0 matches in upstream, 1 local match(es)', ctx)
+            finally:
+                os.chdir(old_cwd)
+
 
 if __name__ == '__main__':
     unittest.main()
