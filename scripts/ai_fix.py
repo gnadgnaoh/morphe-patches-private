@@ -202,13 +202,13 @@ def extract_errors(log_text, max_chars=3500):
             blk = []
             for j in range(i, end):
                 l2 = lines[j].replace(cwd, '')
-                if j > i and re.search(r'(: error:|^e: )', l2):
+                if j > i and re.search(r'(: error:|^e: |^> Task\b)', l2):
                     break
                 blk.append(l2)
                 if j > i and not re.match(r'^(\s+(symbol|location|required|found|reason|where):|\s*\^|\s*$|> )', l2):
                     if j >= i + 3:
                         break
-            key = '\n'.join(l.strip() for l in blk if l.strip())
+            key = '\n'.join(re.sub(r'\s+', ' ', l.strip()) for l in blk if l.strip() and not l.strip().startswith('^'))
             if key and key not in seen_blocks:
                 seen_blocks.add(key)
                 picked.extend(blk)
@@ -1085,7 +1085,7 @@ class AgentSession:
             rl = run_cmd(['git', 'grep', '-n', '-F', '-e', s, '--', 'extensions/', 'patches/'])
             local_matches = rl.stdout.splitlines() if rl.returncode == 0 and rl.stdout.strip() else []
             local_count = len(local_matches)
-            first_loc = local_matches[0].split(':', 2)
+            first_loc = local_matches[0].split(':', 2) if local_matches else []
             first_ref = f'{first_loc[0]}:{first_loc[1]}' if len(first_loc) >= 2 else ''
             up_note = 'found in upstream (see above)' if s in found_upstream else '0 matches in upstream'
             loc_note = f'{local_count} local match(es)' + (f' ({first_ref})' if first_ref else '')

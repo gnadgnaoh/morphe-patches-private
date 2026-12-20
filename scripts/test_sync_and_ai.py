@@ -743,6 +743,18 @@ class AutonomousAgentTests(unittest.TestCase):
             git_run(tmp, 'add', '-A')
             git_run(tmp, 'commit', '-m', 'base')
             base = git_run(tmp, 'rev-parse', 'HEAD')
+
+            git_run(tmp, 'checkout', '-b', 'upstream')
+            write_rel(
+                tmp,
+                'extensions/shared/Settings.java',
+                'class Settings {\n  void check() {}\n}\n',
+            )
+            git_run(tmp, 'add', '-A')
+            git_run(tmp, 'commit', '-m', 'upstream without constant')
+            up = git_run(tmp, 'rev-parse', 'HEAD')
+            git_run(tmp, 'checkout', 'main')
+
             log_path = os.path.join(tmp, '.git', 'build-sync.log')
             errs = (
                 'extensions/shared/Settings.java:3: error: cannot find symbol\n'
@@ -753,7 +765,7 @@ class AutonomousAgentTests(unittest.TestCase):
             old_cwd = os.getcwd()
             try:
                 os.chdir(tmp)
-                session = ai_fix.AgentSession(base, base, log_path, 'scripts/upstream-adapt.txt')
+                session = ai_fix.AgentSession(base, up, log_path, 'scripts/upstream-adapt.txt')
                 ctx = session.collect_context(errs, 1, [])
                 self.assertIn('## Pre-Searched Missing Symbols', ctx)
                 self.assertIn('`REMOVED_CONST_XYZ`: 0 matches in upstream, 1 local match(es)', ctx)
