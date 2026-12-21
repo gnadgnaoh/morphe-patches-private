@@ -20,6 +20,7 @@ import argparse
 import glob
 import json
 import os
+import random
 import re
 import signal
 import subprocess
@@ -341,8 +342,10 @@ def rank_discovered_models(ids, tried):
     ok = [i for i in clean if re.match(r'(gemini|claude)', i) and not skip.search(i) and i not in tried_set]
 
     def rank(i):
+        # Prefer GA stable models (2.5-flash, 2.5-pro, flash-latest) ahead of overloaded preview/4.x clusters.
+        is_ga_preferred = i in ('gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-flash-latest')
         nums = [float(n) for n in re.findall(r'\d+(?:\.\d+)?', i)[:2]] or [0]
-        return (not re.search(r'flash|helium|hydrogen|sonnet', i), ('preview' in i or 'exp' in i), -nums[0], i)
+        return (not is_ga_preferred, not re.search(r'flash|helium|hydrogen|sonnet', i), ('preview' in i or 'exp' in i), -nums[0], i)
 
     return sorted(ok, key=rank)[:6]
 
@@ -384,11 +387,20 @@ class LLMClient:
         self.used_model = None
         self.dropped_opts = {}
 
+    def _retry_after(self, err, lo=1.0, hi=20.0):
+        hdrs = getattr(err, 'headers', None)
+        if not hdrs:
+            return None
+        val = hdrs.get('Retry-After')
+        if val and str(val).strip().replace('.', '', 1).isdigit():
+            return max(lo, min(hi, float(val)))
+        return None
+
     def _ask_once(self, name, messages):
         self.last_http_code = None
         http_timeout = int(os.environ.get('AI_HTTP_TIMEOUT', '120'))
         effort = os.environ.get('AI_REASONING_EFFORT', 'low').strip()
-        max_tokens = int(os.environ.get('AI_MAX_TOKENS', '2048'))
+        max_tokens = int(os.environ.get('AI_MAX_TOKENS', '8192'))
         dropped = self.dropped_opts.setdefault(name, set())
         attempt = 0
         while True:
@@ -424,12 +436,14 @@ class LLMClient:
                 pt = int(usage.get('prompt_tokens') or 0)
                 ct = int(usage.get('completion_tokens') or 0)
                 tt = int(usage.get('total_tokens') or (pt + ct))
+                cached = int((usage.get('prompt_tokens_details') or {}).get('cached_tokens') or 0)
                 self.total_calls += 1
                 self.prompt_tokens += pt
                 self.completion_tokens += ct
                 self.total_tokens += tt
                 elapsed = time.monotonic() - t0
-                log(f'AI fixer: answer of {name} ({elapsed:.1f}s, in={pt}, out={ct}, finish={finish_reason})')
+                cache_note = f', cached={cached}' if cached > 0 else ''
+                log(f'AI fixer: answer of {name} ({elapsed:.1f}s, in={pt}, out={ct}{cache_note}, finish={finish_reason})')
                 return content
             except Exception as e:  # noqa: BLE001
                 err_body = ''
@@ -467,18 +481,20 @@ class LLMClient:
                         log(f'AI fixer: {name} quota exhausted (429), skipping{snippet}')
                         return None
                     if attempt == 0:
-                        wait = 15
+                        wait = self._retry_after(e, 5.0, 20.0) or (10.0 + random.uniform(0.5, 3.0))
                     else:
                         self.exhausted_models.add(name)
                         wait = None
                 elif code in (500, 502, 503, 504):
-                    waits = (5, 15, None)
-                    wait = waits[attempt] if attempt < len(waits) else None
+                    if attempt < 2:
+                        wait = self._retry_after(e, 1.0, 20.0) or (2.0 * (2 ** attempt) + random.uniform(0.5, 2.0))
+                    else:
+                        wait = None
                 elif code is None:
-                    wait = 5 if attempt == 0 else None
+                    wait = (2.0 + random.uniform(0.5, 1.5)) if attempt == 0 else None
                 else:
                     wait = None
-                log(f'AI fixer: {name} failed: {e}{snippet}' + (f', again in {wait} s' if wait else ''))
+                log(f'AI fixer: {name} failed: {e}{snippet}' + (f', again in {wait:.1f} s' if wait else ''))
                 if not wait:
                     return None
                 time.sleep(wait)
