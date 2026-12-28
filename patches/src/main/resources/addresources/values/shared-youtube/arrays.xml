@@ -1,32 +1,3 @@
 <!-- Shared with YouTube and YT Music -->
 <resources>
-    <!-- interaction.downloads.downloadsPatch -->
-    <string-array name="morphe_download_mode_entries">
-        <item>@string/morphe_download_mode_entry_default</item>
-        <item>@string/morphe_download_mode_entry_in_app</item>
-        <item>@string/morphe_download_mode_entry_export</item>
-        <item>@string/morphe_download_mode_entry_external</item>
-    </string-array>
-    <string-array name="morphe_download_mode_entry_values">
-        <item>DEFAULT</item>
-        <item>IN_APP</item>
-        <item>EXPORT</item>
-        <item>EXTERNAL</item>
-    </string-array>
-
-    <!-- misc.framerate.baseAppRefreshRatePatch -->
-    <string-array name="morphe_app_refresh_rate_type_entries">
-        <item>@string/morphe_app_refresh_rate_type_entry_1</item>
-        <item>@string/morphe_app_refresh_rate_type_entry_2</item>
-        <item>@string/morphe_app_refresh_rate_type_entry_3</item>
-        <item>@string/morphe_app_refresh_rate_type_entry_4</item>
-    </string-array>
-    <string-array name="morphe_app_refresh_rate_type_entry_values">
-        <item>ALWAYS</item>
-        <item>PORTRAIT</item>
-        <item>FULLSCREEN</item>
-        <item>PORTRAIT_FULLSCREEN</item>
-    </string-array>
-    
-
 </resources>

@@ -208,7 +208,7 @@ private class AddOnPreferences(
  *
  * ```xml
  * <morphe-add-on-preferences>
- *     <screen after="morphe_vot_screen">
+ *     <screen after="morphe_sponsorblock_screen">
  *         <PreferenceScreen android:key="..." android:title="@string/..." />
  *     </screen>
  *     <screen key="morphe_video_screen">

@@ -31,7 +31,6 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
@@ -52,8 +51,7 @@ public class MusicActivityHook extends BaseActivityHook {
 
     @SuppressLint("StaticFieldLeak")
 
-    private static final boolean USE_BOLD_ICONS = Settings.SETTINGS_INITIALIZED.get()
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("8.40.00");
+    private static final boolean USE_BOLD_ICONS = Settings.SETTINGS_INITIALIZED.get();
 
     static {
         Utils.setAppIsUsingBoldIcons(USE_BOLD_ICONS);
@@ -81,10 +79,10 @@ public class MusicActivityHook extends BaseActivityHook {
             return;
         }
 
-        // Must touch the Music settings to ensure the settings class is loaded and
+        // Must touch the settings to ensure the settings class is loaded and
         // the values can be found when setting the UI preferences.
         // Logging anything under non debug ensures this is set.
-        Logger.printInfo(() -> "Remember repeat state enabled: " + Settings.REMEMBER_REPEAT_STATE.get());
+        Logger.printInfo(() -> "PoToken provider enabled: " + Settings.EXTERNAL_POTOKEN_PROVIDER.get());
 
         // YT Music always uses dark mode.
         Utils.setIsDarkModeEnabled(true);

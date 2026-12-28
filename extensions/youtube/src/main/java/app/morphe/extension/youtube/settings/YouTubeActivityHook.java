@@ -30,7 +30,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
 
@@ -46,10 +45,8 @@ public class YouTubeActivityHook extends BaseActivityHook {
      */
     public static final String EXTRA_SCREEN_KEY = "morphe_settings_screen_key";
 
-    public static final boolean USE_BOLD_ICONS = (VersionCheckPatch.IS_21_36_OR_GREATER ||
-            (Settings.SETTINGS_INITIALIZED.get() && VersionCheckPatch.IS_20_31_OR_GREATER))
-            && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00")
-            && !Settings.RESTORE_OLD_SETTINGS_MENUS.get();
+    public static final boolean USE_BOLD_ICONS = VersionCheckPatch.IS_21_36_OR_GREATER ||
+            (Settings.SETTINGS_INITIALIZED.get() && VersionCheckPatch.IS_20_31_OR_GREATER);
 
     static {
         Utils.setAppIsUsingBoldIcons(USE_BOLD_ICONS);
@@ -66,6 +63,11 @@ public class YouTubeActivityHook extends BaseActivityHook {
      * Injection point.
      */
     public static void initialize(Activity parentActivity) {
+        // Must touch the settings to ensure the settings class is loaded and
+        // the values can be found when setting the UI preferences.
+        // Logging anything under non debug ensures this is set.
+        Logger.printInfo(() -> "PoToken provider enabled: " + Settings.EXTERNAL_POTOKEN_PROVIDER.get());
+
         BaseActivityHook.initialize(new YouTubeActivityHook(), parentActivity);
     }
 
@@ -151,14 +153,6 @@ public class YouTubeActivityHook extends BaseActivityHook {
      */
     @SuppressWarnings("unused")
     public static boolean useCairoSettingsFragment(boolean original) {
-        if (Settings.RESTORE_OLD_SETTINGS_MENUS.get()) {
-            return false;
-        }
-        // Spoofing can cause half broken settings menus of old and new settings.
-        if (SpoofAppVersionPatch.isSpoofingToLessThan("19.35.36")) {
-            return false;
-        }
-
         // On the first launch of a clean install, forcing the Cairo menu can give a
         // half broken appearance because all the preference icons may not be available yet.
         // 19.34+ Cairo settings are always on, so it doesn't need to be forced anyway.

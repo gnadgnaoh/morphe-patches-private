@@ -2,30 +2,10 @@
 <!--
     Copyright 2026 Morphe.
     https://github.com/MorpheApp/morphe-patches
-
-    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
-    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
-
-    Raw strings are required because Crowdin AI translations regularly gets confused and
-    replace \n with an encoded new line character.
-
-    Bad:
-
-    Good:
-
-    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
-    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
-    everyday words that are not already in the title or summary.
-
 -->
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Khởi động lại để hoàn tất thiết lập</string>
-  <string name="morphe_download_mode_title">Chế độ tải xuống</string>
-  <string name="morphe_download_mode_entry_default">Mặc định</string>
-  <string name="morphe_download_mode_entry_in_app">Tải xuống trong ứng dụng</string>
-  <string name="morphe_download_mode_entry_external">Trình tải xuống bên ngoài</string>
-  <string name="morphe_download_mode_entry_export">Xuất ra tài liệu</string>
   <!-- misc.potoken.poTokenProviderPatch -->
   <string name="morphe_potoken_provider_screen_title">PoToken</string>
   <string name="morphe_potoken_provider_screen_summary">Nơi ứng dụng lấy token cần cho việc phát lại</string>
@@ -40,29 +20,6 @@
   <string name="morphe_external_potoken_provider_missing_toast">Video sẽ dừng sau một phút vì không tìm thấy nguồn cấp PoToken. Xem Cài đặt > Nâng cao > PoToken</string>
   <string name="morphe_external_potoken_provider_settings_summary">Mở cài đặt PotHelper</string>
   <string name="morphe_external_potoken_provider_about_summary">Nhấn vào đây để tải xuống PotHelper</string>
-  <!-- misc.spoof.appversion.spoofAppVersionPatch -->
-  <string name="morphe_spoof_app_version_title">Giả mạo phiên bản ứng dụng</string>
-  <string name="morphe_spoof_app_version_ai_hint">Khôi phục giao diện và bố cục cũ hơn của ứng dụng</string>
-  <string name="morphe_spoof_app_version_summary">Khiến server nghĩ rằng bạn đang sử dụng phiên bản cũ để khôi phục giao diện cũ</string>
-  <string name="morphe_spoof_app_version_user_dialog_message">"Phiên bản ứng dụng sẽ được giả mạo thành một phiên bản cũ hơn.
-
-Thao tác này sẽ thay đổi giao diện và tính năng của ứng dụng, nhưng đồng thời cũng có thể xảy ra một số lỗi không xác định.
-
-Nếu muốn tắt tính năng này sau đó, bạn nên xóa dữ liệu ứng dụng để tránh vỡ giao diện"</string>
-  <string name="morphe_spoof_app_version_target_title">Mục tiêu phiên bản giả mạo</string>
-  <!-- misc.framerate.baseAppRefreshRatePatch -->
-  <string name="morphe_app_refresh_rate_title">Tần số quét của ứng dụng</string>
-  <string name="morphe_app_refresh_rate_default">Mặc định</string>
-  <string name="morphe_app_refresh_rate_fps">%s khung hình/giây</string>
-  <string name="morphe_app_refresh_rate_type_title">Ghi đè tần số quét</string>
-  <string name="morphe_app_refresh_rate_type_entry_1">Luôn luôn</string>
-  <string name="morphe_app_refresh_rate_type_entry_2">Phát lại dọc</string>
-  <string name="morphe_app_refresh_rate_type_entry_3">Phát lại toàn màn hình</string>
-  <string name="morphe_app_refresh_rate_type_entry_4">Phát lại dọc và toàn màn hình</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
-  <string name="morphe_toolbar_screen_title">Thanh công cụ</string>
-  <string name="morphe_toolbar_screen_summary">Chọn những thành phần sẽ hiển thị trên thanh công cụ</string>
   <string name="morphe_settings_group_integrations_title">Tích hợp</string>
-  <string name="morphe_video_screen_title">Video</string>
-  <string name="morphe_do_not_show_again">Không hiện lại nữa</string>
 </resources>

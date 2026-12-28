@@ -1,40 +1,7 @@
 <!--
     Copyright 2026 Morphe.
     https://github.com/MorpheApp/morphe-patches
-
-    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
-    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
-
-    Raw strings are required because Crowdin AI translations regularly gets confused and
-    replace \n with an encoded new line character.
-
-    Bad:
-
-    Good:
-
-    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
-    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
-    everyday words that are not already in the title or summary.
-
 -->
 <resources>
     <string name="morphe_advanced_screen_title">Advanced</string>
-
-    <string name="morphe_music_hide_repeat_button_title">Hide Repeat button</string>
-
-    <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
-    <string name="morphe_music_remember_repeat_state_title">Remember repeat state</string>
-
-
-
-    <!-- misc.musiclinks.openMusicLinksPatch -->
-
-    <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
-    <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
-    <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
-    <string name="morphe_music_smart_loudness_song_boost">Song volume boost</string>
-    <string name="morphe_music_smart_loudness_song_boost_value" translatable="false">+%1$s%% (+%2$.1f dB)</string>
-    <string name="morphe_music_smart_loudness_song_boost_summary">Requests up to twice the signal amplitude (+6 dB). Higher gain can cause clipping, especially on loud tracks.</string>
-    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Higher gain can cause clipping and distortion. High volume can damage your hearing, speakers and headphones.</string>
-
 </resources>

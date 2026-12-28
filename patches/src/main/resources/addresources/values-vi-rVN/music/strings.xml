@@ -2,32 +2,7 @@
 <!--
     Copyright 2026 Morphe.
     https://github.com/MorpheApp/morphe-patches
-
-    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
-    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
-
-    Raw strings are required because Crowdin AI translations regularly gets confused and
-    replace \n with an encoded new line character.
-
-    Bad:
-
-    Good:
-
-    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
-    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
-    everyday words that are not already in the title or summary.
-
 -->
 <resources>
   <string name="morphe_advanced_screen_title">Nâng cao</string>
-  <string name="morphe_music_hide_repeat_button_title">Ẩn nút Lặp lại</string>
-  <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
-  <string name="morphe_music_remember_repeat_state_title">Nhớ trạng thái lặp lại</string>
-  <!-- misc.musiclinks.openMusicLinksPatch -->
-  <string name="morphe_music_smart_loudness_max_gain">Tăng cường tối đa</string>
-  <string name="morphe_music_smart_loudness_auto_limit">Tự động giảm biến dạng</string>
-  <string name="morphe_music_smart_loudness_auto_limit_summary">Giới hạn mức tăng ở +2 dB. Mức tăng cao hơn mức này cần phải được xác nhận</string>
-  <string name="morphe_music_smart_loudness_song_boost">Tăng âm lượng bài hát</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Yêu cầu biên độ tín hiệu lên đến gấp đôi (+6 dB). Độ lợi cao hơn có thể gây hiện tượng xén tín hiệu, đặc biệt là đối với các bản nhạc lớn.</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Tăng cường tất cả các bài hát thêm %s%%? Độ lợi cao hơn có thể gây xén tín hiệu và biến dạng. Âm lượng cao có thể gây tổn hại cho thính giác, loa và tai nghe của bạn.</string>
 </resources>

@@ -1,21 +1,6 @@
 <!--
     Copyright 2026 Morphe.
     https://github.com/MorpheApp/morphe-patches
-
-    Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
-    Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
-
-    Raw strings are required because Crowdin AI translations regularly gets confused and
-    replace \n with an encoded new line character.
-
-    Bad:
-
-    Good:
-
-    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
-    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
-    everyday words that are not already in the title or summary.
-
 -->
 <resources>
     <!-- misc.settings.settingsResourcePatch -->
@@ -23,7 +8,6 @@
     <string name="morphe_settings_confirm_user_dialog_title">Are you sure you want to proceed?</string>
     <string name="morphe_settings_save">Save</string>
     <string name="morphe_settings_reset">Reset</string>
-    <string name="morphe_settings_reset_color">Reset color</string>
     <string name="morphe_settings_restart_title">Restart required</string>
     <string name="morphe_settings_restart_dialog_message">Restart the app for this change to take effect</string>
     <string name="morphe_settings_restart">Restart</string>
@@ -36,8 +20,6 @@
     <string name="morphe_settings_name_entry_3">Tweaks</string>
     <string name="morphe_settings_name_entry_4">Morphing time</string>
     <string name="morphe_settings_name_custom_item">Custom</string>
-    <string name="morphe_settings_name_custom_item_hint">Enter a name</string>
-    <string name="morphe_settings_name_empty_warning">Name cannot be empty</string>
     <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
     <string name="morphe_pref_import_export_title">Import / Export</string>
@@ -55,7 +37,6 @@ Export the settings to a file to save all of them, or copy without the largest s
     <!-- %s is a comma separated list of the setting keys that were not copied -->
     <string name="morphe_settings_copy_without_large_success">Settings copied, excluding: %s</string>
 
-
     <string name="morphe_debug_export_logs_title">Export debug logs</string>
     <string name="morphe_debug_export_logs_success">Debug logs exported successfully</string>
     <string name="morphe_debug_export_logs_failed">Failed to export debug logs</string>
@@ -69,7 +50,6 @@ Export the settings to a file to save all of them, or copy without the largest s
     <string name="morphe_gms_core_screen_title" translatable="false">MicroG</string>
     <string name="morphe_gms_core_screen_summary">Configure MicroG options</string>
     <string name="microg_settings_title" translatable="false">MicroG</string>
-    <string name="microg_settings_ai_hint">Manage Google account sign-in, GmsCore and background push notification settings</string>
     <string name="microg_settings_summary">Open the MicroG settings</string>
     <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
     <string name="gms_core_toast_not_installed_message">MicroG is not installed. Install it</string>
@@ -111,7 +91,6 @@ If battery optimizations are not changed then you may experience:
 • Notifications may not work
 • Background playback may not work"</string>
 
-
     <!-- misc.gms.linkHandlingPatch -->
     <string name="morphe_link_handling_title">App link handling</string>
     <string name="morphe_link_handling_summary">Configure links to open in this app</string>
@@ -121,11 +100,9 @@ If battery optimizations are not changed then you may experience:
     <string name="morphe_link_handling_step2_message">Open the patched app\'s settings and enable all domain links</string>
     <string name="morphe_link_handling_open">Open settings</string>
 
-
     <string name="morphe_misc_screen_title">Miscellaneous</string>
     <string name="morphe_settings_clear">Clear</string>
     <string name="morphe_settings_continue">Continue</string>
     <string name="morphe_settings_copy">Copy</string>
     <string name="morphe_settings_update">Update</string>
-
 </resources>
