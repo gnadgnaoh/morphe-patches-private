@@ -6,20 +6,6 @@
 <resources>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Khởi động lại để hoàn tất thiết lập</string>
-  <!-- misc.potoken.poTokenProviderPatch -->
-  <string name="morphe_potoken_provider_screen_title">PoToken</string>
-  <string name="morphe_potoken_provider_screen_summary">Nơi ứng dụng lấy token cần cho việc phát lại</string>
-  <string name="morphe_external_potoken_provider_title">Dùng nguồn cấp PoToken</string>
-  <string name="morphe_external_potoken_provider_user_dialog_message">Không có nguồn cấp token, video và bài hát sẽ dừng sau khoảng một phút</string>
-  <string name="morphe_external_potoken_provider_source_microg">Token do MicroG tạo</string>
-  <string name="morphe_external_potoken_provider_source_pothelper">Token do PotHelper tạo</string>
-  <string name="morphe_external_potoken_provider_source_none">Không tìm thấy nguồn cấp token. Hãy cập nhật MicroG hoặc cài PotHelper bên dưới</string>
-  <string name="morphe_external_potoken_provider_source_none_music">Không tìm thấy nguồn cấp token. Hãy cài PotHelper bên dưới</string>
-  <string name="morphe_external_potoken_provider_prefer_pothelper_title">Dùng PotHelper thay cho MicroG</string>
-  <string name="morphe_external_potoken_provider_prefer_pothelper_summary">Thử mục này nếu video bị dừng khi dùng token của MicroG. Cần cài PotHelper</string>
-  <string name="morphe_external_potoken_provider_missing_toast">Video sẽ dừng sau một phút vì không tìm thấy nguồn cấp PoToken. Xem Cài đặt > Nâng cao > PoToken</string>
-  <string name="morphe_external_potoken_provider_settings_summary">Mở cài đặt PotHelper</string>
-  <string name="morphe_external_potoken_provider_about_summary">Nhấn vào đây để tải xuống PotHelper</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_settings_group_integrations_title">Tích hợp</string>
 </resources>

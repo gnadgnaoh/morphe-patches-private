@@ -8,16 +8,12 @@
 package app.morphe.patches.music.misc.potoken
 
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.potoken.poTokenProviderPatch
 
 val poTokenProviderPatch = poTokenProviderPatch(
     originalAppPackageName = COMPATIBILITY_YOUTUBE_MUSIC.packageName!!,
-    // The tokens MicroG makes on the device do not work with YouTube Music.
-    microGMakesTokens = false,
-    preferenceScreen = PreferenceScreen.MISC,
     block = {
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 

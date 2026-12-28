@@ -368,20 +368,12 @@ object PreferenceScreen : BasePreferenceScreen(
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
     private val INTEGRATIONS = Group("morphe_settings_group_integrations")
-    val MISCELLANEOUS = Group("morphe_settings_group_miscellaneous", titleKey = "morphe_misc_screen_title")
     val SPONSORBLOCK = rootScreen(
         key = "morphe_sponsorblock_screen",
         icon = "sponsorblock",
         sorting = Sorting.UNSORTED,
         group = INTEGRATIONS,
         legacyKey = "morphe_settings_screen_10_sponsorblock"
-    )
-    val MISC = rootScreen(
-        key = "morphe_advanced_screen",
-        icon = "advanced",
-        titleKey = "morphe_captions_advanced_title",
-        group = MISCELLANEOUS,
-        legacyKey = "morphe_settings_screen_05_misc"
     )
 
     override fun commit(preference: BasePreference) {

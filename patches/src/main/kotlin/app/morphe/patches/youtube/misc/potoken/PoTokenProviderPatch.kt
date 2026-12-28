@@ -9,14 +9,11 @@ package app.morphe.patches.youtube.misc.potoken
 
 import app.morphe.patches.shared.misc.potoken.poTokenProviderPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 val poTokenProviderPatch = poTokenProviderPatch(
     originalAppPackageName = COMPATIBILITY_YOUTUBE.packageName!!,
-    microGMakesTokens = true,
-    preferenceScreen = PreferenceScreen.MISC,
     block = {
         compatibleWith(COMPATIBILITY_YOUTUBE)
 

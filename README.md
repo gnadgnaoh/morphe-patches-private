@@ -18,7 +18,7 @@ AI agents: read `AGENTS.md` first (what may be changed).
 | Spoof features (Pixel XL: unlimited storage, Pixel features) | Google Photos | Xessex module, ported |
 | Enable DCIM folders backup control (off by default, not used by the APK repo) | Google Photos | Xessex module, ported |
 
-The Morphe settings screen only has two entries: SponsorBlock and Advanced (PoToken, GmsCore).
+The Morphe settings screen only has SponsorBlock. MicroG and PoToken are always on and have no settings.
 
 ## Layout
 
@@ -56,9 +56,9 @@ Needs JDK 21 and the Android SDK (CI has both).
   (Photos uses it too) and `getGmsCoreVendorGroupId()` in the extension.
 - YouTube stops the playback of a patched app after about a minute without a PoToken it accepts.
   `PoTokenProviderPatch` makes the app get it from:
-  - YouTube: MicroG 8 (made on the device), or PotHelper if MicroG cannot or the setting says so;
-  - YouTube Music: PotHelper (https://github.com/MorpheApp/PotHelper), as the tokens MicroG makes on the
-    device do not work there. PotHelper is no longer developed by Morphe.
+  - YouTube: MicroG 8, which makes it on the device;
+  - YouTube Music: PotHelper (https://github.com/MorpheApp/PotHelper) if it is installed, as the tokens
+    MicroG makes on the device do not work there. PotHelper is no longer developed by Morphe.
 - MicroG 8 also has a token API (`app.morphe.microg.api…`). **Do not use it**: it is a private service for
   the official Morphe patches only, and an app must state that it is patched with those.
 - Spoof video streams was removed on 2026-12-28: it changed upstream almost daily and broke the builds.
@@ -90,7 +90,7 @@ same file in https://github.com/MorpheApp/morphe-patches (branch `dev`; since De
 called `MicroGSupportPatch`, here still `GmsCoreSupportPatch`), and copy only the lines of that fix.
 Differences to keep:
 
-- The link-handling entry is in the Advanced screen (`PreferenceScreen.MISC`).
+- No settings of MicroG, PoToken and app links; the Ignore button turns the battery dialogs off.
 - `youtube/misc/gms/Fingerprints.kt` has no `ic_offline_no_content_upside_down` filter (Google Play delivers
   no such drawable).
 - `object Constants` in `shared/misc/gms/GmsCoreSupportPatch.kt` is `internal`, as Photos uses it.

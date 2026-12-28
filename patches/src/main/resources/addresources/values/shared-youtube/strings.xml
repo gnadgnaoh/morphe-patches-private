@@ -7,20 +7,6 @@
     <string name="morphe_restart_first_run">Restart to finish setting up</string>
 
     <!-- misc.potoken.poTokenProviderPatch -->
-    <string name="morphe_potoken_provider_screen_title">PoToken</string>
-    <string name="morphe_potoken_provider_screen_summary">Where the app gets the token that playback needs</string>
-    <string name="morphe_external_potoken_provider_title">Use a PoToken provider</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">Without a provider, videos and songs stop after about a minute</string>
-    <string name="morphe_external_potoken_provider_source_microg">Tokens are made by MicroG</string>
-    <string name="morphe_external_potoken_provider_source_pothelper">Tokens are made by PotHelper</string>
-    <string name="morphe_external_potoken_provider_source_none">No provider found. Update MicroG, or install PotHelper below</string>
-    <string name="morphe_external_potoken_provider_source_none_music">No provider found. Install PotHelper below</string>
-    <string name="morphe_external_potoken_provider_prefer_pothelper_title">Use PotHelper instead of MicroG</string>
-    <string name="morphe_external_potoken_provider_prefer_pothelper_summary">Try this if playback stops with the tokens of MicroG. PotHelper must be installed</string>
-    <string name="morphe_external_potoken_provider_missing_toast">Playback will stop after a minute: no PoToken provider found. See Settings > Advanced > PoToken</string>
-    <string name="morphe_external_potoken_provider_settings_summary">Open PotHelper settings</string>
-    <string name="morphe_external_potoken_provider_about_title" translatable="false">PotHelper</string>
-    <string name="morphe_external_potoken_provider_about_summary">Tap here to download PotHelper</string>
 
     <string name="morphe_settings_group_integrations_title">Integrations</string>
     <string name="morphe_sponsorblock_screen_title" translatable="false">SponsorBlock</string>

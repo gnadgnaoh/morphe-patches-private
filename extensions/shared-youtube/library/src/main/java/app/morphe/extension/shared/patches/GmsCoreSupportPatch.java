@@ -282,6 +282,9 @@ public class GmsCoreSupportPatch {
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str(dialogMessageRef))
                     .setOkButton(str(positiveButtonTextRef), () -> onPositiveClickListener.onClick(null, 0))
+                    // Never ask again. There is no setting for it.
+                    .setNeutralButton(str("gms_core_dialog_ignore_text"),
+                            () -> SharedSettings.GMS_CORE_BATTERY_OPTIMIZATION_DIALOG.save(false))
                     .build();
 
             Dialog dialog = customDialog.getDialog();

@@ -4,7 +4,6 @@
     https://github.com/MorpheApp/morphe-patches
 -->
 <resources>
-  <string name="morphe_captions_advanced_title">Nâng cao</string>
   <!-- misc.gms.accountCredentialsInvalidTextPatch -->
   <string name="microg_offline_account_login_error">Nếu gần đây bạn đã cập nhật thông tin đăng nhập tài khoản của mình, hãy gỡ và cài đặt lại microG</string>
 </resources>

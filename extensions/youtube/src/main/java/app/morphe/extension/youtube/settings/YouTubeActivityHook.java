@@ -66,7 +66,7 @@ public class YouTubeActivityHook extends BaseActivityHook {
         // Must touch the settings to ensure the settings class is loaded and
         // the values can be found when setting the UI preferences.
         // Logging anything under non debug ensures this is set.
-        Logger.printInfo(() -> "PoToken provider enabled: " + Settings.EXTERNAL_POTOKEN_PROVIDER.get());
+        Logger.printInfo(() -> "Settings initialized: " + Settings.SETTINGS_INITIALIZED.get());
 
         BaseActivityHook.initialize(new YouTubeActivityHook(), parentActivity);
     }

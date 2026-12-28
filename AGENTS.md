@@ -14,7 +14,7 @@ A private Morphe patches bundle (`.mpp`) for YouTube, YouTube Music and Google P
    https://github.com/MorpheApp/morphe-patches and kept here as own code since 2026-12-28. Nothing syncs them.
    When a new app version or MicroG version needs a fix, take only the lines of that fix from upstream
    (README.md, "Taking a fix from Morphe by hand").
-3. **The shared settings classes and screens**, trimmed to SponsorBlock + Advanced (PoToken, GmsCore).
+3. **The shared settings classes and screens**, trimmed to SponsorBlock only (MicroG and PoToken have no settings).
 
 ## Rules
 

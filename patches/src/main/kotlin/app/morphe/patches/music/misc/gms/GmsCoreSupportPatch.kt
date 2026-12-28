@@ -20,7 +20,6 @@ import app.morphe.patches.music.misc.playservice.is_9_34_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_40_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_45_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
-import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.spoof.userAgentClientSpoofPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -60,8 +59,6 @@ private fun gmsCoreSupportResourcePatch() =
         fromPackageName = MUSIC_PACKAGE_NAME,
         toPackageNameDefault = MORPHE_MUSIC_PACKAGE_NAME,
         spoofedPackageSignature = MUSIC_PACKAGE_SIGNATURE,
-        screen = PreferenceScreen.MISC,
-        linkHandlingScreen = PreferenceScreen.MISC,
         block = {
             dependsOn(
                 settingsPatch,

@@ -4,8 +4,6 @@
 -->
 <resources>
 
-    <string name="morphe_captions_advanced_title">Advanced</string>
-
     <!-- misc.gms.accountCredentialsInvalidTextPatch -->
     <string name="microg_offline_account_login_error">If you recently changed your account login details, then uninstall and reinstall MicroG</string>
 </resources>

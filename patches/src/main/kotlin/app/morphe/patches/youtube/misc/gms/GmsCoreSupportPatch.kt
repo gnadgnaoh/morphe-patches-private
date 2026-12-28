@@ -26,7 +26,6 @@ import app.morphe.patches.youtube.misc.playservice.is_21_34_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.misc.spoof.userAgentClientSpoofPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -97,8 +96,6 @@ private fun gmsCoreSupportResourcePatch() = gmsCoreSupportResourcePatch(
     fromPackageName = YOUTUBE_PACKAGE_NAME,
     toPackageNameDefault = MORPHE_YOUTUBE_PACKAGE_NAME,
     spoofedPackageSignature = YOUTUBE_PACKAGE_SIGNATURE,
-    screen = PreferenceScreen.MISC,
-    linkHandlingScreen = PreferenceScreen.MISC,
     block = {
         dependsOn(
             settingsPatch,

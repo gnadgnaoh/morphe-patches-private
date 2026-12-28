@@ -38,10 +38,6 @@ import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
 import app.morphe.patches.shared.misc.gms.Constants.ACTIONS
 import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
-import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
-import app.morphe.patches.shared.misc.settings.preference.IntentPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
@@ -569,8 +565,6 @@ internal object Constants {
  * @param toPackageNameDefault The package name to fall back to if no custom package name
  *                             is specified in "Clone app".
  * @param spoofedPackageSignature The signature of the package to spoof to.
- * @param screen The preference screen to add the GmsCore preferences to.
- * @param linkHandlingScreen The preference screen to add the app link handling preference to.
  * @param executeBlock The additional execution block of the patch.
  * @param block The additional block to build the patch.
  */
@@ -578,15 +572,12 @@ fun gmsCoreSupportResourcePatch(
     fromPackageName: String,
     toPackageNameDefault: String,
     spoofedPackageSignature: String,
-    screen: BasePreferenceScreen.Screen,
-    linkHandlingScreen: BasePreferenceScreen.Screen = screen,
     executeBlock: () -> Unit = {},
     block: PatchDefinition.() -> Unit = {},
 ) = patch {
     dependsOn(
         cloneAppPatch,
-        gmsCorePackageQueriesPatch,
-        linkHandlingPatch(fromPackageName, linkHandlingScreen)
+        gmsCorePackageQueriesPatch
     )
 
     execute {
@@ -676,22 +667,6 @@ fun gmsCoreSupportResourcePatch(
         patchManifest()
         addSpoofingMetadata()
         addOldMicroGActivity()
-
-        screen.addPreferences(
-            PreferenceScreenPreference(
-                key = "morphe_gms_core_screen",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
-                    IntentPreference(
-                        "microg_settings",
-                        intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
-                            "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
-                        }
-                    ),
-                    SwitchPreference("morphe_gms_core_battery_optimization_dialog")
-                )
-            )
-        )
 
         executeBlock()
     }
