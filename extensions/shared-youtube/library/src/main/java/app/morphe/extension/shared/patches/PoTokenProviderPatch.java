@@ -29,7 +29,8 @@ public class PoTokenProviderPatch {
     private static final String PO_TOKEN_SERVICE_SUFFIX = ".potokens.service.START";
 
     /**
-     * Morphe MicroG 8 or newer, which makes the tokens on the device. Does not work with YouTube Music.
+     * Morphe MicroG 8 or newer, which makes the tokens on the device. Morphe says that these
+     * tokens only work in YouTube. YouTube Music uses them too, unless PotHelper is installed.
      * <p>
      * MicroG also has a service that gets tokens of Morphe. It is only for the official
      * Morphe patches, so it must not be used here.
@@ -37,7 +38,7 @@ public class PoTokenProviderPatch {
     private static final String MICROG_SERVICE_ACTION = "app.morphe.microg.local" + PO_TOKEN_SERVICE_SUFFIX;
 
     /**
-     * Only for YouTube Music, and only if it is installed.
+     * Only for YouTube Music, and used instead of MicroG if it is installed.
      */
     private static final String POT_HELPER_PACKAGE_NAME = "app.morphe.pot.helper";
     private static final String POT_HELPER_SERVICE_ACTION = POT_HELPER_PACKAGE_NAME + PO_TOKEN_SERVICE_SUFFIX;
@@ -67,8 +68,8 @@ public class PoTokenProviderPatch {
         if (!isTokenService(serviceAction)) {
             return serviceAction;
         }
-        if (IS_YOUTUBE_MUSIC) {
-            return isPotHelperInstalled() ? POT_HELPER_SERVICE_ACTION : serviceAction;
+        if (IS_YOUTUBE_MUSIC && isPotHelperInstalled()) {
+            return POT_HELPER_SERVICE_ACTION;
         }
         return isMicroGServiceInstalled() ? MICROG_SERVICE_ACTION : serviceAction;
     }

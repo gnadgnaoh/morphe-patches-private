@@ -57,8 +57,9 @@ Needs JDK 21 and the Android SDK (CI has both).
 - YouTube stops the playback of a patched app after about a minute without a PoToken it accepts.
   `PoTokenProviderPatch` makes the app get it from:
   - YouTube: MicroG 8, which makes it on the device;
-  - YouTube Music: PotHelper (https://github.com/MorpheApp/PotHelper) if it is installed, as the tokens
-    MicroG makes on the device do not work there. PotHelper is no longer developed by Morphe.
+  - YouTube Music: PotHelper (https://github.com/MorpheApp/PotHelper) if it is installed, otherwise MicroG 8
+    like YouTube. Morphe says the tokens MicroG makes on the device only work in YouTube, so if songs stop
+    after a minute, install PotHelper. It is no longer developed by Morphe.
 - MicroG 8 also has a token API (`app.morphe.microg.api…`). **Do not use it**: it is a private service for
   the official Morphe patches only, and an app must state that it is patched with those.
 - Spoof video streams was removed on 2026-12-28: it changed upstream almost daily and broke the builds.

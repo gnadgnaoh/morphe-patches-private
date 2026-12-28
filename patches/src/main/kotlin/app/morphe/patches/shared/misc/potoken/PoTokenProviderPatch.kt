@@ -27,7 +27,7 @@ internal fun poTokenProviderPatch(
     executeBlock: () -> Unit = {},
 ) = patch(
     name = "PoToken provider",
-    description = "Gets the PoToken that playback needs from Morphe MicroG 8 (YouTube) or PotHelper (YouTube Music)."
+    description = "Gets the PoToken that playback needs from Morphe MicroG 8, or in YouTube Music from PotHelper if it is installed."
 ) {
     // The execute block still has to check the package name, because the CLI does not report one.
     availability { installer, _ ->
