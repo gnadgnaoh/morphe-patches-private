@@ -2,18 +2,12 @@ package app.morphe.extension.youtube.settings;
 
 import static java.lang.Boolean.FALSE;
 import static app.morphe.extension.shared.settings.Setting.parent;
-import static app.morphe.extension.shared.settings.Setting.parentNot;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
-import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
-import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch;
-import app.morphe.extension.youtube.patches.DisableVideoCodecsPatch.VideoCodec;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
-import app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.SpoofClientAv1Availability;
 
 @SuppressWarnings("unused")
 public class Settings extends SharedYouTubeSettings {
@@ -73,11 +67,6 @@ public class Settings extends SharedYouTubeSettings {
     // Toolbar (General)
 
     // Miscellaneous
-
-    // Spoof video streams (Miscellaneous)
-    public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.TV_SABR, true, parent(SPOOF_VIDEO_STREAMS));
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_AV1 = new BooleanSetting("morphe_spoof_video_streams_av1", FALSE, true,
-            "morphe_spoof_video_streams_av1_user_dialog_message", new SpoofClientAv1Availability());
 
     // Player
 
@@ -140,10 +129,6 @@ public class Settings extends SharedYouTubeSettings {
 
     // Video
 
-    public static final BooleanSetting DISABLE_HDR_VIDEO = new BooleanSetting("morphe_disable_hdr_video", FALSE);
-    public static final BooleanSetting FORCE_HDR_VIDEO = new BooleanSetting("morphe_force_hdr_video", FALSE, true, "morphe_force_hdr_video_user_dialog_message", parentNot(DISABLE_HDR_VIDEO));
-    public static final EnumSetting<VideoCodec> VIDEO_CODEC = new EnumSetting<>("morphe_video_codec", DisableVideoCodecsPatch.getDefaultVideoCodec(), true, "morphe_video_codec_user_dialog_message");
-
     // Playback speed (Video)
 
     // Video quality (Video)
@@ -194,13 +179,6 @@ public class Settings extends SharedYouTubeSettings {
         // 21.36+ has many visual glitches and problems with old thin player icons
 
         // The glow startup animation requires 21.39+, and Morphe Glow requires 21.30+.
-
-        // The Android XR AV1 clients are not selectable in the settings and are selected by spoof stream patch if needed.
-        ClientType client = SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get();
-        if (client == ClientType.ANDROID_XR_SABR || client == ClientType.ANDROID_XR_DASH
-                || client == ClientType.ANDROID_XR_EXPERIMENTAL) {
-            SPOOF_VIDEO_STREAMS_CLIENT_TYPE.resetToDefault();
-        }
 
         // Must run before any code reads a SegmentCategory setting.
 

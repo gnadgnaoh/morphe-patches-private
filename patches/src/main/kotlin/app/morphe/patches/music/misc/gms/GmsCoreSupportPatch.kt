@@ -22,7 +22,7 @@ import app.morphe.patches.music.misc.playservice.is_9_45_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
-import app.morphe.patches.music.misc.spoof.spoofVideoStreamsPatch
+import app.morphe.patches.music.misc.spoof.userAgentClientSpoofPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
 import app.morphe.patches.shared.PrimeMethodFingerprint
@@ -48,7 +48,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     },
 ) {
     dependsOn(
-        spoofVideoStreamsPatch,
+        userAgentClientSpoofPatch,
         versionCheckPatch,
     )
 

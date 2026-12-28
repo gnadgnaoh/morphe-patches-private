@@ -10,7 +10,6 @@ configurations.compileOnly { extendsFrom(providedByOtherExtensions) }
 configurations.testImplementation { extendsFrom(providedByOtherExtensions) }
 
 dependencies {
-    implementation(libs.fastfilter)
     // A program dependency, so R8 removes the annotations from the extension.
     implementation(libs.annotation)
     testImplementation(libs.junit)
@@ -18,7 +17,6 @@ dependencies {
     testImplementation(libs.kxml2)
 
     providedByOtherExtensions(libs.morphe.extensions.library)
-    providedByOtherExtensions(libs.protobuf.javalite)
     providedByOtherExtensions(project(":extensions:shared:library"))
     providedByOtherExtensions(project(":extensions:shared-youtube:library"))
 

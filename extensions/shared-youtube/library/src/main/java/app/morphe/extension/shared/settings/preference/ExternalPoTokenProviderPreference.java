@@ -13,19 +13,20 @@ import android.content.Context;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.patches.PoTokenProviderPatch;
 
 @SuppressWarnings({"deprecation", "unused"})
 public class ExternalPoTokenProviderPreference extends BooleanSettingPreference {
 
     /**
-     * Callback when the app is resumed. Used to enable preference switch after helper is installed.
+     * Callback when the app is resumed. Used to show the provider after one is installed.
      */
     private final PreferenceResumeCallbacks resumeCallbacks = new PreferenceResumeCallbacks(this, this::updateUI);
 
     @Override
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
+        updateUI();
         resumeCallbacks.register();
     }
 
@@ -35,20 +36,8 @@ public class ExternalPoTokenProviderPreference extends BooleanSettingPreference 
         resumeCallbacks.unregister();
     }
 
-    @Override
-    public void setEnabled(boolean enabled) {
-        super.setEnabled(enabled);
-        updateUI(); // Needed to update summary after Spoof stream is disabled but not restarted.
-    }
-
     private void updateUI() {
-        final boolean available = SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.isAvailable();
-        super.setEnabled(available);
-
-        String summaryKey = available
-                    ? "morphe_external_potoken_provider_summary"
-                    : "morphe_external_potoken_provider_unavailable_summary";
-        setSummary(str(summaryKey));
+        setSummary(str(PoTokenProviderPatch.getProviderSummaryKey()));
     }
 
     public ExternalPoTokenProviderPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {

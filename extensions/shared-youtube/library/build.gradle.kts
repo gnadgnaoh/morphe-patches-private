@@ -2,7 +2,6 @@ import com.android.build.api.dsl.LibraryExtension
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.protobuf)
 }
 
 configure<LibraryExtension> {
@@ -20,28 +19,10 @@ configure<LibraryExtension> {
 }
 
 dependencies {
-    implementation(libs.androidx.javascriptengine)
-    implementation(libs.gson)
-    implementation(libs.hiddenapi)
-    implementation(libs.protobuf.javalite)
-    implementation(libs.quackjs.java)
+    // A program dependency, so R8 removes the annotations from the extension.
+    implementation(libs.annotation)
     // The shared extension is always added along with this one.
     compileOnly(libs.morphe.extensions.library)
     compileOnly(project(":extensions:shared:library"))
     compileOnly(project(":extensions:shared-youtube:stub"))
-}
-
-protobuf {
-    protoc {
-        artifact = libs.protobuf.protoc.get().toString()
-    }
-    generateProtoTasks {
-        all().forEach { task ->
-            task.builtins {
-                create("java") {
-                    option("lite")
-                }
-            }
-        }
-    }
 }

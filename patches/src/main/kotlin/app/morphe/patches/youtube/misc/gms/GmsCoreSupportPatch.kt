@@ -28,7 +28,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.patches.youtube.misc.spoof.spoofVideoStreamsPatch
+import app.morphe.patches.youtube.misc.spoof.userAgentClientSpoofPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -86,7 +86,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     dependsOn(
         sharedExtensionPatch,
         versionCheckPatch,
-        spoofVideoStreamsPatch,
+        userAgentClientSpoofPatch,
         deviceComplianceCheckPatch
     )
 

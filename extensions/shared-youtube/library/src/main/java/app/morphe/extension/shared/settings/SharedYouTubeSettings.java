@@ -9,11 +9,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
 import app.morphe.extension.shared.patches.DownloadMode;
-import app.morphe.extension.shared.patches.PoTokenProviderPatch.PoTokenProviderAvailability;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.JavaScriptClientAvailability;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.JavaScriptVariantAvailability;
-import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch.WebsiteClientAvailability;
-import app.morphe.extension.shared.spoof.js.JavaScriptVariant;
 
 /**
  * Settings shared by YouTube and YouTube Music.
@@ -26,7 +21,6 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final BooleanSetting SETTINGS_INITIALIZED = new BooleanSetting("morphe_settings_initialized", FALSE, false, ImportExport.EXCLUDE);
 
     // Network proxy
-    // There are multiple endpoint calls due to the spoof video streams patch. Place the proxy settings first.
 
     // Ads
 
@@ -42,32 +36,11 @@ public class SharedYouTubeSettings extends BaseSettings {
 
     // Video quality
 
-    // MicroG
-    public static final BooleanSetting GMS_CORE_REMOTE_AUTH = new BooleanSetting("morphe_gms_core_remote_auth", TRUE, true);
-
-    // Spoof video streams
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS = new BooleanSetting("morphe_spoof_video_streams", TRUE, true, "morphe_spoof_video_streams_user_dialog_message");
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_STATS_FOR_NERDS = new BooleanSetting("morphe_spoof_video_streams_stats_for_nerds", TRUE, parent(SPOOF_VIDEO_STREAMS));
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_QUACK = new BooleanSetting("morphe_spoof_video_streams_player_js_quack", TRUE, true, new JavaScriptClientAvailability());
-    public static final EnumSetting<JavaScriptVariant> SPOOF_VIDEO_STREAMS_PLAYER_JS_VARIANT = new EnumSetting<>("morphe_spoof_video_streams_player_js_variant", JavaScriptVariant.HOUSE_BRAND, true, new JavaScriptVariantAvailability());
-    public static final StringSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_SCRIPTLETS = new StringSetting("morphe_spoof_video_streams_player_js_scriptlets", "", true, new JavaScriptVariantAvailability());
-    public static final StringSetting SPOOF_VIDEO_STREAMS_WEBSITE_SCRIPTLETS = new StringSetting("morphe_spoof_video_streams_website_scriptlets", "", true, new WebsiteClientAvailability());
-    public static final StringSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_HASH_VALUE = new StringSetting("morphe_spoof_video_streams_player_js_hash_value", "", true, ImportExport.EXCLUDE);
-    public static final LongSetting SPOOF_VIDEO_STREAMS_PLAYER_JS_SAVED_MILLISECONDS = new LongSetting("morphe_spoof_video_streams_player_js_saved_milliseconds", -1L, false, ImportExport.EXCLUDE);
-    public static final StringSetting SPOOF_VIDEO_STREAMS_EDGE_VERSION = new StringSetting("morphe_spoof_video_streams_edge_version", "", false, ImportExport.EXCLUDE);
-    public static final StringSetting SPOOF_VIDEO_STREAMS_WEBVIEW_VERSION = new StringSetting("morphe_spoof_video_streams_webview_version", "", false, ImportExport.EXCLUDE);
-    public static final StringSetting SPOOF_VIDEO_STREAMS_WEBSITE_VERSION = new StringSetting("morphe_spoof_video_streams_website_version", "", false, ImportExport.EXCLUDE);
-    public static final LongSetting SPOOF_VIDEO_STREAMS_WEBSITE_VERSION_SAVED_MILLISECONDS = new LongSetting("morphe_spoof_video_streams_website_version_saved_milliseconds", -1L, false, ImportExport.EXCLUDE);
-    public static final StringSetting OAUTH2_REFRESH_TOKEN = new StringSetting("morphe_oauth2_refresh_token", "", false, ImportExport.EXCLUDE);
-    public static final StringSetting SPOOF_VIDEO_STREAMS_CLIENT_IDS = new StringSetting("morphe_spoof_video_streams_clent_id", "", false, ImportExport.EXCLUDE);
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_CLIENT_FAILING_DIALOG = new BooleanSetting("morphe_spoof_video_streams_client_failing_dialog", FALSE, false, ImportExport.EXCLUDE);
-    public static final LongSetting SPOOF_VIDEO_STREAMS_CLIENT_FAILING_DIALOG_LAST_SHOWN = new LongSetting("morphe_spoof_video_streams_client_failing_dialog_last_shown", 0L, false, ImportExport.EXCLUDE);
-    public static final BooleanSetting SPOOF_VIDEO_STREAMS_WEBVIEW_DIALOG = new BooleanSetting("morphe_spoof_video_streams_webview_dialog", TRUE, false, ImportExport.EXCLUDE);
-
     // PoToken provider
-    public static final BooleanSetting EXTERNAL_POTOKEN_PROVIDER = new BooleanSetting("morphe_external_potoken_provider", FALSE, true, "morphe_external_potoken_provider_user_dialog_message", new PoTokenProviderAvailability());
-    public static final BooleanSetting EXTERNAL_POTOKEN_PROVIDER_EXPIRED_DIALOG = new BooleanSetting("morphe_external_potoken_provider_expired_dialog", FALSE, false, ImportExport.EXCLUDE);
-    public static final LongSetting EXTERNAL_POTOKEN_PROVIDER_EXPIRED_DIALOG_LAST_SHOWN = new LongSetting("morphe_external_potoken_provider_expired_dialog_last_shown", 0L, false, ImportExport.EXCLUDE);
+    // On by default: the app gets no token that YouTube accepts without a provider.
+    public static final BooleanSetting EXTERNAL_POTOKEN_PROVIDER = new BooleanSetting("morphe_external_potoken_provider", TRUE, true, "morphe_external_potoken_provider_user_dialog_message");
+    // YouTube only. YouTube Music always uses PotHelper.
+    public static final BooleanSetting EXTERNAL_POTOKEN_PROVIDER_PREFER_POTHELPER = new BooleanSetting("morphe_external_potoken_provider_prefer_pothelper", FALSE, true, parent(EXTERNAL_POTOKEN_PROVIDER));
 
     // Downloads
     public static final EnumSetting<DownloadMode> DOWNLOAD_MODE = new EnumSetting<>("morphe_download_mode", DownloadMode.IN_APP);

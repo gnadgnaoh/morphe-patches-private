@@ -9,6 +9,7 @@ package app.morphe.patches.shared.misc.potoken
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -31,5 +32,19 @@ internal object ServiceBindIntentUtilsFingerprint : Fingerprint(
             smali = "Landroid/content/ContentResolver;->acquireUnstableContentProviderClient(Landroid/net/Uri;)Landroid/content/ContentProviderClient;",
             location = MatchAfterWithin(10)
         )
+    )
+)
+
+/**
+ * Waits for the token service. The first field is how long to wait until the service is available,
+ * and the second is how long to wait for the token.
+ */
+internal object RequestPoTokenFingerprint : Fingerprint(
+    returnType = "L",
+    parameters = listOf("[B", "I", "L", "L", "L", "L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET, type = "I"),
+        fieldAccess(opcode = Opcode.IGET, type = "I"),
+        string("Generating PO Token failed.")
     )
 )

@@ -40,32 +40,9 @@
     <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Disable bold icons</string>
     <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restore channel name below video player</string>
 
-    <!-- misc.spoof.spoofVideoStreamsPatch -->
-    <string name="morphe_spoof_video_streams_about_title">Spoofing side effects</string>
-    <string name="morphe_spoof_video_streams_about_failure">• Playback may fail at 1 minute</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">• \'Audio Track\' menu is missing</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">• No AV1 video codec</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">• 360° VR immersive mode is not available</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">• Stable volume is not available</string>
-    <string name="morphe_spoof_video_streams_about_end_early">• Playback may end 1 second early</string>
-    <string name="morphe_spoof_video_streams_about_js">• If deobfuscation fails, playback may fail</string>
-    <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
-    <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView is turned off or not installed. Turn it on and update it, or playback may fail</string>
-    <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView is out of date. Update it, or playback may fail</string>
     <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Force original audio is not available</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Sign in to Android VR is required</string>
     <!-- Quality refers to video quality -->
-    <string name="morphe_spoof_video_streams_about_720p_max">• Quality may be limited to 720p</string>
-    <string name="morphe_spoof_video_streams_av1_title">Allow \'Android VR\' / \'visionOS\' AV1</string>
-    <string name="morphe_spoof_video_streams_av1_summary">Permits software AV1 decoding when using the \'Android VR\' / \'visionOS\' client</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Enabling this setting may use software AV1 decoding.
 
-Video playback with AV1 may stutter or drop frames"</string>
-    <string name="morphe_spoof_video_streams_player_js_variant_title">Player JavaScript variant</string>
-    <string name="morphe_spoof_video_streams_stats_for_nerds_title">Show spoofing in \'Stats for nerds\'</string>
-
-    <!-- video.codecs.disableVideoCodecsPatch -->
     <string name="morphe_disable_hdr_video_title">Disable HDR video</string>
     <string name="morphe_disable_hdr_video_ai_hint">HDR videos look too bright, washed out or the colors look wrong</string>
     <string name="morphe_force_hdr_video_title">Force HDR video</string>
@@ -76,24 +53,6 @@ Limitations:
 • Colors may look wrong if the display cannot actually show HDR
 • Playback may fail if the decoder cannot handle HDR
 • HDR still depends on the spoof video streams client"</string>
-    <string name="morphe_video_codec_title">Video codec</string>
-    <string name="morphe_video_codec_ai_hint">Choose a lighter video format to save battery and reduce heat</string>
-    <string name="morphe_video_codec_entry_default">Default</string>
-    <string name="morphe_video_codec_entry_vp9" translatable="false">VP9</string>
-    <string name="morphe_video_codec_entry_avc" translatable="false">AVC (H.264)</string>
-    <string name="morphe_video_codec_user_dialog_message">"VP9
-• Can improve battery life and fix playback stuttering
-• Uses more internet data than AV1
-
-AVC (H.264)
-• Requires \'Android Studio\', \'Android VR\', or \'visionOS\' Spoof video stream client
-• Can improve battery life even more
-• Can restore missing video resolutions on older devices
-• Maximum resolution is 1080p
-• HDR videos may not use AVC
-• Some devices cannot force AVC"</string>
-    <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-    <string name="morphe_video_codec_avc_not_available">To force AVC, change \'Spoof video streams\' to \'Android Studio\', \'Android VR\' or \'visionOS\'</string>
 
     <!-- video.series.seriesTrackerPatch -->
     <string name="morphe_series_tracker_screen_title">Series Tracker</string>

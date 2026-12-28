@@ -7,6 +7,8 @@
 
 package app.morphe.patches.shared.misc.potoken
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.PatchDefinition
@@ -14,24 +16,27 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
-import app.morphe.patches.shared.misc.request.hookMediaRequest
-import app.morphe.patches.shared.misc.request.hookMediaResponseChunk
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/PoTokenProviderPatch;"
 
+/**
+ * @param microGMakesTokens If Morphe MicroG can make the tokens of the app. If not, only PotHelper is used.
+ */
 internal fun poTokenProviderPatch(
     originalAppPackageName: String,
+    microGMakesTokens: Boolean,
     preferenceScreen: BasePreferenceScreen.Screen,
     block: PatchDefinition.() -> Unit,
     executeBlock: () -> Unit = {},
 ) = patch(
     name = "PoToken provider",
-    description = "Adds option to get PoToken using an external PoToken minter app."
+    description = "Gets the PoToken that playback needs from Morphe MicroG 8 (YouTube only) or PotHelper."
 ) {
     // The execute block still has to check the package name, because the CLI does not report one.
     availability { installer, _ ->
@@ -79,20 +84,39 @@ internal fun poTokenProviderPatch(
             }
         }
 
-        // Watch media responses for the server rejecting the token the helper made.
-        hookMediaRequest("$EXTENSION_CLASS->onMediaRequest")
-        hookMediaResponseChunk("$EXTENSION_CLASS->onMediaResponseChunk")
+        // The token service is started for the first token, which can take longer than the app waits.
+        // The app does not ask again, and playback then stops after a minute. Not required to patch.
+        RequestPoTokenFingerprint.let {
+            it.methodOrNull?.apply {
+                it.instructionMatches.take(2).asReversed().forEach { timeoutMatch ->
+                    val timeoutRegister = getInstruction<TwoRegisterInstruction>(timeoutMatch.index).registerA
+
+                    addInstructions(
+                        timeoutMatch.index + 1,
+                        """
+                            invoke-static { v$timeoutRegister }, $EXTENSION_CLASS->overrideTokenTimeout(I)I
+                            move-result v$timeoutRegister
+                        """
+                    )
+                }
+            }
+        }
 
         preferenceScreen.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_potoken_provider_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = setOf(
+                preferences = setOfNotNull(
+                    // The summary is set by the extension.
                     SwitchPreference(
                         key = "morphe_external_potoken_provider",
-                        summary = true,
                         tag = "app.morphe.extension.shared.settings.preference.ExternalPoTokenProviderPreference"
                     ),
+                    if (microGMakesTokens) {
+                        SwitchPreference("morphe_external_potoken_provider_prefer_pothelper", summary = true)
+                    } else {
+                        null
+                    },
                     NonInteractivePreference(
                         key = "morphe_external_potoken_provider_about",
                         tag = "app.morphe.extension.shared.settings.preference.ExternalPoTokenProviderAboutPreference",

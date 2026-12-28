@@ -31,31 +31,8 @@
   <string name="morphe_spoof_app_version_target_entry_20_39">20.39.41 - Khôi phục ‘Lưu vào danh sách phát’ kiểu cũ</string>
   <string name="morphe_spoof_app_version_target_entry_20_28">20.28.41 - Vô hiệu hóa biểu tượng đậm</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Khôi phục tên kênh bên dưới trình phát video</string>
-  <!-- misc.spoof.spoofVideoStreamsPatch -->
-  <string name="morphe_spoof_video_streams_about_title">Hạn chế khi giả mạo</string>
-  <string name="morphe_spoof_video_streams_about_failure">• Phát lại có thể bị lỗi sau 1 phút</string>
-  <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Thiếu menu \"Bản âm thanh\"</string>
-  <string name="morphe_spoof_video_streams_about_no_av1">• Không có codec video AV1</string>
-  <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Không hỗ trợ chế độ trải nhiệm VR 360°</string>
-  <string name="morphe_spoof_video_streams_about_no_stable_volume">• Âm lượng ổn định không khả dụng</string>
-  <string name="morphe_spoof_video_streams_about_end_early">• Phát lại có thể kết thúc sớm 1 giây</string>
-  <string name="morphe_spoof_video_streams_about_js">• Nếu giải mã thất bại, video có thể không phát được</string>
-  <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
-  <string name="morphe_spoof_video_streams_about_webview_missing">• Android System WebView đã bị tắt hoặc chưa được cài đặt. Hãy bật và cập nhật ứng dụng này, nếu không việc phát video có thể bị lỗi</string>
-  <string name="morphe_spoof_video_streams_about_webview_outdated">• Android System WebView đã lỗi thời. Hãy cập nhật ứng dụng này, nếu không việc phát video có thể bị lỗi</string>
   <!-- "Force original audio" should match the language used in 'morphe_force_original_audio_title'. -->
-  <string name="morphe_spoof_video_streams_about_no_force_original_audio">• Buộc âm thanh gốc không khả dụng</string>
-  <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">• Yêu cầu đăng nhập vào Android VR</string>
   <!-- Quality refers to video quality -->
-  <string name="morphe_spoof_video_streams_about_720p_max">• Chất lượng có thể bị giới hạn ở 720p</string>
-  <string name="morphe_spoof_video_streams_av1_title">Cho phép AV1 \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_summary">Cho phép giải mã AV1 bằng phần mềm khi sử dụng client \'Android VR\' / \'visionOS\'</string>
-  <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bật cài đặt này có thể sử dụng giải mã AV1 bằng phần mềm.
-
-Phát video bằng AV1 có thể bị giật hoặc tụt khung hình"</string>
-  <string name="morphe_spoof_video_streams_player_js_variant_title">Biến thể JavaScript của trình phát</string>
-  <string name="morphe_spoof_video_streams_stats_for_nerds_title">Hiện thông tin giả mạo trong \'Thống kê chi tiết\'</string>
-  <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Vô hiệu hóa video HDR</string>
   <string name="morphe_disable_hdr_video_ai_hint">Video HDR trông quá sáng, bị bạc màu hoặc màu sắc không chính xác</string>
   <string name="morphe_force_hdr_video_title">Ép phát video HDR</string>
@@ -66,22 +43,6 @@ Hạn chế:
 • Màu sắc có thể hiển thị sai nếu màn hình không thực sự hỗ trợ HDR
 • Phát lại có thể thất bại nếu bộ giải mã không xử lý được HDR
 • HDR vẫn phụ thuộc vào ứng dụng khách giả lập luồng video"</string>
-  <string name="morphe_video_codec_title">Codec video</string>
-  <string name="morphe_video_codec_ai_hint">Chọn định dạng video nhẹ hơn để tiết kiệm pin và giảm nhiệt</string>
-  <string name="morphe_video_codec_entry_default">Mặc định</string>
-  <string name="morphe_video_codec_user_dialog_message">"VP9
-• Có thể cải thiện thời lượng pin và khắc phục tình trạng phát lại bị giật
-• Sử dụng nhiều dữ liệu internet hơn AV1
-
-AVC (H.264)
-• Yêu cầu máy khách giả mạo luồng video phải là 'Android Studio', 'Android VR' hoặc 'visionOS'
-• Có thể cải thiện thời lượng pin nhiều hơn nữa
-• Có thể khôi phục các độ phân giải video bị thiếu trên các thiết bị cũ
-• Độ phân giải tối đa là 1080p
-• Video HDR có thể không sử dụng AVC
-• Một số thiết bị không thể buộc dùng AVC"</string>
-  <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-  <string name="morphe_video_codec_avc_not_available">Để buộc dùng AVC, hãy đổi \'Giả mạo luồng video\' thành \'Android Studio\', \'Android VR\' hoặc \'visionOS\'</string>
   <!-- video.series.seriesTrackerPatch -->
   <string name="morphe_series_tracker_screen_title">Theo dõi loạt phim</string>
   <string name="morphe_series_tracker_screen_summary">Theo dõi danh sách phát như các loạt phim và giữ vị trí hiện tại</string>

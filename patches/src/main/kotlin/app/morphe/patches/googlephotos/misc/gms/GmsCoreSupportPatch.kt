@@ -80,6 +80,12 @@ private val gmsCoreSupportResourcePatch = patch {
                 }
             }
 
+            // Without this the app cannot find MicroG 8 on Android 11+.
+            val queries = manifest.elements("queries").firstOrNull() ?: manifest.root.appendChild("queries")
+            queries.appendChild("package") {
+                setAttribute("android:name", "$GMS_CORE_VENDOR_GROUP_ID.android.gms")
+            }
+
             // GmsCore answers the app as the original app with the original signature.
             val application = manifest.elements("application").first()
             application.appendChild("meta-data") {

@@ -16,13 +16,13 @@ import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.patches.PoTokenProviderPatch;
 
 @SuppressWarnings({"deprecation", "unused"})
 public class ExternalPoTokenProviderAboutPreference extends Preference {
 
     /**
-     * Callback when the app is resumed. Used to enable preference switch after helper is installed.
+     * Callback when the app is resumed. Used to update the summary after PotHelper is installed.
      */
     private final PreferenceResumeCallbacks resumeCallbacks = new PreferenceResumeCallbacks(this, this::updateSummary);
 
@@ -34,12 +34,13 @@ public class ExternalPoTokenProviderAboutPreference extends Preference {
     }
 
     private static boolean isAvailable() {
-        return SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.isAvailable();
+        return PoTokenProviderPatch.isPotHelperInstalled();
     }
 
     @Override
     protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
         super.onAttachedToHierarchy(preferenceManager);
+        updateSummary();
         resumeCallbacks.register();
     }
 

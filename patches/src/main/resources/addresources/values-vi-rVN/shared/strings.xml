@@ -68,6 +68,12 @@ Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không b
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">microG chưa được cài đặt. Hãy cài đặt nó đi</string>
   <string name="gms_core_dialog_title">Yêu cầu thực hiện</string>
+  <string name="gms_core_dialog_old_microg_title">Cần cài MicroG mới</string>
+  <string name="gms_core_dialog_old_microg_message">"Ứng dụng này cần MicroG mới và không còn chạy được với MicroG cũ bạn đang cài.
+
+MicroG cũ không tự cập nhật lên bản mới được. Nhấn để mở trang web, sau đó tải và cài MicroG mới.
+
+Đừng gỡ MicroG cũ trước, để tài khoản của bạn được chép sang MicroG mới"</string>
   <string name="gms_core_dialog_outdated_message">"Phiên bản MicroG v%1$s của bạn đã cũ và có thể gây ra sự cố.
 
 Vui lòng cập nhật MicroG lên phiên bản mới nhất v%2$s"</string>
@@ -97,9 +103,6 @@ Nếu bạn vẫn chưa tắt tối ưu hóa pin, một số lỗi có thể x�
 • Ứng dụng tự tắt bất chợt
 • Không nhận được thông báo
 • Không phát được trong nền"</string>
-  <string name="morphe_gms_core_remote_auth_title">Đăng nhập vào các ứng dụng Google</string>
-  <string name="morphe_gms_core_remote_auth_summary">Cho phép đăng nhập vào các ứng dụng Google khác thông qua MicroG</string>
-  <string name="morphe_gms_core_remote_auth_not_available">Yêu cầu cập nhật lên MicroG-RE mới nhất</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Xử lý liên kết ứng dụng</string>
   <string name="morphe_link_handling_summary">Cấu hình liên kết mở trong ứng dụng này</string>

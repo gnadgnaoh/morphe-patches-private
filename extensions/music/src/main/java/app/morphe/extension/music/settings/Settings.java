@@ -1,15 +1,12 @@
 package app.morphe.extension.music.settings;
 
 import static java.lang.Boolean.FALSE;
-import static app.morphe.extension.shared.settings.Setting.parent;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.BooleanSetting;
-import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.spoof.ClientType;
 
 @SuppressWarnings("unused")
 public class Settings extends SharedYouTubeSettings {
@@ -33,7 +30,6 @@ public class Settings extends SharedYouTubeSettings {
     // Settings menu filter
 
     // Miscellaneous
-    public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.TV_SABR, true, parent(SPOOF_VIDEO_STREAMS));
 
     // Gradient effects
 
