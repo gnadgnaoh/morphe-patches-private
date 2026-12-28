@@ -8,4 +8,7 @@
   <string name="morphe_restart_first_run">Khởi động lại để hoàn tất thiết lập</string>
   <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
   <string name="morphe_settings_group_integrations_title">Tích hợp</string>
+  <!-- misc.potoken.poTokenProviderPatch -->
+  <string name="morphe_external_potoken_provider_title">Lấy PoToken</string>
+  <string name="morphe_external_potoken_provider_summary">Lấy token mà YouTube có thể đòi từ MicroG, hoặc từ PotHelper nếu có cài (chỉ YouTube Music). Hãy bật nếu video hay nhạc bị dừng sau khoảng 1 phút</string>
 </resources>

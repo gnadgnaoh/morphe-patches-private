@@ -8,7 +8,9 @@
 package app.morphe.patches.youtube.misc.potoken
 
 import app.morphe.patches.shared.misc.potoken.poTokenProviderPatch
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
@@ -18,5 +20,10 @@ val poTokenProviderPatch = poTokenProviderPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE)
 
         dependsOn(sharedExtensionPatch, settingsPatch)
+    },
+    executeBlock = {
+        PreferenceScreen.INTEGRATIONS.addPreferences(
+            SwitchPreference("morphe_external_potoken_provider", summary = true)
+        )
     }
 )

@@ -9,5 +9,8 @@
     <!-- misc.potoken.poTokenProviderPatch -->
 
     <string name="morphe_settings_group_integrations_title">Integrations</string>
+    <!-- misc.potoken.poTokenProviderPatch -->
+    <string name="morphe_external_potoken_provider_title">Get PoToken</string>
+    <string name="morphe_external_potoken_provider_summary">Gets the token that YouTube can ask for from MicroG, or in YouTube Music from PotHelper if it is installed. Turn on if playback stops after about a minute</string>
     <string name="morphe_sponsorblock_screen_title" translatable="false">SponsorBlock</string>
 </resources>

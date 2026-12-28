@@ -168,7 +168,7 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
 object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morphe_preference_with_icon") {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
-    private val INTEGRATIONS = Group("morphe_settings_group_integrations")
+    val INTEGRATIONS = Group("morphe_settings_group_integrations")
     val SPONSORBLOCK = rootScreen(
         key = "morphe_sponsorblock_screen",
         icon = "sponsorblock",

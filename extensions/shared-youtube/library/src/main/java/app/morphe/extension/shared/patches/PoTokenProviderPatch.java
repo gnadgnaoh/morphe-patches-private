@@ -19,10 +19,12 @@ import android.net.Uri;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
  * Makes the app get its PoToken from an app that can make one YouTube accepts.
- * Without it YouTube stops playing after about a minute. Always on, there is no setting for it.
+ * YouTube can stop playing after about a minute without it. If the setting is off, the app asks
+ * for its token like it does without this patch.
  */
 @SuppressWarnings("unused")
 public class PoTokenProviderPatch {
@@ -56,7 +58,7 @@ public class PoTokenProviderPatch {
     public static Uri overrideAuthorities(String serviceAction, Uri uri) {
         // Called with the action that is already overridden or with the original one. MicroG answers
         // for its own service at the authority the app already uses.
-        return IS_YOUTUBE_MUSIC && isTokenService(serviceAction) && isPotHelperInstalled()
+        return isEnabled() && IS_YOUTUBE_MUSIC && isTokenService(serviceAction) && isPotHelperInstalled()
                 ? POT_HELPER_CONTENT_AUTHORITIES
                 : uri;
     }
@@ -65,7 +67,7 @@ public class PoTokenProviderPatch {
      * Injection point.
      */
     public static String overrideServiceAction(String serviceAction) {
-        if (!isTokenService(serviceAction)) {
+        if (!isEnabled() || !isTokenService(serviceAction)) {
             return serviceAction;
         }
         if (IS_YOUTUBE_MUSIC && isPotHelperInstalled()) {
@@ -79,7 +81,13 @@ public class PoTokenProviderPatch {
      * The app does not wait long enough for its first token.
      */
     public static int overrideTokenTimeout(int timeoutMilliseconds) {
-        return Math.max(timeoutMilliseconds, TOKEN_TIMEOUT_MILLISECONDS);
+        return isEnabled()
+                ? Math.max(timeoutMilliseconds, TOKEN_TIMEOUT_MILLISECONDS)
+                : timeoutMilliseconds;
+    }
+
+    private static boolean isEnabled() {
+        return SharedYouTubeSettings.EXTERNAL_POTOKEN_PROVIDER.get();
     }
 
     private static boolean isTokenService(String serviceAction) {

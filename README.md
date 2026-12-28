@@ -18,7 +18,7 @@ AI agents: read `AGENTS.md` first (what may be changed).
 | Spoof features (Pixel XL: unlimited storage, Pixel features) | Google Photos | Xessex module, ported |
 | Enable DCIM folders backup control (off by default, not used by the APK repo) | Google Photos | Xessex module, ported |
 
-The Morphe settings screen only has SponsorBlock. MicroG and PoToken are always on and have no settings.
+The Morphe settings screen only has SponsorBlock and a switch for the PoToken (on by default). MicroG has no settings.
 
 ## Layout
 
@@ -91,7 +91,7 @@ same file in https://github.com/MorpheApp/morphe-patches (branch `dev`; since De
 called `MicroGSupportPatch`, here still `GmsCoreSupportPatch`), and copy only the lines of that fix.
 Differences to keep:
 
-- No settings of MicroG, PoToken and app links; the Ignore button turns the battery dialogs off.
+- No settings of MicroG and app links, and only one switch for the PoToken; the Ignore button turns the battery dialogs off.
 - `youtube/misc/gms/Fingerprints.kt` has no `ic_offline_no_content_upside_down` filter (Google Play delivers
   no such drawable).
 - `object Constants` in `shared/misc/gms/GmsCoreSupportPatch.kt` is `internal`, as Photos uses it.
