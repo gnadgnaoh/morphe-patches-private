@@ -196,6 +196,8 @@ If you\'re not submitting a highlight, tap Cancel and mark the second location"<
     <string name="xsb_new_segment_highlight_submit">Submit highlight</string>
     <string name="xsb_submit_missing_user_id">No private user ID. Open XES SEX → SponsorBlock and turn on Create new segments or the voting button once.</string>
     <string name="xsb_submit_not_ready">Cannot submit yet: the video length or ID is not known. Play the video for a moment and try again.</string>
+    <string name="xsb_skipped_label">Segments skipped</string>
+    <string name="xsb_saved_label">Time saved</string>
     <string name="xsb_stats_self_saved">You\'ve skipped &lt;b>%s&lt;/b> segments</string>
     <string name="xsb_stats_self_saved_summary">That\'s &lt;b>%s&lt;/b></string>
     <string name="xsb_stats_self_saved_reset_title">Reset skipped segments counter?</string>

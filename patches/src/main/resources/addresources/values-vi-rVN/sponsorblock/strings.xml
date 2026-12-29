@@ -195,6 +195,8 @@ Nếu bạn chưa muốn gửi đoạn nổi bật, hãy bấm Hủy và đánh 
     <string name="xsb_new_segment_highlight_submit">Gửi đoạn nổi bật</string>
     <string name="xsb_submit_missing_user_id">Chưa có mã người dùng riêng tư. Mở XES SEX → SponsorBlock và bật Tạo phân đoạn mới hoặc nút bình chọn một lần.</string>
     <string name="xsb_submit_not_ready">Chưa gửi được: chưa biết độ dài hoặc mã video. Cho video chạy một chút rồi thử lại.</string>
+    <string name="xsb_skipped_label">Đoạn đã bỏ qua</string>
+    <string name="xsb_saved_label">Thời gian tiết kiệm</string>
     <string name="xsb_stats_self_saved">Bạn đã bỏ qua &lt;b&gt;%s&lt;/b&gt; phân đoạn</string>
     <string name="xsb_stats_self_saved_summary">Tổng thời gian là &lt;b&gt;%s&lt;/b&gt;</string>
     <string name="xsb_stats_self_saved_reset_title">Bạn có muốn đặt lại bộ đếm phân đoạn đã bỏ qua?</string>
